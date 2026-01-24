@@ -54,6 +54,11 @@ export const themes = [
         light: { fg: '#cccccc', bg: '#000000', link: '#77bbee' },
         dark: { fg: '#cccccc', bg: '#000000', link: '#77bbee' },
     },
+    {
+        name: 'rosepine', label: _('Rosepine'),
+        light: { fg: '#575279', bg: '#faf4ed', link: '#907aa9' },
+        dark: { fg: '#e0def4', bg: '#232136', link: '#c4a7e7' },
+    },
 ]
 
 for (const { file, name } of utils.listDir(pkg.configpath('themes'))) try {
