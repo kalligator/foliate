@@ -275,6 +275,7 @@ export const Application = GObject.registerClass({
             'win.show-menu': ['F10'],
             'win.show-help-overlay': ['<ctrl>question'],
             'win.open': ['<ctrl>o'],
+            'win.open-or-import': ['<ctrl><shift>o'],
             'win.open-copy': ['<ctrl>n'],
         })) this.set_accels_for_action(key, val)
     }
