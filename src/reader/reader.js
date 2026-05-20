@@ -22,6 +22,33 @@ const getSelectionRange = sel => {
     return range
 }
 
+const selectWordAtPoint = (doc, x, y) => {
+    const range = doc.caretRangeFromPoint?.(x, y)
+    if (!range) return
+    const sel = doc.getSelection()
+    sel.removeAllRanges()
+    sel.addRange(range)
+    sel.modify('move', 'backward', 'word')
+    sel.modify('extend', 'forward', 'word')
+    return getSelectionRange(sel)?.cloneRange()
+}
+
+const selectWordRange = (anchor, focus) => {
+    const range = anchor.startContainer.ownerDocument.createRange()
+    if (anchor.compareBoundaryPoints(Range.START_TO_START, focus) <= 0) {
+        range.setStart(anchor.startContainer, anchor.startOffset)
+        range.setEnd(focus.endContainer, focus.endOffset)
+    }
+    else {
+        range.setStart(focus.startContainer, focus.startOffset)
+        range.setEnd(anchor.endContainer, anchor.endOffset)
+    }
+    const sel = range.startContainer.ownerDocument.getSelection()
+    sel.removeAllRanges()
+    sel.addRange(range)
+    return range
+}
+
 const getLang = el => {
     const lang = el.lang || el?.getAttributeNS?.('http://www.w3.org/XML/1998/namespace', 'lang')
     if (lang) return lang
@@ -709,7 +736,8 @@ class Reader {
         doc.addEventListener('click', e => {
             const point = toPage(e)
             const press = this.#pressPoint
-            if (point && press && Math.hypot(press.x - point.x, press.y - point.y) <= maxDrag)
+            if (point && press && !getSelectionRange(doc.getSelection())
+                && Math.hypot(press.x - point.x, press.y - point.y) <= maxDrag)
                 this.#setMarker(point.x, point.y)
         }, true)
         for (const img of doc.querySelectorAll('img'))
@@ -731,25 +759,75 @@ class Reader {
             this.#showSelection({ index, range, lang, value, pos, text })
             return true
         }
-        // Desktop selectors should not open a modal menu simply because a
-        // mouse drag ends. Right-click (or the keyboard context-menu key)
-        // explicitly opens the menu for the existing selection. Touch keeps
-        // its natural selection popup because there is no secondary button.
+        // A primary touch/pen hold selects a word, then extends to whole
+        // words while dragging. Cancel before selection on ordinary swipes,
+        // multi-touch or pointer cancellation; do not capture mouse drags.
+        let touchSelection
+        const cancelTouchSelection = (clear = false) => {
+            if (touchSelection?.timeout) clearTimeout(touchSelection.timeout)
+            if (clear && touchSelection?.active) doc.getSelection()?.removeAllRanges()
+            touchSelection = null
+        }
+        doc.addEventListener('pointerdown', e => {
+            if (!['touch', 'pen'].includes(e.pointerType)) return
+            if (e.isPrimary === false) {
+                cancelTouchSelection(true)
+                return
+            }
+            cancelTouchSelection()
+            if (e.button !== 0 || e.target.closest?.('input, textarea, select, button, [contenteditable="true"]')) return
+            const { clientX, clientY, pointerId } = e
+            const state = { clientX, clientY, pointerId }
+            state.timeout = setTimeout(() => {
+                if (touchSelection !== state || !doc.defaultView) return
+                const range = selectWordAtPoint(doc, clientX, clientY)
+                if (!range) return cancelTouchSelection()
+                state.timeout = null
+                state.active = true
+                state.anchor = range
+            }, 500)
+            touchSelection = state
+        }, { passive: true })
+        doc.addEventListener('pointermove', e => {
+            if (e.pointerId !== touchSelection?.pointerId) return
+            const distance = Math.hypot(e.clientX - touchSelection.clientX,
+                e.clientY - touchSelection.clientY)
+            if (!touchSelection.active && distance > 8) return cancelTouchSelection()
+            if (!touchSelection.active) return
+            const range = selectWordAtPoint(doc, e.clientX, e.clientY)
+            if (range) selectWordRange(touchSelection.anchor, range)
+            else {
+                const sel = doc.getSelection()
+                sel.removeAllRanges()
+                sel.addRange(touchSelection.anchor)
+            }
+            e.preventDefault()
+        }, { passive: false })
+        doc.addEventListener('pointercancel', e => {
+            if (e.pointerId === touchSelection?.pointerId) cancelTouchSelection(true)
+        })
+        doc.defaultView?.addEventListener('pagehide', () => cancelTouchSelection())
+        // Keep desktop right-click and keyboard context-menu behavior. While
+        // a touch hold is underway, let pointerup own the popup exactly once.
         doc.addEventListener('contextmenu', e => {
+            if (touchSelection) { e.preventDefault(); return }
             if (!getSelectionRange(doc.getSelection())) return
             e.preventDefault()
             showSelectedText()
         })
         doc.addEventListener('pointerup', e => {
+            if (!['touch', 'pen'].includes(e.pointerType)) return
+            const wasActive = e.pointerId === touchSelection?.pointerId && touchSelection.active
+            if (e.pointerId === touchSelection?.pointerId) cancelTouchSelection()
             if (e.button !== 0 || !getSelectionRange(doc.getSelection())) return
-            if (e.pointerType === 'touch' || e.pointerType === 'pen') {
-                // Suppress only the immediately following click, not a later
-                // unrelated page/link click when a drag generated no click.
-                const suppress = e => e.stopPropagation()
-                doc.addEventListener('click', suppress, { capture: true, once: true })
-                setTimeout(() => doc.removeEventListener('click', suppress, true), 0)
-                showSelectedText()
-            }
+            if (wasActive) e.preventDefault()
+            // Suppress only the immediately following compatibility click.
+            // Avoid stopImmediatePropagation on pointerup: the paginator
+            // also has selection-state bookkeeping attached to that event.
+            const suppress = e => { e.preventDefault(); e.stopPropagation() }
+            doc.addEventListener('click', suppress, { capture: true, once: true })
+            setTimeout(() => doc.removeEventListener('click', suppress, true), 0)
+            showSelectedText()
         })
     }
     async copySelection() {
