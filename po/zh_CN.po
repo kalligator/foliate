@@ -1,5 +1,5 @@
-# Simplified Chinese translations for com.github.johnfactotum.Foliate package.
-# Copyright (C) 2019 THE PACKAGE'S COPYRIGHT HOLDER
+# Simplified Chinese translations for the com.github.johnfactotum.Foliate package.
+# Copyright (C) 2020-2025 Foliate Contributors
 # This file is distributed under the same license as the com.github.johnfactotum.Foliate package.
 # 王滋涵 Zephyr Wang <wi24rd@fedoraproject.org>, 2020.
 # Tranquilo Chan <cdh4227@foxmail.com>, 2020-2021.
@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.johnfactotum.Foliate\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-28 11:04+0800\n"
+"POT-Creation-Date: 2026-12-26 21:11+0200\n"
 "PO-Revision-Date: 2025-04-04 10:17+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
@@ -20,12 +20,158 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Gtranslator 48.0\n"
 
+#. Translators: Do NOT translate! This is the application name!
+#: data/com.github.johnfactotum.Foliate.desktop.in:4 src/main.js:28
+msgid "Foliate"
+msgstr "Foliate"
+
+#: data/com.github.johnfactotum.Foliate.desktop.in:5
+msgid "E-Book Viewer"
+msgstr "电子书查看器"
+
+#: data/com.github.johnfactotum.Foliate.desktop.in:6
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:475
+msgid "Read e-books in style"
+msgstr "别具风格地阅读电子书"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/com.github.johnfactotum.Foliate.desktop.in:14
+msgid ""
+"books;ebooks;comics;catalogs;reader;ereader;reading;viewer;library;epub;mobi;"
+"kindle;fb2;cbz;pdf;opds;"
+msgstr ""
+"books;ebooks;comics;catalogs;reader;ereader;reading;viewer;library;epub;mobi;"
+"kindle;fb2;cbz;pdf;opds;电子书;图书;书籍;查看器;阅读器;"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:10
+msgid ""
+"Discover a new chapter in reading with Foliate, the modern e-book reader "
+"tailored for GNOME. Immerse yourself in a distraction-free interface, with "
+"customization features designed to match your unique preferences."
+msgstr ""
+"使用 Foliate 这一为 GNOME 量身定做的现代电子书阅读器在阅读中发现新的篇章。通"
+"过设计为匹配您独特首选项的自定义特性，将您自己沉浸在无干扰的界面中。"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:11
+msgid "Features include:"
+msgstr "特性包括："
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:13
+msgid "Open EPUB, Mobipocket, Kindle, FB2, CBZ, and PDF files"
+msgstr "打开 EPUB、Mobipocket、Kindle、FB2、CBZ 和 PDF 文件"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:14
+msgid "Paginated mode and scrolled mode"
+msgstr "分页模式和滚动模式"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:15
+msgid "Customize font and line-spacing"
+msgstr "自定义字体和行间距"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:16
+msgid "Light, sepia, dark, and invert mode"
+msgstr "亮色、褐色、暗色和反转模式"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:17
+msgid "Reading progress slider with chapter marks"
+msgstr "带有章节标记的阅读进度滑动条"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:18
+msgid "Bookmarks and annotations"
+msgstr "书签和笔记"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:19
+msgid "Find in book"
+msgstr "书籍中查找"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:20
+msgid "Quick dictionary lookup"
+msgstr "快速的词典查询"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
+msgid "Updated for GNOME 48"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
+msgid "Added support for mouse forward/backward buttons"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
+#, fuzzy
+msgid "Improved text wrapping in headings"
+msgstr "修复了表格中文本未正确折行的问题"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
+msgid "Improved default link style"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
+msgid "Fixed tables not displayed in FB2 books"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
+#, fuzzy
+msgid "Updated translations"
+msgstr "无法获取翻译"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
+msgid ""
+"Various improvements and fixes, including a revamped translation tool, "
+"better focus handling, and better PDF rendering, now faster and no longer "
+"blurry."
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
+msgid "Fixed end of chapter cut off when chapter starts with page break"
+msgstr "修复了章节以分页符起始时误判为章节末尾而截断内容的问题"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:83
+msgid "Fixed incorrect text wrapping in tables"
+msgstr "修复了表格中文本未正确折行的问题"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:84
+msgid "Fixed a performance issue with OPDS catalogs"
+msgstr "修复了 OPDS 书目的性能问题"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:92
+msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
+msgstr "添加了对 OPDS 2.0 与 OPDS 书目的支持"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:93
+msgid "Added option to override publisher font"
+msgstr "添加了覆盖出版商字体的选项"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:94
+msgid "Added option to reduce animation"
+msgstr "添加了减少动画的选项"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:95
+msgid "Added support for JPEG XL in CBZ"
+msgstr "添加了对 CBZ 中 JPEG XL 的支持"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:96
+msgid "Fixed getting file from Tracker in Flatpak"
+msgstr "修复了 Flatpak 中从 Tracker 获取文件的问题"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:97
+msgid "Fixed parsing of non-year-only first-century and BCE dates"
+msgstr "修复了对非纯年份公元一世纪和公元前日期的解析问题"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:107
+msgid ""
+"Foliate has been rewritten from scratch with a new e-book rendering library "
+"and the latest platform libraries, GTK 4 and Libadwaita, with refreshed UI "
+"and improved performance."
+msgstr ""
+"Foliate 已从零重写，拥有新的电子书渲染库和最新的平台库、GTK 4 和 Libadwaita，"
+"带有重新设计的用户界面和性能提升。"
+
 #: src/annotations.js:137 src/annotations.js:172
 msgid "Bookmark deleted"
 msgstr "书签已删除"
 
-#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:805
-#: src/library.js:865
+#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:957
+#: src/library.js:883
 msgid "Undo"
 msgstr "撤消"
 
@@ -77,11 +223,11 @@ msgstr "自定义"
 msgid "JSON Files"
 msgstr "JSON 文件"
 
-#: src/annotations.js:597 src/app.js:149
+#: src/annotations.js:597 src/app.js:65
 msgid "All Files"
 msgstr "所有文件"
 
-#: src/annotations.js:606 src/annotations.js:634 src/ui/book-viewer.ui:402
+#: src/annotations.js:606 src/annotations.js:634 src/ui/book-viewer.ui:400
 msgid "No Annotations"
 msgstr "无笔记"
 
@@ -93,7 +239,7 @@ msgstr "导入的文件没有笔记"
 msgid "Cannot Import Annotations"
 msgstr "无法导入笔记"
 
-#: src/annotations.js:626 src/book-viewer.js:716 src/library.js:644
+#: src/annotations.js:626 src/book-viewer.js:865 src/library.js:662
 msgid "An error occurred"
 msgstr "发生了一个错误"
 
@@ -112,34 +258,46 @@ msgid "%d Annotation"
 msgid_plural "%d Annotations"
 msgstr[0] "%d 条笔记"
 
-#: src/app.js:95 src/book-viewer.js:30
-msgid "Close"
-msgstr "关闭"
-
-#: src/app.js:112 src/library.js:50 src/ui/export-dialog.ui:11
-#: src/ui/import-dialog.ui:15
-msgid "Cancel"
-msgstr "取消"
-
-#: src/app.js:136
+#: src/app.js:52
 msgid "E-Book Files"
 msgstr "电子书文件"
 
-#: src/app.js:399 data/com.github.johnfactotum.Foliate.desktop.in:6
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7
-msgid "Read e-books in style"
-msgstr "别具风格地阅读电子书"
+#: src/app.js:152 src/book-viewer.js:30
+msgid "Close"
+msgstr "关闭"
 
-#. Translators: put your names here, one name per line
-#. they will be shown in the "About" dialog
-#: src/app.js:405
+#: src/app.js:169 src/library.js:50 src/library.js:459
+#: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
+msgid "Cancel"
+msgstr "取消"
+
+#: src/app.js:213
+#, fuzzy, javascript-format
+msgid "Failed to import %d book"
+msgid_plural "Failed to import %d books"
+msgstr[0] "加载失败"
+
+#: src/app.js:220
+#, javascript-format
+msgid "Imported %d book"
+msgid_plural "Imported %d books"
+msgstr[0] ""
+
+#: src/app.js:226
+msgid "Could not import books"
+msgstr ""
+
+#. Translators: To be credited in the "About" dialog, put your
+#. name(s) here, optionally followed by an <email> or a URL.
+#. One translator per line.
+#: src/app.js:482
 msgid "translator-credits"
 msgstr ""
-"Tranquilo Chan <cdh4227@foxmail.com>, 2020-2021.\n"
-"王滋涵 Zephyr Wang <wi24rd@fedoraproject.org>, 2020.\n"
-"lumingzh <lumingzh@qq.com>, 2023-2025."
+"王滋涵 Zephyr Wang <wi24rd@fedoraproject.org>\n"
+"Tranquilo Chan <cdh4227@foxmail.com>\n"
+"lumingzh <lumingzh@qq.com>"
 
-#: src/app.js:414
+#: src/app.js:489
 msgid "Source Code"
 msgstr "源代码"
 
@@ -147,12 +305,12 @@ msgstr "源代码"
 msgid "Publisher"
 msgstr "出版社"
 
-#. Translators: this is the heading for the publication date
+#. Translators: This is the heading for the publication date.
 #: src/book-info.js:135 src/library.js:76
 msgid "Published"
 msgstr "出版日期"
 
-#. Translators: this is the heading for the modified date
+#. Translators: This is the heading for the modified date.
 #: src/book-info.js:137
 msgid "Updated"
 msgstr "更新日期"
@@ -193,12 +351,12 @@ msgstr "上色"
 msgid "Contributors"
 msgstr "贡献者"
 
-#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:283
+#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:291
 msgid "Identifier"
 msgstr "标识符"
 
 #: src/book-info.js:179 src/ui/book-item.ui:15 src/ui/book-row.ui:15
-#: src/ui/book-viewer.ui:368
+#: src/ui/book-viewer.ui:366
 msgid "About This Book"
 msgstr "关于此书"
 
@@ -257,27 +415,27 @@ msgstr "参考文献"
 msgid "Go to Bibliography"
 msgstr "前往参考文献"
 
-#: src/book-viewer.js:622
+#: src/book-viewer.js:769
 msgid "Remove bookmark"
 msgstr "移除书签"
 
-#: src/book-viewer.js:623
+#: src/book-viewer.js:770
 msgid "Add bookmark"
 msgstr "添加书签"
 
-#: src/book-viewer.js:714
+#: src/book-viewer.js:863
 msgid "File not found"
 msgstr "文件未找到"
 
-#: src/book-viewer.js:715
+#: src/book-viewer.js:864
 msgid "File type not supported"
 msgstr "不支持的文件类型"
 
-#: src/book-viewer.js:804
+#: src/book-viewer.js:956
 msgid "Annotation deleted"
 msgstr "笔记已删除"
 
-#: src/book-viewer.js:877
+#: src/book-viewer.js:1029
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -286,7 +444,7 @@ msgstr ""
 "‘%s’\n"
 "—%s, “%s”, p. %s"
 
-#: src/book-viewer.js:879
+#: src/book-viewer.js:1031
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -295,12 +453,12 @@ msgstr ""
 "‘%s’\n"
 "—“%s”, p. %s"
 
-#: src/book-viewer.js:880
+#: src/book-viewer.js:1032
 #, javascript-format
 msgid "‘%s’ (p. %s)"
 msgstr "‘%s’ (p. %s)"
 
-#: src/book-viewer.js:883
+#: src/book-viewer.js:1035
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -309,7 +467,7 @@ msgstr ""
 "‘%s’\n"
 "—%s, “%s”"
 
-#: src/book-viewer.js:885
+#: src/book-viewer.js:1037
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -318,17 +476,17 @@ msgstr ""
 "‘%s’\n"
 "—“%s”"
 
-#: src/book-viewer.js:886
+#: src/book-viewer.js:1038
 #, javascript-format
 msgid "‘%s’"
 msgstr "‘%s’"
 
-#: src/book-viewer.js:904
+#: src/book-viewer.js:1056
 #, javascript-format
 msgid "Image from “%s”"
 msgstr "图片来自 “%s”"
 
-#: src/book-viewer.js:904
+#: src/book-viewer.js:1056
 msgid "Image"
 msgstr "图片"
 
@@ -345,7 +503,7 @@ msgstr "加载中"
 msgid "Failed to Load"
 msgstr "加载失败"
 
-#: src/library.js:49 src/ui/book-viewer.ui:15
+#: src/library.js:49 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
 msgstr "重新载入"
 
@@ -353,7 +511,7 @@ msgstr "重新载入"
 msgid "See All"
 msgstr "查看全部"
 
-#: src/library.js:52 src/ui/library.ui:124 src/ui/library.ui:182
+#: src/library.js:52 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
 msgstr "搜索"
 
@@ -393,11 +551,13 @@ msgstr "免费"
 msgid "First"
 msgstr "首页"
 
-#: src/library.js:66 src/ui/navbar.ui:8 src/ui/tts-box.ui:115
+#: src/library.js:66 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
+#: src/ui/tts-box.ui:114
 msgid "Previous"
 msgstr "上页"
 
-#: src/library.js:67 src/ui/navbar.ui:124 src/ui/tts-box.ui:132
+#: src/library.js:67 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:132
+#: src/ui/tts-box.ui:131
 msgid "Next"
 msgstr "下页"
 
@@ -421,106 +581,95 @@ msgstr "作者"
 msgid "Contributor"
 msgstr "贡献者"
 
-#: src/library.js:438
+#: src/library.js:456
 msgid "Remove Book?"
 msgstr "删除书籍吗？"
 
-#: src/library.js:439
+#: src/library.js:457
 msgid "Reading progress, annotations, and bookmarks will be permanently lost"
 msgstr "阅读进度、笔记和书签将永远丢失"
 
-#: src/library.js:441
-msgid "_Cancel"
-msgstr "取消(_C)"
-
-#: src/library.js:442
-msgid "_Remove"
-msgstr "移除(_R)"
-
-#: src/library.js:472
-msgid "Failed to Open"
-msgstr "打开失败"
-
-#: src/library.js:473
-msgid "Could not open the file with the selected application"
-msgstr "无法使用选择的应用程序打开该文件"
-
-#: src/library.js:644
-msgid "Download Failed"
-msgstr "下载失败"
-
-#: src/library.js:698
-msgid "Rename…"
-msgstr "重命名…"
-
-#: src/library.js:699 src/ui/book-item.ui:25 src/ui/book-row.ui:25
+#: src/library.js:460 src/library.js:717 src/ui/book-item.ui:25
+#: src/ui/book-row.ui:25
 msgid "Remove"
 msgstr "移除"
 
-#: src/library.js:719 src/library.js:720
+#: src/library.js:490
+msgid "Failed to Open"
+msgstr "打开失败"
+
+#: src/library.js:491
+msgid "Could not open the file with the selected application"
+msgstr "无法使用选择的应用程序打开该文件"
+
+#: src/library.js:662
+msgid "Download Failed"
+msgstr "下载失败"
+
+#: src/library.js:716
+msgid "Rename…"
+msgstr "重命名…"
+
+#: src/library.js:737 src/library.js:738
 msgid "Rename"
 msgstr "重命名"
 
-#: src/library.js:725
+#: src/library.js:743
 msgid "Name"
 msgstr "名称"
 
-#: src/library.js:740
+#: src/library.js:758
 msgid "All Books"
 msgstr "所有书籍"
 
-#: src/library.js:746
+#: src/library.js:764
 msgid "Add Catalog…"
 msgstr "添加书目…"
 
-#: src/library.js:813 src/ui/book-viewer.ui:130 src/ui/book-viewer.ui:239
-#: src/ui/library.ui:93
+#: src/library.js:831 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
+#: src/ui/library.ui:102
 msgid "Library"
 msgstr "书库"
 
-#: src/library.js:821
+#: src/library.js:839
 msgid "Catalogs"
 msgstr "书目"
 
-#: src/library.js:864
+#: src/library.js:882
 msgid "Catalog removed"
 msgstr "书目已移除"
 
-#: src/library.js:951 src/library.js:956
+#: src/library.js:972 src/library.js:977
 msgid "Add Catalog"
 msgstr "添加书目"
 
-#: src/library.js:952
+#: src/library.js:973
 msgid "Add"
 msgstr "添加"
 
-#: src/library.js:957
+#: src/library.js:978
+#, javascript-format
 msgid ""
-"You can browse and download books from OPDS catalogs. <a href=\"https://opds."
-"io\">Learn More…</a>"
-msgstr ""
-"您可以从 OPDS 书目浏览和下载书籍。<a href=\"https://opds.io\">了解更多…</a>"
+"You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
+"More…</a>"
+msgstr "您可以从 OPDS 书目浏览和下载书籍。<a href=\"%s\">了解更多…</a>"
 
-#: src/library.js:961
+#: src/library.js:982
 msgid "URL"
 msgstr "网址"
-
-#. Translators: Do NOT translate! The is the application name!
-#: src/main.js:28 data/com.github.johnfactotum.Foliate.desktop.in:4
-msgid "Foliate"
-msgstr "Foliate"
 
 #: src/selection-tools.js:33
 msgid "Dictionary"
 msgstr "词典"
 
 #: src/selection-tools.js:37
+#, javascript-format
 msgid ""
-"From <a id=\"link\">Wiktionary</a>, released under the <a href=\"https://"
-"creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA License</a>."
+"From <a id=\"link\">Wiktionary</a>, released under the <a href=\"%s\">CC BY-"
+"SA License</a>."
 msgstr ""
-"来自 <a id=\"link\">Wiktionary</a>，以 <a href=\"https://creativecommons.org/"
-"licenses/by-sa/4.0/\">CC BY-SA 许可证</a>发布。"
+"来自 <a id=\"link\">Wiktionary</a>，以 <a href=\"%s\">CC BY-SA 许可证</a>发"
+"布。"
 
 #: src/selection-tools.js:38 src/selection-tools.js:51
 msgid "No Definitions Found"
@@ -535,14 +684,13 @@ msgid "Wikipedia"
 msgstr "维基百科"
 
 #: src/selection-tools.js:50
+#, javascript-format
 msgid ""
-"From <a id=\"link\">Wikipedia</a>, released under the <a href=\"https://en."
-"wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-"
-"ShareAlike_4.0_International_License\">CC BY-SA License</a>."
+"From <a id=\"link\">Wikipedia</a>, released under the <a href=\"%s\">CC BY-"
+"SA License</a>."
 msgstr ""
-"来自 <a id=\"link\">Wikipedia</a>，以 <a href=\"https://en.wikipedia.org/"
-"wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-"
-"ShareAlike_4.0_International_License\">CC BY-SA 许可证</a>发布。"
+"来自 <a id=\"link\">Wikipedia</a>，以 <a href=\"%s\">CC BY-SA 许可证</a>发"
+"布。"
 
 #: src/selection-tools.js:52
 msgid "Search on Wikipedia"
@@ -564,7 +712,7 @@ msgstr "无法获取翻译"
 msgid "Search…"
 msgstr "搜索…"
 
-#: src/themes.js:8
+#: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
 msgstr "默认"
 
@@ -600,17 +748,21 @@ msgstr "Gruvbox"
 msgid "Nord"
 msgstr "Nord"
 
-#: src/tts.js:117
+#: src/themes.js:53
+msgid "Perfect Black"
+msgstr ""
+
+#: src/themes.js:58
+msgid "Rosepine"
+msgstr ""
+
+#: src/tts.js:162
 msgid "Text-to-Speech Error"
 msgstr "文字转语音出错"
 
-#: src/tts.js:118
+#: src/tts.js:163
 msgid "Make sure Speech Dispatcher is installed and working on your system"
 msgstr "请确保语音调度器已在您的系统上安装并工作正常"
-
-#: src/utils.js:168
-msgid "Copied to clipboard"
-msgstr "已复制到剪贴板"
 
 #: src/ui/annotation-popover.ui:13
 msgid "Highlight Style"
@@ -630,6 +782,209 @@ msgstr "菜单"
 msgid "Add Note…"
 msgstr "添加笔记…"
 
+#: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
+#, fuzzy
+msgid "Window"
+msgstr "新建窗口"
+
+#: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
+#, fuzzy
+msgid "Open File"
+msgstr "保存文件"
+
+#: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
+#, fuzzy
+#| msgid "Import"
+msgid "Import Files"
+msgstr "导入"
+
+#: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
+#: src/ui/book-viewer.ui:12
+msgid "Open a Copy"
+msgstr "打开副本"
+
+#: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
+#, fuzzy
+msgid "Toggle Fullscreen"
+msgstr "全屏"
+
+#: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
+#, fuzzy
+msgid "Close Window"
+msgstr "新建窗口"
+
+#: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
+msgid "Quit"
+msgstr ""
+
+#: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
+msgid "General"
+msgstr ""
+
+#: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
+msgid "Show App Information"
+msgstr ""
+
+#: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
+#, fuzzy
+msgid "Open Menu"
+msgstr "主菜单"
+
+#: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
+#: src/ui/book-viewer.ui:32 src/ui/library.ui:47
+msgid "Keyboard Shortcuts"
+msgstr "快捷键"
+
+#: src/ui/book-help-overlay.ui:10
+#, fuzzy
+msgid "Navigation"
+msgstr "朗读"
+
+#: src/ui/book-help-overlay.ui:14
+#, fuzzy
+msgid "Previous Page"
+msgstr "上页"
+
+#: src/ui/book-help-overlay.ui:20
+#, fuzzy
+msgid "Next Page"
+msgstr "下页"
+
+#: src/ui/book-help-overlay.ui:26
+msgid "Go Left"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:32
+#, fuzzy
+msgid "Scroll Down"
+msgstr "滚动模式"
+
+#: src/ui/book-help-overlay.ui:38
+#, fuzzy
+msgid "Scroll Up"
+msgstr "滚动模式"
+
+#: src/ui/book-help-overlay.ui:44
+msgid "Go Right"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:50
+#, fuzzy
+msgid "Jump to Previous Location"
+msgstr "上一位置"
+
+#: src/ui/book-help-overlay.ui:56
+#, fuzzy
+msgid "Jump to Next Location"
+msgstr "下一页"
+
+#: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
+#: src/ui/library.ui:111 src/ui/library.ui:210
+msgid "Sidebar"
+msgstr "侧边栏"
+
+#: src/ui/book-help-overlay.ui:67
+#, fuzzy
+msgid "Toggle Sidebar"
+msgstr "使用侧边栏"
+
+#: src/ui/book-help-overlay.ui:73
+msgid "Toggle Table of Contents"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:79
+#, fuzzy
+msgid "Toggle Annotations"
+msgstr "无笔记"
+
+#: src/ui/book-help-overlay.ui:85
+#, fuzzy
+msgid "Toggle Bookmarks"
+msgstr "无书签"
+
+#: src/ui/book-help-overlay.ui:91
+#, fuzzy
+msgid "Toggle Search"
+msgstr "使用侧边栏"
+
+#: src/ui/book-help-overlay.ui:98
+#, fuzzy
+msgid "View"
+msgstr "查看器"
+
+#: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
+#: src/ui/image-viewer.ui:55
+msgid "Zoom In"
+msgstr "放大"
+
+#: src/ui/book-help-overlay.ui:114 src/ui/book-viewer.ui:567
+#: src/ui/image-viewer.ui:41
+msgid "Zoom Out"
+msgstr "缩小"
+
+#: src/ui/book-help-overlay.ui:120 src/ui/book-viewer.ui:574
+#: src/ui/image-viewer.ui:48
+msgid "Reset Zoom"
+msgstr "重置缩放"
+
+#: src/ui/book-help-overlay.ui:132
+#, fuzzy
+msgid "Toggle Scrolled Mode"
+msgstr "滚动模式"
+
+#: src/ui/book-help-overlay.ui:138
+#, fuzzy
+msgid "Show Current Location"
+msgstr "当前章节"
+
+#: src/ui/book-help-overlay.ui:144
+#, fuzzy
+msgid "Bookmark Current Location"
+msgstr "书签和笔记"
+
+#: src/ui/book-help-overlay.ui:151
+#, fuzzy
+msgid "In Search"
+msgstr "搜索"
+
+#: src/ui/book-help-overlay.ui:168
+#, fuzzy
+msgid "With Selection"
+msgstr "打印选区…"
+
+#: src/ui/book-help-overlay.ui:172
+#, fuzzy
+msgid "Selection Copy"
+msgstr "章节"
+
+#: src/ui/book-help-overlay.ui:178
+#, fuzzy
+msgid "Selection Search"
+msgstr "章节"
+
+#: src/ui/book-help-overlay.ui:207
+#, fuzzy
+#| msgid "Go to Bibliography"
+msgid "Go to Library"
+msgstr "前往参考文献"
+
+#: src/ui/book-help-overlay.ui:230
+msgid "Show Book Information"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
+msgid "Preferences"
+msgstr "偏好设置"
+
+#: src/ui/book-help-overlay.ui:260
+#, fuzzy
+msgid "Print..."
+msgstr "打印…"
+
+#: src/ui/book-help-overlay.ui:266 src/ui/book-viewer.ui:110
+msgid "Inspector"
+msgstr "检查器"
+
 #: src/ui/book-item.ui:5 src/ui/book-row.ui:5
 msgid "Open in New Window"
 msgstr "在新窗口中打开"
@@ -638,167 +993,144 @@ msgstr "在新窗口中打开"
 msgid "Open with External App"
 msgstr "使用外部应用打开"
 
-#: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:25
+#: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:26
 msgid "Export Annotations…"
 msgstr "导出笔记…"
 
-#: src/ui/book-viewer.ui:5
+#: src/ui/book-viewer.ui:6
 msgid "New Window"
 msgstr "新建窗口"
 
-#: src/ui/book-viewer.ui:11
-msgid "Open a Copy"
-msgstr "打开副本"
-
-#: src/ui/book-viewer.ui:21
+#: src/ui/book-viewer.ui:22
 msgid "Import Annotations…"
 msgstr "导入笔记…"
 
-#: src/ui/book-viewer.ui:37 src/ui/library.ui:42
+#: src/ui/book-viewer.ui:36 src/ui/library.ui:51
 msgid "About Foliate"
 msgstr "关于 Foliate"
 
-#: src/ui/book-viewer.ui:45
+#: src/ui/book-viewer.ui:44
 msgid "All Sections"
 msgstr "全部章节"
 
-#: src/ui/book-viewer.ui:50
+#: src/ui/book-viewer.ui:49
 msgid "Current Section"
 msgstr "当前章节"
 
-#: src/ui/book-viewer.ui:57
+#: src/ui/book-viewer.ui:56
 msgid "Match Whole Words Only"
 msgstr "仅匹配整个词语"
 
-#: src/ui/book-viewer.ui:61
+#: src/ui/book-viewer.ui:60
 msgid "Match Case"
 msgstr "匹配大小写"
 
-#: src/ui/book-viewer.ui:65
+#: src/ui/book-viewer.ui:64
 msgid "Match Diacritics"
 msgstr "匹配音符"
 
-#: src/ui/book-viewer.ui:83
-msgid "Font & Layout Settings"
-msgstr "字体和布局设置"
-
-#: src/ui/book-viewer.ui:89
+#: src/ui/book-viewer.ui:88
 msgid "Scrolled Mode"
 msgstr "滚动模式"
 
-#: src/ui/book-viewer.ui:93
+#: src/ui/book-viewer.ui:92
 msgid "Invert Colors in Dark Mode"
 msgstr "暗色模式时反转颜色"
 
-#: src/ui/book-viewer.ui:97
+#: src/ui/book-viewer.ui:96
 msgid "Autohide Cursor"
 msgstr "自动隐藏指针"
 
-#: src/ui/book-viewer.ui:103
+#: src/ui/book-viewer.ui:100
+#, fuzzy
+msgid "Show Selection Popup"
+msgstr "章节"
+
+#: src/ui/book-viewer.ui:106
 msgid "Print…"
 msgstr "打印…"
 
-#: src/ui/book-viewer.ui:107
-msgid "Inspector"
-msgstr "检查器"
-
-#: src/ui/book-viewer.ui:167
+#: src/ui/book-viewer.ui:170
 msgid "Book Cannot Be Opened"
 msgstr "书籍无法打开"
 
-#: src/ui/book-viewer.ui:177
+#: src/ui/book-viewer.ui:180
 msgid "Details"
 msgstr "详情"
 
-#: src/ui/book-viewer.ui:193
+#: src/ui/book-viewer.ui:196
 msgid "Open Another File…"
 msgstr "打开另一个文件…"
 
-#: src/ui/book-viewer.ui:245
+#: src/ui/book-viewer.ui:248
 msgid "Pin Sidebar"
 msgstr "固定侧边栏"
 
-#: src/ui/book-viewer.ui:253
+#: src/ui/book-viewer.ui:256
 msgid "Book Menu"
 msgstr "书籍菜单"
 
-#: src/ui/book-viewer.ui:260 src/ui/selection-popover.ui:17
+#: src/ui/book-viewer.ui:263 src/ui/selection-popover.ui:17
 msgid "Find"
 msgstr "查找"
 
-#: src/ui/book-viewer.ui:276
+#: src/ui/book-viewer.ui:279
 msgid "Find in book…"
 msgstr "在书籍中查找…"
 
-#: src/ui/book-viewer.ui:313
+#: src/ui/book-viewer.ui:316
 msgid "Contents"
 msgstr "目录"
 
-#: src/ui/book-viewer.ui:391
+#: src/ui/book-viewer.ui:389
 msgid "Annotations"
 msgstr "笔记"
 
-#: src/ui/book-viewer.ui:403
+#: src/ui/book-viewer.ui:401
 msgid "Select some text to add annotations"
 msgstr "选择一些文字来添加笔记"
 
-#: src/ui/book-viewer.ui:433
+#: src/ui/book-viewer.ui:431
 msgid "Filter annotations…"
 msgstr "筛选笔记…"
 
-#: src/ui/book-viewer.ui:447
+#: src/ui/book-viewer.ui:445
 msgid "Bookmarks"
 msgstr "书签"
 
-#: src/ui/book-viewer.ui:458
+#: src/ui/book-viewer.ui:456
 msgid "No Bookmarks"
 msgstr "无书签"
 
-#: src/ui/book-viewer.ui:459
+#: src/ui/book-viewer.ui:457
 msgid "Add some bookmarks to see them here"
 msgstr "添加一些书签来在这里查看它们"
 
-#: src/ui/book-viewer.ui:498 src/ui/library-view.ui:42
+#: src/ui/book-viewer.ui:496 src/ui/library-view.ui:42
 msgid "No Results Found"
 msgstr "未找到结果"
 
-#: src/ui/book-viewer.ui:499 src/ui/library-view.ui:43
+#: src/ui/book-viewer.ui:497 src/ui/library-view.ui:43
 msgid "Try a different search"
 msgstr "尝试不同的搜索"
 
-#: src/ui/book-viewer.ui:542 src/ui/library.ui:102 src/ui/library.ui:160
-msgid "Sidebar"
-msgstr "侧边栏"
-
-#: src/ui/book-viewer.ui:556
+#: src/ui/book-viewer.ui:554
 msgid "View Menu"
 msgstr "视图菜单"
 
-#: src/ui/book-viewer.ui:569 src/ui/image-viewer.ui:41
-msgid "Zoom Out"
-msgstr "缩小"
-
-#: src/ui/book-viewer.ui:576 src/ui/image-viewer.ui:48
-msgid "Reset Zoom"
-msgstr "重置缩放"
-
-#: src/ui/book-viewer.ui:585 src/ui/image-viewer.ui:55
-msgid "Zoom In"
-msgstr "放大"
-
-#: src/ui/book-viewer.ui:601
+#: src/ui/book-viewer.ui:599 src/ui/library.ui:140
 msgid "Follow System Style"
 msgstr "跟随系统样式"
 
-#: src/ui/book-viewer.ui:611
+#: src/ui/book-viewer.ui:609 src/ui/library.ui:150
 msgid "Light Style"
 msgstr "亮色样式"
 
-#: src/ui/book-viewer.ui:621
+#: src/ui/book-viewer.ui:619 src/ui/library.ui:160
 msgid "Dark Style"
 msgstr "暗色样式"
 
-#: src/ui/book-viewer.ui:636 src/ui/library.ui:26
+#: src/ui/book-viewer.ui:634 src/ui/library.ui:35
 msgid "Fullscreen"
 msgstr "全屏"
 
@@ -834,7 +1166,7 @@ msgstr "Markdown"
 msgid "Org Mode"
 msgstr "Org 模式"
 
-#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:302 src/ui/selection-popover.ui:7
+#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:310 src/ui/selection-popover.ui:7
 msgid "Copy"
 msgstr "复制"
 
@@ -867,39 +1199,45 @@ msgstr "标识符不匹配。这些笔记可能不是该书籍的。"
 msgid "Import Anyway"
 msgstr "仍然导入"
 
-#: src/ui/library.ui:6
+#: src/ui/library.ui:11
 msgid "List View"
 msgstr "列表视图"
 
-#: src/ui/library.ui:11
+#: src/ui/library.ui:16
 msgid "Grid View"
 msgstr "网格视图"
 
-#: src/ui/library.ui:20 src/ui/library-view.ui:27
+#: src/ui/library.ui:25 src/ui/library-view.ui:27
 msgid "Open…"
 msgstr "打开…"
 
-#: src/ui/library.ui:67
+#: src/ui/library.ui:29
+#, fuzzy
+#| msgid "Import"
+msgid "Import…"
+msgstr "导入"
+
+#: src/ui/library.ui:76
 msgid "Main Menu"
 msgstr "主菜单"
 
-#: src/ui/library.ui:110
+#: src/ui/library.ui:119
 msgid "Open"
 msgstr "打开"
 
-#: src/ui/library.ui:117
+#: src/ui/library.ui:126
 msgid "Library Menu"
 msgstr "书库菜单"
 
-#: src/ui/library.ui:134
+#: src/ui/library.ui:184
 msgid "Search library…"
 msgstr "搜索书库…"
 
-#: src/ui/library.ui:168 src/ui/navbar.ui:22
+#: src/ui/library.ui:218 src/ui/navbar.ui:22
 msgid "Back"
 msgstr "返回"
 
-#: src/ui/library.ui:175 src/ui/navbar.ui:36
+#: src/ui/library.ui:225 src/ui/navbar.ui:36
 msgid "Forward"
 msgstr "前进"
 
@@ -911,51 +1249,57 @@ msgstr "尚无书籍"
 msgid "Open a book to start reading"
 msgstr "打开书籍开始阅读"
 
-#: src/ui/navbar.ui:62 src/ui/navbar.ui:253
+#: src/ui/navbar.ui:62 src/ui/navbar.ui:261
 msgid "Location"
 msgstr "位置"
 
-#: src/ui/navbar.ui:91
+#: src/ui/navbar.ui:89
+#, fuzzy
+#| msgid "Play/Pause"
+msgid "Play/Pause Narration"
+msgstr "播放/暂停"
+
+#: src/ui/navbar.ui:99
 msgid "Narration"
 msgstr "朗读"
 
-#: src/ui/navbar.ui:162
+#: src/ui/navbar.ui:170
 msgid "Time Left in Section"
 msgstr "本章节剩余时间"
 
-#: src/ui/navbar.ui:192
+#: src/ui/navbar.ui:200
 msgid "Time Left in Book"
 msgstr "本书籍剩余时间"
 
-#: src/ui/navbar.ui:226 src/ui/view-preferences-window.ui:159
+#: src/ui/navbar.ui:234 src/ui/view-preferences-window.ui:180
 msgid "Page"
 msgstr "页"
 
-#: src/ui/navbar.ui:309
+#: src/ui/navbar.ui:317
 msgid "Paste and Go"
 msgstr "粘贴并前往"
 
-#: src/ui/navbar.ui:322
+#: src/ui/navbar.ui:330
 msgid "Section"
 msgstr "章节"
 
-#: src/ui/navbar.ui:388
+#: src/ui/navbar.ui:396
 msgid "First Section"
 msgstr "首个章节"
 
-#: src/ui/navbar.ui:397
+#: src/ui/navbar.ui:405
 msgid "Previous Section"
 msgstr "上一章节"
 
-#: src/ui/navbar.ui:405
+#: src/ui/navbar.ui:413
 msgid "Jump To…"
 msgstr "跳转至…"
 
-#: src/ui/navbar.ui:414
+#: src/ui/navbar.ui:422
 msgid "Next Section"
 msgstr "下一章节"
 
-#: src/ui/navbar.ui:423
+#: src/ui/navbar.ui:431
 msgid "Last Section"
 msgstr "最后章节"
 
@@ -979,19 +1323,24 @@ msgstr "复制标识符"
 msgid "Print Selection…"
 msgstr "打印选区…"
 
-#: src/ui/tts-box.ui:34
+#: src/ui/tts-box.ui:13
+#, fuzzy
+msgid "Voice"
+msgstr "配音"
+
+#: src/ui/tts-box.ui:33
 msgid "Speed"
 msgstr "语速"
 
-#: src/ui/tts-box.ui:67
+#: src/ui/tts-box.ui:66
 msgid "Pitch"
 msgstr "音高"
 
-#: src/ui/tts-box.ui:123
+#: src/ui/tts-box.ui:122
 msgid "Play/Pause"
 msgstr "播放/暂停"
 
-#: src/ui/tts-box.ui:141
+#: src/ui/tts-box.ui:140
 msgid "Stop"
 msgstr "停止"
 
@@ -1028,175 +1377,143 @@ msgid "Sans-serif"
 msgstr "无衬线"
 
 #: src/ui/view-preferences-window.ui:56
+#, fuzzy
+#| msgid "Line Height"
+msgid "Font Weight"
+msgstr "行高"
+
+#: src/ui/view-preferences-window.ui:61
+msgid "Thin"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:62
+msgid "Extra Light"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:63
+#, fuzzy
+#| msgid "Light Style"
+msgid "Light"
+msgstr "亮色样式"
+
+#: src/ui/view-preferences-window.ui:64
+msgid "Regular"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:65
+msgid "Medium"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:66
+msgid "Semi Bold"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:67
+msgid "Bold"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:68
+msgid "Extra Bold"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:69
+msgid "Black"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"
 msgstr "覆盖出版商字体"
 
-#: src/ui/view-preferences-window.ui:71
+#: src/ui/view-preferences-window.ui:92
 msgid "Serif Font"
 msgstr "衬线字体"
 
-#: src/ui/view-preferences-window.ui:84
+#: src/ui/view-preferences-window.ui:105
 msgid "Sans-Serif Font"
 msgstr "无衬线字体"
 
-#: src/ui/view-preferences-window.ui:97
+#: src/ui/view-preferences-window.ui:118
 msgid "Monospace Font"
 msgstr "等宽字体"
 
-#: src/ui/view-preferences-window.ui:114
+#: src/ui/view-preferences-window.ui:135
 msgid "Layout"
 msgstr "布局"
 
-#: src/ui/view-preferences-window.ui:118
+#: src/ui/view-preferences-window.ui:139
 msgid "Paragraph"
 msgstr "段落"
 
-#: src/ui/view-preferences-window.ui:121
+#: src/ui/view-preferences-window.ui:142
 msgid "Line Height"
 msgstr "行高"
 
-#: src/ui/view-preferences-window.ui:135
+#: src/ui/view-preferences-window.ui:156
 msgid "Full Justification"
 msgstr "两端对齐"
 
-#: src/ui/view-preferences-window.ui:146
+#: src/ui/view-preferences-window.ui:167
 msgid "Hyphenation"
 msgstr "连字符"
 
-#: src/ui/view-preferences-window.ui:162
+#: src/ui/view-preferences-window.ui:183
 msgid "Margins"
 msgstr "边界"
 
-#: src/ui/view-preferences-window.ui:176
+#: src/ui/view-preferences-window.ui:197
 msgid "Maximum Number of Columns"
 msgstr "最大栏数"
 
-#: src/ui/view-preferences-window.ui:189
+#: src/ui/view-preferences-window.ui:210
 msgid "Maximum Inline Size"
 msgstr "最大内联大小"
 
-#: src/ui/view-preferences-window.ui:190
+#: src/ui/view-preferences-window.ui:211
 msgid "Maximum column width (horizontal writing) or height (vertical writing)"
 msgstr "最大栏宽（横向书写）或栏高（竖向书写）"
 
-#: src/ui/view-preferences-window.ui:203
+#: src/ui/view-preferences-window.ui:224
 msgid "Maximum Block Size"
 msgstr "最大块大小"
 
-#: src/ui/view-preferences-window.ui:204
+#: src/ui/view-preferences-window.ui:225
 msgid "Maximum height (horizontal writing) or width (vertical writing)"
 msgstr "最大高度（横向书写）或宽度（竖向书写）"
 
-#: src/ui/view-preferences-window.ui:221
+#: src/ui/view-preferences-window.ui:242
 msgid "Color"
 msgstr "颜色"
 
-#: src/ui/view-preferences-window.ui:240
+#: src/ui/view-preferences-window.ui:261
 msgid "Behavior"
 msgstr "行为"
 
-#: src/ui/view-preferences-window.ui:246
+#: src/ui/view-preferences-window.ui:267
 msgid "Reduce Animation"
 msgstr "减少动画"
 
-#: data/com.github.johnfactotum.Foliate.desktop.in:5
-msgid "E-Book Viewer"
-msgstr "电子书查看器"
-
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/com.github.johnfactotum.Foliate.desktop.in:14
-msgid "Ebook;Book;EPUB;Viewer;Reader;"
-msgstr "Ebook;Book;EPUB;Viewer;Reader;电子书;图书;书籍;查看器;阅读器;"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:10
-msgid ""
-"Discover a new chapter in reading with Foliate, the modern e-book reader "
-"tailored for GNOME. Immerse yourself in a distraction-free interface, with "
-"customization features designed to match your unique preferences."
+#: src/ui/view-preferences-window.ui:278
+msgid "Keep Screen Awake When Maximized"
 msgstr ""
-"使用 Foliate 这一为 GNOME 量身定做的现代电子书阅读器在阅读中发现新的篇章。通"
-"过设计为匹配您独特首选项的自定义特性，将您自己沉浸在无干扰的界面中。"
 
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:11
-msgid "Features include:"
-msgstr "特性包括："
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:13
-msgid "Open EPUB, Mobipocket, Kindle, FB2, CBZ, and PDF files"
-msgstr "打开 EPUB、Mobipocket、Kindle、FB2、CBZ 和 PDF 文件"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:14
-msgid "Paginated mode and scrolled mode"
-msgstr "分页模式和滚动模式"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:15
-msgid "Customize font and line-spacing"
-msgstr "自定义字体和行间距"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:16
-msgid "Light, sepia, dark, and invert mode"
-msgstr "亮色、褐色、暗色和反转模式"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:17
-msgid "Reading progress slider with chapter marks"
-msgstr "带有章节标记的阅读进度滑动条"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:18
-msgid "Bookmarks and annotations"
-msgstr "书签和笔记"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:19
-msgid "Find in book"
-msgstr "书籍中查找"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:20
-msgid "Quick dictionary lookup"
-msgstr "快速的词典查询"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:55
-msgid "Fixed end of chapter cut off when chapter starts with page break"
-msgstr "修复了章节以分页符起始时误判为章节末尾而截断内容的问题"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
-msgid "Fixed incorrect text wrapping in tables"
-msgstr "修复了表格中文本未正确折行的问题"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
-msgid "Fixed a performance issue with OPDS catalogs"
-msgstr "修复了 OPDS 书目的性能问题"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:64
-msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
-msgstr "添加了对 OPDS 2.0 与 OPDS 书目的支持"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:65
-msgid "Added option to override publisher font"
-msgstr "添加了覆盖出版商字体的选项"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:66
-msgid "Added option to reduce animation"
-msgstr "添加了减少动画的选项"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
-msgid "Added support for JPEG XL in CBZ"
-msgstr "添加了对 CBZ 中 JPEG XL 的支持"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-msgid "Fixed getting file from Tracker in Flatpak"
-msgstr "修复了 Flatpak 中从 Tracker 获取文件的问题"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:69
-msgid "Fixed parsing of non-year-only first-century and BCE dates"
-msgstr "修复了对非纯年份公元一世纪和公元前日期的解析问题"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:76
-msgid ""
-"Foliate has been rewritten from scratch with a new e-book rendering library "
-"and the latest platform libraries, GTK 4 and Libadwaita, with refreshed UI "
-"and improved performance."
+#: src/ui/view-preferences-window.ui:279
+msgid "Prevent display sleep while reading in the active maximized window"
 msgstr ""
-"Foliate 已从零重写，拥有新的电子书渲染库和最新的平台库、GTK 4 和 Libadwaita，"
-"带有重新设计的用户界面和性能提升。"
+
+#: src/ui/view-preferences-window.ui:290
+msgid "Show Reading Marker"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:291
+msgid "Show the marker in the margin marking the column being read"
+msgstr ""
+
+#: src/utils.js:167
+msgid "Copied to clipboard"
+msgstr "已复制到剪贴板"
+
+#~ msgid "Font & Layout Settings"
+#~ msgstr "字体和布局设置"
 
 #~ msgid "Book"
 #~ msgstr "书籍"
@@ -1210,9 +1527,6 @@ msgstr ""
 #~ msgid "Reader"
 #~ msgstr "阅读器"
 
-#~ msgid "Viewer"
-#~ msgstr "查看器"
-
 #~ msgid "John Factotum"
 #~ msgstr "John Factotum"
 
@@ -1224,25 +1538,12 @@ msgstr ""
 #~ msgid "Go to Reference"
 #~ msgstr "偏好设置"
 
-#~ msgid "Keyboard Shortcuts"
-#~ msgstr "快捷键"
-
-#~ msgid "Preferences"
-#~ msgstr "偏好设置"
-
 #~ msgid "Speak"
 #~ msgstr "朗读"
 
 #, fuzzy
 #~ msgid "Fold Sidebar"
 #~ msgstr "显示侧边栏"
-
-#, fuzzy
-#~ msgid "Voice"
-#~ msgstr "配音"
-
-#~ msgid "Save File"
-#~ msgstr "保存文件"
 
 #, fuzzy
 #~ msgid "Choose highlight style"
@@ -1255,22 +1556,11 @@ msgstr ""
 #~ msgid "About this book"
 #~ msgstr "关于此书"
 
-#, fuzzy
-#~ msgid "Toggle sidebar"
-#~ msgstr "使用侧边栏"
-
 #~ msgid "Restore zoom"
 #~ msgstr "恢复默认缩放"
 
 #~ msgid "Go to previous page"
 #~ msgstr "上一页"
-
-#~ msgid "Go back to previous location"
-#~ msgstr "上一位置"
-
-#, fuzzy
-#~ msgid "Go to next section"
-#~ msgstr "下一页"
 
 #, fuzzy
 #~ msgid "Go to last section"

@@ -1,5 +1,5 @@
-# BASQUE LANGUAGE FILE
-# Copyright (C) 2020
+# Basque translations for the com.github.johnfactotum.Foliate package.
+# Copyright (C) 2020-2025 Foliate Contributors
 # This file is distributed under the same license as the com.github.johnfactotum.Foliate package.
 # Alexander Gabilondo <alexgabi@disroot.org>, 2020.
 #
@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.johnfactotum.Foliate\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-28 11:04+0800\n"
+"POT-Creation-Date: 2026-12-26 21:11+0200\n"
 "PO-Revision-Date: 2020-08-30 16:03+0200\n"
 "Last-Translator: micrococo\n"
 "Language-Team: \n"
@@ -18,13 +18,168 @@ msgstr ""
 "X-Generator: Poedit 2.3\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. Translators: Do NOT translate! This is the application name!
+#: data/com.github.johnfactotum.Foliate.desktop.in:4 src/main.js:28
+msgid "Foliate"
+msgstr "Foliate"
+
+#: data/com.github.johnfactotum.Foliate.desktop.in:5
+#, fuzzy
+msgid "E-Book Viewer"
+msgstr "Liburu elektronikoen ikustailea"
+
+#: data/com.github.johnfactotum.Foliate.desktop.in:6
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:475
+msgid "Read e-books in style"
+msgstr "Irakurri liburu elektronikoak estiloan"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/com.github.johnfactotum.Foliate.desktop.in:14
+msgid ""
+"books;ebooks;comics;catalogs;reader;ereader;reading;viewer;library;epub;mobi;"
+"kindle;fb2;cbz;pdf;opds;"
+msgstr ""
+"Liburu elektronikoa;Liburua;Ikustailea;Irakurgailua;epub;mobi;kindle;fb2;cbz;"
+"pdf;opds;"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:10
+msgid ""
+"Discover a new chapter in reading with Foliate, the modern e-book reader "
+"tailored for GNOME. Immerse yourself in a distraction-free interface, with "
+"customization features designed to match your unique preferences."
+msgstr ""
+"Ezagutu irakurtzeko modu berri bat Foliate-rekin, GNOMErako "
+"egokitutakoliburu elektronikoen irakurgailu modernoarekin. Murgil zaitez "
+"distrakziorikgabeko interfaze batean, zure hobespen bereziekin bat datozen "
+"pertsonalizazioekin."
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:11
+msgid "Features include:"
+msgstr "Hainbat funtzio:"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:13
+msgid "Open EPUB, Mobipocket, Kindle, FB2, CBZ, and PDF files"
+msgstr "Ireki EPUB, Mobipocket, Kindle, FB2, CBZ, eta PDF fitxategiak"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:14
+msgid "Paginated mode and scrolled mode"
+msgstr "Orrialdea pasa eta korritze moduak"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:15
+msgid "Customize font and line-spacing"
+msgstr "Pertsonalizatu letra-mota eta lerro-arteak"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:16
+msgid "Light, sepia, dark, and invert mode"
+msgstr "Modu argia, sepia, iluna eta alderantzizkoa"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:17
+msgid "Reading progress slider with chapter marks"
+msgstr "Irakurketa-puntua kapituluen markekin"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:18
+#, fuzzy
+msgid "Bookmarks and annotations"
+msgstr "Laster-markak eta oharrak"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:19
+#, fuzzy
+msgid "Find in book"
+msgstr "Bilatu liburuan"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:20
+msgid "Quick dictionary lookup"
+msgstr "Hiztegi bilaketa bizkorra"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
+msgid "Updated for GNOME 48"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
+msgid "Added support for mouse forward/backward buttons"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
+#, fuzzy
+msgid "Improved text wrapping in headings"
+msgstr "Konpondu da okerreko testu-doikuntza tauletan"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
+msgid "Improved default link style"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
+msgid "Fixed tables not displayed in FB2 books"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
+#, fuzzy
+msgid "Updated translations"
+msgstr "Ezin da itzulpena eskuratu"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
+msgid ""
+"Various improvements and fixes, including a revamped translation tool, "
+"better focus handling, and better PDF rendering, now faster and no longer "
+"blurry."
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
+msgid "Fixed end of chapter cut off when chapter starts with page break"
+msgstr ""
+"Konpondu da kapituluaren amaiera kapitulua orrialde-jauziarekin hasten denean"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:83
+msgid "Fixed incorrect text wrapping in tables"
+msgstr "Konpondu da okerreko testu-doikuntza tauletan"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:84
+msgid "Fixed a performance issue with OPDS catalogs"
+msgstr "Konpondu da OPDS katalogoekin gertatzen zen okerreko konportamendua"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:92
+msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
+msgstr ""
+"OPDS katalogoetarako laguntza erantsia, orain OPDS 2.0rako laguntzarekin"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:93
+#, fuzzy
+msgid "Added option to override publisher font"
+msgstr "Gehitu da argitaletxearen letra-tipoa gain-idazteko aukera"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:94
+msgid "Added option to reduce animation"
+msgstr "Gehitu da animazioa gutxitzeko aukera"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:95
+msgid "Added support for JPEG XL in CBZ"
+msgstr "Gehitu da JPEG XL soportea CBZn"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:96
+msgid "Fixed getting file from Tracker in Flatpak"
+msgstr "Konpondu da Tracker-etid fitxategia eskuratzen Flatpak-en"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:97
+msgid "Fixed parsing of non-year-only first-century and BCE dates"
+msgstr "Konpondu dira I. mendeko eta BCEko datak"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:107
+msgid ""
+"Foliate has been rewritten from scratch with a new e-book rendering library "
+"and the latest platform libraries, GTK 4 and Libadwaita, with refreshed UI "
+"and improved performance."
+msgstr ""
+"Foliate hutsetik berridatzi da liburu elektronikoak errendatzeko liburutegi "
+"berri batekin eta plataformako azken liburutegiekin, GTK 4 eta Libadwaita, "
+"UI freskatuarekin eta errendimendu hobetuarekin."
+
 #: src/annotations.js:137 src/annotations.js:172
 #, fuzzy
 msgid "Bookmark deleted"
 msgstr "Laster-marka ezabatua"
 
-#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:805
-#: src/library.js:865
+#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:957
+#: src/library.js:883
 msgid "Undo"
 msgstr "Desegin"
 
@@ -80,11 +235,11 @@ msgstr "Pertsonalizatu"
 msgid "JSON Files"
 msgstr "JSON fitxategiak"
 
-#: src/annotations.js:597 src/app.js:149
+#: src/annotations.js:597 src/app.js:65
 msgid "All Files"
 msgstr "Fitxategi guztiak"
 
-#: src/annotations.js:606 src/annotations.js:634 src/ui/book-viewer.ui:402
+#: src/annotations.js:606 src/annotations.js:634 src/ui/book-viewer.ui:400
 #, fuzzy
 msgid "No Annotations"
 msgstr "Oharrik ez"
@@ -98,7 +253,7 @@ msgstr "Inportatutako fitxategiak ez du oharrik"
 msgid "Cannot Import Annotations"
 msgstr "Ezin dira inportatu oharrak"
 
-#: src/annotations.js:626 src/book-viewer.js:716 src/library.js:644
+#: src/annotations.js:626 src/book-viewer.js:865 src/library.js:662
 #, fuzzy
 msgid "An error occurred"
 msgstr "Errore bat gertatu da"
@@ -119,32 +274,48 @@ msgid_plural "%d Annotations"
 msgstr[0] "Ohar %d"
 msgstr[1] "%d ohar"
 
-#: src/app.js:95 src/book-viewer.js:30
-msgid "Close"
-msgstr "Itxi"
-
-#: src/app.js:112 src/library.js:50 src/ui/export-dialog.ui:11
-#: src/ui/import-dialog.ui:15
-msgid "Cancel"
-msgstr "Utzi"
-
-#: src/app.js:136
+#: src/app.js:52
 #, fuzzy
 msgid "E-Book Files"
 msgstr "Liburu elektronikoen fitxategiak"
 
-#: src/app.js:399 data/com.github.johnfactotum.Foliate.desktop.in:6
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7
-msgid "Read e-books in style"
-msgstr "Irakurri liburu elektronikoak estiloan"
+#: src/app.js:152 src/book-viewer.js:30
+msgid "Close"
+msgstr "Itxi"
 
-#. Translators: put your names here, one name per line
-#. they will be shown in the "About" dialog
-#: src/app.js:405
+#: src/app.js:169 src/library.js:50 src/library.js:459
+#: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
+msgid "Cancel"
+msgstr "Utzi"
+
+#: src/app.js:213
+#, fuzzy, javascript-format
+msgid "Failed to import %d book"
+msgid_plural "Failed to import %d books"
+msgstr[0] "Kargatzeak huts egin du"
+msgstr[1] "Kargatzeak huts egin du"
+
+#: src/app.js:220
+#, javascript-format
+msgid "Imported %d book"
+msgid_plural "Imported %d books"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/app.js:226
+msgid "Could not import books"
+msgstr ""
+
+#. Translators: To be credited in the "About" dialog, put your
+#. name(s) here, optionally followed by an <email> or a URL.
+#. One translator per line.
+#: src/app.js:482
 msgid "translator-credits"
-msgstr "itzultzailea Alexander Gabilondo"
+msgstr ""
+"Alexander Gabilondo <alexgabi@disroot.org>\n"
+"micrococo"
 
-#: src/app.js:414
+#: src/app.js:489
 #, fuzzy
 msgid "Source Code"
 msgstr "Iturburu kodea"
@@ -153,13 +324,13 @@ msgstr "Iturburu kodea"
 msgid "Publisher"
 msgstr "Argitaratzailea"
 
-#. Translators: this is the heading for the publication date
+#. Translators: This is the heading for the publication date.
 #: src/book-info.js:135 src/library.js:76
 #, fuzzy
 msgid "Published"
 msgstr "Argitaratua"
 
-#. Translators: this is the heading for the modified date
+#. Translators: This is the heading for the modified date.
 #: src/book-info.js:137
 #, fuzzy
 msgid "Updated"
@@ -203,12 +374,12 @@ msgstr "Kolore arduraduna"
 msgid "Contributors"
 msgstr "Laguntzaileak"
 
-#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:283
+#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:291
 msgid "Identifier"
 msgstr "Identifikatzailea"
 
 #: src/book-info.js:179 src/ui/book-item.ui:15 src/ui/book-row.ui:15
-#: src/ui/book-viewer.ui:368
+#: src/ui/book-viewer.ui:366
 msgid "About This Book"
 msgstr "Liburu honi buruz"
 
@@ -273,75 +444,75 @@ msgstr "Bibliografia"
 msgid "Go to Bibliography"
 msgstr "Joan bibiografiara"
 
-#: src/book-viewer.js:622
+#: src/book-viewer.js:769
 #, fuzzy
 msgid "Remove bookmark"
 msgstr "Kendu laster-marka"
 
-#: src/book-viewer.js:623
+#: src/book-viewer.js:770
 #, fuzzy
 msgid "Add bookmark"
 msgstr "Gehitu laster-marka"
 
-#: src/book-viewer.js:714
+#: src/book-viewer.js:863
 #, fuzzy
 msgid "File not found"
 msgstr "Fitxategia ez da aurkitu"
 
-#: src/book-viewer.js:715
+#: src/book-viewer.js:864
 #, fuzzy
 msgid "File type not supported"
 msgstr "Fitxatigi mota hau ez dago onartuta"
 
-#: src/book-viewer.js:804
+#: src/book-viewer.js:956
 #, fuzzy
 msgid "Annotation deleted"
 msgstr "Oharra ezabatua"
 
-#: src/book-viewer.js:877
+#: src/book-viewer.js:1029
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”, p. %s"
 msgstr ""
 
-#: src/book-viewer.js:879
+#: src/book-viewer.js:1031
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”, p. %s"
 msgstr ""
 
-#: src/book-viewer.js:880
+#: src/book-viewer.js:1032
 #, javascript-format
 msgid "‘%s’ (p. %s)"
 msgstr "%s’ (p. %s)"
 
-#: src/book-viewer.js:883
+#: src/book-viewer.js:1035
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”"
 msgstr ""
 
-#: src/book-viewer.js:885
+#: src/book-viewer.js:1037
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”"
 msgstr ""
 
-#: src/book-viewer.js:886
+#: src/book-viewer.js:1038
 #, javascript-format
 msgid "‘%s’"
 msgstr ""
 
-#: src/book-viewer.js:904
+#: src/book-viewer.js:1056
 #, javascript-format
 msgid "Image from “%s”"
 msgstr "“%s”-ren irudia"
 
-#: src/book-viewer.js:904
+#: src/book-viewer.js:1056
 msgid "Image"
 msgstr "Irudia"
 
@@ -358,7 +529,7 @@ msgstr "Kargatzen"
 msgid "Failed to Load"
 msgstr "Kargatzeak huts egin du"
 
-#: src/library.js:49 src/ui/book-viewer.ui:15
+#: src/library.js:49 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
 msgstr "Birkargatu"
 
@@ -366,7 +537,7 @@ msgstr "Birkargatu"
 msgid "See All"
 msgstr "Ikusi guztiak"
 
-#: src/library.js:52 src/ui/library.ui:124 src/ui/library.ui:182
+#: src/library.js:52 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
 msgstr "Bilatu"
 
@@ -406,11 +577,13 @@ msgstr "Doan"
 msgid "First"
 msgstr "Lehenengoa"
 
-#: src/library.js:66 src/ui/navbar.ui:8 src/ui/tts-box.ui:115
+#: src/library.js:66 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
+#: src/ui/tts-box.ui:114
 msgid "Previous"
 msgstr "Aurrekoa"
 
-#: src/library.js:67 src/ui/navbar.ui:124 src/ui/tts-box.ui:132
+#: src/library.js:67 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:132
+#: src/ui/tts-box.ui:131
 msgid "Next"
 msgstr "Hurrengoa"
 
@@ -436,111 +609,101 @@ msgstr "Egilea"
 msgid "Contributor"
 msgstr "Laguntzailea"
 
-#: src/library.js:438
+#: src/library.js:456
 #, fuzzy
 msgid "Remove Book?"
 msgstr "Kendu liburua?"
 
-#: src/library.js:439
+#: src/library.js:457
 msgid "Reading progress, annotations, and bookmarks will be permanently lost"
 msgstr "Irakurketa-puntua, oharrak eta laster-markak betiko galduko dira"
 
-#: src/library.js:441
-msgid "_Cancel"
-msgstr "_Utzi"
+#: src/library.js:460 src/library.js:717 src/ui/book-item.ui:25
+#: src/ui/book-row.ui:25
+msgid "Remove"
+msgstr "Kendu"
 
-#: src/library.js:442
-msgid "_Remove"
-msgstr "_Kendu"
-
-#: src/library.js:472
+#: src/library.js:490
 #, fuzzy
 msgid "Failed to Open"
 msgstr "Ezin izan da ireki"
 
-#: src/library.js:473
+#: src/library.js:491
 msgid "Could not open the file with the selected application"
 msgstr "Ezin izan da fitxategia hautatutako aplikazioarekin ireki"
 
-#: src/library.js:644
+#: src/library.js:662
 msgid "Download Failed"
 msgstr "Deskargak huts egin du"
 
-#: src/library.js:698
+#: src/library.js:716
 msgid "Rename…"
 msgstr "Berrizendatu…"
 
-#: src/library.js:699 src/ui/book-item.ui:25 src/ui/book-row.ui:25
-msgid "Remove"
-msgstr "Kendu"
-
-#: src/library.js:719 src/library.js:720
+#: src/library.js:737 src/library.js:738
 msgid "Rename"
 msgstr "Berrizendatu"
 
-#: src/library.js:725
+#: src/library.js:743
 msgid "Name"
 msgstr "Izena"
 
-#: src/library.js:740
+#: src/library.js:758
 #, fuzzy
 msgid "All Books"
 msgstr "Liburu guztiak"
 
-#: src/library.js:746
+#: src/library.js:764
 #, fuzzy
 msgid "Add Catalog…"
 msgstr "Gehitu katalogoa…"
 
-#: src/library.js:813 src/ui/book-viewer.ui:130 src/ui/book-viewer.ui:239
-#: src/ui/library.ui:93
+#: src/library.js:831 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
+#: src/ui/library.ui:102
 msgid "Library"
 msgstr "Biblioteka"
 
-#: src/library.js:821
+#: src/library.js:839
 msgid "Catalogs"
 msgstr "Katalogoak"
 
-#: src/library.js:864
+#: src/library.js:882
 msgid "Catalog removed"
 msgstr "Katalogoa kendu da"
 
-#: src/library.js:951 src/library.js:956
+#: src/library.js:972 src/library.js:977
 msgid "Add Catalog"
 msgstr "Gehitu katalogoa"
 
-#: src/library.js:952
+#: src/library.js:973
 msgid "Add"
 msgstr "Gehitu"
 
-#: src/library.js:957
+#: src/library.js:978
+#, javascript-format
 msgid ""
-"You can browse and download books from OPDS catalogs. <a href=\"https://opds."
-"io\">Learn More…</a>"
+"You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
+"More…</a>"
 msgstr ""
 "Liburuak arakatu eta deskarga ditzakezu OPDS katalogoetatik. <a "
-"href=\"https://opds.io\">Lortu informazio gehiago...</a>"
+"href=\"%s\">Lortu informazio gehiago...</a>"
 
-#: src/library.js:961
+#: src/library.js:982
 msgid "URL"
 msgstr "URLa"
-
-#. Translators: Do NOT translate! The is the application name!
-#: src/main.js:28 data/com.github.johnfactotum.Foliate.desktop.in:4
-msgid "Foliate"
-msgstr "Foliate"
 
 #: src/selection-tools.js:33
 msgid "Dictionary"
 msgstr "Hiztegia"
 
 #: src/selection-tools.js:37
+#, javascript-format
 msgid ""
-"From <a id=\"link\">Wiktionary</a>, released under the <a href=\"https://"
-"creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA License</a>."
+"From <a id=\"link\">Wiktionary</a>, released under the <a href=\"%s\">CC BY-"
+"SA License</a>."
 msgstr ""
-"<a id=\"link\">Wiktionary</a>tik, <a href=\"https://creativecommons.org/"
-"licenses/by-sa/4.0/\">CC BY-SA lizentziapean argitaratua</a>."
+"<a id=\"link\">Wiktionary</a>tik, <a href=\"%s\">CC BY-SA lizentziapean "
+"argitaratua</a>."
 
 #: src/selection-tools.js:38 src/selection-tools.js:51
 #, fuzzy
@@ -556,14 +719,12 @@ msgid "Wikipedia"
 msgstr "Wikipedia"
 
 #: src/selection-tools.js:50
+#, javascript-format
 msgid ""
-"From <a id=\"link\">Wikipedia</a>, released under the <a href=\"https://en."
-"wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-"
-"ShareAlike_4.0_International_License\">CC BY-SA License</a>."
+"From <a id=\"link\">Wikipedia</a>, released under the <a href=\"%s\">CC BY-"
+"SA License</a>."
 msgstr ""
-"<a id=\"link\">Wikipedia</a>tik, <a href=\"https://eu pean argitaratua."
-"wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-"
-"ShareAlike_4.0_International_License\">CC BY-SA Lizentzia</a>."
+"<a id=\"link\">Wikipedia</a>tik, <a href=\"%s\">CC BY-SA Lizentzia</a>."
 
 #: src/selection-tools.js:52
 #, fuzzy
@@ -587,7 +748,7 @@ msgstr "Ezin da itzulpena eskuratu"
 msgid "Search…"
 msgstr "Bilatu…"
 
-#: src/themes.js:8
+#: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
 msgstr "Lehenetsia"
 
@@ -623,18 +784,22 @@ msgstr "Gruvbox"
 msgid "Nord"
 msgstr "Iparra"
 
-#: src/tts.js:117
+#: src/themes.js:53
+msgid "Perfect Black"
+msgstr ""
+
+#: src/themes.js:58
+msgid "Rosepine"
+msgstr ""
+
+#: src/tts.js:162
 #, fuzzy
 msgid "Text-to-Speech Error"
 msgstr "Testutik-hizketara errorea"
 
-#: src/tts.js:118
+#: src/tts.js:163
 msgid "Make sure Speech Dispatcher is installed and working on your system"
 msgstr "Ziurtatu Speech Dispatcher sisteman instalatuta eta martxan dagoela"
-
-#: src/utils.js:168
-msgid "Copied to clipboard"
-msgstr "Arbelean kopiatuta"
 
 #: src/ui/annotation-popover.ui:13
 #, fuzzy
@@ -656,6 +821,212 @@ msgstr "Menua"
 msgid "Add Note…"
 msgstr "Gehitu oharra…"
 
+#: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
+#, fuzzy
+msgid "Window"
+msgstr "Leiho berria"
+
+#: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
+#, fuzzy
+msgid "Open File"
+msgstr "Gorde fitxategia"
+
+#: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
+#, fuzzy
+#| msgid "Import"
+msgid "Import Files"
+msgstr "Inportatu"
+
+#: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
+#: src/ui/book-viewer.ui:12
+msgid "Open a Copy"
+msgstr "Ireki kopia bat"
+
+#: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
+#, fuzzy
+msgid "Toggle Fullscreen"
+msgstr "Pantaila osoa"
+
+#: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
+#, fuzzy
+msgid "Close Window"
+msgstr "Leiho berria"
+
+#: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
+msgid "Quit"
+msgstr ""
+
+#: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
+msgid "General"
+msgstr ""
+
+#: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
+msgid "Show App Information"
+msgstr ""
+
+#: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
+#, fuzzy
+msgid "Open Menu"
+msgstr "Menu nagusia"
+
+#: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
+#: src/ui/book-viewer.ui:32 src/ui/library.ui:47
+msgid "Keyboard Shortcuts"
+msgstr "Laster-teklak"
+
+#: src/ui/book-help-overlay.ui:10
+#, fuzzy
+msgid "Navigation"
+msgstr "Narrazioa"
+
+#: src/ui/book-help-overlay.ui:14
+#, fuzzy
+msgid "Previous Page"
+msgstr "Aurrekoa"
+
+#: src/ui/book-help-overlay.ui:20
+#, fuzzy
+msgid "Next Page"
+msgstr "Hurrengoa"
+
+#: src/ui/book-help-overlay.ui:26
+msgid "Go Left"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:32
+#, fuzzy
+msgid "Scroll Down"
+msgstr "Korritzeko modua"
+
+#: src/ui/book-help-overlay.ui:38
+#, fuzzy
+msgid "Scroll Up"
+msgstr "Korritzeko modua"
+
+#: src/ui/book-help-overlay.ui:44
+msgid "Go Right"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:50
+#, fuzzy
+msgid "Jump to Previous Location"
+msgstr "Joan aurreko kokalekura"
+
+#: src/ui/book-help-overlay.ui:56
+#, fuzzy
+msgid "Jump to Next Location"
+msgstr "Joan hurrengo atalera"
+
+#: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
+#: src/ui/library.ui:111 src/ui/library.ui:210
+#, fuzzy
+msgid "Sidebar"
+msgstr "Alboko panela"
+
+#: src/ui/book-help-overlay.ui:67
+#, fuzzy
+msgid "Toggle Sidebar"
+msgstr "Zabaldu alboko panela"
+
+#: src/ui/book-help-overlay.ui:73
+msgid "Toggle Table of Contents"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:79
+#, fuzzy
+msgid "Toggle Annotations"
+msgstr "Oharrik ez"
+
+#: src/ui/book-help-overlay.ui:85
+#, fuzzy
+msgid "Toggle Bookmarks"
+msgstr "Ez dago laster-markarik"
+
+#: src/ui/book-help-overlay.ui:91
+#, fuzzy
+msgid "Toggle Search"
+msgstr "Zabaldu alboko panela"
+
+#: src/ui/book-help-overlay.ui:98
+#, fuzzy
+msgid "View"
+msgstr "Ikusgaiua"
+
+#: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
+#: src/ui/image-viewer.ui:55
+#, fuzzy
+msgid "Zoom In"
+msgstr "Handiagotu"
+
+#: src/ui/book-help-overlay.ui:114 src/ui/book-viewer.ui:567
+#: src/ui/image-viewer.ui:41
+#, fuzzy
+msgid "Zoom Out"
+msgstr "Txikiagotu"
+
+#: src/ui/book-help-overlay.ui:120 src/ui/book-viewer.ui:574
+#: src/ui/image-viewer.ui:48
+msgid "Reset Zoom"
+msgstr "Berrezarri zooma"
+
+#: src/ui/book-help-overlay.ui:132
+#, fuzzy
+msgid "Toggle Scrolled Mode"
+msgstr "Korritzeko modua"
+
+#: src/ui/book-help-overlay.ui:138
+#, fuzzy
+msgid "Show Current Location"
+msgstr "Uneko atala"
+
+#: src/ui/book-help-overlay.ui:144
+#, fuzzy
+msgid "Bookmark Current Location"
+msgstr "Laster-markak eta oharrak"
+
+#: src/ui/book-help-overlay.ui:151
+#, fuzzy
+msgid "In Search"
+msgstr "Bilatu"
+
+#: src/ui/book-help-overlay.ui:168
+#, fuzzy
+msgid "With Selection"
+msgstr "Inprimatu hautapena…"
+
+#: src/ui/book-help-overlay.ui:172
+#, fuzzy
+msgid "Selection Copy"
+msgstr "Atala"
+
+#: src/ui/book-help-overlay.ui:178
+#, fuzzy
+msgid "Selection Search"
+msgstr "Atala"
+
+#: src/ui/book-help-overlay.ui:207
+#, fuzzy
+#| msgid "Go to Bibliography"
+msgid "Go to Library"
+msgstr "Joan bibiografiara"
+
+#: src/ui/book-help-overlay.ui:230
+msgid "Show Book Information"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
+msgid "Preferences"
+msgstr "Hobespenak"
+
+#: src/ui/book-help-overlay.ui:260
+#, fuzzy
+msgid "Print..."
+msgstr "Inprimatu…"
+
+#: src/ui/book-help-overlay.ui:266 src/ui/book-viewer.ui:110
+msgid "Inspector"
+msgstr "Ikuskaria"
+
 #: src/ui/book-item.ui:5 src/ui/book-row.ui:5
 msgid "Open in New Window"
 msgstr "Ireki leiho berrian"
@@ -664,185 +1035,159 @@ msgstr "Ireki leiho berrian"
 msgid "Open with External App"
 msgstr "Ireki kanpoko aplikazio batekin"
 
-#: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:25
+#: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:26
 msgid "Export Annotations…"
 msgstr "Esportatu oharrak…"
 
-#: src/ui/book-viewer.ui:5
+#: src/ui/book-viewer.ui:6
 msgid "New Window"
 msgstr "Leiho berria"
 
-#: src/ui/book-viewer.ui:11
-msgid "Open a Copy"
-msgstr "Ireki kopia bat"
-
-#: src/ui/book-viewer.ui:21
+#: src/ui/book-viewer.ui:22
 msgid "Import Annotations…"
 msgstr "Inportatu oharrak…"
 
-#: src/ui/book-viewer.ui:37 src/ui/library.ui:42
+#: src/ui/book-viewer.ui:36 src/ui/library.ui:51
 msgid "About Foliate"
 msgstr "Foliate-ri buruz"
 
-#: src/ui/book-viewer.ui:45
+#: src/ui/book-viewer.ui:44
 #, fuzzy
 msgid "All Sections"
 msgstr "Atal guztiak"
 
-#: src/ui/book-viewer.ui:50
+#: src/ui/book-viewer.ui:49
 #, fuzzy
 msgid "Current Section"
 msgstr "Uneko atala"
 
-#: src/ui/book-viewer.ui:57
+#: src/ui/book-viewer.ui:56
 msgid "Match Whole Words Only"
 msgstr "Bilatu hitz osoak soilik"
 
-#: src/ui/book-viewer.ui:61
+#: src/ui/book-viewer.ui:60
 msgid "Match Case"
 msgstr "Kontuan izan maiuskulak-minuskulak"
 
-#: src/ui/book-viewer.ui:65
+#: src/ui/book-viewer.ui:64
 msgid "Match Diacritics"
 msgstr "Bilatu diakritikoak"
 
-#: src/ui/book-viewer.ui:83
-msgid "Font & Layout Settings"
-msgstr "Letra mota eta diseinu ezarpenak"
-
-#: src/ui/book-viewer.ui:89
+#: src/ui/book-viewer.ui:88
 #, fuzzy
 msgid "Scrolled Mode"
 msgstr "Korritzeko modua"
 
-#: src/ui/book-viewer.ui:93
+#: src/ui/book-viewer.ui:92
 msgid "Invert Colors in Dark Mode"
 msgstr "Alderantzizkatu koloreak modu ilunean"
 
-#: src/ui/book-viewer.ui:97
+#: src/ui/book-viewer.ui:96
 msgid "Autohide Cursor"
 msgstr "Ezkutatu kurtsorea"
 
-#: src/ui/book-viewer.ui:103
+#: src/ui/book-viewer.ui:100
+#, fuzzy
+msgid "Show Selection Popup"
+msgstr "Atala"
+
+#: src/ui/book-viewer.ui:106
 msgid "Print…"
 msgstr "Inprimatu…"
 
-#: src/ui/book-viewer.ui:107
-msgid "Inspector"
-msgstr "Ikuskaria"
-
-#: src/ui/book-viewer.ui:167
+#: src/ui/book-viewer.ui:170
 msgid "Book Cannot Be Opened"
 msgstr "Liburua ezin da ireki"
 
-#: src/ui/book-viewer.ui:177
+#: src/ui/book-viewer.ui:180
 msgid "Details"
 msgstr "Zehaztasunak"
 
-#: src/ui/book-viewer.ui:193
+#: src/ui/book-viewer.ui:196
 #, fuzzy
 msgid "Open Another File…"
 msgstr "Ireki beste fitxategi bat…"
 
-#: src/ui/book-viewer.ui:245
+#: src/ui/book-viewer.ui:248
 #, fuzzy
 msgid "Pin Sidebar"
 msgstr "Finkatu alboko panela"
 
-#: src/ui/book-viewer.ui:253
+#: src/ui/book-viewer.ui:256
 #, fuzzy
 msgid "Book Menu"
 msgstr "Liburuaren menua"
 
-#: src/ui/book-viewer.ui:260 src/ui/selection-popover.ui:17
+#: src/ui/book-viewer.ui:263 src/ui/selection-popover.ui:17
 msgid "Find"
 msgstr "Bilatu"
 
-#: src/ui/book-viewer.ui:276
+#: src/ui/book-viewer.ui:279
 #, fuzzy
 msgid "Find in book…"
 msgstr "Bilatu liburuan…"
 
-#: src/ui/book-viewer.ui:313
+#: src/ui/book-viewer.ui:316
 msgid "Contents"
 msgstr "Edukiak"
 
-#: src/ui/book-viewer.ui:391
+#: src/ui/book-viewer.ui:389
 msgid "Annotations"
 msgstr "Oharrak"
 
-#: src/ui/book-viewer.ui:403
+#: src/ui/book-viewer.ui:401
 #, fuzzy
 msgid "Select some text to add annotations"
 msgstr "Hautatu testu batzuk oharrak gehitzeko"
 
-#: src/ui/book-viewer.ui:433
+#: src/ui/book-viewer.ui:431
 #, fuzzy
 msgid "Filter annotations…"
 msgstr "Bilatu oharrak…"
 
-#: src/ui/book-viewer.ui:447
+#: src/ui/book-viewer.ui:445
 msgid "Bookmarks"
 msgstr "Laster-markak"
 
-#: src/ui/book-viewer.ui:458
+#: src/ui/book-viewer.ui:456
 #, fuzzy
 msgid "No Bookmarks"
 msgstr "Ez dago laster-markarik"
 
-#: src/ui/book-viewer.ui:459
+#: src/ui/book-viewer.ui:457
 msgid "Add some bookmarks to see them here"
 msgstr "Gehitu laster-marka batzuk hemen ikusteko"
 
-#: src/ui/book-viewer.ui:498 src/ui/library-view.ui:42
+#: src/ui/book-viewer.ui:496 src/ui/library-view.ui:42
 #, fuzzy
 msgid "No Results Found"
 msgstr "Ez da emaitzarik aurkitu"
 
-#: src/ui/book-viewer.ui:499 src/ui/library-view.ui:43
+#: src/ui/book-viewer.ui:497 src/ui/library-view.ui:43
 #, fuzzy
 msgid "Try a different search"
 msgstr "Saiatu beste bilaketa bat"
 
-#: src/ui/book-viewer.ui:542 src/ui/library.ui:102 src/ui/library.ui:160
-#, fuzzy
-msgid "Sidebar"
-msgstr "Alboko panela"
-
-#: src/ui/book-viewer.ui:556
+#: src/ui/book-viewer.ui:554
 #, fuzzy
 msgid "View Menu"
 msgstr "Ikusi menua"
 
-#: src/ui/book-viewer.ui:569 src/ui/image-viewer.ui:41
-#, fuzzy
-msgid "Zoom Out"
-msgstr "Txikiagotu"
-
-#: src/ui/book-viewer.ui:576 src/ui/image-viewer.ui:48
-msgid "Reset Zoom"
-msgstr "Berrezarri zooma"
-
-#: src/ui/book-viewer.ui:585 src/ui/image-viewer.ui:55
-#, fuzzy
-msgid "Zoom In"
-msgstr "Handiagotu"
-
-#: src/ui/book-viewer.ui:601
+#: src/ui/book-viewer.ui:599 src/ui/library.ui:140
 msgid "Follow System Style"
 msgstr "Sistemaren estiloa errespetatu"
 
-#: src/ui/book-viewer.ui:611
+#: src/ui/book-viewer.ui:609 src/ui/library.ui:150
 #, fuzzy
 msgid "Light Style"
 msgstr "Estilo argia"
 
-#: src/ui/book-viewer.ui:621
+#: src/ui/book-viewer.ui:619 src/ui/library.ui:160
 #, fuzzy
 msgid "Dark Style"
 msgstr "Estilo iluna"
 
-#: src/ui/book-viewer.ui:636 src/ui/library.ui:26
+#: src/ui/book-viewer.ui:634 src/ui/library.ui:35
 msgid "Fullscreen"
 msgstr "Pantaila osoa"
 
@@ -879,7 +1224,7 @@ msgstr "Markdown"
 msgid "Org Mode"
 msgstr "Org modua"
 
-#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:302 src/ui/selection-popover.ui:7
+#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:310 src/ui/selection-popover.ui:7
 msgid "Copy"
 msgstr "Kopiatu"
 
@@ -911,51 +1256,58 @@ msgstr "Inportatu"
 msgid ""
 "The identifier doesn’t match. These annotations may not be for this book."
 msgstr ""
-"Identifikatzailea ez dator bat. Baliteke ohar hauek ez izatea liburu honetakoak."
+"Identifikatzailea ez dator bat. Baliteke ohar hauek ez izatea liburu "
+"honetakoak."
 
 #: src/ui/import-dialog.ui:34
 msgid "Import Anyway"
 msgstr "Inportatu edonola"
 
-#: src/ui/library.ui:6
+#: src/ui/library.ui:11
 #, fuzzy
 msgid "List View"
 msgstr "Zerrenda ikuspegia"
 
-#: src/ui/library.ui:11
+#: src/ui/library.ui:16
 #, fuzzy
 msgid "Grid View"
 msgstr "Sareta ikuspegia"
 
-#: src/ui/library.ui:20 src/ui/library-view.ui:27
+#: src/ui/library.ui:25 src/ui/library-view.ui:27
 msgid "Open…"
 msgstr "Ireki…"
 
-#: src/ui/library.ui:67
+#: src/ui/library.ui:29
+#, fuzzy
+#| msgid "Import"
+msgid "Import…"
+msgstr "Inportatu"
+
+#: src/ui/library.ui:76
 #, fuzzy
 msgid "Main Menu"
 msgstr "Menu nagusia"
 
-#: src/ui/library.ui:110
+#: src/ui/library.ui:119
 #, fuzzy
 msgid "Open"
 msgstr "Ireki"
 
-#: src/ui/library.ui:117
+#: src/ui/library.ui:126
 #, fuzzy
 msgid "Library Menu"
 msgstr "Bibliotekaren menua"
 
-#: src/ui/library.ui:134
+#: src/ui/library.ui:184
 #, fuzzy
 msgid "Search library…"
 msgstr "Bilatu biblioteka…"
 
-#: src/ui/library.ui:168 src/ui/navbar.ui:22
+#: src/ui/library.ui:218 src/ui/navbar.ui:22
 msgid "Back"
 msgstr "Atzera"
 
-#: src/ui/library.ui:175 src/ui/navbar.ui:36
+#: src/ui/library.ui:225 src/ui/navbar.ui:36
 msgid "Forward"
 msgstr "Aurrera"
 
@@ -969,57 +1321,63 @@ msgstr "Oraindik ez dago libururik"
 msgid "Open a book to start reading"
 msgstr "Ireki liburu bat irakurtzen hasteko"
 
-#: src/ui/navbar.ui:62 src/ui/navbar.ui:253
+#: src/ui/navbar.ui:62 src/ui/navbar.ui:261
 msgid "Location"
 msgstr "Kokalekua"
 
-#: src/ui/navbar.ui:91
+#: src/ui/navbar.ui:89
+#, fuzzy
+#| msgid "Play/Pause"
+msgid "Play/Pause Narration"
+msgstr "Erreproduzitu/Pausatu"
+
+#: src/ui/navbar.ui:99
 msgid "Narration"
 msgstr "Narrazioa"
 
-#: src/ui/navbar.ui:162
+#: src/ui/navbar.ui:170
 #, fuzzy
 msgid "Time Left in Section"
 msgstr "Atala bukatzeko denbora"
 
-#: src/ui/navbar.ui:192
+#: src/ui/navbar.ui:200
 #, fuzzy
 msgid "Time Left in Book"
 msgstr "Liburua bukatzeko denbora"
 
-#: src/ui/navbar.ui:226 src/ui/view-preferences-window.ui:159
+#: src/ui/navbar.ui:234 src/ui/view-preferences-window.ui:180
 #, fuzzy
 msgid "Page"
 msgstr "Orria"
 
-#: src/ui/navbar.ui:309
+#: src/ui/navbar.ui:317
 msgid "Paste and Go"
 msgstr "Itsatsi eta joan"
 
-#: src/ui/navbar.ui:322
+#: src/ui/navbar.ui:330
 msgid "Section"
 msgstr "Atala"
 
-#: src/ui/navbar.ui:388
+#: src/ui/navbar.ui:396
 #, fuzzy
 msgid "First Section"
 msgstr "Lehenengo atala"
 
-#: src/ui/navbar.ui:397
+#: src/ui/navbar.ui:405
 #, fuzzy
 msgid "Previous Section"
 msgstr "Aurreko atala"
 
-#: src/ui/navbar.ui:405
+#: src/ui/navbar.ui:413
 msgid "Jump To…"
 msgstr "Jauzi hona…"
 
-#: src/ui/navbar.ui:414
+#: src/ui/navbar.ui:422
 #, fuzzy
 msgid "Next Section"
 msgstr "Hurrengo atala"
 
-#: src/ui/navbar.ui:423
+#: src/ui/navbar.ui:431
 #, fuzzy
 msgid "Last Section"
 msgstr "Azken atala"
@@ -1046,19 +1404,23 @@ msgstr "Kopiatu identifikatzailea"
 msgid "Print Selection…"
 msgstr "Inprimatu hautapena…"
 
-#: src/ui/tts-box.ui:34
+#: src/ui/tts-box.ui:13
+msgid "Voice"
+msgstr ""
+
+#: src/ui/tts-box.ui:33
 msgid "Speed"
 msgstr "Abiadura"
 
-#: src/ui/tts-box.ui:67
+#: src/ui/tts-box.ui:66
 msgid "Pitch"
 msgstr "Tonua"
 
-#: src/ui/tts-box.ui:123
+#: src/ui/tts-box.ui:122
 msgid "Play/Pause"
 msgstr "Erreproduzitu/Pausatu"
 
-#: src/ui/tts-box.ui:141
+#: src/ui/tts-box.ui:140
 msgid "Stop"
 msgstr "Gelditu"
 
@@ -1098,184 +1460,147 @@ msgid "Sans-serif"
 msgstr "Sans-serif"
 
 #: src/ui/view-preferences-window.ui:56
+#, fuzzy
+msgid "Font Weight"
+msgstr "Lerroaren altuera"
+
+#: src/ui/view-preferences-window.ui:61
+msgid "Thin"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:62
+msgid "Extra Light"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:63
+#, fuzzy
+msgid "Light"
+msgstr "Estilo argia"
+
+#: src/ui/view-preferences-window.ui:64
+msgid "Regular"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:65
+msgid "Medium"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:66
+msgid "Semi Bold"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:67
+msgid "Bold"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:68
+msgid "Extra Bold"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:69
+msgid "Black"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"
 msgstr "Gainidatzi argitaletxearen letra-tipoa"
 
-#: src/ui/view-preferences-window.ui:71
+#: src/ui/view-preferences-window.ui:92
 msgid "Serif Font"
 msgstr "Serif letra-mota"
 
-#: src/ui/view-preferences-window.ui:84
+#: src/ui/view-preferences-window.ui:105
 msgid "Sans-Serif Font"
 msgstr "Sans-Serif letra-mota"
 
-#: src/ui/view-preferences-window.ui:97
+#: src/ui/view-preferences-window.ui:118
 msgid "Monospace Font"
 msgstr "Espazio bakarreko letra-mota"
 
-#: src/ui/view-preferences-window.ui:114
+#: src/ui/view-preferences-window.ui:135
 msgid "Layout"
 msgstr "Diseinua"
 
-#: src/ui/view-preferences-window.ui:118
+#: src/ui/view-preferences-window.ui:139
 msgid "Paragraph"
 msgstr "Paragrafoa"
 
-#: src/ui/view-preferences-window.ui:121
+#: src/ui/view-preferences-window.ui:142
 #, fuzzy
 msgid "Line Height"
 msgstr "Lerroaren altuera"
 
-#: src/ui/view-preferences-window.ui:135
+#: src/ui/view-preferences-window.ui:156
 msgid "Full Justification"
 msgstr "Justifikazio osoa"
 
-#: src/ui/view-preferences-window.ui:146
+#: src/ui/view-preferences-window.ui:167
 #, fuzzy
 msgid "Hyphenation"
 msgstr "Hitzen zatiketa automatikoa"
 
-#: src/ui/view-preferences-window.ui:162
+#: src/ui/view-preferences-window.ui:183
 msgid "Margins"
 msgstr "Marjinak"
 
-#: src/ui/view-preferences-window.ui:176
+#: src/ui/view-preferences-window.ui:197
 msgid "Maximum Number of Columns"
 msgstr "Zutabeen gehienezko kopurua"
 
-#: src/ui/view-preferences-window.ui:189
+#: src/ui/view-preferences-window.ui:210
 msgid "Maximum Inline Size"
 msgstr "Lerro arteko gehinezko tartea"
 
-#: src/ui/view-preferences-window.ui:190
+#: src/ui/view-preferences-window.ui:211
 msgid "Maximum column width (horizontal writing) or height (vertical writing)"
-msgstr "Zutabearen gehieneko zabalera (idazkera horizontala) edo altuera (idazkera bertikala)"
+msgstr ""
+"Zutabearen gehieneko zabalera (idazkera horizontala) edo altuera (idazkera "
+"bertikala)"
 
-#: src/ui/view-preferences-window.ui:203
+#: src/ui/view-preferences-window.ui:224
 msgid "Maximum Block Size"
 msgstr "Blokearen gehienezko tamaina"
 
-#: src/ui/view-preferences-window.ui:204
+#: src/ui/view-preferences-window.ui:225
 msgid "Maximum height (horizontal writing) or width (vertical writing)"
-msgstr "Gehienezko altuera (idazketa horizontala) edo zabalera (idazketa bertikala)"
+msgstr ""
+"Gehienezko altuera (idazketa horizontala) edo zabalera (idazketa bertikala)"
 
-#: src/ui/view-preferences-window.ui:221
+#: src/ui/view-preferences-window.ui:242
 msgid "Color"
 msgstr "Kolorea"
 
-#: src/ui/view-preferences-window.ui:240
+#: src/ui/view-preferences-window.ui:261
 msgid "Behavior"
 msgstr "Jokabidea"
 
-#: src/ui/view-preferences-window.ui:246
+#: src/ui/view-preferences-window.ui:267
 #, fuzzy
 msgid "Reduce Animation"
 msgstr "Murriztu animazioa"
 
-#: data/com.github.johnfactotum.Foliate.desktop.in:5
-#, fuzzy
-msgid "E-Book Viewer"
-msgstr "Liburu elektronikoen ikustailea"
-
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/com.github.johnfactotum.Foliate.desktop.in:14
-msgid "Ebook;Book;EPUB;Viewer;Reader;"
-msgstr "Liburu elektronikoa;Liburua;EPUB;Ikustailea;Irakurgailua;"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:10
-msgid ""
-"Discover a new chapter in reading with Foliate, the modern e-book reader "
-"tailored for GNOME. Immerse yourself in a distraction-free interface, with "
-"customization features designed to match your unique preferences."
+#: src/ui/view-preferences-window.ui:278
+msgid "Keep Screen Awake When Maximized"
 msgstr ""
-"Ezagutu irakurtzeko modu berri bat Foliate-rekin, GNOMErako egokitutako"
-"liburu elektronikoen irakurgailu modernoarekin. Murgil zaitez distrakziorik"
-"gabeko interfaze batean, zure hobespen bereziekin bat datozen pertsonalizazioekin."
 
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:11
-msgid "Features include:"
-msgstr "Hainbat funtzio:"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:13
-msgid "Open EPUB, Mobipocket, Kindle, FB2, CBZ, and PDF files"
-msgstr "Ireki EPUB, Mobipocket, Kindle, FB2, CBZ, eta PDF fitxategiak"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:14
-msgid "Paginated mode and scrolled mode"
-msgstr "Orrialdea pasa eta korritze moduak"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:15
-msgid "Customize font and line-spacing"
-msgstr "Pertsonalizatu letra-mota eta lerro-arteak"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:16
-msgid "Light, sepia, dark, and invert mode"
-msgstr "Modu argia, sepia, iluna eta alderantzizkoa"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:17
-msgid "Reading progress slider with chapter marks"
-msgstr "Irakurketa-puntua kapituluen markekin"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:18
-#, fuzzy
-msgid "Bookmarks and annotations"
-msgstr "Laster-markak eta oharrak"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:19
-#, fuzzy
-msgid "Find in book"
-msgstr "Bilatu liburuan"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:20
-msgid "Quick dictionary lookup"
-msgstr "Hiztegi bilaketa bizkorra"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:55
-msgid "Fixed end of chapter cut off when chapter starts with page break"
-msgstr "Konpondu da kapituluaren amaiera kapitulua orrialde-jauziarekin hasten denean"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
-msgid "Fixed incorrect text wrapping in tables"
-msgstr "Konpondu da okerreko testu-doikuntza tauletan"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
-msgid "Fixed a performance issue with OPDS catalogs"
-msgstr "Konpondu da OPDS katalogoekin gertatzen zen okerreko konportamendua"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:64
-msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
-msgstr "OPDS katalogoetarako laguntza erantsia, orain OPDS 2.0rako laguntzarekin"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:65
-#, fuzzy
-msgid "Added option to override publisher font"
-msgstr "Gehitu da argitaletxearen letra-tipoa gain-idazteko aukera"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:66
-msgid "Added option to reduce animation"
-msgstr "Gehitu da animazioa gutxitzeko aukera"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
-msgid "Added support for JPEG XL in CBZ"
-msgstr "Gehitu da JPEG XL soportea CBZn"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-msgid "Fixed getting file from Tracker in Flatpak"
-msgstr "Konpondu da Tracker-etid fitxategia eskuratzen Flatpak-en"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:69
-msgid "Fixed parsing of non-year-only first-century and BCE dates"
-msgstr "Konpondu dira I. mendeko eta BCEko datak"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:76
-msgid ""
-"Foliate has been rewritten from scratch with a new e-book rendering library "
-"and the latest platform libraries, GTK 4 and Libadwaita, with refreshed UI "
-"and improved performance."
+#: src/ui/view-preferences-window.ui:279
+msgid "Prevent display sleep while reading in the active maximized window"
 msgstr ""
-"Foliate hutsetik berridatzi da liburu elektronikoak errendatzeko liburutegi "
-"berri batekin eta plataformako azken liburutegiekin, GTK 4 eta Libadwaita, "
-"UI freskatuarekin eta errendimendu hobetuarekin."
+
+#: src/ui/view-preferences-window.ui:290
+msgid "Show Reading Marker"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:291
+msgid "Show the marker in the margin marking the column being read"
+msgstr ""
+
+#: src/utils.js:167
+msgid "Copied to clipboard"
+msgstr "Arbelean kopiatuta"
+
+#~ msgid "Font & Layout Settings"
+#~ msgstr "Letra mota eta diseinu ezarpenak"
 
 #, fuzzy
 #~ msgid "Book"
@@ -1290,10 +1615,6 @@ msgstr ""
 #~ msgid "Reader"
 #~ msgstr "Irakurgailua"
 
-#, fuzzy
-#~ msgid "Viewer"
-#~ msgstr "Ikusgaiua"
-
 #~ msgid "John Factotum"
 #~ msgstr "John Factotum"
 
@@ -1305,21 +1626,12 @@ msgstr ""
 #~ msgid "Go to Reference"
 #~ msgstr "Joan erreferentziara"
 
-#~ msgid "Keyboard Shortcuts"
-#~ msgstr "Laster-teklak"
-
-#~ msgid "Preferences"
-#~ msgstr "Hobespenak"
-
 #~ msgid "Speak"
 #~ msgstr "Ozen irakurri"
 
 #, fuzzy
 #~ msgid "Fold Sidebar"
 #~ msgstr "Tolestu alboko panela"
-
-#~ msgid "Save File"
-#~ msgstr "Gorde fitxategia"
 
 #, fuzzy
 #~ msgid "Choose highlight style"
@@ -1332,22 +1644,11 @@ msgstr ""
 #~ msgid "About this book"
 #~ msgstr "Liburu honi buruz"
 
-#, fuzzy
-#~ msgid "Toggle sidebar"
-#~ msgstr "Zabaldu alboko panela"
-
 #~ msgid "Restore zoom"
 #~ msgstr "Leheneratu zooma"
 
 #~ msgid "Go to previous page"
 #~ msgstr "Joan aurreko orrira"
-
-#~ msgid "Go back to previous location"
-#~ msgstr "Joan aurreko kokalekura"
-
-#, fuzzy
-#~ msgid "Go to next section"
-#~ msgstr "Joan hurrengo atalera"
 
 #, fuzzy
 #~ msgid "Go to last section"

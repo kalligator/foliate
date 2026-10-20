@@ -1,5 +1,5 @@
-# Interlingue translation of Foliate.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# Interlingue translations for the com.github.johnfactotum.Foliate package.
+# Copyright (C) 2020 Foliate Contributors
 # This file is distributed under the same license as the com.github.johnfactotum.Foliate package.
 # OIS <mistresssilvara@hotmail.com>, 2020.
 #
@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.johnfactotum.Foliate\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-28 11:04+0800\n"
+"POT-Creation-Date: 2026-12-26 21:11+0200\n"
 "PO-Revision-Date: 2020-07-06 13:17+0800\n"
 "Last-Translator: OIS <mistresssilvara@hotmail.com>\n"
 "Language-Team: \n"
@@ -18,13 +18,154 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 2.3\n"
 
+#. Translators: Do NOT translate! This is the application name!
+#: data/com.github.johnfactotum.Foliate.desktop.in:4 src/main.js:28
+msgid "Foliate"
+msgstr "Foliate"
+
+#: data/com.github.johnfactotum.Foliate.desktop.in:5
+#, fuzzy
+msgid "E-Book Viewer"
+msgstr "Visor de eLibres"
+
+#: data/com.github.johnfactotum.Foliate.desktop.in:6
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:475
+msgid "Read e-books in style"
+msgstr ""
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/com.github.johnfactotum.Foliate.desktop.in:14
+msgid ""
+"books;ebooks;comics;catalogs;reader;ereader;reading;viewer;library;epub;mobi;"
+"kindle;fb2;cbz;pdf;opds;"
+msgstr "Ebook;Elibre;Libre;Visor;Letor;epub;mobi;kindle;fb2;cbz;pdf;opds;"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:10
+msgid ""
+"Discover a new chapter in reading with Foliate, the modern e-book reader "
+"tailored for GNOME. Immerse yourself in a distraction-free interface, with "
+"customization features designed to match your unique preferences."
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:11
+msgid "Features include:"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:13
+msgid "Open EPUB, Mobipocket, Kindle, FB2, CBZ, and PDF files"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:14
+msgid "Paginated mode and scrolled mode"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:15
+msgid "Customize font and line-spacing"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:16
+msgid "Light, sepia, dark, and invert mode"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:17
+msgid "Reading progress slider with chapter marks"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:18
+#, fuzzy
+msgid "Bookmarks and annotations"
+msgstr "Anotationes"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:19
+#, fuzzy
+msgid "Find in book"
+msgstr "Trovar in li libre"
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:20
+msgid "Quick dictionary lookup"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
+msgid "Updated for GNOME 48"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
+msgid "Added support for mouse forward/backward buttons"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
+msgid "Improved text wrapping in headings"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
+msgid "Improved default link style"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
+msgid "Fixed tables not displayed in FB2 books"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
+msgid "Updated translations"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
+msgid ""
+"Various improvements and fixes, including a revamped translation tool, "
+"better focus handling, and better PDF rendering, now faster and no longer "
+"blurry."
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
+msgid "Fixed end of chapter cut off when chapter starts with page break"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:83
+msgid "Fixed incorrect text wrapping in tables"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:84
+msgid "Fixed a performance issue with OPDS catalogs"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:92
+msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:93
+msgid "Added option to override publisher font"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:94
+msgid "Added option to reduce animation"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:95
+msgid "Added support for JPEG XL in CBZ"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:96
+msgid "Fixed getting file from Tracker in Flatpak"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:97
+msgid "Fixed parsing of non-year-only first-century and BCE dates"
+msgstr ""
+
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:107
+msgid ""
+"Foliate has been rewritten from scratch with a new e-book rendering library "
+"and the latest platform libraries, GTK 4 and Libadwaita, with refreshed UI "
+"and improved performance."
+msgstr ""
+
 #: src/annotations.js:137 src/annotations.js:172
 #, fuzzy
 msgid "Bookmark deleted"
 msgstr "Marca-págines"
 
-#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:805
-#: src/library.js:865
+#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:957
+#: src/library.js:883
 msgid "Undo"
 msgstr ""
 
@@ -81,11 +222,11 @@ msgstr "Personal tema"
 msgid "JSON Files"
 msgstr "Omni files"
 
-#: src/annotations.js:597 src/app.js:149
+#: src/annotations.js:597 src/app.js:65
 msgid "All Files"
 msgstr "Omni files"
 
-#: src/annotations.js:606 src/annotations.js:634 src/ui/book-viewer.ui:402
+#: src/annotations.js:606 src/annotations.js:634 src/ui/book-viewer.ui:400
 #, fuzzy
 msgid "No Annotations"
 msgstr "Anotationes"
@@ -99,7 +240,7 @@ msgstr ""
 msgid "Cannot Import Annotations"
 msgstr "Importar anotationes..."
 
-#: src/annotations.js:626 src/book-viewer.js:716 src/library.js:644
+#: src/annotations.js:626 src/book-viewer.js:865 src/library.js:662
 #, fuzzy
 msgid "An error occurred"
 msgstr "Un errore evenit."
@@ -120,32 +261,46 @@ msgid_plural "%d Annotations"
 msgstr[0] "Anotationes"
 msgstr[1] "Anotationes"
 
-#: src/app.js:95 src/book-viewer.js:30
-msgid "Close"
-msgstr ""
-
-#: src/app.js:112 src/library.js:50 src/ui/export-dialog.ui:11
-#: src/ui/import-dialog.ui:15
-msgid "Cancel"
-msgstr ""
-
-#: src/app.js:136
+#: src/app.js:52
 #, fuzzy
 msgid "E-Book Files"
 msgstr "Files de e-libres"
 
-#: src/app.js:399 data/com.github.johnfactotum.Foliate.desktop.in:6
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7
-msgid "Read e-books in style"
+#: src/app.js:152 src/book-viewer.js:30
+msgid "Close"
 msgstr ""
 
-#. Translators: put your names here, one name per line
-#. they will be shown in the "About" dialog
-#: src/app.js:405
-msgid "translator-credits"
-msgstr "OIS <mistresssilvara@hotmail.com>, 2020"
+#: src/app.js:169 src/library.js:50 src/library.js:459
+#: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
+msgid "Cancel"
+msgstr ""
 
-#: src/app.js:414
+#: src/app.js:213
+#, javascript-format
+msgid "Failed to import %d book"
+msgid_plural "Failed to import %d books"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/app.js:220
+#, javascript-format
+msgid "Imported %d book"
+msgid_plural "Imported %d books"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/app.js:226
+msgid "Could not import books"
+msgstr ""
+
+#. Translators: To be credited in the "About" dialog, put your
+#. name(s) here, optionally followed by an <email> or a URL.
+#. One translator per line.
+#: src/app.js:482
+msgid "translator-credits"
+msgstr "OIS <mistresssilvara@hotmail.com>"
+
+#: src/app.js:489
 #, fuzzy
 msgid "Source Code"
 msgstr "Orígine: "
@@ -154,13 +309,13 @@ msgstr "Orígine: "
 msgid "Publisher"
 msgstr "Publicator"
 
-#. Translators: this is the heading for the publication date
+#. Translators: This is the heading for the publication date.
 #: src/book-info.js:135 src/library.js:76
 #, fuzzy
 msgid "Published"
 msgstr "Publicator"
 
-#. Translators: this is the heading for the modified date
+#. Translators: This is the heading for the modified date.
 #: src/book-info.js:137
 #, fuzzy
 msgid "Updated"
@@ -204,12 +359,12 @@ msgstr ""
 msgid "Contributors"
 msgstr "Contenete"
 
-#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:283
+#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:291
 msgid "Identifier"
 msgstr "Identificator"
 
 #: src/book-info.js:179 src/ui/book-item.ui:15 src/ui/book-row.ui:15
-#: src/ui/book-viewer.ui:368
+#: src/ui/book-viewer.ui:366
 msgid "About This Book"
 msgstr "Pri ti-ci libre"
 
@@ -274,75 +429,75 @@ msgstr ""
 msgid "Go to Bibliography"
 msgstr ""
 
-#: src/book-viewer.js:622
+#: src/book-viewer.js:769
 #, fuzzy
 msgid "Remove bookmark"
 msgstr "Remover li libre"
 
-#: src/book-viewer.js:623
+#: src/book-viewer.js:770
 #, fuzzy
 msgid "Add bookmark"
 msgstr "Adjunter libres"
 
-#: src/book-viewer.js:714
+#: src/book-viewer.js:863
 #, fuzzy
 msgid "File not found"
 msgstr "File ne esset trovat."
 
-#: src/book-viewer.js:715
+#: src/book-viewer.js:864
 #, fuzzy
 msgid "File type not supported"
 msgstr "Tip de file ne es suportat."
 
-#: src/book-viewer.js:804
+#: src/book-viewer.js:956
 #, fuzzy
 msgid "Annotation deleted"
 msgstr "Anotation"
 
-#: src/book-viewer.js:877
+#: src/book-viewer.js:1029
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”, p. %s"
 msgstr ""
 
-#: src/book-viewer.js:879
+#: src/book-viewer.js:1031
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”, p. %s"
 msgstr ""
 
-#: src/book-viewer.js:880
+#: src/book-viewer.js:1032
 #, javascript-format
 msgid "‘%s’ (p. %s)"
 msgstr ""
 
-#: src/book-viewer.js:883
+#: src/book-viewer.js:1035
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”"
 msgstr ""
 
-#: src/book-viewer.js:885
+#: src/book-viewer.js:1037
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”"
 msgstr ""
 
-#: src/book-viewer.js:886
+#: src/book-viewer.js:1038
 #, javascript-format
 msgid "‘%s’"
 msgstr ""
 
-#: src/book-viewer.js:904
+#: src/book-viewer.js:1056
 #, javascript-format
 msgid "Image from “%s”"
 msgstr "Image ex «%s»"
 
-#: src/book-viewer.js:904
+#: src/book-viewer.js:1056
 msgid "Image"
 msgstr "Image"
 
@@ -359,7 +514,7 @@ msgstr ""
 msgid "Failed to Load"
 msgstr ""
 
-#: src/library.js:49 src/ui/book-viewer.ui:15
+#: src/library.js:49 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
 msgstr "Recargar"
 
@@ -367,7 +522,7 @@ msgstr "Recargar"
 msgid "See All"
 msgstr ""
 
-#: src/library.js:52 src/ui/library.ui:124 src/ui/library.ui:182
+#: src/library.js:52 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
 msgstr "Serchar"
 
@@ -407,11 +562,13 @@ msgstr ""
 msgid "First"
 msgstr ""
 
-#: src/library.js:66 src/ui/navbar.ui:8 src/ui/tts-box.ui:115
+#: src/library.js:66 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
+#: src/ui/tts-box.ui:114
 msgid "Previous"
 msgstr ""
 
-#: src/library.js:67 src/ui/navbar.ui:124 src/ui/tts-box.ui:132
+#: src/library.js:67 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:132
+#: src/ui/tts-box.ui:131
 msgid "Next"
 msgstr ""
 
@@ -437,105 +594,95 @@ msgstr ""
 msgid "Contributor"
 msgstr "Contenete"
 
-#: src/library.js:438
+#: src/library.js:456
 #, fuzzy
 msgid "Remove Book?"
 msgstr "Remover li libre"
 
-#: src/library.js:439
+#: src/library.js:457
 msgid "Reading progress, annotations, and bookmarks will be permanently lost"
 msgstr ""
 
-#: src/library.js:441
-msgid "_Cancel"
-msgstr ""
-
-#: src/library.js:442
-msgid "_Remove"
-msgstr ""
-
-#: src/library.js:472
-msgid "Failed to Open"
-msgstr ""
-
-#: src/library.js:473
-msgid "Could not open the file with the selected application"
-msgstr ""
-
-#: src/library.js:644
-msgid "Download Failed"
-msgstr ""
-
-#: src/library.js:698
-msgid "Rename…"
-msgstr ""
-
-#: src/library.js:699 src/ui/book-item.ui:25 src/ui/book-row.ui:25
+#: src/library.js:460 src/library.js:717 src/ui/book-item.ui:25
+#: src/ui/book-row.ui:25
 msgid "Remove"
 msgstr ""
 
-#: src/library.js:719 src/library.js:720
+#: src/library.js:490
+msgid "Failed to Open"
+msgstr ""
+
+#: src/library.js:491
+msgid "Could not open the file with the selected application"
+msgstr ""
+
+#: src/library.js:662
+msgid "Download Failed"
+msgstr ""
+
+#: src/library.js:716
+msgid "Rename…"
+msgstr ""
+
+#: src/library.js:737 src/library.js:738
 msgid "Rename"
 msgstr ""
 
-#: src/library.js:725
+#: src/library.js:743
 msgid "Name"
 msgstr ""
 
-#: src/library.js:740
+#: src/library.js:758
 #, fuzzy
 msgid "All Books"
 msgstr "Menú"
 
-#: src/library.js:746
+#: src/library.js:764
 #, fuzzy
 msgid "Add Catalog…"
 msgstr "Adjunter libres..."
 
-#: src/library.js:813 src/ui/book-viewer.ui:130 src/ui/book-viewer.ui:239
-#: src/ui/library.ui:93
+#: src/library.js:831 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
+#: src/ui/library.ui:102
 msgid "Library"
 msgstr "Biblioteca"
 
-#: src/library.js:821
+#: src/library.js:839
 msgid "Catalogs"
 msgstr ""
 
-#: src/library.js:864
+#: src/library.js:882
 msgid "Catalog removed"
 msgstr ""
 
-#: src/library.js:951 src/library.js:956
+#: src/library.js:972 src/library.js:977
 msgid "Add Catalog"
 msgstr ""
 
-#: src/library.js:952
+#: src/library.js:973
 msgid "Add"
 msgstr ""
 
-#: src/library.js:957
+#: src/library.js:978
+#, javascript-format
 msgid ""
-"You can browse and download books from OPDS catalogs. <a href=\"https://opds."
-"io\">Learn More…</a>"
+"You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
+"More…</a>"
 msgstr ""
 
-#: src/library.js:961
+#: src/library.js:982
 msgid "URL"
 msgstr ""
-
-#. Translators: Do NOT translate! The is the application name!
-#: src/main.js:28 data/com.github.johnfactotum.Foliate.desktop.in:4
-msgid "Foliate"
-msgstr "Foliate"
 
 #: src/selection-tools.js:33
 msgid "Dictionary"
 msgstr "Dictionarium"
 
 #: src/selection-tools.js:37
+#, javascript-format
 msgid ""
-"From <a id=\"link\">Wiktionary</a>, released under the <a href=\"https://"
-"creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA License</a>."
+"From <a id=\"link\">Wiktionary</a>, released under the <a href=\"%s\">CC BY-"
+"SA License</a>."
 msgstr ""
 
 #: src/selection-tools.js:38 src/selection-tools.js:51
@@ -552,10 +699,10 @@ msgid "Wikipedia"
 msgstr "Wikipedia"
 
 #: src/selection-tools.js:50
+#, javascript-format
 msgid ""
-"From <a id=\"link\">Wikipedia</a>, released under the <a href=\"https://en."
-"wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-"
-"ShareAlike_4.0_International_License\">CC BY-SA License</a>."
+"From <a id=\"link\">Wikipedia</a>, released under the <a href=\"%s\">CC BY-"
+"SA License</a>."
 msgstr ""
 
 #: src/selection-tools.js:52
@@ -580,7 +727,7 @@ msgstr ""
 msgid "Search…"
 msgstr "Serchar"
 
-#: src/themes.js:8
+#: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
 msgstr ""
 
@@ -616,17 +763,21 @@ msgstr ""
 msgid "Nord"
 msgstr ""
 
-#: src/tts.js:117
+#: src/themes.js:53
+msgid "Perfect Black"
+msgstr ""
+
+#: src/themes.js:58
+msgid "Rosepine"
+msgstr ""
+
+#: src/tts.js:162
 #, fuzzy
 msgid "Text-to-Speech Error"
 msgstr "Parlation"
 
-#: src/tts.js:118
+#: src/tts.js:163
 msgid "Make sure Speech Dispatcher is installed and working on your system"
-msgstr ""
-
-#: src/utils.js:168
-msgid "Copied to clipboard"
 msgstr ""
 
 #: src/ui/annotation-popover.ui:13
@@ -649,6 +800,207 @@ msgstr "Menú"
 msgid "Add Note…"
 msgstr "Adjunter libres..."
 
+#: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
+msgid "Window"
+msgstr ""
+
+#: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
+#, fuzzy
+msgid "Open File"
+msgstr "Gardar li file"
+
+#: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
+#, fuzzy
+msgid "Import Files"
+msgstr "Importar anotationes..."
+
+#: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
+#: src/ui/book-viewer.ui:12
+msgid "Open a Copy"
+msgstr "Aperter un copie"
+
+#: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
+#, fuzzy
+msgid "Toggle Fullscreen"
+msgstr "Plen-ecran"
+
+#: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
+msgid "Close Window"
+msgstr ""
+
+#: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
+msgid "Quit"
+msgstr ""
+
+#: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
+msgid "General"
+msgstr ""
+
+#: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
+msgid "Show App Information"
+msgstr ""
+
+#: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
+#, fuzzy
+msgid "Open Menu"
+msgstr "Menú"
+
+#: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
+#: src/ui/book-viewer.ui:32 src/ui/library.ui:47
+msgid "Keyboard Shortcuts"
+msgstr "Rapid-tastes"
+
+#: src/ui/book-help-overlay.ui:10
+msgid "Navigation"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:14
+#, fuzzy
+msgid "Previous Page"
+msgstr "Retornar al precedent localisation"
+
+#: src/ui/book-help-overlay.ui:20
+#, fuzzy
+msgid "Next Page"
+msgstr "Sequent págine"
+
+#: src/ui/book-help-overlay.ui:26
+msgid "Go Left"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:32
+#, fuzzy
+msgid "Scroll Down"
+msgstr "Rulat"
+
+#: src/ui/book-help-overlay.ui:38
+#, fuzzy
+msgid "Scroll Up"
+msgstr "Rulat"
+
+#: src/ui/book-help-overlay.ui:44
+msgid "Go Right"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:50
+#, fuzzy
+msgid "Jump to Previous Location"
+msgstr "Retornar al precedent localisation"
+
+#: src/ui/book-help-overlay.ui:56
+#, fuzzy
+msgid "Jump to Next Location"
+msgstr "Ear al sequent págine"
+
+#: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
+#: src/ui/library.ui:111 src/ui/library.ui:210
+#, fuzzy
+msgid "Sidebar"
+msgstr "Monstrar li panel láteral"
+
+#: src/ui/book-help-overlay.ui:67
+#, fuzzy
+msgid "Toggle Sidebar"
+msgstr "Usar li panel láteral"
+
+#: src/ui/book-help-overlay.ui:73
+msgid "Toggle Table of Contents"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:79
+#, fuzzy
+msgid "Toggle Annotations"
+msgstr "Anotationes"
+
+#: src/ui/book-help-overlay.ui:85
+#, fuzzy
+msgid "Toggle Bookmarks"
+msgstr "Marca-págines"
+
+#: src/ui/book-help-overlay.ui:91
+#, fuzzy
+msgid "Toggle Search"
+msgstr "Usar li panel láteral"
+
+#: src/ui/book-help-overlay.ui:98
+#, fuzzy
+msgid "View"
+msgstr "Menú"
+
+#: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
+#: src/ui/image-viewer.ui:55
+#, fuzzy
+msgid "Zoom In"
+msgstr "Agrandar"
+
+#: src/ui/book-help-overlay.ui:114 src/ui/book-viewer.ui:567
+#: src/ui/image-viewer.ui:41
+#, fuzzy
+msgid "Zoom Out"
+msgstr "Diminuer"
+
+#: src/ui/book-help-overlay.ui:120 src/ui/book-viewer.ui:574
+#: src/ui/image-viewer.ui:48
+msgid "Reset Zoom"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:132
+#, fuzzy
+msgid "Toggle Scrolled Mode"
+msgstr "Rulat"
+
+#: src/ui/book-help-overlay.ui:138
+#, fuzzy
+msgid "Show Current Location"
+msgstr "Li actual capitul"
+
+#: src/ui/book-help-overlay.ui:144
+#, fuzzy
+msgid "Bookmark Current Location"
+msgstr "Anotationes"
+
+#: src/ui/book-help-overlay.ui:151
+#, fuzzy
+msgid "In Search"
+msgstr "Serchar"
+
+#: src/ui/book-help-overlay.ui:168
+#, fuzzy
+msgid "With Selection"
+msgstr "Li actual capitul"
+
+#: src/ui/book-help-overlay.ui:172
+#, fuzzy
+msgid "Selection Copy"
+msgstr "Section"
+
+#: src/ui/book-help-overlay.ui:178
+#, fuzzy
+msgid "Selection Search"
+msgstr "Section"
+
+#: src/ui/book-help-overlay.ui:207
+#, fuzzy
+#| msgid "Library"
+msgid "Go to Library"
+msgstr "Biblioteca"
+
+#: src/ui/book-help-overlay.ui:230
+msgid "Show Book Information"
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
+msgid "Preferences"
+msgstr "Preferenties"
+
+#: src/ui/book-help-overlay.ui:260
+msgid "Print..."
+msgstr ""
+
+#: src/ui/book-help-overlay.ui:266 src/ui/book-viewer.ui:110
+msgid "Inspector"
+msgstr ""
+
 #: src/ui/book-item.ui:5 src/ui/book-row.ui:5
 msgid "Open in New Window"
 msgstr ""
@@ -657,185 +1009,159 @@ msgstr ""
 msgid "Open with External App"
 msgstr ""
 
-#: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:25
+#: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:26
 msgid "Export Annotations…"
 msgstr "Exportar anotationes..."
 
-#: src/ui/book-viewer.ui:5
+#: src/ui/book-viewer.ui:6
 msgid "New Window"
 msgstr ""
 
-#: src/ui/book-viewer.ui:11
-msgid "Open a Copy"
-msgstr "Aperter un copie"
-
-#: src/ui/book-viewer.ui:21
+#: src/ui/book-viewer.ui:22
 msgid "Import Annotations…"
 msgstr "Importar anotationes..."
 
-#: src/ui/book-viewer.ui:37 src/ui/library.ui:42
+#: src/ui/book-viewer.ui:36 src/ui/library.ui:51
 msgid "About Foliate"
 msgstr "Pri Foliate"
 
-#: src/ui/book-viewer.ui:45
+#: src/ui/book-viewer.ui:44
 #, fuzzy
 msgid "All Sections"
 msgstr "Collectiones"
 
-#: src/ui/book-viewer.ui:50
+#: src/ui/book-viewer.ui:49
 #, fuzzy
 msgid "Current Section"
 msgstr "Li actual capitul"
 
-#: src/ui/book-viewer.ui:57
+#: src/ui/book-viewer.ui:56
 msgid "Match Whole Words Only"
 msgstr ""
 
-#: src/ui/book-viewer.ui:61
+#: src/ui/book-viewer.ui:60
 msgid "Match Case"
 msgstr ""
 
-#: src/ui/book-viewer.ui:65
+#: src/ui/book-viewer.ui:64
 msgid "Match Diacritics"
 msgstr ""
 
-#: src/ui/book-viewer.ui:83
-msgid "Font & Layout Settings"
-msgstr ""
-
-#: src/ui/book-viewer.ui:89
+#: src/ui/book-viewer.ui:88
 #, fuzzy
 msgid "Scrolled Mode"
 msgstr "Rulat"
 
-#: src/ui/book-viewer.ui:93
+#: src/ui/book-viewer.ui:92
 msgid "Invert Colors in Dark Mode"
 msgstr ""
 
-#: src/ui/book-viewer.ui:97
+#: src/ui/book-viewer.ui:96
 msgid "Autohide Cursor"
 msgstr ""
 
-#: src/ui/book-viewer.ui:103
+#: src/ui/book-viewer.ui:100
+#, fuzzy
+msgid "Show Selection Popup"
+msgstr "Section"
+
+#: src/ui/book-viewer.ui:106
 msgid "Print…"
 msgstr ""
 
-#: src/ui/book-viewer.ui:107
-msgid "Inspector"
-msgstr ""
-
-#: src/ui/book-viewer.ui:167
+#: src/ui/book-viewer.ui:170
 msgid "Book Cannot Be Opened"
 msgstr ""
 
-#: src/ui/book-viewer.ui:177
+#: src/ui/book-viewer.ui:180
 msgid "Details"
 msgstr "Detallies"
 
-#: src/ui/book-viewer.ui:193
+#: src/ui/book-viewer.ui:196
 #, fuzzy
 msgid "Open Another File…"
 msgstr "Aperter un file"
 
-#: src/ui/book-viewer.ui:245
+#: src/ui/book-viewer.ui:248
 #, fuzzy
 msgid "Pin Sidebar"
 msgstr "Monstrar li panel láteral"
 
-#: src/ui/book-viewer.ui:253
+#: src/ui/book-viewer.ui:256
 #, fuzzy
 msgid "Book Menu"
 msgstr "Menú"
 
-#: src/ui/book-viewer.ui:260 src/ui/selection-popover.ui:17
+#: src/ui/book-viewer.ui:263 src/ui/selection-popover.ui:17
 msgid "Find"
 msgstr "Trovar"
 
-#: src/ui/book-viewer.ui:276
+#: src/ui/book-viewer.ui:279
 #, fuzzy
 msgid "Find in book…"
 msgstr "Trovar in li libre"
 
-#: src/ui/book-viewer.ui:313
+#: src/ui/book-viewer.ui:316
 msgid "Contents"
 msgstr "Contenete"
 
-#: src/ui/book-viewer.ui:391
+#: src/ui/book-viewer.ui:389
 msgid "Annotations"
 msgstr "Anotationes"
 
-#: src/ui/book-viewer.ui:403
+#: src/ui/book-viewer.ui:401
 #, fuzzy
 msgid "Select some text to add annotations"
 msgstr "Null anotationes"
 
-#: src/ui/book-viewer.ui:433
+#: src/ui/book-viewer.ui:431
 #, fuzzy
 msgid "Filter annotations…"
 msgstr "Serchar anotationes"
 
-#: src/ui/book-viewer.ui:447
+#: src/ui/book-viewer.ui:445
 msgid "Bookmarks"
 msgstr "Marca-págines"
 
-#: src/ui/book-viewer.ui:458
+#: src/ui/book-viewer.ui:456
 #, fuzzy
 msgid "No Bookmarks"
 msgstr "Marca-págines"
 
-#: src/ui/book-viewer.ui:459
+#: src/ui/book-viewer.ui:457
 msgid "Add some bookmarks to see them here"
 msgstr ""
 
-#: src/ui/book-viewer.ui:498 src/ui/library-view.ui:42
+#: src/ui/book-viewer.ui:496 src/ui/library-view.ui:42
 #, fuzzy
 msgid "No Results Found"
 msgstr "Null resultates trovat"
 
-#: src/ui/book-viewer.ui:499 src/ui/library-view.ui:43
+#: src/ui/book-viewer.ui:497 src/ui/library-view.ui:43
 #, fuzzy
 msgid "Try a different search"
 msgstr "Prova un altri sercha."
 
-#: src/ui/book-viewer.ui:542 src/ui/library.ui:102 src/ui/library.ui:160
-#, fuzzy
-msgid "Sidebar"
-msgstr "Monstrar li panel láteral"
-
-#: src/ui/book-viewer.ui:556
+#: src/ui/book-viewer.ui:554
 #, fuzzy
 msgid "View Menu"
 msgstr "Menú"
 
-#: src/ui/book-viewer.ui:569 src/ui/image-viewer.ui:41
-#, fuzzy
-msgid "Zoom Out"
-msgstr "Diminuer"
-
-#: src/ui/book-viewer.ui:576 src/ui/image-viewer.ui:48
-msgid "Reset Zoom"
-msgstr ""
-
-#: src/ui/book-viewer.ui:585 src/ui/image-viewer.ui:55
-#, fuzzy
-msgid "Zoom In"
-msgstr "Agrandar"
-
-#: src/ui/book-viewer.ui:601
+#: src/ui/book-viewer.ui:599 src/ui/library.ui:140
 msgid "Follow System Style"
 msgstr ""
 
-#: src/ui/book-viewer.ui:611
+#: src/ui/book-viewer.ui:609 src/ui/library.ui:150
 #, fuzzy
 msgid "Light Style"
 msgstr "Lucid"
 
-#: src/ui/book-viewer.ui:621
+#: src/ui/book-viewer.ui:619 src/ui/library.ui:160
 #, fuzzy
 msgid "Dark Style"
 msgstr "Mode obscur"
 
-#: src/ui/book-viewer.ui:636 src/ui/library.ui:26
+#: src/ui/book-viewer.ui:634 src/ui/library.ui:35
 msgid "Fullscreen"
 msgstr "Plen-ecran"
 
@@ -872,7 +1198,7 @@ msgstr ""
 msgid "Org Mode"
 msgstr ""
 
-#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:302 src/ui/selection-popover.ui:7
+#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:310 src/ui/selection-popover.ui:7
 msgid "Copy"
 msgstr "Copiar"
 
@@ -909,45 +1235,51 @@ msgstr ""
 msgid "Import Anyway"
 msgstr ""
 
-#: src/ui/library.ui:6
+#: src/ui/library.ui:11
 #, fuzzy
 msgid "List View"
 msgstr "Vise"
 
-#: src/ui/library.ui:11
+#: src/ui/library.ui:16
 #, fuzzy
 msgid "Grid View"
 msgstr "Vise"
 
-#: src/ui/library.ui:20 src/ui/library-view.ui:27
+#: src/ui/library.ui:25 src/ui/library-view.ui:27
 msgid "Open…"
 msgstr "Aperter..."
 
-#: src/ui/library.ui:67
+#: src/ui/library.ui:29
+#, fuzzy
+#| msgid "Import Annotations…"
+msgid "Import…"
+msgstr "Importar anotationes..."
+
+#: src/ui/library.ui:76
 #, fuzzy
 msgid "Main Menu"
 msgstr "Menú"
 
-#: src/ui/library.ui:110
+#: src/ui/library.ui:119
 #, fuzzy
 msgid "Open"
 msgstr "Aperter..."
 
-#: src/ui/library.ui:117
+#: src/ui/library.ui:126
 #, fuzzy
 msgid "Library Menu"
 msgstr "Biblioteca"
 
-#: src/ui/library.ui:134
+#: src/ui/library.ui:184
 #, fuzzy
 msgid "Search library…"
 msgstr "Sercha..."
 
-#: src/ui/library.ui:168 src/ui/navbar.ui:22
+#: src/ui/library.ui:218 src/ui/navbar.ui:22
 msgid "Back"
 msgstr ""
 
-#: src/ui/library.ui:175 src/ui/navbar.ui:36
+#: src/ui/library.ui:225 src/ui/navbar.ui:36
 msgid "Forward"
 msgstr ""
 
@@ -961,57 +1293,61 @@ msgstr "Hay ancor null libres"
 msgid "Open a book to start reading"
 msgstr "Aperte un libre por comensar letion."
 
-#: src/ui/navbar.ui:62 src/ui/navbar.ui:253
+#: src/ui/navbar.ui:62 src/ui/navbar.ui:261
 msgid "Location"
 msgstr "Localisation"
 
-#: src/ui/navbar.ui:91
+#: src/ui/navbar.ui:89
+msgid "Play/Pause Narration"
+msgstr ""
+
+#: src/ui/navbar.ui:99
 msgid "Narration"
 msgstr ""
 
-#: src/ui/navbar.ui:162
+#: src/ui/navbar.ui:170
 #, fuzzy
 msgid "Time Left in Section"
 msgstr "Témpor restant in li libre"
 
-#: src/ui/navbar.ui:192
+#: src/ui/navbar.ui:200
 #, fuzzy
 msgid "Time Left in Book"
 msgstr "Témpor restant in li libre"
 
-#: src/ui/navbar.ui:226 src/ui/view-preferences-window.ui:159
+#: src/ui/navbar.ui:234 src/ui/view-preferences-window.ui:180
 #, fuzzy
 msgid "Page"
 msgstr "Sequent págine"
 
-#: src/ui/navbar.ui:309
+#: src/ui/navbar.ui:317
 msgid "Paste and Go"
 msgstr ""
 
-#: src/ui/navbar.ui:322
+#: src/ui/navbar.ui:330
 msgid "Section"
 msgstr "Section"
 
-#: src/ui/navbar.ui:388
+#: src/ui/navbar.ui:396
 #, fuzzy
 msgid "First Section"
 msgstr "Li actual capitul"
 
-#: src/ui/navbar.ui:397
+#: src/ui/navbar.ui:405
 #, fuzzy
 msgid "Previous Section"
 msgstr "Retornar al precedent localisation"
 
-#: src/ui/navbar.ui:405
+#: src/ui/navbar.ui:413
 msgid "Jump To…"
 msgstr ""
 
-#: src/ui/navbar.ui:414
+#: src/ui/navbar.ui:422
 #, fuzzy
 msgid "Next Section"
 msgstr "Li actual capitul"
 
-#: src/ui/navbar.ui:423
+#: src/ui/navbar.ui:431
 #, fuzzy
 msgid "Last Section"
 msgstr "Section"
@@ -1038,19 +1374,24 @@ msgstr "Identificator"
 msgid "Print Selection…"
 msgstr "Li actual capitul"
 
-#: src/ui/tts-box.ui:34
+#: src/ui/tts-box.ui:13
+#, fuzzy
+msgid "Voice"
+msgstr "Actor"
+
+#: src/ui/tts-box.ui:33
 msgid "Speed"
 msgstr ""
 
-#: src/ui/tts-box.ui:67
+#: src/ui/tts-box.ui:66
 msgid "Pitch"
 msgstr ""
 
-#: src/ui/tts-box.ui:123
+#: src/ui/tts-box.ui:122
 msgid "Play/Pause"
 msgstr ""
 
-#: src/ui/tts-box.ui:141
+#: src/ui/tts-box.ui:140
 msgid "Stop"
 msgstr ""
 
@@ -1088,185 +1429,145 @@ msgid "Sans-serif"
 msgstr ""
 
 #: src/ui/view-preferences-window.ui:56
+#, fuzzy
+msgid "Font Weight"
+msgstr "Altore de lineas"
+
+#: src/ui/view-preferences-window.ui:61
+msgid "Thin"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:62
+msgid "Extra Light"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:63
+#, fuzzy
+msgid "Light"
+msgstr "Lucid"
+
+#: src/ui/view-preferences-window.ui:64
+msgid "Regular"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:65
+msgid "Medium"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:66
+msgid "Semi Bold"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:67
+msgid "Bold"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:68
+msgid "Extra Bold"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:69
+msgid "Black"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:71
+#: src/ui/view-preferences-window.ui:92
 msgid "Serif Font"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:84
+#: src/ui/view-preferences-window.ui:105
 msgid "Sans-Serif Font"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:97
+#: src/ui/view-preferences-window.ui:118
 msgid "Monospace Font"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:114
+#: src/ui/view-preferences-window.ui:135
 msgid "Layout"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:118
+#: src/ui/view-preferences-window.ui:139
 msgid "Paragraph"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:121
+#: src/ui/view-preferences-window.ui:142
 #, fuzzy
 msgid "Line Height"
 msgstr "Altore de lineas"
 
-#: src/ui/view-preferences-window.ui:135
+#: src/ui/view-preferences-window.ui:156
 #, fuzzy
 msgid "Full Justification"
 msgstr "Alineament de subtitules"
 
-#: src/ui/view-preferences-window.ui:146
+#: src/ui/view-preferences-window.ui:167
 #, fuzzy
 msgid "Hyphenation"
 msgstr "Separation síllabic"
 
-#: src/ui/view-preferences-window.ui:162
+#: src/ui/view-preferences-window.ui:183
 msgid "Margins"
 msgstr "Márgines"
 
-#: src/ui/view-preferences-window.ui:176
+#: src/ui/view-preferences-window.ui:197
 msgid "Maximum Number of Columns"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:189
+#: src/ui/view-preferences-window.ui:210
 msgid "Maximum Inline Size"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:190
+#: src/ui/view-preferences-window.ui:211
 msgid "Maximum column width (horizontal writing) or height (vertical writing)"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:203
+#: src/ui/view-preferences-window.ui:224
 msgid "Maximum Block Size"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:204
+#: src/ui/view-preferences-window.ui:225
 msgid "Maximum height (horizontal writing) or width (vertical writing)"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:221
+#: src/ui/view-preferences-window.ui:242
 msgid "Color"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:240
+#: src/ui/view-preferences-window.ui:261
 msgid "Behavior"
 msgstr ""
 
-#: src/ui/view-preferences-window.ui:246
+#: src/ui/view-preferences-window.ui:267
 #, fuzzy
 msgid "Reduce Animation"
 msgstr "Anotationes"
 
-#: data/com.github.johnfactotum.Foliate.desktop.in:5
-#, fuzzy
-msgid "E-Book Viewer"
-msgstr "Visor de eLibres"
-
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/com.github.johnfactotum.Foliate.desktop.in:14
-msgid "Ebook;Book;EPUB;Viewer;Reader;"
-msgstr "Ebook;Elibre;Libre;EPUB;Visor;Letor;"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:10
-msgid ""
-"Discover a new chapter in reading with Foliate, the modern e-book reader "
-"tailored for GNOME. Immerse yourself in a distraction-free interface, with "
-"customization features designed to match your unique preferences."
+#: src/ui/view-preferences-window.ui:278
+msgid "Keep Screen Awake When Maximized"
 msgstr ""
 
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:11
-msgid "Features include:"
+#: src/ui/view-preferences-window.ui:279
+msgid "Prevent display sleep while reading in the active maximized window"
 msgstr ""
 
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:13
-msgid "Open EPUB, Mobipocket, Kindle, FB2, CBZ, and PDF files"
+#: src/ui/view-preferences-window.ui:290
+msgid "Show Reading Marker"
 msgstr ""
 
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:14
-msgid "Paginated mode and scrolled mode"
+#: src/ui/view-preferences-window.ui:291
+msgid "Show the marker in the margin marking the column being read"
 msgstr ""
 
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:15
-msgid "Customize font and line-spacing"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:16
-msgid "Light, sepia, dark, and invert mode"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:17
-msgid "Reading progress slider with chapter marks"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:18
-#, fuzzy
-msgid "Bookmarks and annotations"
-msgstr "Anotationes"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:19
-#, fuzzy
-msgid "Find in book"
-msgstr "Trovar in li libre"
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:20
-msgid "Quick dictionary lookup"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:55
-msgid "Fixed end of chapter cut off when chapter starts with page break"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
-msgid "Fixed incorrect text wrapping in tables"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
-msgid "Fixed a performance issue with OPDS catalogs"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:64
-msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:65
-msgid "Added option to override publisher font"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:66
-msgid "Added option to reduce animation"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
-msgid "Added support for JPEG XL in CBZ"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-msgid "Fixed getting file from Tracker in Flatpak"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:69
-msgid "Fixed parsing of non-year-only first-century and BCE dates"
-msgstr ""
-
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:76
-msgid ""
-"Foliate has been rewritten from scratch with a new e-book rendering library "
-"and the latest platform libraries, GTK 4 and Libadwaita, with refreshed UI "
-"and improved performance."
+#: src/utils.js:167
+msgid "Copied to clipboard"
 msgstr ""
 
 #, fuzzy
 #~ msgid "Book"
-#~ msgstr "Menú"
-
-#, fuzzy
-#~ msgid "Viewer"
 #~ msgstr "Menú"
 
 #~ msgid "John Factotum"
@@ -1280,25 +1581,12 @@ msgstr ""
 #~ msgid "Go to Reference"
 #~ msgstr "Preferenties"
 
-#~ msgid "Keyboard Shortcuts"
-#~ msgstr "Rapid-tastes"
-
-#~ msgid "Preferences"
-#~ msgstr "Preferenties"
-
 #~ msgid "Speak"
 #~ msgstr "Dir"
 
 #, fuzzy
 #~ msgid "Fold Sidebar"
 #~ msgstr "Monstrar li panel láteral"
-
-#, fuzzy
-#~ msgid "Voice"
-#~ msgstr "Actor"
-
-#~ msgid "Save File"
-#~ msgstr "Gardar li file"
 
 #, fuzzy
 #~ msgid "Choose highlight style"
@@ -1311,22 +1599,11 @@ msgstr ""
 #~ msgid "About this book"
 #~ msgstr "Pri ti-ci libre"
 
-#, fuzzy
-#~ msgid "Toggle sidebar"
-#~ msgstr "Usar li panel láteral"
-
 #~ msgid "Restore zoom"
 #~ msgstr "Scale predefinit"
 
 #~ msgid "Go to previous page"
 #~ msgstr "Ear al precedent págine"
-
-#~ msgid "Go back to previous location"
-#~ msgstr "Retornar al precedent localisation"
-
-#, fuzzy
-#~ msgid "Go to next section"
-#~ msgstr "Ear al sequent págine"
 
 #, fuzzy
 #~ msgid "Go to last section"
