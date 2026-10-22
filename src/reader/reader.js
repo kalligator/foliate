@@ -76,7 +76,7 @@ const whenDark = (forced, body) => forced == null
     : forced === 'dark' ? body : ''
 
 const getCSS = ({
-    lineHeight, justify, hyphenate, invert, theme, overrideFont, userStylesheet,
+    lineHeight, justify, hyphenate, invert, theme, overrideFont, fontWeight, userStylesheet,
     mediaActiveClass, dark,
 }) => {
     const forced = dark === true ? 'dark' : dark === false ? 'light' : null
@@ -192,6 +192,8 @@ const getCSS = ({
         hyphens: ${hyphenate ? 'auto' : 'none'};
     }
     ${overrideFont ? '* { font-family: revert !important }' : ''}
+    ${fontWeight ? `html, body { font-weight: ${fontWeight} !important }` : ''}
+    ${fontWeight && overrideFont ? 'body * { font-weight: revert !important }' : ''}
 ` + userStylesheet]
 }
 
