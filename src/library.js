@@ -219,7 +219,8 @@ GObject.registerClass({
     }
 })
 
-const fraction = p => p?.[1] ? (p[0] + 1) / (p[1] + 1) : null
+const fraction = progress => progress?.[2] ?? (progress?.[1]
+    ? (progress[0] + 1) / (progress[1] + 1) : null)
 
 const BookItem = GObject.registerClass({
     GTypeName: 'FoliateBookItem',
