@@ -60,6 +60,7 @@
       </child>
       <child>
         <object class="GtkScale" id="tts-rate-scale">
+          <property name="tooltip-text" translatable="yes">Right-click to reset</property>
           <property name="draw-value">False</property>
           <property name="width-request">200</property>
           <property name="hexpand">True</property>
@@ -93,6 +94,7 @@
       </child>
       <child>
         <object class="GtkScale" id="tts-pitch-scale">
+          <property name="tooltip-text" translatable="yes">Right-click to reset</property>
           <property name="draw-value">False</property>
           <property name="width-request">200</property>
           <property name="hexpand">True</property>

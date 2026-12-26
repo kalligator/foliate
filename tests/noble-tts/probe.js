@@ -8,6 +8,21 @@
         await utils.wait(400)
         if (tts._tts_voice_dropdown.model.get_string(0) !== 'Neural Voice (en)') throw Error('voice refresh failed')
         console.log('ENGINE_SWAP_OK')
+        for (const scale of [tts._tts_rate_scale, tts._tts_pitch_scale]) {
+            scale.set_value(35)
+            await utils.wait(80)
+            const controllers = scale.observe_controllers()
+            const reset = Array.from({ length: controllers.get_n_items() }, (_, i) => controllers.get_item(i))
+                .find(controller => controller instanceof Gtk.GestureClick && controller.get_button() === 3)
+            if (!reset) throw Error('missing right-click reset')
+            reset.emit('pressed', 1, 5, 5)
+            await utils.wait(80)
+            if (scale.get_value() !== 0) throw Error('slider failed to return to neutral')
+        }
+        console.log('SLIDER_RESET_OK')
+        tts._tts_voice_dropdown.selected = 0
+        await utils.wait(200)
+        if (tts.state !== 'stopped') throw Error('voice selection started narration')
         navbar._tts_quick_play.emit('clicked')
         await utils.wait(1000)
         navbar._tts_quick_stop.emit('clicked')

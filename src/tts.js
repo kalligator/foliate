@@ -58,7 +58,10 @@ GObject.registerClass({
             const voice = this.#voices[dropdown.selected]
             if (!voice) return
             dropdown.sensitive = false
-            this.#changeSetting(() => this.#ssip.setVoice(voice.name), false)
+            this.#changeSetting(async () => {
+                if (voice.lang) await this.#ssip.setLanguage(voice.lang)
+                await this.#ssip.setVoice(voice.name)
+            }, false)
                 .then(() => this.emit('voice-changed'))
                 .finally(() => dropdown.sensitive = true)
         })
@@ -122,6 +125,13 @@ GObject.registerClass({
     #connectScale(scale, f) {
         scale.connect('value-changed', scale =>
             this.#changeSetting(() => f(Math.trunc(scale.get_value()))))
+        const reset = new Gtk.GestureClick({ button: 3,
+            propagation_phase: Gtk.PropagationPhase.CAPTURE })
+        reset.connect('pressed', gesture => {
+            scale.set_value(0)
+            gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+        })
+        scale.add_controller(reset)
     }
     #current(generation) {
         return !this.#closed && generation === this.#generation

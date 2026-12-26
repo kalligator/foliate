@@ -24,7 +24,7 @@ python3 "$here/ssip.py" "$d/speech.sock" > "$d/mock.log" 2>&1 & mock=$!
 for i in {1..20}; do [[ -S "$d/speech.sock" ]] && break; sleep .1; done
 export XDG_DATA_HOME="$d/data" XDG_CONFIG_HOME="$d/config" XDG_CACHE_HOME="$d/cache" XDG_RUNTIME_DIR="$d/runtime" GSETTINGS_SCHEMA_DIR="$d/root/usr/share/glib-2.0/schemas" GSETTINGS_BACKEND=keyfile GIO_USE_VFS=local GTK_USE_PORTAL=0 GTK_A11Y=none ADW_DISABLE_PORTAL=1 GDK_DEBUG=no-portals LANG=C.UTF-8 SPEECHD_ADDRESS="unix_socket:$d/speech.sock" SPEECHD_CMD=/bin/true
 xvfb-run -a dbus-run-session --config-file="$d/bus.conf" -- timeout 25s gjs-console -m "$d/launch.js" "$d/long.epub" > "$d/app.log" 2>&1 || { cat "$d/app.log" "$d/mock.log"; exit 1; }
-for check in ENGINE_CURRENT_OK ENGINE_SWAP_OK STOP_OK INSTANT_END_OK EMPTY_OK SWITCH_PAUSES_OK MANUAL_NAV_OK QUIT_REQUEST; do grep -q "$check" "$d/app.log"; done
+for check in ENGINE_CURRENT_OK ENGINE_SWAP_OK SLIDER_RESET_OK STOP_OK INSTANT_END_OK EMPTY_OK SWITCH_PAUSES_OK MANUAL_NAV_OK QUIT_REQUEST; do grep -q "$check" "$d/app.log"; done
 python3 - "$d/mock.log" <<'PY'
 import sys
 s=open(sys.argv[1]).read().splitlines(); a=[i for i,x in enumerate(s) if x=='SPEECH_ACCEPTED']; assert len(a)==5,a
@@ -32,5 +32,5 @@ for i in a:
  j=i+1
  if s[j]=='INSTANT_END': j+=1
  assert s[j:j+2]==['STOP self','CANCEL self'],s
-assert s[-1]=='DISCONNECTED'; print('PASS: engine switch, voice refresh, stop and quit cancelled synthetic narration')
+assert 'SET SELF LANGUAGE en' in s; assert 'SET self RATE 0' in s; assert 'SET self PITCH 0' in s; assert s[-1]=='DISCONNECTED'; print('PASS: engine/voice switching, slider resets, immediate END, empty text, manual navigation, stop and quit')
 PY

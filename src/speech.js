@@ -184,6 +184,11 @@ export class SSIPClient {
     setPitch(rate) {
         return this.send(`SET self PITCH ${rate}`)
     }
+    setLanguage(lang) {
+        if (typeof lang !== 'string' || !/^[a-zA-Z0-9]+(?:[-_][a-zA-Z0-9]+)*$/.test(lang))
+            return Promise.reject(new Error('Invalid synthesis language'))
+        return this.send(`SET SELF LANGUAGE ${lang.replaceAll('_', '-')}`)
+    }
     setVoice(name) {
         if (typeof name !== 'string' || !name || /[\r\n]/.test(name))
             return Promise.reject(new Error('Invalid synthesis voice'))
