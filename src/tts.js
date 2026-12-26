@@ -37,7 +37,10 @@ GObject.registerClass({
     #modules = []
     #suppressModuleNotify = false
     #suppressVoiceNotify = false
-    #loadingVoices = false
+    #loadingVoices = null
+    #ready = false
+    #settings = utils.settings('narration')
+    #settingQueue = Promise.resolve()
     defaultWidget = this._play_button
     constructor(params) {
         super(params)
@@ -46,8 +49,8 @@ GObject.registerClass({
         }))
         utils.setDirection(this._media_buttons, Gtk.TextDirection.LTR)
 
-        this.#connectScale(this._tts_rate_scale, this.#ssip.setRate.bind(this.#ssip))
-        this.#connectScale(this._tts_pitch_scale, this.#ssip.setPitch.bind(this.#ssip))
+        this.#connectScale(this._tts_rate_scale, 'rate', this.#ssip.setRate.bind(this.#ssip))
+        this.#connectScale(this._tts_pitch_scale, 'pitch', this.#ssip.setPitch.bind(this.#ssip))
         this.state = 'stopped'
 
         // Voice selection: the dropdown is populated lazily via loadVoices()
@@ -59,10 +62,13 @@ GObject.registerClass({
             if (!voice) return
             dropdown.sensitive = false
             this.#changeSetting(async () => {
-                if (voice.lang) await this.#ssip.setLanguage(voice.lang)
-                await this.#ssip.setVoice(voice.name)
+                await this.#selectVoice(voice)
+                const currentModule = this.#modules[this._tts_module_dropdown.selected]
+                if (currentModule) this.#settings?.set_string('output-module', currentModule)
+                this.#settings?.set_string('voice-name', voice.name)
+                this.#settings?.set_string('voice-language', voice.lang ?? '')
             }, false)
-                .then(() => this.emit('voice-changed'))
+                .then(ok => { if (ok && !this.#closed) this.emit('voice-changed') })
                 .finally(() => dropdown.sensitive = true)
         })
         this._tts_module_dropdown.connect('notify::selected', dropdown => {
@@ -73,6 +79,9 @@ GObject.registerClass({
             this._tts_voice_dropdown.sensitive = false
             this.#changeSetting(async () => {
                 await this.#ssip.setOutputModule(module)
+                this.#settings?.set_string('output-module', module)
+                this.#settings?.set_string('voice-name', '')
+                this.#settings?.set_string('voice-language', '')
                 await this.#refreshVoices()
             }, false).finally(() => {
                 dropdown.sensitive = true
@@ -82,24 +91,48 @@ GObject.registerClass({
     }
     // Populate the voice dropdown from the synthesis voices registered in
     // Speech Dispatcher. Idempotent and safe to call multiple times.
-    async loadVoices() {
-        if (this.#modules.length || this.#loadingVoices) return
-        this.#loadingVoices = true
+    loadVoices() {
+        if (this.#ready) return Promise.resolve()
+        if (this.#loadingVoices) return this.#loadingVoices
+        this.#loadingVoices = this.#restoreSettings().then(() => {
+            this.#ready = true
+        }).finally(() => { this.#loadingVoices = null })
+        return this.#loadingVoices
+    }
+    async #restoreSettings() {
+        const widgets = [this._tts_module_dropdown, this._tts_voice_dropdown,
+            this._tts_rate_scale, this._tts_pitch_scale]
+        for (const widget of widgets) widget.sensitive = false
+        this.#suppressModuleNotify = true
         try {
             const modules = await this.#ssip.listOutputModules()
-            const current = await this.#ssip.getOutputModule()
+            let current = await this.#ssip.getOutputModule()
+            const savedModule = this.#settings?.get_string('output-module') ?? ''
+            // Match installed modules, never force a module that disappeared.
+            if (savedModule && modules.includes(savedModule) && savedModule !== current) {
+                try {
+                    await this.#ssip.setOutputModule(savedModule)
+                    current = savedModule
+                } catch (e) { console.debug(e) }
+            }
             this.#modules = modules
-            this.#suppressModuleNotify = true
             this._tts_module_dropdown.model = Gtk.StringList.new(modules)
             const index = modules.indexOf(current)
             this._tts_module_dropdown.selected = index < 0 ? Gtk.INVALID_LIST_POSITION : index
-            await this.#refreshVoices()
+            // A saved voice is meaningful only in its original engine.
+            await this.#refreshVoices(savedModule !== '' && current === savedModule)
+            await this.#ssip.setRate(Math.trunc(this._tts_rate_scale.get_value()))
+            await this.#ssip.setPitch(Math.trunc(this._tts_pitch_scale.get_value()))
         } finally {
             this.#suppressModuleNotify = false
-            this.#loadingVoices = false
+            for (const widget of widgets) widget.sensitive = true
         }
     }
-    async #refreshVoices() {
+    async #selectVoice(voice) {
+        if (voice.lang) await this.#ssip.setLanguage(voice.lang)
+        await this.#ssip.setVoice(voice.name)
+    }
+    async #refreshVoices(restore = false) {
         const voices = await this.#ssip.listSynthesisVoices()
         this.#voices = voices
         const list = new Gtk.StringList()
@@ -108,23 +141,47 @@ GObject.registerClass({
         this.#suppressVoiceNotify = true
         try {
             this._tts_voice_dropdown.model = list
-            this._tts_voice_dropdown.selected = Gtk.INVALID_LIST_POSITION
+            let index = -1
+            if (restore) {
+                const name = this.#settings?.get_string('voice-name') ?? ''
+                const lang = this.#settings?.get_string('voice-language') ?? ''
+                index = voices.findIndex(v => v.name === name && (v.lang ?? '') === lang)
+                if (index >= 0) {
+                    try { await this.#selectVoice(voices[index]) }
+                    catch (e) { console.debug(e); index = -1 }
+                }
+            }
+            this._tts_voice_dropdown.selected = index < 0 ? Gtk.INVALID_LIST_POSITION : index
         } finally { this.#suppressVoiceNotify = false }
     }
     #changeSetting(change, autoResume = true) {
         const generation = ++this.#generation
         const resume = this.state === 'playing'
         if (resume) this.state = 'paused'
-        return (resume ? this.#ssip.stop() : Promise.resolve())
-            .then(() => change())
-            .then(() => {
-                if (resume && autoResume && this.#current(generation)) this.start()
-            })
-            .catch(e => { if (this.#current(generation)) this.error(e) })
+        const stopped = resume ? this.#ssip.stop() : Promise.resolve()
+        const operation = this.#settingQueue.then(async () => {
+            await stopped
+            if (this.#closed) return false
+            await this.loadVoices()
+            if (this.#closed) return false
+            await change()
+            return true
+        })
+        // Serialize engine/language/voice transactions, even if a user
+        // changes another setting before the first transaction finishes.
+        this.#settingQueue = operation.catch(() => {})
+        return operation.then(ok => {
+            if (ok && resume && autoResume && this.#current(generation)) this.start()
+            return ok
+        }).catch(e => { if (this.#current(generation)) this.error(e); return false })
     }
-    #connectScale(scale, f) {
-        scale.connect('value-changed', scale =>
-            this.#changeSetting(() => f(Math.trunc(scale.get_value()))))
+    #connectScale(scale, key, f) {
+        scale.set_value(this.#settings?.get_int(key) ?? 0)
+        scale.connect('value-changed', scale => {
+            const value = Math.trunc(scale.get_value())
+            this.#settings?.set_int(key, value)
+            if (this.#ready || this.#loadingVoices) this.#changeSetting(() => f(value))
+        })
         const reset = new Gtk.GestureClick({ button: 3,
             propagation_phase: Gtk.PropagationPhase.CAPTURE })
         reset.connect('pressed', gesture => {
@@ -153,6 +210,10 @@ GObject.registerClass({
         this._stop_button.sensitive = state !== 'stopped'
     }
     async #init(generation) {
+        await this.#settingQueue
+        if (!this.#current(generation)) return false
+        await this.loadVoices()
+        if (!this.#current(generation)) return false
         await this.#ssip.stop()
         if (!this.#current(generation)) return false
         await this.emit('init')

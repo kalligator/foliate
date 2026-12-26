@@ -607,17 +607,36 @@ class Reader {
                     emit({ type: 'show-image', base64, mimetype }))
                 .catch(e => console.error(e)))
 
-        doc.addEventListener('pointerup', () => {
+        const showSelectedText = () => {
             const sel = doc.getSelection()
             const range = getSelectionRange(sel)
-            if (!range) return
-            // prevent click event
-            doc.addEventListener('click', e => e.stopPropagation(), { capture: true, once: true })
+            if (!range) return false
             const pos = getPosition(range)
             const value = this.view.getCFI(index, range)
             const lang = getLang(range.commonAncestorContainer)
             const text = sel.toString()
             this.#showSelection({ index, range, lang, value, pos, text })
+            return true
+        }
+        // Desktop selectors should not open a modal menu simply because a
+        // mouse drag ends. Right-click (or the keyboard context-menu key)
+        // explicitly opens the menu for the existing selection. Touch keeps
+        // its natural selection popup because there is no secondary button.
+        doc.addEventListener('contextmenu', e => {
+            if (!getSelectionRange(doc.getSelection())) return
+            e.preventDefault()
+            showSelectedText()
+        })
+        doc.addEventListener('pointerup', e => {
+            if (e.button !== 0 || !getSelectionRange(doc.getSelection())) return
+            if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+                // Suppress only the immediately following click, not a later
+                // unrelated page/link click when a drag generated no click.
+                const suppress = e => e.stopPropagation()
+                doc.addEventListener('click', suppress, { capture: true, once: true })
+                setTimeout(() => doc.removeEventListener('click', suppress, true), 0)
+                showSelectedText()
+            }
         })
     }
     #showAnnotation({ index, range, value, pos }) {

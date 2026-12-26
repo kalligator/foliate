@@ -137,4 +137,12 @@
       <default>0</default>
     </key>
   </schema>
+  <schema id="com.github.johnfactotum.Foliate.narration"
+    path="/com/github/johnfactotum/Foliate/narration/">
+    <key name="output-module" type="s"><default>''</default></key>
+    <key name="voice-name" type="s"><default>''</default></key>
+    <key name="voice-language" type="s"><default>''</default></key>
+    <key name="rate" type="i"><range min="-100" max="100"/><default>0</default></key>
+    <key name="pitch" type="i"><range min="-100" max="100"/><default>0</default></key>
+  </schema>
 </schemalist>
