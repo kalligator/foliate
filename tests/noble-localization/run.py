@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Validate built message catalogs, including currently shipped menu labels."""
+import gettext, pathlib, subprocess, sys, tempfile
+pkg=pathlib.Path(sys.argv[1]).resolve(); repo=pathlib.Path(__file__).resolve().parents[2]
+labels=['Show Selection Popup','Play/Pause Narration','Stop Narration','Speech engine','Right-click to reset','Show Reading Marker','Keep Screen Awake When Maximized']
+with tempfile.TemporaryDirectory() as d:
+ subprocess.run(['dpkg-deb','-x',str(pkg),d],check=True)
+ for p in sorted((repo/'po').glob('*.po')):
+  subprocess.run(['msgfmt','--check','-o','/dev/null',str(p)],check=True)
+  mo=pathlib.Path(d)/'usr/share/locale'/p.stem/'LC_MESSAGES/com.github.johnfactotum.Foliate.mo'
+  with mo.open('rb') as f: tr=gettext.GNUTranslations(f)
+  for label in labels:
+   assert tr.gettext(label)!=label,(p.stem,label)
+  if p.stem=='el':
+   assert tr.gettext('Show Selection Popup')=='Εμφάνιση μενού επιλογής κειμένου'
+   assert tr.ngettext('Imported %d book','Imported %d books',1)=='Εισήχθη %d βιβλίο'
+   assert tr.ngettext('Imported %d book','Imported %d books',2)=='Εισήχθησαν %d βιβλία'
+   stat=subprocess.run(['msgfmt','--statistics','-o','/dev/null',str(p)],check=True,capture_output=True,text=True,env={'LC_ALL':'C'})
+   assert 'fuzzy' not in stat.stderr and 'untranslated' not in stat.stderr,stat.stderr
+ print('PASS: all built locales contain localized selection, narration and reading labels; Greek plural and complete coverage verified')
