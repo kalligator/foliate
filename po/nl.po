@@ -1536,3 +1536,27 @@ msgstr "Gekopieerd naar het klembord"
 #, fuzzy
 #~ msgid "Go to last section"
 #~ msgstr "Ga naar locatie"
+
+#: src/themes.js:65
+msgid "Linen"
+msgstr "Linnen"
+
+#: src/themes.js:70
+msgid "Copperplate"
+msgstr "Kopergravure"
+
+#: src/themes.js:75
+msgid "Jade"
+msgstr "Jade"
+
+#: src/themes.js:80
+msgid "Blue Hour"
+msgstr "Het blauwe uur"
+
+#: src/themes.js:85
+msgid "Amethyst"
+msgstr "Amethist"
+
+#: src/themes.js:90
+msgid "Amber"
+msgstr "Barnsteen"

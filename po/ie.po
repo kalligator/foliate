@@ -1505,3 +1505,27 @@ msgstr "Copiat al Paperiere"
 #, fuzzy
 #~ msgid "Go to last section"
 #~ msgstr "Ear a localisation"
+
+#: src/themes.js:65
+msgid "Linen"
+msgstr "Lin"
+
+#: src/themes.js:70
+msgid "Copperplate"
+msgstr "Gravura in cupre"
+
+#: src/themes.js:75
+msgid "Jade"
+msgstr "Jade"
+
+#: src/themes.js:80
+msgid "Blue Hour"
+msgstr "Hor blu"
+
+#: src/themes.js:85
+msgid "Amethyst"
+msgstr "Ametist"
+
+#: src/themes.js:90
+msgid "Amber"
+msgstr "Ambr"

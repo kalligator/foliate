@@ -1493,3 +1493,27 @@ msgstr "Panoya kopyalandı"
 
 #~ msgid "Font & Layout Settings"
 #~ msgstr "Yazı Tipi ve Düzen Ayarları"
+
+#: src/themes.js:65
+msgid "Linen"
+msgstr "Keten"
+
+#: src/themes.js:70
+msgid "Copperplate"
+msgstr "Bakır gravür"
+
+#: src/themes.js:75
+msgid "Jade"
+msgstr "Yeşim"
+
+#: src/themes.js:80
+msgid "Blue Hour"
+msgstr "Mavi saat"
+
+#: src/themes.js:85
+msgid "Amethyst"
+msgstr "Ametist"
+
+#: src/themes.js:90
+msgid "Amber"
+msgstr "Kehribar"

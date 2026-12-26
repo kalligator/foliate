@@ -1515,3 +1515,27 @@ msgstr "Copiat al quichapapièrs"
 
 #~ msgid "Reader"
 #~ msgstr "Lector"
+
+#: src/themes.js:65
+msgid "Linen"
+msgstr "Lin"
+
+#: src/themes.js:70
+msgid "Copperplate"
+msgstr "Gravadura sus coire"
+
+#: src/themes.js:75
+msgid "Jade"
+msgstr "Jade"
+
+#: src/themes.js:80
+msgid "Blue Hour"
+msgstr "Ora blava"
+
+#: src/themes.js:85
+msgid "Amethyst"
+msgstr "Ametista"
+
+#: src/themes.js:90
+msgid "Amber"
+msgstr "Ambre"

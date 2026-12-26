@@ -106,9 +106,8 @@ const getCSS = ({
         }
         a:any-link {
             color: ${theme.light.link};
-            text-decoration-color: light-dark(
-                color-mix(in srgb, currentColor 20%, transparent),
-                color-mix(in srgb, currentColor 40%, transparent));
+            text-decoration-color: currentColor;
+            text-decoration-line: underline;
             text-underline-offset: .1em;
             &:hover {
                 text-decoration-color: unset;
@@ -121,6 +120,18 @@ const getCSS = ({
             }
             a:any-link {
                 color: ${invert ? theme.inverted.link : theme.dark.link};
+            }
+        `)}
+        /* A selected span keeps the palette's text/surface contrast, and
+           the explicit underline distinguishes links without color alone. */
+        ::selection {
+            color: ${theme.light.bg} !important;
+            background-color: ${theme.light.fg} !important;
+        }
+        ${whenDark(forced, `
+            ::selection {
+                color: ${invert ? theme.inverted.bg : theme.dark.bg} !important;
+                background-color: ${invert ? theme.inverted.fg : theme.dark.fg} !important;
             }
         `)}
         aside[epub|type~="footnote"] {
@@ -481,6 +492,7 @@ class Reader {
             const palette = dark ? theme.dark : theme.light
             $style.setProperty('--bg', palette.bg)
             $style.setProperty('--fg', palette.fg)
+            $style.setProperty('--marker', palette.marker ?? 'red')
             document.documentElement.classList.toggle('scheme-dark', dark)
             document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
         }

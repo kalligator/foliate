@@ -1506,3 +1506,27 @@ msgstr "Kopirano u međuspremnik"
 
 #~ msgid "Reader"
 #~ msgstr "Čitač"
+
+#: src/themes.js:65
+msgid "Linen"
+msgstr "Lan"
+
+#: src/themes.js:70
+msgid "Copperplate"
+msgstr "Bakrorez"
+
+#: src/themes.js:75
+msgid "Jade"
+msgstr "Žad"
+
+#: src/themes.js:80
+msgid "Blue Hour"
+msgstr "Plavi sat"
+
+#: src/themes.js:85
+msgid "Amethyst"
+msgstr "Ametist"
+
+#: src/themes.js:90
+msgid "Amber"
+msgstr "Jantar"
