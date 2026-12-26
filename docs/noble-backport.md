@@ -48,3 +48,34 @@ tests/noble-pagination/run.sh ../foliate_4.~really3.3.0-1+kpm2~rc1~ubuntu24.04_a
 ```
 
 It requires Python 3, Xvfb, xdotool, ImageMagick, GJS, D-Bus, and the same resource/schema tools as the build. It extracts the supplied package and instruments only a temporary resource copy; never touches real settings, books or running windows. Set `KEEP_WORK=1` to retain local synthetic screenshots and metrics. The test checks complete settled spreads with original long text at three zoom levels, page and chapter navigation, 3→2 columns, viewport resizing, frame geometry and clipped text rectangles. It is not a substitute for reproducing rare live WebKit or input-device failures on actual hardware.
+
+## Upstream integration candidate
+
+`review/noble-upstream` merges the actual upstream gtk4 history through
+`67b6676d3f936c5edea91d4d903385ef39dd25c0` into `review/noble-next`.
+The corresponding renderer merge `465a77a0524db903901c35d211343e3e7f252a82`
+includes upstream renderer pin `399248a67a8862ffb5e6463a33f9d52b317ca2eb`
+and original contributor PR #165. The release-review and installed stable
+branches remain unchanged. No upstream commit is represented by a fake merge.
+
+Noble-specific adaptations: GTK 4 ShortcutsWindow/Section/Group/Shortcut
+replace the Adwaita 1.8-only shortcut dialog classes; explicit transient
+parent and native presentation preserve the keyboard shortcuts action.
+The import summary uses array filtering instead of GJS 1.82's Map.groupBy,
+which is absent on GJS 1.80.2. The existing actual-fraction reader progress
+PR retains its fallback for older records. The earlier palette override stays
+alongside upstream's multi-book reader initialization path. Build requirements
+remain enforced (GJS >= 1.80, libadwaita >= 1.5, GTK >= 4.12).
+
+Candidate package: `4.~really3.3.0-1+kpm3~rc1~ubuntu24.04`.
+On Skafos, isolated generated-content testing passed:
+- 57 settled spreads across 80%, 100%, 130% zoom with zero clipped lines.
+- Two generated EPUBs imported successfully with an invalid file between
+  them; both library URI records were persisted after the storage debounce.
+- Updated PDF.js rendered both pages of a generated PDF, with actual page
+  navigation. Ctrl+? opened the native shortcuts window.
+- No shared runtime upgrade and no changes to the real profile.
+
+The reported intermittent partial-column issue remains a release gate;
+these tests did not reproduce it. This is a review candidate, not an
+installed or comprehensively regression-tested release.

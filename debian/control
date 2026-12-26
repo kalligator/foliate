@@ -7,7 +7,7 @@ Build-Depends: debhelper-compat(=13),
 	meson (>= 0.59),
 	pkg-config,
 	libglib2.0-dev (>= 2.54),
-	libgjs-dev (>= 1.76),
+	libgjs-dev (>= 1.80),
 	libgtk-4-dev (>= 4.12),
 	libadwaita-1-dev (>= 1.5),
 	libwebkitgtk-6.0-dev (>= 2.40.1),
@@ -22,7 +22,7 @@ Vcs-Git: https://github.com/johnfactotum/foliate.git
 Package: foliate
 Architecture: all
 Depends: ${misc:Depends},
-	gjs (>= 1.76),
+	gjs (>= 1.80),
 	gir1.2-gtk-4.0 (>= 4.12),
 	gir1.2-adw-1 (>= 1.5),
 	gir1.2-webkit-6.0 (>= 2.40.1)

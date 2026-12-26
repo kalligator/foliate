@@ -5,10 +5,10 @@ project('com.github.johnfactotum.Foliate',
 
 gnome = import('gnome')
 i18n = import('i18n')
-
-gjs = dependency('gjs-1.0', version: '>= 1.76')
+gjs = dependency('gjs-1.0')
 
 if get_option('check_runtime_deps')
+    dependency('gjs-1.0', version: '>= 1.80')
     dependency('gtk4', version: '>= 4.12')
     dependency('libadwaita-1', version: '>= 1.5')
     dependency('webkitgtk-6.0', version: '>= 2.40.1')
