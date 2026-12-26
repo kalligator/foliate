@@ -154,11 +154,25 @@ const BookList = GObject.registerClass({
             catch { return null }
         })
     }
+    #isBook(file) {
+        try {
+            const metadata = this.readFile(file)?.metadata
+            // Catalogs and unrelated JSON files are not book records. Retain
+            // them on disk; filtering must not remove reading data.
+            return typeof metadata?.identifier === 'string' && !!metadata.identifier
+        } catch (e) {
+            console.warn(e)
+            return false
+        }
+    }
     loadMore(n) {
-        for (let i = 0; i < n; i++) {
+        for (let i = 0; i < n;) {
             const { value, done } = this.#iter.next()
             if (done) return true
-            else if (value) this.append(value)
+            if (value && this.#isBook(value)) {
+                this.append(value)
+                i++
+            }
         }
     }
     getBook(file) {
@@ -186,7 +200,8 @@ const BookList = GObject.registerClass({
         if (i !== -1) this.#files[i] = null
         // remove it from the list if it has been loaded
         for (const [i, el] of utils.gliter(this)) if (el.get_path() === path) this.remove(i)
-        this.insert(0, Gio.File.new_for_path(path))
+        const file = Gio.File.new_for_path(path)
+        if (this.#isBook(file)) this.insert(0, file)
     }
 })
 
