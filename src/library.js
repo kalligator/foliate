@@ -9,6 +9,7 @@ import Pango from 'gi://Pango'
 import cairo from 'gi://cairo'
 import { gettext as _ } from 'gettext'
 import * as utils from './utils.js'
+import { fingerprintFile } from './book-fingerprint.js'
 import * as format from './format.js'
 import { exportAnnotations } from './annotations.js'
 import { formatLanguageMap, formatAuthors, makeBookInfoWindow } from './book-info.js'
@@ -85,7 +86,7 @@ const uiText = {
 
 const trackerBusName = 'org.freedesktop.Tracker3.Miner.Files'
 
-const fileFromURI = uri => !uri ? null : uri.startsWith('~')
+export const fileFromURI = uri => !uri ? null : uri.startsWith('~')
     ? Gio.File.new_for_path(uri.replace('~', GLib.get_home_dir()))
     : Gio.File.new_for_uri(uri)
 
@@ -147,6 +148,7 @@ const listBooks = function* (path) {
 class URIStore {
     #storage = new utils.JSONStorage(pkg.datapath('library'), 'uri-store')
     #map = new Map(this.#storage.get('uris'))
+    getCached(id) { return this.#map.get(id) }
     get(id) {
         const cached = this.#map.get(id)
         // The last successfully opened local file is authoritative while
@@ -161,8 +163,12 @@ class URIStore {
         return cached
     }
     set(id, uri) {
+        if (this.#map.get(id) === uri) return
         this.#map.set(id, uri)
-        this.#storage.set('uris', Array.from(this.#map.entries()))
+        this.#storage.set('uris', Array.from(this.#map.entries()), false)
+        // Persist the selected local key immediately, including when a reader
+        // is closed before the normal debounced storage timer fires.
+        this.#storage.saveNow()
     }
     delete(id) {
         this.#map.delete(id)
@@ -210,9 +216,25 @@ const BookList = GObject.registerClass({
             }
         }
     }
+    getRecordKey(file) {
+        // The filename is the local key; metadata.identifier remains the
+        // publisher's identifier for book info, exports and interoperability.
+        try { return decodeURIComponent(file.get_basename().replace(/\.json$/, '')) }
+        catch { return this.readFile(file)?.metadata?.identifier }
+    }
     getBook(file) {
-        const { identifier } = this.readFile(file)?.metadata ?? {}
-        return this.getBookFromIdentifier(identifier)
+        return this.getBookFromIdentifier(this.getRecordKey(file))
+    }
+    async getVerifiedBook(record) {
+        const file = this.getBook(record)
+        const fingerprint = this.readFile(record)?.sourceFingerprint
+        if (!fingerprint) return file
+        try {
+            // A replaced file or a Tracker hit for another edition must not
+            // open as the selected library record (nor launch externally).
+            if (file && await fingerprintFile(file) === fingerprint) return file
+        } catch (e) { console.warn(e) }
+        return null
     }
     getBookFromIdentifier(identifier) {
         return fileFromURI(this.#uriStore.get(identifier))
@@ -374,7 +396,11 @@ GObject.registerClass({
     #filterModel = utils.connect(new Gtk.FilterListModel({ filter: this.#filter }),
         { 'items-changed': () => this.#update() })
     #itemConnections = {
-        'open-new-window': (_, file) => this.root.addWindow(getBooks().getBook(file)),
+        'open-new-window': async (_, record) => {
+            const file = await getBooks().getVerifiedBook(record)
+            if (file) this.root?.addWindow(file)
+            else this.root?.error(_('Failed to Open'), _('File not found'))
+        },
         'remove-book': (_, file) => this.removeBook(file),
         'export-book': (_, file) => {
             const data = getBooks().readFile(file)
@@ -383,10 +409,14 @@ GObject.registerClass({
         'book-info': (_, file) => {
             const books = getBooks()
             const { metadata } = books.readFile(file)
-            const cover = books.readCover(metadata.identifier)
+            const cover = books.readCover(books.getRecordKey(file))
             makeBookInfoWindow(this.get_root(), metadata, cover)
         },
-        'open-external-app': (_, file) => this.openWithExternalApp(getBooks().getBook(file)),
+        'open-external-app': async (_, record) => {
+            const file = await getBooks().getVerifiedBook(record)
+            if (file) this.openWithExternalApp(file)
+            else this.root?.error(_('Failed to Open'), _('File not found'))
+        },
     }
     actionGroup = utils.addMethods(this, {
         props: ['view-mode'],
@@ -464,8 +494,8 @@ GObject.registerClass({
     #getData(file, getCover) {
         const books = getBooks()
         const data = books.readFile(file)
-        const identifier = data?.metadata?.identifier
-        const cover = getCover && identifier ? books.readCover(identifier) : null
+        const key = books.getRecordKey(file)
+        const cover = getCover && key ? books.readCover(key) : null
         return { cover, data }
     }
     search(text) {
@@ -947,7 +977,11 @@ export const Library = GObject.registerClass({
         const books = getBooks()
 
         utils.connect(this._books_view, {
-            'activate': (_, item) => this.root.openFile(books.getBook(item)),
+            'activate': async (_, item) => {
+                const file = await books.getVerifiedBook(item)
+                if (file) this.root?.openFile(file)
+                else this.root?.error(_('Failed to Open'), _('File not found'))
+            },
             'load-more': () => books.loadMore(1),
             'load-all': () => books.loadMore(Infinity),
         })

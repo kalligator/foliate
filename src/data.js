@@ -184,25 +184,33 @@ class BookDataStore {
     #map = new Map()
     #views = new Map()
     #keys = new WeakMap()
-    get(key, view) {
+    getExisting(key) { return this.#map.get(key) }
+    get(key, view, fingerprint) {
+        if (this.#keys.has(view) && this.#keys.get(view) !== key) this.delete(view)
         const map = this.#map
         if (map.has(key)) {
             this.#views.get(key).add(view)
             this.#keys.set(view, key)
-            return map.get(key).initView(view)
+            const obj = map.get(key)
+            if (fingerprint) obj.storage.set('sourceFingerprint', fingerprint, false)
+            return obj.initView(view)
         }
         else {
             const views = new Set([view])
             const obj = new BookData(key, views)
+            if (fingerprint) obj.storage.set('sourceFingerprint', fingerprint, false)
             map.set(key, obj)
             this.#views.set(key, views)
             this.#keys.set(view, key)
             return obj.initView(view, true)
         }
     }
-    delete(view) {
+    delete(view, expectedKey) {
         const key = this.#keys.get(view)
+        if (expectedKey !== undefined && key !== expectedKey) return
         const views = this.#views.get(key)
+        if (!views) return
+        this.#keys.delete(view)
         views.delete(view)
         if (!views.size) {
             this.#map.get(key)?.flushNarrationPosition()

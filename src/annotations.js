@@ -605,8 +605,15 @@ export const importAnnotations = (window, data) => {
             const json = utils.readJSONFile(file)
             if (!json.annotations?.length) return window.error(_('No Annotations'),
                 _('The imported file has no annotations'))
+            const identifier = data.storage.get('metadata', {})?.identifier
+            const fingerprint = data.storage.get('sourceFingerprint', null)
+            // Older annotation exports have no digest. A known collision key
+            // is ambiguous in that case, so retain the explicit mismatch warning.
+            const sameBook = json.metadata?.identifier === identifier
+                && (json.sourceFingerprint && fingerprint
+                    ? json.sourceFingerprint === fingerprint : data.key === identifier)
             const importDialog = new ImportDialog({
-                identifier_mismatch: !(json.metadata?.identifier === data.key),
+                identifier_mismatch: !sameBook,
                 transient_for: window,
             })
             const model = new Gio.ListStore()

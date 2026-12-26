@@ -4,6 +4,8 @@
     <file>annotations.js</file>
     <file>app.js</file>
     <file>book-info.js</file>
+    <file>book-identity.js</file>
+    <file>book-fingerprint.js</file>
     <file>book-viewer.js</file>
     <file>data.js</file>
     <file>format.js</file>

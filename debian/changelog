@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm27~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Isolate books with duplicate metadata identifiers with stable full-file fingerprints and independent reading records.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 00:24:49 +0200
+
 foliate (4.~really3.3.0-1+kpm26~rc1~ubuntu24.04) noble; urgency=medium
 
   * Add Graphite, completing eighteen curated and stock reader palettes.

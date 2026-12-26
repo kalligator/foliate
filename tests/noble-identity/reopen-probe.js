@@ -1,0 +1,26 @@
+        if (GLib.getenv('IDENTITY_REOPEN')) {
+            this.hold()
+            ;(async()=>{
+                const { identityTestBooks }=await import('./library.js')
+                const books=identityTestBooks()
+                books.loadMore(Infinity)
+                const records=Array.from(utils.gliter(books),x=>x[1])
+                const bravo=records.find(r=>books.readFile(r).metadata.title==='Bravo')
+                const alpha=records.find(r=>books.readFile(r).metadata.title==='Alpha')
+                if (!bravo || !alpha || records.length!==7) throw Error('library rows')
+                const correct=await books.getVerifiedBook(bravo)
+                const replaced=await books.getVerifiedBook(alpha)
+                if (!correct?.get_path().endsWith('/b-moved.epub') || replaced!==null) throw Error('library verified mapping')
+                const delta=records.find(r=>books.readFile(r).metadata.title==='Delta')
+                const bravoCover=books.readCover(books.getRecordKey(bravo))
+                const deltaCover=books.readCover(books.getRecordKey(delta))
+                if (!bravoCover || !deltaCover || bravoCover.get_pixels()[0]===deltaCover.get_pixels()[0]) throw Error('distinct library covers')
+                console.log('IDENTITY_LIBRARY_PASS '+correct.get_basename())
+                const win=new ApplicationWindow({application})
+                new Gtk.WindowGroup().add_window(win)
+                win.present()
+                win.openFile(correct)
+                this.release()
+            })().catch(e=>{console.error(e);this.release();this.quit()})
+            return
+        }

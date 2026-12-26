@@ -21,6 +21,7 @@ import { ImageViewer } from './image-viewer.js'
 import { formatLanguageMap, formatAuthors, makeBookInfoWindow } from './book-info.js'
 import { themes, invertTheme, themeCssProvider } from './themes.js'
 import { dataStore, BookData } from './data.js'
+import { resolveBookIdentity } from './book-identity.js'
 
 // for use in the WebView
 const uiText = {
@@ -522,9 +523,11 @@ const makeIdentifier = file => {
         const stream = file.read(null)
         // 10000000 might not be the best value but I guess we will stick to it
         // for compatibility with previous versions
-        const bytes = stream.read_bytes(10000000, null)
-        const md5 = GLib.compute_checksum_for_bytes(GLib.ChecksumType.MD5, bytes)
-        return `foliate:${md5}`
+        try {
+            const bytes = stream.read_bytes(10000000, null)
+            const md5 = GLib.compute_checksum_for_bytes(GLib.ChecksumType.MD5, bytes)
+            return `foliate:${md5}`
+        } finally { stream.close(null) }
     } catch (e) {
         console.warn(e)
         return null
@@ -548,8 +551,10 @@ export const importFiles = files => {
         book.metadata.identifier ||= makeIdentifier(currentFile)
         const { identifier } = book.metadata
         if (!identifier) throw new Error('Could not get identifier')
-        const data = new BookData(identifier)
+        const { key, fingerprint } = await resolveBookIdentity(identifier, currentFile)
+        const data = dataStore.getExisting(key) ?? new BookData(key)
         data.storage.set('metadata', book.metadata, false)
+        data.storage.set('sourceFingerprint', fingerprint, false)
         data.saveURI(currentFile)
         const cover = await webView.exec('reader.getCover').then(utils.base64ToPixbuf)
         if (cover) data.saveCover(cover)
@@ -905,6 +910,7 @@ export const BookViewer = GObject.registerClass({
         this._top_overlay_stack.visible_child_name = 'error'
     }
     async #onBookReady({ book, reader }) {
+        const file = this.#file
         this._top_overlay_box.hide()
         this.#book = book
         book.metadata ??= {}
@@ -941,10 +947,18 @@ export const BookViewer = GObject.registerClass({
             this._book_cover.hide()
         }
 
-        book.metadata.identifier ||= makeIdentifier(this.#file)
+        if (this.#file !== file || !this.root) return
+        book.metadata.identifier ||= makeIdentifier(file)
         const { identifier } = book.metadata
         if (identifier) {
-            this.#data = await dataStore.get(identifier, this._view)
+            const { key, fingerprint } = await resolveBookIdentity(identifier, file)
+            if (this.#file !== file || !this.root) return
+            const data = await dataStore.get(key, this._view, fingerprint)
+            if (this.#file !== file || !this.root) {
+                dataStore.delete(this._view, key)
+                return
+            }
+            this.#data = data
             const { annotations, bookmarks } = this.#data
             this._annotation_view.setupModel(annotations)
             this._bookmark_view.setupModel(bookmarks)
@@ -959,8 +973,9 @@ export const BookViewer = GObject.registerClass({
             utils.connectWith(this, bookmarks, { 'notify::n-items': updateBookmarks })
             updateAnnotations()
             updateBookmarks()
-            this.#data.storage.set('metadata', book.metadata)
-            this.#data.saveURI(this.#file)
+            this.#data.storage.set('metadata', book.metadata, false)
+            this.#data.saveURI(file)
+            this.#data.storage.saveNow()
             if (cover) this.#data.saveCover(cover)
             // the marker is drawn again where it was left,
             // unless the book happens to open somewhere else in the text
@@ -1114,6 +1129,13 @@ export const BookViewer = GObject.registerClass({
         win.present()
     }
     open(file) {
+        if (this.#data) {
+            this.stopNarration()
+            utils.disconnectWith(this, this.#data.annotations)
+            utils.disconnectWith(this, this.#data.bookmarks)
+            dataStore.delete(this._view)
+            this.#data = null
+        }
         this._top_overlay_box.show()
         // "It is better not to show spinners for very short periods of time [...]
         // consider only showing the spinner after a period of time has elapsed."
@@ -1190,8 +1212,10 @@ export const BookViewer = GObject.registerClass({
         this.stopNarration()
         this._view.viewSettings.unbindSettings()
         this._view.fontSettings.unbindSettings()
-        utils.disconnectWith(this, this.#data.annotations)
-        utils.disconnectWith(this, this.#data.bookmarks)
+        if (this.#data) {
+            utils.disconnectWith(this, this.#data.annotations)
+            utils.disconnectWith(this, this.#data.bookmarks)
+        }
         dataStore.delete(this._view)
 
         // it seems that it's necessary to explicitly destroy web view
