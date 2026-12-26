@@ -11,10 +11,10 @@ with tempfile.TemporaryDirectory() as d:
   with mo.open('rb') as f: tr=gettext.GNUTranslations(f)
   for label in labels:
    assert tr.gettext(label)!=label,(p.stem,label)
+  stat=subprocess.run(['msgfmt','--statistics','-o','/dev/null',str(p)],check=True,capture_output=True,text=True,env={'LC_ALL':'C'})
+  assert 'fuzzy' not in stat.stderr and 'untranslated' not in stat.stderr,(p.stem,stat.stderr)
   if p.stem=='el':
    assert tr.gettext('Show Selection Popup')=='Εμφάνιση μενού επιλογής κειμένου'
    assert tr.ngettext('Imported %d book','Imported %d books',1)=='Εισήχθη %d βιβλίο'
    assert tr.ngettext('Imported %d book','Imported %d books',2)=='Εισήχθησαν %d βιβλία'
-   stat=subprocess.run(['msgfmt','--statistics','-o','/dev/null',str(p)],check=True,capture_output=True,text=True,env={'LC_ALL':'C'})
-   assert 'fuzzy' not in stat.stderr and 'untranslated' not in stat.stderr,stat.stderr
- print('PASS: all built locales contain localized selection, narration and reading labels; Greek plural and complete coverage verified')
+ print('PASS: all built locales contain localized selection, narration and reading labels; Greek plural and all locale catalog coverage verified')
