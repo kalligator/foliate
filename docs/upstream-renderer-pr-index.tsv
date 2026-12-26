@@ -17,19 +17,19 @@ pr	title	contributor	draft	upstream_url	status
 159	Let embedders disable paginator touch swipes	carlkibler	False	https://github.com/johnfactotum/foliate-js/pull/159	Pending individual verification
 158	Allow configuring page-turn animation duration	carlkibler	False	https://github.com/johnfactotum/foliate-js/pull/158	Pending individual verification
 156	Turnpage Safety validation to prevent crashing global arrow key handlers	dragonkin550	False	https://github.com/johnfactotum/foliate-js/pull/156	Superseded by #152 original and stronger shared valid-index/finally safeguard
-154	Fix quote images never rendering	xiaolai	False	https://github.com/johnfactotum/foliate-js/pull/154	Pending individual verification
+154	Fix quote images never rendering	xiaolai	False	https://github.com/johnfactotum/foliate-js/pull/154	Imported; synthetic SVG data URL with punctuation/Unicode/surrogate rendered nonempty image
 153	Fix search dropping excerpt text and throwing on some matches	xiaolai	False	https://github.com/johnfactotum/foliate-js/pull/153	Imported; contributor search DOM suite 20/20, baseline failed eight assertions then threw
 152	Check that page index is valid in #turnPage	dexgs	False	https://github.com/johnfactotum/foliate-js/pull/152	Imported; first/last scrolled boundaries and subsequent navigation passed, with lock finally guard
 148	fix: prevent page swipe when selecting text on mobile (#86)	GabrielBaiano	False	https://github.com/johnfactotum/foliate-js/pull/148	Pending individual verification
 144	Add respread method to Fixed Layout renderer	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/144	Pending individual verification
 142	Paginator: guard render against null iframe body	ericecook	False	https://github.com/johnfactotum/foliate-js/pull/142	Superseded by #166 loaded View readiness guard; no additional null body patch
-139	Fixed layout: unscaled size and safe center	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/139	Pending individual verification
+139	Fixed layout: unscaled size and safe center	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/139	Imported; ancestor scaling does not change fit dimensions; safe center retained
 138	Add overlayer to fixed-layout renderer	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/138	Pending individual verification
-136	Reuse pdf's text and annotation layers if they already exist	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/136	Pending individual verification
+136	Reuse pdf's text and annotation layers if they already exist	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/136	Imported; actual PDF render/zoom and overlapping zoom preserve text and annotation layer counts
 135	fix: pure-JS SHA-1 fallback for IDPF font deobfuscation on http:// contexts (#121)	vtushar06	False	https://github.com/johnfactotum/foliate-js/pull/135	Pending individual verification
 134	Compare extensions on a lowercased copy of the path in .cbz	svera	False	https://github.com/johnfactotum/foliate-js/pull/134	Imported; uppercase/archive path checks passed
-130	fix: single column mode not working for pdfs	Skazitron	False	https://github.com/johnfactotum/foliate-js/pull/130	Pending individual verification
-127	Fix PDF text-to-speech crashes	4rdii	False	https://github.com/johnfactotum/foliate-js/pull/127	Pending individual verification
+130	fix: single column mode not working for pdfs	Skazitron	False	https://github.com/johnfactotum/foliate-js/pull/130	Imported; actual one-page/two-page behavior and same-spread navigation verified
+127	Fix PDF text-to-speech crashes	4rdii	False	https://github.com/johnfactotum/foliate-js/pull/127	Imported; no language / invalid locale and fixed-page word mark verified; runtime default locale
 120	Bump serialize-javascript and @rollup/plugin-terser	app/dependabot	False	https://github.com/johnfactotum/foliate-js/pull/120	Pending individual verification
 116	Enable cfi filter usage for epubs	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/116	Pending individual verification
 105	Update pdf.js import path to resolve build errors	Pasithea0	False	https://github.com/johnfactotum/foliate-js/pull/105	Pending individual verification

@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm16~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Integrate verified PDF layer, fixed-layout single page and multilingual narration fixes; complete per-issue source review.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sat, 26 Dec 2026 20:59:26 -0000
+
 foliate (4.~really3.3.0-1+kpm15~rc1~ubuntu24.04) noble; urgency=medium
 
   * Complete all supported locale catalogs and verify native appearance combinations.
