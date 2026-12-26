@@ -147,3 +147,7 @@ Five original renderer contributor patches imported for configurable touch swipe
 ## Fixed-layout overlay and spread review (kpm18)
 
 Original renderer PRs #144, #138, #62 imported preserving authorship, with conflict adaptations for native PDF layer rendering, narration, section indices, failed load recovery and stale navigation. Native WebKit: 243 assertions plus five separate reliability checks; overlay creation on both pages, hidden annotation removal, RTL order, dynamic respread retaining the section, failed respread preserving display, delayed source load cannot overwrite a later spread. Native package passed all locale, 57 pagination, TTS and marker regressions. PR #69 contains a distinct opt-in comic image-size classifier and older spread overrides; review separately rather than overwrite newer verified behavior.
+
+## Embedder API review (kpm19)
+
+Original renderer PRs #116, #71, #65 and #97 imported with authors. Native WebKit: 261 assertions plus five separate reliability checks, including actual EPUB CFI injection and default behavior, EPUB/CBZ/FB2/FBZ/PDF format dispatch, paginated/scrolled/fixed book boundary events and failure rejection. MOBI dispatch is source-reviewed only, and Firefox/Safari-specific #97 behavior is unverified. #105 changes a plain JavaScript file to a TypeScript parameter annotation; the existing PDF URL/module loads in native WebKit and the bundler case is not reproduced, so do not import it. Full package localization, 57 pagination spreads, native TTS and marker checks pass.

@@ -31,11 +31,11 @@ pr	title	contributor	draft	upstream_url	status
 130	fix: single column mode not working for pdfs	Skazitron	False	https://github.com/johnfactotum/foliate-js/pull/130	Imported; actual one-page/two-page behavior and same-spread navigation verified
 127	Fix PDF text-to-speech crashes	4rdii	False	https://github.com/johnfactotum/foliate-js/pull/127	Imported; no language / invalid locale and fixed-page word mark verified; runtime default locale
 120	Bump serialize-javascript and @rollup/plugin-terser	app/dependabot	False	https://github.com/johnfactotum/foliate-js/pull/120	Pending individual verification
-116	Enable cfi filter usage for epubs	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/116	Pending individual verification
-105	Update pdf.js import path to resolve build errors	Pasithea0	False	https://github.com/johnfactotum/foliate-js/pull/105	Pending individual verification
-97	Fix null error related to the behavior of ResizeObserver on Firefox & Safari	InfiniteRain	False	https://github.com/johnfactotum/foliate-js/pull/97	Compare with #166 (claimed superseded)
-71	Add book format identifier string to the book interface	Protected	False	https://github.com/johnfactotum/foliate-js/pull/71	Pending individual verification
+116	Enable cfi filter usage for epubs	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/116	Imported; native actual EPUB custom CFI and default tested
+105	Update pdf.js import path to resolve build errors	Pasithea0	False	https://github.com/johnfactotum/foliate-js/pull/105	Not imported: original JS patch contains TypeScript annotation, native PDF URL and module already work; no bundler reproducer
+97	Fix null error related to the behavior of ResizeObserver on Firefox & Safari	InfiniteRain	False	https://github.com/johnfactotum/foliate-js/pull/97	Imported defensive null guard with existing readiness guard; native regression passed, Firefox/Safari unverified
+71	Add book format identifier string to the book interface	Protected	False	https://github.com/johnfactotum/foliate-js/pull/71	Imported; native EPUB, CBZ, FB2, FBZ, PDF dispatch tested; MOBI source-reviewed
 69	Dynamic spreads in fixed-layout and smart spreads in comic-books	Protected	False	https://github.com/johnfactotum/foliate-js/pull/69	Pending individual verification
-65	Add reached-start and reached-end CustomEvents	DialBird	False	https://github.com/johnfactotum/foliate-js/pull/65	Pending individual verification
+65	Add reached-start and reached-end CustomEvents	DialBird	False	https://github.com/johnfactotum/foliate-js/pull/65	Imported; native paginated, scrolled, fixed endpoints and failed reload events tested
 62	fixed-layout method for obtaining current render details	Protected	False	https://github.com/johnfactotum/foliate-js/pull/62	Imported; native visible two-page and center width fixture passed
 56	Added support for .cbr, .cbt and .cb7	Protected	False	https://github.com/johnfactotum/foliate-js/pull/56	Pending individual verification
