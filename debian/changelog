@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm15~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Complete all supported locale catalogs and verify native appearance combinations.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sat, 26 Dec 2026 20:53:34 -0000
+
 foliate (4.~really3.3.0-1+kpm14~rc1~ubuntu24.04) noble; urgency=medium
 
   * Persist narration preferences, make desktop text selection popup explicit, follow real speech ranges with reading marker, and extend localization.
