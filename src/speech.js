@@ -68,6 +68,7 @@ class SSIPConnection {
 
 export class SSIPClient {
     #initialized
+    #pending = Promise.resolve()
     #promises = new Map()
     #connection = new SSIPConnection((msgID, result) =>
         this.#promises.get(msgID)?.resolve?.(result))
@@ -110,14 +111,27 @@ export class SSIPClient {
             },
         }
     }
-    async send(command) {
-        await this.init()
-        return this.#connection.send(command)
+    #enqueue(operation) {
+        const result = this.#pending.then(operation)
+        this.#pending = result.catch(() => {})
+        return result
+    }
+    send(command) {
+        return this.#enqueue(async () => {
+            await this.init()
+            return this.#connection.send(command)
+        })
     }
     async speak(str) {
-        await this.send('SPEAK')
-        const text = str.replace('\r\n.', '\r\n..') + '\r\n.'
-        const [msgID] = await this.send(text)
+        const msgID = await this.#enqueue(async () => {
+            await this.init()
+            // SPEAK and its message body are one protocol transaction.
+            // A STOP/CANCEL must never interrupt the input body.
+            await this.#connection.send('SPEAK')
+            const text = str.replace(/\r\n\./g, '\r\n..') + '\r\n.'
+            const [id] = await this.#connection.send(text)
+            return id
+        })
         const iter = this.#makeIter(msgID)
         let done = false
         const next = async () => {
@@ -133,7 +147,10 @@ export class SSIPClient {
         }
         return {
             next,
-            [Symbol.asyncIterator]: () => ({ next }),
+            [Symbol.asyncIterator]: () => ({
+                next,
+                return: () => { iter.return(); done = true; return { done: true } },
+            }),
         }
     }
     pause() {
@@ -143,7 +160,20 @@ export class SSIPClient {
         return this.send('RESUME self')
     }
     stop() {
-        return this.send('STOP self')
+        return this.#enqueue(async () => {
+            // Do not start Speech Dispatcher just to stop unused narration.
+            if (!this.#initialized) return
+            try {
+                await this.#connection.send('STOP self')
+            } finally {
+                try { await this.#connection.send('CANCEL self') }
+                finally {
+                    for (const { resolve } of this.#promises.values())
+                        resolve({ code: '703', message: 'CANCEL' })
+                    this.#promises.clear()
+                }
+            }
+        })
     }
     setRate(rate) {
         return this.send(`SET self RATE ${rate}`)
