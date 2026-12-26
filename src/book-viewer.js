@@ -61,6 +61,7 @@ const ViewSettings = utils.makeDataClass('FoliateViewSettings', {
     'autohide-cursor': 'boolean',
     'override-font': 'boolean',
     'show-reading-marker': 'boolean',
+    'keep-awake-maximized': 'boolean',
 })
 
 const FontSettings = utils.makeDataClass('FoliateFontSettings', {
@@ -90,7 +91,7 @@ const ViewPreferencesWindow = GObject.registerClass({
         'max-inline-size', 'max-block-size', 'max-column-count',
         'theme-flow-box',
         'reduce-animation',
-        'show-reading-marker',
+        'show-reading-marker', 'keep-awake-maximized',
     ],
 }, class extends Adw.PreferencesDialog {
     constructor(params) {
@@ -155,6 +156,7 @@ const ViewPreferencesWindow = GObject.registerClass({
             'animated': [this._reduce_animation, 'active', true],
             'override-font': [this._override_font, 'active'],
             'show-reading-marker': [this._show_reading_marker, 'active'],
+            'keep-awake-maximized': [this._keep_awake_maximized, 'active'],
         })
 
         const actionGroup = utils.addPropertyActions(this.viewSettings, ['theme'])
@@ -253,6 +255,7 @@ GObject.registerClass({
         'scrolled': false,
         'animated': true,
         'show-reading-marker': false,
+        'keep-awake-maximized': false,
     })
     constructor(params) {
         super(params)

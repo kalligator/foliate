@@ -111,34 +111,32 @@ const ApplicationWindow = GObject.registerClass({
 
 
         const app = Gio.Application.get_default()
-        const toggleInhibitIdle = (win) => {
-            const canInhibit = this.is_active && (this.is_fullscreen() || this.is_maximized())
-            if (!canInhibit) {
-                uninhibitIdle()
-                return
-            }
-            if (this.#inhibitCookie) return
-            const inhibitCookie = app.inhibit(
-                win,
-                Gtk.ApplicationInhibitFlags.IDLE,
-                'Reading a book in an active fullscreen or maximized window',
-            )
-            if (inhibitCookie === 0) console.error('Failed to inhibit session idle')
-            else this.#inhibitCookie = inhibitCookie
-        }
+        const idleSettings = utils.settings('viewer.view')
         const uninhibitIdle = () => {
             if (!this.#inhibitCookie) return
             app.uninhibit(this.#inhibitCookie)
             this.#inhibitCookie = null
         }
-        this.connect('notify::fullscreened', (win) => {
-            toggleInhibitIdle(win)
-        })
-        this.connect('notify::maximized', (win) => {
-            toggleInhibitIdle()
-        })
-        this.connect('notify::is-active', (win) => {
-            toggleInhibitIdle(win)
+        const toggleInhibitIdle = () => {
+            const keepMaximized = idleSettings?.get_boolean('keep-awake-maximized') ?? false
+            const canInhibit = this.is_active && !!this.file
+                && (this.is_fullscreen() || (keepMaximized && this.is_maximized()))
+            if (!canInhibit) {
+                uninhibitIdle()
+                return
+            }
+            if (this.#inhibitCookie) return
+            const cookie = app.inhibit(this, Gtk.ApplicationInhibitFlags.IDLE,
+                'Reading a book in an active fullscreen or maximized window')
+            if (cookie) this.#inhibitCookie = cookie
+            else console.debug('Session idle inhibition unavailable')
+        }
+        for (const prop of ['fullscreened', 'maximized', 'is-active', 'file'])
+            this.connect('notify::' + prop, toggleInhibitIdle)
+        const idleHandler = idleSettings?.connect('changed::keep-awake-maximized', toggleInhibitIdle)
+        this.connect('destroy', () => {
+            if (idleHandler) idleSettings.disconnect(idleHandler)
+            uninhibitIdle()
         })
 
         if (this.file) this.openFile(this.file)

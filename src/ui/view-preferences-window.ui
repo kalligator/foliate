@@ -275,6 +275,18 @@
           </child>
           <child>
             <object class="AdwActionRow">
+              <property name="title" translatable="yes">Keep Screen Awake When Maximized</property>
+              <property name="subtitle" translatable="yes">Prevent display sleep while reading in the active maximized window</property>
+              <property name="activatable-widget">keep-awake-maximized</property>
+              <child>
+                <object class="GtkSwitch" id="keep-awake-maximized">
+                  <property name="valign">center</property>
+                </object>
+              </child>
+            </object>
+          </child>
+          <child>
+            <object class="AdwActionRow">
               <property name="title" translatable="yes">Show Reading Marker</property>
               <property name="subtitle" translatable="yes">Show the marker in the margin marking the column being read</property>
               <property name="activatable-widget">show-reading-marker</property>

@@ -104,6 +104,9 @@
       <range min="0.2" max="4"/>
       <default>1</default>
     </key>
+    <key name="keep-awake-maximized" type="b">
+      <default>false</default>
+    </key>
     <key name="show-reading-marker" type="b">
       <default>false</default>
     </key>
