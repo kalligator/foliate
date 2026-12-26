@@ -113,6 +113,7 @@ const ViewPreferencesWindow = GObject.registerClass({
         for (const [key, dropdown] of bindings) {
             const property = key.replaceAll('-', '_')
             dropdown.model = familyModel
+            dropdown.expression = Gtk.PropertyExpression.new(Gtk.StringObject.$gtype, null, 'string')
             let syncing = false
             const sync = () => {
                 syncing = true
