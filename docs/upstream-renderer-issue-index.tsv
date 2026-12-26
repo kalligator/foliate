@@ -7,11 +7,11 @@ issue	title	labels	upstream_url	status
 182	A chapter with %23 in its manifest path leaves the previous chapter on screen		https://github.com/johnfactotum/foliate-js/issues/182	Pending individual verification
 181	Navigation stalls on a standalone SVG spine item in a reflowable EPUB		https://github.com/johnfactotum/foliate-js/issues/181	Pending individual verification
 176	A link's navigation can be undone by the paginator's own move queued for the next frame (touch snap, focus scroll)		https://github.com/johnfactotum/foliate-js/issues/176	Pending individual verification
-175	Loader rewrites SVG links (<a xlink:href>) to blob: URLs, so they lose their target		https://github.com/johnfactotum/foliate-js/issues/175	Pending individual verification
+175	Loader rewrites SVG links (<a xlink:href>) to blob: URLs, so they lose their target		https://github.com/johnfactotum/foliate-js/issues/175	Verified via #178 synthetic SVG href resource and actual click path
 172	Read images from zip file in fb2		https://github.com/johnfactotum/foliate-js/issues/172	Pending individual verification
 170	Paginator.render() can lay out a section that has no <body> yet (TypeError: Cannot destructure property 'style')		https://github.com/johnfactotum/foliate-js/issues/170	Pending individual verification
 169	Paginator copies a section's background url() into the host page, outside the section's CSP		https://github.com/johnfactotum/foliate-js/issues/169	Pending individual verification
-167	Media overlay: `find` callback in highlight handler assigns `index` instead of comparing		https://github.com/johnfactotum/foliate-js/issues/167	Pending individual verification
+167	Media overlay: `find` callback in highlight handler assigns `index` instead of comparing		https://github.com/johnfactotum/foliate-js/issues/167	Verified via #168 synthetic media overlay highlighting section 0 and 1
 164	Feature Request: Support chapter-relative page numbers and progress		https://github.com/johnfactotum/foliate-js/issues/164	Pending individual verification
 157	Large iframe width messed up ebooks that used media queries		https://github.com/johnfactotum/foliate-js/issues/157	Pending individual verification
 150	Paginator's ResizeObserver can render against a detached or bodyless section document		https://github.com/johnfactotum/foliate-js/issues/150	Pending individual verification

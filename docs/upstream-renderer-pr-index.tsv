@@ -4,10 +4,10 @@ pr	title	contributor	draft	upstream_url	status
 187	EPUB: speed up opening books with many files	fairnightzz	False	https://github.com/johnfactotum/foliate-js/pull/187	Imported; 10135 path equivalence checks passed, synthetic plain path faster
 180	Allow starting a media overlay at an EPUB href	diregoblin	False	https://github.com/johnfactotum/foliate-js/pull/180	Pending individual verification
 179	Prevent a touch snap from interrupting an active chapter turn	r13922134	False	https://github.com/johnfactotum/foliate-js/pull/179	Imported; original WebKit race test passed
-178	Preserve EPUB SVG XLink targets and follow them in the reader	r13922134	False	https://github.com/johnfactotum/foliate-js/pull/178	Pending individual verification
-177	TTS: skip ruby annotations in generated SSML	r13922134	False	https://github.com/johnfactotum/foliate-js/pull/177	Pending individual verification
-174	Align horizontal headers and footers with page order	Boulea7	False	https://github.com/johnfactotum/foliate-js/pull/174	Pending individual verification
-168	Media Overlay: compare section index when finding highlighted doc	W-Floyd	False	https://github.com/johnfactotum/foliate-js/pull/168	Pending individual verification
+178	Preserve EPUB SVG XLink targets and follow them in the reader	r13922134	False	https://github.com/johnfactotum/foliate-js/pull/178	Imported; SVG resource fixture plus actual inner-anchor and external-link navigation passed
+177	TTS: skip ruby annotations in generated SSML	r13922134	False	https://github.com/johnfactotum/foliate-js/pull/177	Imported; Japanese/Chinese ruby SSML, namespace prefixes and plain English fixtures passed
+174	Align horizontal headers and footers with page order	Boulea7	False	https://github.com/johnfactotum/foliate-js/pull/174	Imported; RTL/LTR horizontal and vertical header/footer direction tests passed
+168	Media Overlay: compare section index when finding highlighted doc	W-Floyd	False	https://github.com/johnfactotum/foliate-js/pull/168	Imported; synthetic section 0 and section 1 highlight verified without index mutation; missing document guarded
 166	Paginator: lay out, restyle and measure a View only while it is loaded	tokyovigilante	False	https://github.com/johnfactotum/foliate-js/pull/166	Imported; mixed-layout stress passed
 165	Keep chapter frames in layout to preserve WebKit zoom	islam-adli	False	https://github.com/johnfactotum/foliate-js/pull/165	Imported; combined pagination tests pass, actual clipping open
 163	Fix `external-link` event emitting `href_` instead of `href`	djinnalexio	False	https://github.com/johnfactotum/foliate-js/pull/163	Imported; actual original external href/query event verified
@@ -16,13 +16,13 @@ pr	title	contributor	draft	upstream_url	status
 160	Protect against malformed MOBI records	carlkibler	True	https://github.com/johnfactotum/foliate-js/pull/160	Pending individual verification
 159	Let embedders disable paginator touch swipes	carlkibler	False	https://github.com/johnfactotum/foliate-js/pull/159	Pending individual verification
 158	Allow configuring page-turn animation duration	carlkibler	False	https://github.com/johnfactotum/foliate-js/pull/158	Pending individual verification
-156	Turnpage Safety validation to prevent crashing global arrow key handlers	dragonkin550	False	https://github.com/johnfactotum/foliate-js/pull/156	Pending individual verification
+156	Turnpage Safety validation to prevent crashing global arrow key handlers	dragonkin550	False	https://github.com/johnfactotum/foliate-js/pull/156	Superseded by #152 original and stronger shared valid-index/finally safeguard
 154	Fix quote images never rendering	xiaolai	False	https://github.com/johnfactotum/foliate-js/pull/154	Pending individual verification
 153	Fix search dropping excerpt text and throwing on some matches	xiaolai	False	https://github.com/johnfactotum/foliate-js/pull/153	Imported; contributor search DOM suite 20/20, baseline failed eight assertions then threw
-152	Check that page index is valid in #turnPage	dexgs	False	https://github.com/johnfactotum/foliate-js/pull/152	Pending individual verification
+152	Check that page index is valid in #turnPage	dexgs	False	https://github.com/johnfactotum/foliate-js/pull/152	Imported; first/last scrolled boundaries and subsequent navigation passed, with lock finally guard
 148	fix: prevent page swipe when selecting text on mobile (#86)	GabrielBaiano	False	https://github.com/johnfactotum/foliate-js/pull/148	Pending individual verification
 144	Add respread method to Fixed Layout renderer	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/144	Pending individual verification
-142	Paginator: guard render against null iframe body	ericecook	False	https://github.com/johnfactotum/foliate-js/pull/142	Compare with #166 (claimed superseded)
+142	Paginator: guard render against null iframe body	ericecook	False	https://github.com/johnfactotum/foliate-js/pull/142	Superseded by #166 loaded View readiness guard; no additional null body patch
 139	Fixed layout: unscaled size and safe center	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/139	Pending individual verification
 138	Add overlayer to fixed-layout renderer	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/138	Pending individual verification
 136	Reuse pdf's text and annotation layers if they already exist	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/136	Pending individual verification
