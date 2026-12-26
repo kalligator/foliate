@@ -1529,3 +1529,7 @@ msgstr "Ametyst"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "Rav"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "Grafitt"

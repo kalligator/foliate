@@ -1560,3 +1560,7 @@ msgstr "Amethist"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "Barnsteen"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "Grafiet"

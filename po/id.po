@@ -1518,3 +1518,7 @@ msgstr "Kecubung"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "Ambar"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "Grafit"

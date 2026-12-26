@@ -1528,3 +1528,7 @@ msgstr "جمشت"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "كهرمان"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "غرافيت"

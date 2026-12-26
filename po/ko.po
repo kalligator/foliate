@@ -1552,3 +1552,7 @@ msgstr "자수정"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "호박"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "흑연"

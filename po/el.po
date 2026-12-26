@@ -1548,3 +1548,7 @@ msgstr "Αμέθυστος"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "Κεχριμπάρι"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "Γραφίτης"

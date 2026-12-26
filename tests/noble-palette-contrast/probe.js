@@ -1,6 +1,6 @@
         await utils.wait(900)
         const manager=Adw.StyleManager.get_default()
-        const names=['default','gray','sepia','grass','cherry','sky','solarized','gruvbox','nord','perfect-black','rosepine','linen','copperplate','jade','blue-hour','amethyst','amber']
+        const names=['default','gray','sepia','grass','cherry','sky','solarized','gruvbox','nord','perfect-black','rosepine','linen','copperplate','jade','blue-hour','amethyst','amber','graphite']
         let count=0
         for(const theme of names){
             this._view.viewSettings.theme=theme
@@ -41,13 +41,13 @@
             const widget=child.get_child()
             buttons.push(widget.get_first_child())
         }
-        const amber=buttons.find(b=>b.action_target?.deep_unpack()==='amber')
-        if(!amber)throw Error('Missing curated theme in native selector')
-        amber.activate()
+        const graphite=buttons.find(b=>b.action_target?.deep_unpack()==='graphite')
+        if(!graphite)throw Error('Missing curated theme in native selector')
+        graphite.activate()
         await utils.wait(300)
-        if(this._view.viewSettings.theme!=='amber')throw Error('Native selection action failed')
-        if(buttons.length<17)throw Error('Missing palette cards')
+        if(this._view.viewSettings.theme!=='graphite')throw Error('Native selection action failed')
+        if(buttons.length<18)throw Error('Missing palette cards')
         console.log('NATIVE_PALETTE_SELECTOR '+buttons.length)
         prefs.close()
-        console.log('CONTRAST_COMPLETE '+count+'/51')
+        console.log('CONTRAST_COMPLETE '+count+'/54')
         Gio.Application.get_default().quit()

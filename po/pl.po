@@ -1533,3 +1533,7 @@ msgstr "Ametyst"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "Bursztyn"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "Grafit"

@@ -91,6 +91,11 @@ export const themes = [
         light: { fg: '#362a13', bg: '#f6e8be', link: '#76502a' },
         dark: { fg: '#edc47a', bg: '#18140e', link: '#ffc266' },
     },
+    {
+        name: 'graphite', label: _('Graphite'),
+        light: { fg: '#272929', bg: '#f0f0f0', link: '#17635e' },
+        dark: { fg: '#dedede', bg: '#333333', link: '#7acbc2' },
+    },
 ]
 
 for (const { file, name } of utils.listDir(pkg.configpath('themes'))) try {

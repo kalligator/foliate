@@ -1580,3 +1580,7 @@ msgstr "Аметист"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "Бурштин"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "Графіт"

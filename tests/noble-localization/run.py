@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory() as d:
   with mo.open('rb') as f: tr=gettext.GNUTranslations(f)
   for label in labels:
    assert tr.gettext(label)!=label,(p.stem,label)
-  for name in ['Linen','Copperplate','Jade','Blue Hour','Amethyst','Amber']:
+  for name in ['Linen','Copperplate','Jade','Blue Hour','Amethyst','Amber','Graphite']:
    assert name in tr._catalog and tr.gettext(name),(p.stem,name)
   stat=subprocess.run(['msgfmt','--statistics','-o','/dev/null',str(p)],check=True,capture_output=True,text=True,env={'LC_ALL':'C'})
   assert 'fuzzy' not in stat.stderr and 'untranslated' not in stat.stderr,(p.stem,stat.stderr)

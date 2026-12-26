@@ -1526,3 +1526,7 @@ msgstr "Аметист"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "Ћилибар"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "Графит"

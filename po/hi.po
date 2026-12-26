@@ -1562,3 +1562,7 @@ msgstr "अमेथिस्ट"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "अंबर"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "ग्रेफाइट"

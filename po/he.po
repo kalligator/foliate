@@ -1560,3 +1560,7 @@ msgstr "אמטיסט"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "ענבר"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "גרפיט"

@@ -1620,3 +1620,7 @@ msgstr "Ametist"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "Bärnsten"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "Grafit"

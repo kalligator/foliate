@@ -1509,3 +1509,7 @@ msgstr "アメジスト"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "琥珀"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "グラファイト"

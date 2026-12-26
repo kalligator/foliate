@@ -1511,3 +1511,7 @@ msgstr "Thạch anh tím"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "Hổ phách"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "Graphit"

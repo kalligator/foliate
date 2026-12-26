@@ -1549,3 +1549,7 @@ msgstr "Amethyst"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "Bernstein"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "Graphit"

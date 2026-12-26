@@ -1486,3 +1486,7 @@ msgstr ""
 #: src/themes.js:90
 msgid "Amber"
 msgstr ""
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr ""

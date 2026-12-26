@@ -1517,3 +1517,7 @@ msgstr "ამეთვისტო"
 #: src/themes.js:90
 msgid "Amber"
 msgstr "ქარვა"
+
+#: src/themes.js:95
+msgid "Graphite"
+msgstr "გრაფიტი"
