@@ -5,8 +5,6 @@ import { gettext as _ } from 'gettext'
 import * as utils from './utils.js'
 import { SSIPClient } from './speech.js'
 
-const ssip = new SSIPClient()
-
 GObject.registerClass({
     GTypeName: 'FoliateTTSBox',
     Template: pkg.moduleuri('ui/tts-box.ui'),
@@ -26,9 +24,12 @@ GObject.registerClass({
     },
     InternalChildren: [
         'tts-rate-scale', 'tts-pitch-scale', 'tts-voice-dropdown',
-        'media-buttons', 'play-button',
+        'media-buttons', 'play-button', 'stop-button',
     ],
 }, class extends Gtk.Box {
+    #ssip = new SSIPClient()
+    #generation = 0
+    #closed = false
     #state = 'stopped'
     #voices = []
     #suppressVoiceNotify = false
@@ -41,8 +42,9 @@ GObject.registerClass({
         }))
         utils.setDirection(this._media_buttons, Gtk.TextDirection.LTR)
 
-        this.#connectScale(this._tts_rate_scale, ssip.setRate.bind(ssip))
-        this.#connectScale(this._tts_pitch_scale, ssip.setPitch.bind(ssip))
+        this.#connectScale(this._tts_rate_scale, this.#ssip.setRate.bind(this.#ssip))
+        this.#connectScale(this._tts_pitch_scale, this.#ssip.setPitch.bind(this.#ssip))
+        this.state = 'stopped'
 
         // Voice selection: the dropdown is populated lazily via loadVoices()
         // when the Narration popover is first shown, so SSIP is not
@@ -51,13 +53,8 @@ GObject.registerClass({
             if (this.#suppressVoiceNotify) return
             const voice = this.#voices[dropdown.selected]
             if (!voice) return
-            const shouldResume = this.state === 'playing'
-            if (shouldResume) this.state = 'paused'
             dropdown.sensitive = false
-            const pause = shouldResume ? ssip.stop() : Promise.resolve()
-            pause.then(() => ssip.setVoice(voice.name))
-                .then(() => shouldResume ? this.start() : null)
-                .catch(e => this.error(e))
+            this.#changeSetting(() => this.#ssip.setVoice(voice.name))
                 .finally(() => dropdown.sensitive = true)
         })
     }
@@ -67,7 +64,7 @@ GObject.registerClass({
         if (this.#voices.length || this.#loadingVoices) return
         this.#loadingVoices = true
         try {
-            const voices = await ssip.listSynthesisVoices()
+            const voices = await this.#ssip.listSynthesisVoices()
             if (!voices?.length) return
             this.#voices = voices
             const list = new Gtk.StringList()
@@ -81,15 +78,23 @@ GObject.registerClass({
             this.#loadingVoices = false
         }
     }
+    #changeSetting(change) {
+        const generation = ++this.#generation
+        const resume = this.state === 'playing'
+        if (resume) this.state = 'paused'
+        return (resume ? this.#ssip.stop() : Promise.resolve())
+            .then(() => change())
+            .then(() => {
+                if (resume && this.#current(generation)) this.start()
+            })
+            .catch(e => { if (this.#current(generation)) this.error(e) })
+    }
     #connectScale(scale, f) {
-        scale.connect('value-changed', scale => {
-            const shouldResume = this.state === 'playing'
-            this.state = 'paused'
-            ssip.stop()
-                .then(() => f(Math.trunc(scale.get_value())))
-                .then(() => shouldResume ? this.start() : null)
-                .catch(e => this.error(e))
-        })
+        scale.connect('value-changed', scale =>
+            this.#changeSetting(() => f(Math.trunc(scale.get_value()))))
+    }
+    #current(generation) {
+        return !this.#closed && generation === this.#generation
     }
     get state() {
         return this.#state
@@ -99,63 +104,74 @@ GObject.registerClass({
     get playButton() {
         return this._play_button
     }
+    get stopButton() { return this._stop_button }
     set state(state) {
         this.#state = state
         this._play_button.icon_name = state === 'playing'
             ? 'media-playback-pause-symbolic'
             : 'media-playback-start-symbolic'
+        this._stop_button.sensitive = state !== 'stopped'
     }
-    #init() {
-        return ssip.stop().then(() => this.emit('init'))
+    async #init(generation) {
+        await this.#ssip.stop()
+        if (!this.#current(generation)) return false
+        await this.emit('init')
+        return this.#current(generation)
     }
-    async #speak(ssml) {
-        this.state = 'playing'
+    async #speak(ssml, generation) {
         ssml = await ssml
-        if (!ssml && await this.emit('next-section')) return this.forward()
-        const iter = await ssip.speak(ssml)
+        if (!this.#current(generation) || this.state !== 'playing') return
+        if (!ssml) {
+            if (await this.emit('next-section') && this.#current(generation)) this.forward()
+            else if (this.#current(generation)) this.stop()
+            return
+        }
+        const iter = await this.#ssip.speak(ssml)
         let state
         for await (const { mark, message } of iter) {
+            if (!this.#current(generation) || this.state !== 'playing') break
             if (mark) await this.emit('highlight', mark)
             else state = message
         }
-        if (state === 'END') this.forward()
+        if (this.#current(generation) && this.state === 'playing' && state === 'END')
+            this.forward()
     }
-    speak(ssml) {
-        this.#init().then(() => this.#speak(ssml)).catch(e => this.error(e))
+    #begin(source) {
+        const generation = ++this.#generation
+        this.state = 'playing'
+        this.#init(generation).then(ready => ready && this.#speak(source(), generation))
+            .catch(e => { if (this.#current(generation)) this.error(e) })
     }
+    speak(ssml) { this.#begin(() => ssml) }
     play() {
-        if (this.#state !== 'playing') this.start()
+        if (this.state !== 'playing') this.start()
         else this.pause()
     }
     start() {
-        this.#init()
-            .then(() => this.#speak(this.state === 'paused'
-                ? this.emit('resume')
-                : this.emit('start')))
-            .catch(e => this.error(e))
+        const resume = this.state === 'paused'
+        this.#begin(() => this.emit(resume ? 'resume' : 'start'))
     }
     pause() {
+        const generation = ++this.#generation
         this.state = 'paused'
-        ssip.stop().catch(e => this.error(e))
+        return this.#ssip.stop().catch(e => { if (this.#current(generation)) this.error(e) })
     }
     stop() {
+        const generation = ++this.#generation
         this.state = 'stopped'
-        ssip.stop().catch(e => this.error(e))
+        return this.#ssip.stop().catch(e => { if (this.#current(generation)) this.error(e) })
     }
-    backward() {
-        this.#init()
-            .then(() => this.state === 'playing'
-                ? this.#speak(this.emit('backward'))
-                : (this.state = 'paused', this.emit('backward-paused')))
-            .catch(e => this.error(e))
+    #seek(direction) {
+        if (this.state === 'playing') this.#begin(() => this.emit(direction))
+        else {
+            const generation = ++this.#generation
+            this.state = 'paused'
+            this.#init(generation).then(ready => ready && this.emit(direction + '-paused'))
+                .catch(e => { if (this.#current(generation)) this.error(e) })
+        }
     }
-    forward() {
-        this.#init()
-            .then(() => this.state === 'playing'
-                ? this.#speak(this.emit('forward'))
-                : (this.state = 'paused', this.emit('forward-paused')))
-            .catch(e => this.error(e))
-    }
+    backward() { this.#seek('backward') }
+    forward() { this.#seek('forward') }
     error(e) {
         this.state = 'stopped'
         console.error(e)
@@ -163,8 +179,12 @@ GObject.registerClass({
             _('Make sure Speech Dispatcher is installed and working on your system'))
     }
     kill() {
+        if (this.#closed) return Promise.resolve()
+        this.#closed = true
+        ++this.#generation
+        this.state = 'stopped'
         this.emit = () => {}
-        if (this.state === 'playing') ssip.stop().catch(e => console.error(e))
+        return this.#ssip.stop().catch(e => console.error(e))
     }
 })
 

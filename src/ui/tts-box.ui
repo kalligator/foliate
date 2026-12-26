@@ -134,7 +134,7 @@
         </object>
       </child>
       <child>
-        <object class="GtkButton">
+        <object class="GtkButton" id="stop-button">
           <property name="valign">center</property>
           <property name="action-name">tts.stop</property>
           <property name="tooltip-text" translatable="yes">Stop</property>

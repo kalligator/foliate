@@ -125,7 +125,7 @@ GObject.registerClass({
         'prev-image', 'next-image', 'back-image', 'forward-image',
         'progress-box', 'progress-scale', 'location-button',
         'location-popover', 'tts-popover', 'tts-stack',
-        'tts-quick-play',
+        'tts-quick-play', 'tts-quick-stop',
         'time-book', 'time-section',
         'page-label', 'page-box', 'page-drop-down', 'page-total',
         'loc-entry', 'loc-total', 'cfi-entry',
@@ -190,6 +190,8 @@ GObject.registerClass({
         // popover, and the icon-name is kept in sync via a GObject
         // property binding so both buttons always show the same state.
         this._tts_quick_play.connect('clicked', () => this.tts_box.play())
+        this._tts_quick_stop.connect('clicked', () => this.tts_box.stop())
+        this.tts_box.stopButton.bind_property('sensitive', this._tts_quick_stop, 'sensitive', GObject.BindingFlags.SYNC_CREATE)
         this.tts_box.playButton.bind_property(
             'icon-name',
             this._tts_quick_play,
@@ -256,6 +258,7 @@ GObject.registerClass({
     setTTSType(name) {
         this._tts_stack.visible_child_name = name
         this._tts_quick_play.visible = name === 'tts'
+        this._tts_quick_stop.visible = name === 'tts'
         this._tts_popover.default_widget = this._tts_stack.visible_child.defaultWidget
     }
 })

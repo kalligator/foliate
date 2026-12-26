@@ -80,6 +80,7 @@ const ApplicationWindow = GObject.registerClass({
     #bookViewer
     #stack = new Gtk.Stack()
     #inhibitCookie = null
+    #closing = false
     constructor(params) {
         super(params)
         Object.assign(this, {
@@ -137,6 +138,15 @@ const ApplicationWindow = GObject.registerClass({
         this.connect('destroy', () => {
             if (idleHandler) idleSettings.disconnect(idleHandler)
             uninhibitIdle()
+        })
+
+        this.connect('close-request', () => {
+            if (this.#closing || !this.#bookViewer) return false
+            this.#closing = true
+            // Give the per-reader cancellation transaction time to complete.
+            Promise.race([this.#bookViewer.stopNarration(), utils.wait(1800)])
+                .finally(() => this.close())
+            return true
         })
 
         if (this.file) this.openFile(this.file)
@@ -462,6 +472,12 @@ export const Application = GObject.registerClass({
             new Gtk.WindowGroup().add_window(win)
             win.present()
         }
+    }
+    quit() {
+        // Close windows normally so their narration cancellation runs.
+        const windows = this.get_windows()
+        if (!windows.length) super.quit()
+        else for (const window of windows) window.close()
     }
     connectWindowRemoved(application, window) {
         // this seems to be needed for destroying the web view

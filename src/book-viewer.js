@@ -1148,8 +1148,9 @@ export const BookViewer = GObject.registerClass({
     showHelpOverlay() {
         utils.showHelpOverlay('book-help-overlay', this.root)
     }
+    stopNarration() { return this._navbar.tts_box.kill() }
     vfunc_unroot() {
-        this._navbar.tts_box.kill()
+        this.stopNarration()
         this._view.viewSettings.unbindSettings()
         this._view.fontSettings.unbindSettings()
         utils.disconnectWith(this, this.#data.annotations)
