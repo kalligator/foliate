@@ -89,36 +89,34 @@ msgstr "Ταχεία αναζήτηση σε λεξικό"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Ενημέρωση για το GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Προστέθηκε υποστήριξη για τα κουμπιά εμπρός/πίσω του ποντικιού"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "Διορθώθηκε η λανθασμένη αλλαγή γραμμών σε πίνακες"
+msgstr "Βελτιώθηκε η αναδίπλωση κειμένου στους τίτλους"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Βελτιώθηκε η προεπιλεγμένη εμφάνιση των συνδέσμων"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Διορθώθηκε η εμφάνιση πινάκων σε βιβλία FB2"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "Αδυναμία ανάκτησης μετάφρασης"
+msgstr "Ενημερώθηκαν οι μεταφράσεις"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Διάφορες βελτιώσεις και διορθώσεις, όπως ανανεωμένο εργαλείο μετάφρασης, καλύτερη διαχείριση της εστίασης και ταχύτερη, καθαρότερη εμφάνιση PDF."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -275,22 +273,22 @@ msgid "Cancel"
 msgstr "Ακύρωση"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Αδυναμία Φόρτωσης"
-msgstr[1] "Αδυναμία Φόρτωσης"
+msgstr[0] "Απέτυχε η εισαγωγή %d βιβλίου"
+msgstr[1] "Απέτυχε η εισαγωγή %d βιβλίων"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Εισήχθη %d βιβλίο"
+msgstr[1] "Εισήχθησαν %d βιβλία"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η εισαγωγή βιβλίων"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -322,9 +320,8 @@ msgid "Language"
 msgstr "Γλώσσα"
 
 #: src/book-info.js:139
-#, fuzzy
 msgid "Translated by"
-msgstr "Μετάφραση από"
+msgstr "Μετάφραση"
 
 #: src/book-info.js:140
 msgid "Edited by"
@@ -443,38 +440,38 @@ msgstr "Η επισήμανση διαγράφηκε"
 msgid ""
 "‘%s’\n"
 "—%s, “%s”, p. %s"
-msgstr ""
+msgstr "«%s»\n—%s, «%s», σ. %s"
 
 #: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”, p. %s"
-msgstr ""
+msgstr "«%s»\n—«%s», σ. %s"
 
 #: src/book-viewer.js:1041
 #, javascript-format
 msgid "‘%s’ (p. %s)"
-msgstr ""
+msgstr "«%s» (σ. %s)"
 
 #: src/book-viewer.js:1044
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”"
-msgstr ""
+msgstr "«%s»\n—%s, «%s»"
 
 #: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”"
-msgstr ""
+msgstr "«%s»\n—«%s»"
 
 #: src/book-viewer.js:1047
 #, javascript-format
 msgid "‘%s’"
-msgstr ""
+msgstr "«%s»"
 
 #: src/book-viewer.js:1065
 #, javascript-format
@@ -655,7 +652,7 @@ msgstr ""
 
 #: src/library.js:986
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #: src/selection-tools.js:33
 msgid "Dictionary"
@@ -741,7 +738,7 @@ msgstr "Λιασμένο"
 
 #: src/themes.js:43
 msgid "Gruvbox"
-msgstr ""
+msgstr "Gruvbox"
 
 #: src/themes.js:48
 msgid "Nord"
@@ -749,11 +746,11 @@ msgstr "Βορινό"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Απόλυτο μαύρο"
 
 #: src/themes.js:58
 msgid "Rosepine"
-msgstr ""
+msgstr "Rosepine"
 
 #: src/tts.js:235
 msgid "Text-to-Speech Error"
@@ -784,20 +781,16 @@ msgid "Add Note…"
 msgstr "Προσθήκη Σημείωσης…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
-#, fuzzy
 msgid "Window"
-msgstr "Νέο Παράθυρο"
+msgstr "Παράθυρο"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "Αρχεία JSON"
+msgstr "Άνοιγμα αρχείου"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "Εισαγωγή"
+msgstr "Εισαγωγή αρχείων"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -805,31 +798,28 @@ msgid "Open a Copy"
 msgstr "Άνοιγμα ενός Αντιγράφου"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Πλήρης Οθόνη"
+msgstr "Εναλλαγή πλήρους οθόνης"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
-#, fuzzy
 msgid "Close Window"
-msgstr "Νέο Παράθυρο"
+msgstr "Κλείσιμο παραθύρου"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "Έξοδος"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "Γενικά"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "Πληροφορίες εφαρμογής"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "Κύριο Μενού"
+msgstr "Άνοιγμα μενού"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
@@ -837,47 +827,40 @@ msgid "Keyboard Shortcuts"
 msgstr "Συντομεύσεις Πληκτρολογίου"
 
 #: src/ui/book-help-overlay.ui:10
-#, fuzzy
 msgid "Navigation"
-msgstr "Αφήγηση"
+msgstr "Πλοήγηση"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "Προηγούμενο"
+msgstr "Προηγούμενη σελίδα"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "Επόμενο"
+msgstr "Επόμενη σελίδα"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "Μετάβαση αριστερά"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "Κυλιόμενη Διάταξη"
+msgstr "Κύλιση προς τα κάτω"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "Κυλιόμενη Διάταξη"
+msgstr "Κύλιση προς τα πάνω"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "Μετάβαση δεξιά"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "Προηγούμενη Ενότητα"
+msgstr "Μετάβαση στην προηγούμενη θέση"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "Επόμενη Ενότητα"
+msgstr "Μετάβαση στην επόμενη θέση"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
@@ -885,33 +868,28 @@ msgid "Sidebar"
 msgstr "Πλαϊνή μπάρα"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "Αναδίπλωση Πλαϊνής Μπάρας"
+msgstr "Εμφάνιση/απόκρυψη πλαϊνής στήλης"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "Εμφάνιση/απόκρυψη περιεχομένων"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "Καμία επισήμανση"
+msgstr "Εμφάνιση/απόκρυψη επισημάνσεων"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "Δεν υπάρχουν σελιδοδείκτες"
+msgstr "Εμφάνιση/απόκρυψη σελιδοδεικτών"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "Αναζήτηση"
+msgstr "Εμφάνιση/απόκρυψη αναζήτησης"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "Προβολέας"
+msgstr "Προβολή"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
@@ -929,56 +907,46 @@ msgid "Reset Zoom"
 msgstr "Επαναφορά Επιπέδου Μεγέθυνσης"
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "Κυλιόμενη Διάταξη"
+msgstr "Εναλλαγή κυλιόμενης διάταξης"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "Τρέχουσα Ενότητα"
+msgstr "Εμφάνιση τρέχουσας θέσης"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "Σελιδοδείκτες και επισημάνσεις"
+msgstr "Σελιδοδείκτης στην τρέχουσα θέση"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "Αναζήτηση"
+msgstr "Κατά την αναζήτηση"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "Εκτύπωση Επιλογής…"
+msgstr "Με επιλεγμένο κείμενο"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "Ενότητα"
+msgstr "Αντιγραφή επιλεγμένου κειμένου"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "Ενότητα"
+msgstr "Αναζήτηση επιλεγμένου κειμένου"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "Μετάβαση στη Βιβλιογραφία"
+msgstr "Μετάβαση στη βιβλιοθήκη"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "Πληροφορίες βιβλίου"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
 msgstr "Προτιμήσεις"
 
 #: src/ui/book-help-overlay.ui:260
-#, fuzzy
 msgid "Print..."
 msgstr "Εκτύπωση…"
 
@@ -1043,9 +1011,8 @@ msgid "Autohide Cursor"
 msgstr "Αυτόματη Απόκρυψη Δείκτη Ποντικιού"
 
 #: src/ui/book-viewer.ui:100
-#, fuzzy
 msgid "Show Selection Popup"
-msgstr "Ενότητα"
+msgstr "Εμφάνιση μενού επιλογής κειμένου"
 
 #: src/ui/book-viewer.ui:106
 msgid "Print…"
@@ -1155,19 +1122,19 @@ msgstr ""
 
 #: src/ui/export-dialog.ui:33
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 #: src/ui/export-dialog.ui:34
 msgid "HTML"
-msgstr ""
+msgstr "HTML"
 
 #: src/ui/export-dialog.ui:35
 msgid "Markdown"
-msgstr ""
+msgstr "Markdown"
 
 #: src/ui/export-dialog.ui:36
 msgid "Org Mode"
-msgstr ""
+msgstr "Org Mode"
 
 #: src/ui/image-viewer.ui:6 src/ui/navbar.ui:318 src/ui/selection-popover.ui:7
 msgid "Copy"
@@ -1217,10 +1184,8 @@ msgid "Open…"
 msgstr "Άνοιγμα…"
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "Εισαγωγή"
+msgstr "Εισαγωγή…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
@@ -1259,16 +1224,12 @@ msgid "Location"
 msgstr "Τοποθεσία"
 
 #: src/ui/navbar.ui:89
-#, fuzzy
-#| msgid "Play/Pause"
 msgid "Play/Pause Narration"
-msgstr "Εκκίνηση/Παύση"
+msgstr "Έναρξη/παύση αφήγησης"
 
 #: src/ui/navbar.ui:97
-#, fuzzy
-#| msgid "Narration"
 msgid "Stop Narration"
-msgstr "Αφήγηση"
+msgstr "Διακοπή αφήγησης"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
@@ -1336,7 +1297,7 @@ msgstr "Εκτύπωση Επιλογής…"
 
 #: src/ui/tts-box.ui:13
 msgid "Speech engine"
-msgstr ""
+msgstr "Μηχανή σύνθεσης ομιλίας"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
@@ -1348,7 +1309,7 @@ msgstr "Ταχύτητα"
 
 #: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
 msgid "Right-click to reset"
-msgstr ""
+msgstr "Δεξί κλικ για επαναφορά"
 
 #: src/ui/tts-box.ui:87
 msgid "Pitch"
@@ -1395,48 +1356,44 @@ msgid "Sans-serif"
 msgstr "Χωρίς Πατούρες"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
-#| msgid "Line Height"
 msgid "Font Weight"
-msgstr "Ύψος γραμμής"
+msgstr "Πάχος γραμματοσειράς"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "Πολύ λεπτό"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "Εξαιρετικά ελαφρύ"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
-#| msgid "Light Style"
 msgid "Light"
-msgstr "Ανοιχτόχρωμο Στυλ"
+msgstr "Ελαφρύ"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "Κανονικό"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "Μεσαίο"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "Ημιέντονο"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "Έντονο"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "Πολύ έντονο"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "Βαρύ"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"
@@ -1512,19 +1469,19 @@ msgstr "Μείωση κινούμενων στοιχείων"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"
-msgstr ""
+msgstr "Διατήρηση οθόνης ενεργής σε μεγιστοποιημένο παράθυρο"
 
 #: src/ui/view-preferences-window.ui:279
 msgid "Prevent display sleep while reading in the active maximized window"
-msgstr ""
+msgstr "Η οθόνη δεν απενεργοποιείται κατά την ανάγνωση στο ενεργό μεγιστοποιημένο παράθυρο"
 
 #: src/ui/view-preferences-window.ui:290
 msgid "Show Reading Marker"
-msgstr ""
+msgstr "Εμφάνιση δείκτη ανάγνωσης"
 
 #: src/ui/view-preferences-window.ui:291
 msgid "Show the marker in the margin marking the column being read"
-msgstr ""
+msgstr "Εμφανίζει έναν δείκτη στο περιθώριο της στήλης που διαβάζετε."
 
 #: src/utils.js:167
 msgid "Copied to clipboard"
