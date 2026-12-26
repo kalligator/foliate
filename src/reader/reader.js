@@ -266,8 +266,9 @@ class Reader {
     }
     startNarration() {
         const tts = this.view.tts
+        if (!tts) return
         const range = this.view.lastLocation?.range
-        return range?.startContainer?.ownerDocument === tts?.doc
+        return range?.startContainer?.ownerDocument === tts.doc
             ? tts.from(range) : tts.start()
     }
     async followNarrationStart() {
@@ -278,7 +279,7 @@ class Reader {
         const epoch = ++this.#narrationEpoch
         // BEGIN corresponds to a real utterance. Engines without word marks
         // can still follow its source block, rather than estimating words.
-        await this.view.renderer.scrollToAnchor(range, true)
+        await this.view.renderer.scrollToAnchor?.(range, true)
         this.#markNarrationRange(range, epoch)
     }
     async setNarrationMark(mark) {
@@ -321,10 +322,10 @@ class Reader {
     }
     async advanceNarrationSection() {
         const renderer = this.view.renderer
-        const before = renderer.getContents()[0]?.index
+        const before = renderer.index ?? renderer.getContents()[0]?.index
         if (before == null || typeof renderer.nextSection !== 'function') return false
         await renderer.nextSection()
-        const after = renderer.getContents()[0]?.index
+        const after = renderer.index ?? renderer.getContents()[0]?.index
         return after != null && before !== after
     }
     constructor(book) {
