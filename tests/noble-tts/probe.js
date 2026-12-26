@@ -1,0 +1,20 @@
+        const navbar = this._navbar
+        const tts = navbar.tts_box
+        await utils.wait(900)
+        await tts.loadVoices()
+        if (tts._tts_module_dropdown.model.get_n_items() !== 2 || tts._tts_module_dropdown.selected !== 0) throw Error('engine list/current failed')
+        console.log('ENGINE_CURRENT_OK')
+        tts._tts_module_dropdown.selected = 1
+        await utils.wait(400)
+        if (tts._tts_voice_dropdown.model.get_string(0) !== 'Neural Voice (en)') throw Error('voice refresh failed')
+        console.log('ENGINE_SWAP_OK')
+        navbar._tts_quick_play.emit('clicked')
+        await utils.wait(1000)
+        navbar._tts_quick_stop.emit('clicked')
+        await utils.wait(400)
+        if (tts.state !== 'stopped' || navbar._tts_quick_stop.sensitive) throw Error('stop state failed')
+        console.log('STOP_OK')
+        navbar._tts_quick_play.emit('clicked')
+        await utils.wait(700)
+        console.log('QUIT_REQUEST')
+        Gio.Application.get_default().quit()
