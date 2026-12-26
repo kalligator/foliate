@@ -95,10 +95,49 @@ const ViewPreferencesWindow = GObject.registerClass({
 }, class extends Adw.PreferencesDialog {
     constructor(params) {
         super(params)
+        // GtkFontChooserWidget can abort in font filtering when Pango returns
+        // a missing face (upstream #1450/#1526). These settings choose only a
+        // family, so a searchable plain-family list avoids face enumeration
+        // and font-preview shaping in the GTK chooser.
+        const fontSettings = this.font_settings
+        const names = new Set(['Serif', 'Sans', 'Monospace',
+            ...this.get_pango_context().list_families().map(family => family.get_name())])
+        const bindings = [['serif', this._serif_font],
+            ['sans-serif', this._sans_serif_font], ['monospace', this._monospace_font]]
+        for (const [key] of bindings) {
+            const family = getFamily(fontSettings[key.replaceAll('-', '_')])
+            if (family) names.add(family)
+        }
+        const families = [...names].sort((a, b) => a.localeCompare(b))
+        const familyModel = Gtk.StringList.new(families)
+        for (const [key, dropdown] of bindings) {
+            const property = key.replaceAll('-', '_')
+            dropdown.model = familyModel
+            let syncing = false
+            const sync = () => {
+                syncing = true
+                const family = getFamily(fontSettings[property])
+                let index = families.indexOf(family)
+                if (family && index < 0) {
+                    index = families.length
+                    families.push(family)
+                    familyModel.append(family)
+                }
+                dropdown.selected = index < 0 ? Gtk.INVALID_LIST_POSITION : index
+                syncing = false
+            }
+            sync()
+            dropdown.connect('notify::selected-item', () => {
+                const family = dropdown.selected_item?.get_string()
+                if (syncing || !family || family === getFamily(fontSettings[property])) return
+                const description = new Pango.FontDescription()
+                description.set_family(family)
+                fontSettings[property] = description.to_string()
+            })
+            const handler = fontSettings.connect('notify::' + key, sync)
+            this.connect('destroy', () => fontSettings.disconnect(handler))
+        }
         this.font_settings.bindProperties({
-            'serif': [this._serif_font, 'font'],
-            'sans-serif': [this._sans_serif_font, 'font'],
-            'monospace': [this._monospace_font, 'font'],
             'default': [this._default_font, 'selected'],
             'default-size': [this._default_font_size, 'value'],
             'minimum-size': [this._minimum_font_size, 'value'],

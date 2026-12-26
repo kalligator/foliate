@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm6~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Import optional reading marker and bounded image wheel/pinch zoom.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sat, 26 Dec 2026 18:46:00 +0000
+
 foliate (4.~really3.3.0-1+kpm5~rc1~ubuntu24.04) noble; urgency=medium
 
   * Import and adapt contributor keyboard-help and navigation improvements.

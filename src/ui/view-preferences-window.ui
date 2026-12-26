@@ -92,9 +92,9 @@
               <property name="title" translatable="yes">Serif Font</property>
               <property name="activatable-widget">serif-font</property>
               <child>
-                <object class="GtkFontButton" id="serif-font">
-                  <property name="level">family</property>
-                  <property name="use-font">true</property>
+                <object class="GtkDropDown" id="serif-font">
+                  <property name="enable-search">true</property>
+                  <property name="width-request">160</property>
                   <property name="valign">center</property>
                 </object>
               </child>
@@ -105,9 +105,9 @@
               <property name="title" translatable="yes">Sans-Serif Font</property>
               <property name="activatable-widget">sans-serif-font</property>
               <child>
-                <object class="GtkFontButton" id="sans-serif-font">
-                  <property name="level">family</property>
-                  <property name="use-font">true</property>
+                <object class="GtkDropDown" id="sans-serif-font">
+                  <property name="enable-search">true</property>
+                  <property name="width-request">160</property>
                   <property name="valign">center</property>
                 </object>
               </child>
@@ -118,9 +118,9 @@
               <property name="title" translatable="yes">Monospace Font</property>
               <property name="activatable-widget">monospace-font</property>
               <child>
-                <object class="GtkFontButton" id="monospace-font">
-                  <property name="level">family</property>
-                  <property name="use-font">true</property>
+                <object class="GtkDropDown" id="monospace-font">
+                  <property name="enable-search">true</property>
+                  <property name="width-request">160</property>
                   <property name="valign">center</property>
                 </object>
               </child>
