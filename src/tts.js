@@ -160,12 +160,11 @@ GObject.registerClass({
             else if (this.#current(generation)) this.stop()
             return
         }
-        const submitted = GLib.get_monotonic_time()
         const iter = await this.#ssip.speak(ssml)
-        let state, began = false, marked = false
+        let state, beginAt = 0, marked = false
         for await (const { mark, code } of iter) {
             if (!this.#current(generation) || this.state !== 'playing') break
-            if (code === '701') began = true
+            if (code === '701') beginAt = GLib.get_monotonic_time()
             if (mark) {
                 marked = true
                 await this.emit('highlight', mark)
@@ -176,8 +175,8 @@ GObject.registerClass({
             // Some output engines acknowledge unsupported language or an
             // empty synthesis with an immediate END. Fail closed rather
             // than silently chewing through the entire book.
-            const elapsed = GLib.get_monotonic_time() - submitted
-            if (!marked && (!began || elapsed < 100000)) {
+            const elapsed = GLib.get_monotonic_time() - beginAt
+            if (!marked && (!beginAt || elapsed < 100000)) {
                 this.stop()
                 return
             }

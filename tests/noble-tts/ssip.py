@@ -1,7 +1,7 @@
 import socket, sys, time
 s=socket.socket(socket.AF_UNIX); s.bind(sys.argv[1]); s.listen(5)
 c,_=s.accept()
-engine='espeak-ng-mbrola'; speaking=False
+engine='espeak-ng-mbrola'; speaking=False; count=0
 with c,c.makefile('rb') as f:
  while True:
   raw=f.readline()
@@ -9,7 +9,10 @@ with c,c.makefile('rb') as f:
   line=raw.decode(errors='replace').rstrip('\r\n')
   if speaking:
    if line=='.':
+    count += 1
     time.sleep(.15); c.sendall(b'225-123\r\n225 OK MESSAGE QUEUED\r\n'); speaking=False; print('SPEECH_ACCEPTED',flush=True)
+    if count == 2:
+     time.sleep(.025); c.sendall(b'701-123\r\n701-1\r\n701 BEGIN\r\n'); time.sleep(.015); c.sendall(b'702-123\r\n702-1\r\n702 END\r\n'); print('INSTANT_END',flush=True)
    continue
   print(line,flush=True)
   if line=='LIST OUTPUT_MODULES': c.sendall(b'250-espeak-ng-mbrola\r\n250-piper\r\n250 OK MODULE LIST SENT\r\n')
