@@ -672,7 +672,7 @@ msgstr ""
 
 #: src/library.js:986
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #: src/selection-tools.js:33
 msgid "Dictionary"
@@ -757,7 +757,7 @@ msgstr ""
 
 #: src/themes.js:43
 msgid "Gruvbox"
-msgstr ""
+msgstr "Gruvbox"
 
 #: src/themes.js:48
 msgid "Nord"
@@ -769,7 +769,7 @@ msgstr ""
 
 #: src/themes.js:58
 msgid "Rosepine"
-msgstr ""
+msgstr "Rosepine"
 
 #: src/tts.js:235
 #, fuzzy
@@ -1061,9 +1061,8 @@ msgid "Autohide Cursor"
 msgstr ""
 
 #: src/ui/book-viewer.ui:100
-#, fuzzy
 msgid "Show Selection Popup"
-msgstr "Seksjon"
+msgstr "Vis meny for tekstutvalg"
 
 #: src/ui/book-viewer.ui:106
 msgid "Print…"
@@ -1184,19 +1183,19 @@ msgstr ""
 
 #: src/ui/export-dialog.ui:33
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 #: src/ui/export-dialog.ui:34
 msgid "HTML"
-msgstr ""
+msgstr "HTML"
 
 #: src/ui/export-dialog.ui:35
 msgid "Markdown"
-msgstr ""
+msgstr "Markdown"
 
 #: src/ui/export-dialog.ui:36
 msgid "Org Mode"
-msgstr ""
+msgstr "Org Mode"
 
 #: src/ui/image-viewer.ui:6 src/ui/navbar.ui:318 src/ui/selection-popover.ui:7
 msgid "Copy"
@@ -1299,11 +1298,11 @@ msgstr "Plassering"
 
 #: src/ui/navbar.ui:89
 msgid "Play/Pause Narration"
-msgstr ""
+msgstr "Spill av eller sett opplesing på pause"
 
 #: src/ui/navbar.ui:97
 msgid "Stop Narration"
-msgstr ""
+msgstr "Stopp opplesing"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
@@ -1380,7 +1379,7 @@ msgstr "Nåværende kapittel"
 
 #: src/ui/tts-box.ui:13
 msgid "Speech engine"
-msgstr ""
+msgstr "Talesyntesemotor"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
@@ -1392,7 +1391,7 @@ msgstr ""
 
 #: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
 msgid "Right-click to reset"
-msgstr ""
+msgstr "Høyreklikk for å tilbakestille"
 
 #: src/ui/tts-box.ui:87
 msgid "Pitch"
@@ -1558,19 +1557,19 @@ msgstr "Kommentarer"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"
-msgstr ""
+msgstr "Hold skjermen aktiv ved maksimering"
 
 #: src/ui/view-preferences-window.ui:279
 msgid "Prevent display sleep while reading in the active maximized window"
-msgstr ""
+msgstr "Hindre at skjermen går i dvale under lesing i det aktive maksimerte vinduet"
 
 #: src/ui/view-preferences-window.ui:290
 msgid "Show Reading Marker"
-msgstr ""
+msgstr "Vis lesemarkør"
 
 #: src/ui/view-preferences-window.ui:291
 msgid "Show the marker in the margin marking the column being read"
-msgstr ""
+msgstr "Vis en markør i margen ved spalten som leses"
 
 #: src/utils.js:167
 msgid "Copied to clipboard"

@@ -775,7 +775,7 @@ msgstr ""
 
 #: src/themes.js:58
 msgid "Rosepine"
-msgstr ""
+msgstr "Rosepine"
 
 #: src/tts.js:235
 msgid "Text-to-Speech Error"
@@ -1040,10 +1040,8 @@ msgid "Autohide Cursor"
 msgstr "Automatyczne ukrywanie kursora"
 
 #: src/ui/book-viewer.ui:100
-#, fuzzy
-#| msgid "Selection Copy"
 msgid "Show Selection Popup"
-msgstr "Skopiowanie zaznaczenia"
+msgstr "Pokaż menu zaznaczenia tekstu"
 
 #: src/ui/book-viewer.ui:106
 msgid "Print…"
@@ -1256,16 +1254,12 @@ msgid "Location"
 msgstr "Pozycja"
 
 #: src/ui/navbar.ui:89
-#, fuzzy
-#| msgid "Play/Pause"
 msgid "Play/Pause Narration"
-msgstr "Odtwarzanie/wstrzymanie"
+msgstr "Wznów lub wstrzymaj czytanie na głos"
 
 #: src/ui/navbar.ui:97
-#, fuzzy
-#| msgid "Narration"
 msgid "Stop Narration"
-msgstr "Narracja"
+msgstr "Zatrzymaj czytanie na głos"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
@@ -1333,7 +1327,7 @@ msgstr "Wydrukuj zaznaczenie…"
 
 #: src/ui/tts-box.ui:13
 msgid "Speech engine"
-msgstr ""
+msgstr "Mechanizm syntezy mowy"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
@@ -1345,7 +1339,7 @@ msgstr "Szybkość"
 
 #: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
 msgid "Right-click to reset"
-msgstr ""
+msgstr "Kliknij prawym przyciskiem, aby przywrócić wartość domyślną"
 
 #: src/ui/tts-box.ui:87
 msgid "Pitch"
@@ -1510,19 +1504,19 @@ msgstr "Ograniczenie animacji"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"
-msgstr ""
+msgstr "Utrzymuj ekran włączony po zmaksymalizowaniu"
 
 #: src/ui/view-preferences-window.ui:279
 msgid "Prevent display sleep while reading in the active maximized window"
-msgstr ""
+msgstr "Zapobiegaj uśpieniu ekranu podczas czytania w aktywnym zmaksymalizowanym oknie"
 
 #: src/ui/view-preferences-window.ui:290
 msgid "Show Reading Marker"
-msgstr ""
+msgstr "Pokaż znacznik czytania"
 
 #: src/ui/view-preferences-window.ui:291
 msgid "Show the marker in the margin marking the column being read"
-msgstr ""
+msgstr "Pokaż na marginesie znacznik czytanej kolumny"
 
 #: src/utils.js:167
 msgid "Copied to clipboard"

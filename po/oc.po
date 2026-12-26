@@ -766,7 +766,7 @@ msgstr ""
 
 #: src/themes.js:58
 msgid "Rosepine"
-msgstr ""
+msgstr "Rosepine"
 
 #: src/tts.js:235
 msgid "Text-to-Speech Error"
@@ -1055,9 +1055,8 @@ msgid "Autohide Cursor"
 msgstr "Rescondre auto lo cursor"
 
 #: src/ui/book-viewer.ui:100
-#, fuzzy
 msgid "Show Selection Popup"
-msgstr "Seccion"
+msgstr "Afichar lo menú de seleccion de tèxte"
 
 #: src/ui/book-viewer.ui:106
 msgid "Print…"
@@ -1270,16 +1269,12 @@ msgid "Location"
 msgstr "Emplaçament"
 
 #: src/ui/navbar.ui:89
-#, fuzzy
-#| msgid "Play/Pause"
 msgid "Play/Pause Narration"
-msgstr "Lectura/Pausa"
+msgstr "Reprodusir o metre en pausa la narracion"
 
 #: src/ui/navbar.ui:97
-#, fuzzy
-#| msgid "Narration"
 msgid "Stop Narration"
-msgstr "Narracion"
+msgstr "Arrestar la narracion"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
@@ -1347,7 +1342,7 @@ msgstr "Imprimir la seleccion…"
 
 #: src/ui/tts-box.ui:13
 msgid "Speech engine"
-msgstr ""
+msgstr "Motor de sintèsi vocala"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
@@ -1359,7 +1354,7 @@ msgstr "Velocitat"
 
 #: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
 msgid "Right-click to reset"
-msgstr ""
+msgstr "Clic drech per reïnicializar"
 
 #: src/ui/tts-box.ui:87
 msgid "Pitch"
@@ -1525,19 +1520,19 @@ msgstr "Redusir l’animacion"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"
-msgstr ""
+msgstr "Manténer l’ecran actiu quand la fenèstra es maximizada"
 
 #: src/ui/view-preferences-window.ui:279
 msgid "Prevent display sleep while reading in the active maximized window"
-msgstr ""
+msgstr "Empachar la mesa en velha de l’ecran pendent la lectura dins la fenèstra activa maximizada"
 
 #: src/ui/view-preferences-window.ui:290
 msgid "Show Reading Marker"
-msgstr ""
+msgstr "Afichar lo marcador de lectura"
 
 #: src/ui/view-preferences-window.ui:291
 msgid "Show the marker in the margin marking the column being read"
-msgstr ""
+msgstr "Afichar un marcador dins la marge de la colomna en cors de lectura"
 
 #: src/utils.js:167
 msgid "Copied to clipboard"

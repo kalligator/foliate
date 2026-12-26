@@ -751,7 +751,7 @@ msgstr ""
 
 #: src/themes.js:58
 msgid "Rosepine"
-msgstr ""
+msgstr "Rosepine"
 
 #: src/tts.js:235
 msgid "Text-to-Speech Error"
@@ -1041,9 +1041,8 @@ msgid "Autohide Cursor"
 msgstr "Kurzor automatikus elrejtése"
 
 #: src/ui/book-viewer.ui:100
-#, fuzzy
 msgid "Show Selection Popup"
-msgstr "Szakasz"
+msgstr "Szövegkijelölési menü megjelenítése"
 
 #: src/ui/book-viewer.ui:106
 msgid "Print…"
@@ -1257,16 +1256,12 @@ msgid "Location"
 msgstr "Pozíció"
 
 #: src/ui/navbar.ui:89
-#, fuzzy
-#| msgid "Play/Pause"
 msgid "Play/Pause Narration"
-msgstr "Lejátszás/Szünet"
+msgstr "Felolvasás indítása vagy szüneteltetése"
 
 #: src/ui/navbar.ui:97
-#, fuzzy
-#| msgid "Narration"
 msgid "Stop Narration"
-msgstr "Felolvasás"
+msgstr "Felolvasás leállítása"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
@@ -1334,7 +1329,7 @@ msgstr "Kijelölés nyomtatása..."
 
 #: src/ui/tts-box.ui:13
 msgid "Speech engine"
-msgstr ""
+msgstr "Beszédszintetizáló motor"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
@@ -1346,7 +1341,7 @@ msgstr "Sebesség"
 
 #: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
 msgid "Right-click to reset"
-msgstr ""
+msgstr "Jobb kattintás az alaphelyzetbe állításhoz"
 
 #: src/ui/tts-box.ui:87
 msgid "Pitch"
@@ -1513,19 +1508,19 @@ msgstr "Animáció csökkentése"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"
-msgstr ""
+msgstr "Kijelző ébren tartása teljes méretű ablaknál"
 
 #: src/ui/view-preferences-window.ui:279
 msgid "Prevent display sleep while reading in the active maximized window"
-msgstr ""
+msgstr "A kijelző alvó állapotának megakadályozása az aktív teljes méretű ablakban olvasás közben"
 
 #: src/ui/view-preferences-window.ui:290
 msgid "Show Reading Marker"
-msgstr ""
+msgstr "Olvasásjelző megjelenítése"
 
 #: src/ui/view-preferences-window.ui:291
 msgid "Show the marker in the margin marking the column being read"
-msgstr ""
+msgstr "Jelző megjelenítése az olvasott hasáb margóján"
 
 #: src/utils.js:167
 msgid "Copied to clipboard"

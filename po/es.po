@@ -766,7 +766,7 @@ msgstr ""
 
 #: src/themes.js:58
 msgid "Rosepine"
-msgstr ""
+msgstr "Rosepine"
 
 #: src/tts.js:235
 msgid "Text-to-Speech Error"
@@ -1055,9 +1055,8 @@ msgid "Autohide Cursor"
 msgstr "Ocultar cursor automáticamente"
 
 #: src/ui/book-viewer.ui:100
-#, fuzzy
 msgid "Show Selection Popup"
-msgstr "Sección"
+msgstr "Mostrar menú de selección de texto"
 
 #: src/ui/book-viewer.ui:106
 msgid "Print…"
@@ -1269,16 +1268,12 @@ msgid "Location"
 msgstr "Posición"
 
 #: src/ui/navbar.ui:89
-#, fuzzy
-#| msgid "Play/Pause"
 msgid "Play/Pause Narration"
-msgstr "Reproducir/Pausar"
+msgstr "Reproducir o pausar narración"
 
 #: src/ui/navbar.ui:97
-#, fuzzy
-#| msgid "Narration"
 msgid "Stop Narration"
-msgstr "Narración"
+msgstr "Detener narración"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
@@ -1346,7 +1341,7 @@ msgstr "Imprimir selección…"
 
 #: src/ui/tts-box.ui:13
 msgid "Speech engine"
-msgstr ""
+msgstr "Motor de síntesis de voz"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
@@ -1358,7 +1353,7 @@ msgstr "Velocidad"
 
 #: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
 msgid "Right-click to reset"
-msgstr ""
+msgstr "Clic derecho para restablecer"
 
 #: src/ui/tts-box.ui:87
 msgid "Pitch"
@@ -1524,19 +1519,19 @@ msgstr "Reducir animación"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"
-msgstr ""
+msgstr "Mantener la pantalla activa al maximizar"
 
 #: src/ui/view-preferences-window.ui:279
 msgid "Prevent display sleep while reading in the active maximized window"
-msgstr ""
+msgstr "Impedir que la pantalla entre en reposo al leer en la ventana activa maximizada"
 
 #: src/ui/view-preferences-window.ui:290
 msgid "Show Reading Marker"
-msgstr ""
+msgstr "Mostrar marcador de lectura"
 
 #: src/ui/view-preferences-window.ui:291
 msgid "Show the marker in the margin marking the column being read"
-msgstr ""
+msgstr "Mostrar en el margen un marcador de la columna que se está leyendo"
 
 #: src/utils.js:167
 msgid "Copied to clipboard"

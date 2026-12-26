@@ -659,7 +659,7 @@ msgstr ""
 
 #: src/library.js:986
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #: src/selection-tools.js:33
 msgid "Dictionary"
@@ -746,7 +746,7 @@ msgstr "Solarizzato"
 
 #: src/themes.js:43
 msgid "Gruvbox"
-msgstr ""
+msgstr "Gruvbox"
 
 #: src/themes.js:48
 msgid "Nord"
@@ -758,7 +758,7 @@ msgstr ""
 
 #: src/themes.js:58
 msgid "Rosepine"
-msgstr ""
+msgstr "Rosepine"
 
 #: src/tts.js:235
 msgid "Text-to-Speech Error"
@@ -1047,9 +1047,8 @@ msgid "Autohide Cursor"
 msgstr "Nascondi automaticamente il cursore"
 
 #: src/ui/book-viewer.ui:100
-#, fuzzy
 msgid "Show Selection Popup"
-msgstr "Sezione"
+msgstr "Mostra il menu di selezione del testo"
 
 #: src/ui/book-viewer.ui:106
 msgid "Print…"
@@ -1262,16 +1261,12 @@ msgid "Location"
 msgstr "Posizione"
 
 #: src/ui/navbar.ui:89
-#, fuzzy
-#| msgid "Play/Pause"
 msgid "Play/Pause Narration"
-msgstr "Avvia/Pausa"
+msgstr "Riproduci o metti in pausa la narrazione"
 
 #: src/ui/navbar.ui:97
-#, fuzzy
-#| msgid "Narration"
 msgid "Stop Narration"
-msgstr "Narrazione"
+msgstr "Interrompi la narrazione"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
@@ -1339,7 +1334,7 @@ msgstr "Selezione di stampa…"
 
 #: src/ui/tts-box.ui:13
 msgid "Speech engine"
-msgstr ""
+msgstr "Motore di sintesi vocale"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
@@ -1351,7 +1346,7 @@ msgstr "Velocità"
 
 #: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
 msgid "Right-click to reset"
-msgstr ""
+msgstr "Clic destro per ripristinare"
 
 #: src/ui/tts-box.ui:87
 msgid "Pitch"
@@ -1518,19 +1513,19 @@ msgstr "Riduci l'animazione"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"
-msgstr ""
+msgstr "Mantieni lo schermo attivo con la finestra massimizzata"
 
 #: src/ui/view-preferences-window.ui:279
 msgid "Prevent display sleep while reading in the active maximized window"
-msgstr ""
+msgstr "Impedisci la sospensione dello schermo durante la lettura nella finestra attiva massimizzata"
 
 #: src/ui/view-preferences-window.ui:290
 msgid "Show Reading Marker"
-msgstr ""
+msgstr "Mostra indicatore di lettura"
 
 #: src/ui/view-preferences-window.ui:291
 msgid "Show the marker in the margin marking the column being read"
-msgstr ""
+msgstr "Mostra a margine un indicatore della colonna in lettura"
 
 #: src/utils.js:167
 msgid "Copied to clipboard"

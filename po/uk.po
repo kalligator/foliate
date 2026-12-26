@@ -774,7 +774,7 @@ msgstr ""
 
 #: src/themes.js:58
 msgid "Rosepine"
-msgstr ""
+msgstr "Rosepine"
 
 #: src/tts.js:235
 msgid "Text-to-Speech Error"
@@ -1064,9 +1064,8 @@ msgid "Autohide Cursor"
 msgstr "Автоматично ховати курсор"
 
 #: src/ui/book-viewer.ui:100
-#, fuzzy
 msgid "Show Selection Popup"
-msgstr "Розділ"
+msgstr "Показувати меню виділення тексту"
 
 #: src/ui/book-viewer.ui:106
 msgid "Print…"
@@ -1276,16 +1275,12 @@ msgid "Location"
 msgstr "Позиція"
 
 #: src/ui/navbar.ui:89
-#, fuzzy
-#| msgid "Play/Pause"
 msgid "Play/Pause Narration"
-msgstr "Грати/Призупинити"
+msgstr "Почати або призупинити озвучення"
 
 #: src/ui/navbar.ui:97
-#, fuzzy
-#| msgid "Narration"
 msgid "Stop Narration"
-msgstr "Озвучення"
+msgstr "Зупинити озвучення"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
@@ -1353,7 +1348,7 @@ msgstr "Друкувати обране…"
 
 #: src/ui/tts-box.ui:13
 msgid "Speech engine"
-msgstr ""
+msgstr "Рушій синтезу мовлення"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
@@ -1365,7 +1360,7 @@ msgstr "Швидкість"
 
 #: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
 msgid "Right-click to reset"
-msgstr ""
+msgstr "Клацніть правою кнопкою, щоб скинути значення"
 
 #: src/ui/tts-box.ui:87
 msgid "Pitch"
@@ -1533,19 +1528,19 @@ msgstr "Зменшити обсяг анімацій"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"
-msgstr ""
+msgstr "Не вимикати екран у розгорнутому вікні"
 
 #: src/ui/view-preferences-window.ui:279
 msgid "Prevent display sleep while reading in the active maximized window"
-msgstr ""
+msgstr "Запобігати засинанню екрана під час читання в активному розгорнутому вікні"
 
 #: src/ui/view-preferences-window.ui:290
 msgid "Show Reading Marker"
-msgstr ""
+msgstr "Показувати позначку читання"
 
 #: src/ui/view-preferences-window.ui:291
 msgid "Show the marker in the margin marking the column being read"
-msgstr ""
+msgstr "Показувати на полі позначку стовпця, який читається"
 
 #: src/utils.js:167
 msgid "Copied to clipboard"

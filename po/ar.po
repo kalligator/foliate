@@ -658,7 +658,7 @@ msgstr ""
 
 #: src/library.js:986
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #: src/selection-tools.js:33
 msgid "Dictionary"
@@ -753,7 +753,7 @@ msgstr ""
 
 #: src/themes.js:58
 msgid "Rosepine"
-msgstr ""
+msgstr "Rosepine"
 
 #: src/tts.js:235
 #, fuzzy
@@ -1040,9 +1040,8 @@ msgid "Autohide Cursor"
 msgstr ""
 
 #: src/ui/book-viewer.ui:100
-#, fuzzy
 msgid "Show Selection Popup"
-msgstr "قسم"
+msgstr "إظهار قائمة تحديد النص"
 
 #: src/ui/book-viewer.ui:106
 msgid "Print…"
@@ -1153,19 +1152,19 @@ msgstr ""
 
 #: src/ui/export-dialog.ui:33
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 #: src/ui/export-dialog.ui:34
 msgid "HTML"
-msgstr ""
+msgstr "HTML"
 
 #: src/ui/export-dialog.ui:35
 msgid "Markdown"
-msgstr ""
+msgstr "Markdown"
 
 #: src/ui/export-dialog.ui:36
 msgid "Org Mode"
-msgstr ""
+msgstr "Org Mode"
 
 #: src/ui/image-viewer.ui:6 src/ui/navbar.ui:318 src/ui/selection-popover.ui:7
 msgid "Copy"
@@ -1260,11 +1259,11 @@ msgstr "الموقع"
 
 #: src/ui/navbar.ui:89
 msgid "Play/Pause Narration"
-msgstr ""
+msgstr "تشغيل السرد أو إيقافه مؤقتًا"
 
 #: src/ui/navbar.ui:97
 msgid "Stop Narration"
-msgstr ""
+msgstr "إيقاف السرد"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
@@ -1333,7 +1332,7 @@ msgstr "طباعة ما هو محدد…"
 
 #: src/ui/tts-box.ui:13
 msgid "Speech engine"
-msgstr ""
+msgstr "محرك النطق"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
@@ -1345,7 +1344,7 @@ msgstr "السرعة"
 
 #: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
 msgid "Right-click to reset"
-msgstr ""
+msgstr "انقر بزر الفأرة الأيمن لإعادة الضبط"
 
 #: src/ui/tts-box.ui:87
 msgid "Pitch"
@@ -1512,19 +1511,19 @@ msgstr "%d مقطع مختار"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"
-msgstr ""
+msgstr "إبقاء الشاشة نشطة عند التكبير"
 
 #: src/ui/view-preferences-window.ui:279
 msgid "Prevent display sleep while reading in the active maximized window"
-msgstr ""
+msgstr "منع سكون الشاشة أثناء القراءة في النافذة النشطة المكبّرة"
 
 #: src/ui/view-preferences-window.ui:290
 msgid "Show Reading Marker"
-msgstr ""
+msgstr "إظهار علامة القراءة"
 
 #: src/ui/view-preferences-window.ui:291
 msgid "Show the marker in the margin marking the column being read"
-msgstr ""
+msgstr "إظهار علامة في الهامش لتحديد العمود الجاري قراءته"
 
 #: src/utils.js:167
 msgid "Copied to clipboard"
