@@ -21,10 +21,10 @@ pr	title	contributor	draft	upstream_url	status
 153	Fix search dropping excerpt text and throwing on some matches	xiaolai	False	https://github.com/johnfactotum/foliate-js/pull/153	Imported; contributor search DOM suite 20/20, baseline failed eight assertions then threw
 152	Check that page index is valid in #turnPage	dexgs	False	https://github.com/johnfactotum/foliate-js/pull/152	Imported; first/last scrolled boundaries and subsequent navigation passed, with lock finally guard
 148	fix: prevent page swipe when selecting text on mobile (#86)	GabrielBaiano	False	https://github.com/johnfactotum/foliate-js/pull/148	Imported; synthetic active/cancelled touch selection tested, physical touch unverified
-144	Add respread method to Fixed Layout renderer	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/144	Pending individual verification
+144	Add respread method to Fixed Layout renderer	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/144	Imported; native dynamic respread and failed reload preserve section
 142	Paginator: guard render against null iframe body	ericecook	False	https://github.com/johnfactotum/foliate-js/pull/142	Superseded by #166 loaded View readiness guard; no additional null body patch
 139	Fixed layout: unscaled size and safe center	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/139	Imported; ancestor scaling does not change fit dimensions; safe center retained
-138	Add overlayer to fixed-layout renderer	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/138	Pending individual verification
+138	Add overlayer to fixed-layout renderer	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/138	Imported; native fixed overlays, hidden annotation removal, RTL and load race tested
 136	Reuse pdf's text and annotation layers if they already exist	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/136	Imported; actual PDF render/zoom and overlapping zoom preserve text and annotation layer counts
 135	fix: pure-JS SHA-1 fallback for IDPF font deobfuscation on http:// contexts (#121)	vtushar06	False	https://github.com/johnfactotum/foliate-js/pull/135	Imported; actual IDPF-obfuscated font bytes and UTF-8 SHA-1 vectors passed
 134	Compare extensions on a lowercased copy of the path in .cbz	svera	False	https://github.com/johnfactotum/foliate-js/pull/134	Imported; uppercase/archive path checks passed
@@ -37,5 +37,5 @@ pr	title	contributor	draft	upstream_url	status
 71	Add book format identifier string to the book interface	Protected	False	https://github.com/johnfactotum/foliate-js/pull/71	Pending individual verification
 69	Dynamic spreads in fixed-layout and smart spreads in comic-books	Protected	False	https://github.com/johnfactotum/foliate-js/pull/69	Pending individual verification
 65	Add reached-start and reached-end CustomEvents	DialBird	False	https://github.com/johnfactotum/foliate-js/pull/65	Pending individual verification
-62	fixed-layout method for obtaining current render details	Protected	False	https://github.com/johnfactotum/foliate-js/pull/62	Pending individual verification
+62	fixed-layout method for obtaining current render details	Protected	False	https://github.com/johnfactotum/foliate-js/pull/62	Imported; native visible two-page and center width fixture passed
 56	Added support for .cbr, .cbt and .cb7	Protected	False	https://github.com/johnfactotum/foliate-js/pull/56	Pending individual verification

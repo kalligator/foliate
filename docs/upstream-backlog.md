@@ -143,3 +143,7 @@ Imported original #154, #127, #139, #130 and #136 (eight original contributor co
 ## Input API, media overlays and library reliability (kpm17)
 
 Five original renderer contributor patches imported for configurable touch swipe, animation duration, text-selection guard, HTTP IDPF deobfuscation and media-overlay seeking. All 231 renderer assertions and six EPUB compatibility fixtures passed on native Noble WebKit. Physical touch and third-party embedded media playback are not claimed verified. Local URI lookup avoids delayed Tracker for valid mapped files, with fallback retained; native mock and real synthetic-book relocation passed. All locales, 57 pagination spreads, native TTS and marker regressions passed.
+
+## Fixed-layout overlay and spread review (kpm18)
+
+Original renderer PRs #144, #138, #62 imported preserving authorship, with conflict adaptations for native PDF layer rendering, narration, section indices, failed load recovery and stale navigation. Native WebKit: 243 assertions plus five separate reliability checks; overlay creation on both pages, hidden annotation removal, RTL order, dynamic respread retaining the section, failed respread preserving display, delayed source load cannot overwrite a later spread. Native package passed all locale, 57 pagination, TTS and marker regressions. PR #69 contains a distinct opt-in comic image-size classifier and older spread overrides; review separately rather than overwrite newer verified behavior.
