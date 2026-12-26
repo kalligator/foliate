@@ -1,0 +1,21 @@
+        const navbar = this._navbar
+        const tts = navbar.tts_box
+        await utils.wait(900)
+        navbar._tts_quick_play.emit('clicked')
+        await utils.wait(900)
+        navbar._tts_quick_stop.emit('clicked')
+        await utils.wait(350)
+        if (tts.state !== 'stopped') throw Error('stop state')
+        navbar._tts_quick_play.emit('clicked')
+        await utils.wait(1100)
+        await this._view.nextSection()
+        await utils.wait(400)
+        if (tts.state !== 'stopped') throw Error('manual turn did not stop')
+        this._view.viewSettings.show_reading_marker = false
+        await utils.wait(300)
+        navbar._tts_quick_play.emit('clicked')
+        await utils.wait(800)
+        navbar._tts_quick_stop.emit('clicked')
+        await utils.wait(250)
+        console.log('MOCK_MARKER_NATIVE_DONE')
+        Gio.Application.get_default().quit()
