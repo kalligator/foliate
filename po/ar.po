@@ -15,7 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
 
 #. Translators: Do NOT translate! This is the application name!
 #: data/com.github.johnfactotum.Foliate.desktop.in:4 src/main.js:28
@@ -43,120 +43,117 @@ msgid ""
 "Discover a new chapter in reading with Foliate, the modern e-book reader "
 "tailored for GNOME. Immerse yourself in a distraction-free interface, with "
 "customization features designed to match your unique preferences."
-msgstr ""
+msgstr "اكتشف فصلًا جديدًا في القراءة مع Foliate، قارئ الكتب الإلكترونية الحديث المصمم لجنوم. استمتع بواجهة خالية من المشتتات وخيارات تخصيص تناسب تفضيلاتك."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:11
 msgid "Features include:"
-msgstr ""
+msgstr "تشمل الميزات:"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:13
 msgid "Open EPUB, Mobipocket, Kindle, FB2, CBZ, and PDF files"
-msgstr ""
+msgstr "فتح ملفات EPUB وMobipocket وKindle وFB2 وCBZ وPDF"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:14
 msgid "Paginated mode and scrolled mode"
-msgstr ""
+msgstr "وضع الصفحات ووضع التمرير"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:15
 msgid "Customize font and line-spacing"
-msgstr ""
+msgstr "تخصيص الخط وتباعد الأسطر"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:16
 msgid "Light, sepia, dark, and invert mode"
-msgstr ""
+msgstr "الأوضاع الفاتحة والبني الداكن والداكن وعكس الألوان"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:17
 msgid "Reading progress slider with chapter marks"
-msgstr ""
+msgstr "شريط لتقدم القراءة مع علامات الفصول"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:18
-#, fuzzy
 msgid "Bookmarks and annotations"
-msgstr "لا مقاطع مختارة"
+msgstr "العلامات المرجعية والتعليقات التوضيحية"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:19
-#, fuzzy
 msgid "Find in book"
-msgstr "إبحث في الكتاب…"
+msgstr "البحث في الكتاب"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:20
 msgid "Quick dictionary lookup"
-msgstr ""
+msgstr "البحث السريع في القاموس"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "حُدّث لجنوم 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "أُضيف دعم زري التقديم والرجوع في الفأرة"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
 msgid "Improved text wrapping in headings"
-msgstr ""
+msgstr "حُسّن التفاف النص في العناوين"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "حُسّن النمط الافتراضي للروابط"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "أُصلح عدم ظهور الجداول في كتب FB2"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "يتعذر استرداد الترجمة"
+msgstr "حُدّثت الترجمات"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "تحسينات وإصلاحات متنوعة، منها تجديد أداة الترجمة وتحسين إدارة التركيز وعرض ملفات PDF بسرعة ووضوح أكبر."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
-msgstr ""
+msgstr "أُصلح اقتطاع نهاية الفصل عندما يبدأ بفاصل صفحات"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:83
 msgid "Fixed incorrect text wrapping in tables"
-msgstr ""
+msgstr "أُصلح التفاف النص غير الصحيح في الجداول"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:84
 msgid "Fixed a performance issue with OPDS catalogs"
-msgstr ""
+msgstr "أُصلحت مشكلة في أداء فهارس OPDS"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:92
 msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
-msgstr ""
+msgstr "أُضيف دعم فهارس OPDS، بما في ذلك OPDS 2.0"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:93
 msgid "Added option to override publisher font"
-msgstr ""
+msgstr "أُضيف خيار لتجاوز خط الناشر"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:94
 msgid "Added option to reduce animation"
-msgstr ""
+msgstr "أُضيف خيار لتقليل الحركة"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:95
 msgid "Added support for JPEG XL in CBZ"
-msgstr ""
+msgstr "أُضيف دعم JPEG XL في ملفات CBZ"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:96
 msgid "Fixed getting file from Tracker in Flatpak"
-msgstr ""
+msgstr "أُصلح جلب الملفات من Tracker في Flatpak"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:97
 msgid "Fixed parsing of non-year-only first-century and BCE dates"
-msgstr ""
+msgstr "أُصلح تحليل تواريخ القرن الأول وما قبل الميلاد التي تتضمن معلومات غير السنة"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:107
 msgid ""
 "Foliate has been rewritten from scratch with a new e-book rendering library "
 "and the latest platform libraries, GTK 4 and Libadwaita, with refreshed UI "
 "and improved performance."
-msgstr ""
+msgstr "أُعيدت كتابة Foliate من الصفر باستخدام مكتبة جديدة لعرض الكتب الإلكترونية وأحدث مكتبات المنصة GTK 4 وLibadwaita، مع واجهة مجددة وأداء محسّن."
 
 #: src/annotations.js:137 src/annotations.js:172
 msgid "Bookmark deleted"
@@ -212,9 +209,8 @@ msgid "Custom"
 msgstr "إختيار"
 
 #: src/annotations.js:592
-#, fuzzy
 msgid "JSON Files"
-msgstr "كل الملفات"
+msgstr "ملفات JSON"
 
 #: src/annotations.js:597 src/app.js:65
 msgid "All Files"
@@ -226,12 +222,11 @@ msgstr "لا مقاطع مختارة"
 
 #: src/annotations.js:607
 msgid "The imported file has no annotations"
-msgstr ""
+msgstr "لا يحتوي الملف المستورد على تعليقات توضيحية"
 
 #: src/annotations.js:625
-#, fuzzy
 msgid "Cannot Import Annotations"
-msgstr "استيراد المقاطع المختارة…"
+msgstr "تعذر استيراد التعليقات التوضيحية"
 
 #: src/annotations.js:626 src/book-viewer.js:874 src/library.js:666
 msgid "An error occurred"
@@ -250,8 +245,12 @@ msgstr "المقاطع المختارة ل“%s”"
 #, javascript-format
 msgid "%d Annotation"
 msgid_plural "%d Annotations"
-msgstr[0] "%d مقطع مختار"
-msgstr[1] "%d مقاطع مختارة"
+msgstr[0] "عدد التعليقات التوضيحية: %d"
+msgstr[1] "عدد التعليقات التوضيحية: %d"
+msgstr[2] "عدد التعليقات التوضيحية: %d"
+msgstr[3] "عدد التعليقات التوضيحية: %d"
+msgstr[4] "عدد التعليقات التوضيحية: %d"
+msgstr[5] "عدد التعليقات التوضيحية: %d"
 
 #: src/app.js:52
 msgid "E-Book Files"
@@ -267,22 +266,30 @@ msgid "Cancel"
 msgstr "إلغاء"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "تم النسخ إلى الحافظة"
-msgstr[1] "تم النسخ إلى الحافظة"
+msgstr[0] "عدد الكتب التي تعذر استيرادها: %d"
+msgstr[1] "عدد الكتب التي تعذر استيرادها: %d"
+msgstr[2] "عدد الكتب التي تعذر استيرادها: %d"
+msgstr[3] "عدد الكتب التي تعذر استيرادها: %d"
+msgstr[4] "عدد الكتب التي تعذر استيرادها: %d"
+msgstr[5] "عدد الكتب التي تعذر استيرادها: %d"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "عدد الكتب المستوردة: %d"
+msgstr[1] "عدد الكتب المستوردة: %d"
+msgstr[2] "عدد الكتب المستوردة: %d"
+msgstr[3] "عدد الكتب المستوردة: %d"
+msgstr[4] "عدد الكتب المستوردة: %d"
+msgstr[5] "عدد الكتب المستوردة: %d"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "تعذر استيراد الكتب"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -316,39 +323,36 @@ msgid "Language"
 msgstr "اللغة"
 
 #: src/book-info.js:139
-#, fuzzy
 msgid "Translated by"
-msgstr "ترجم"
+msgstr "ترجمة"
 
 #: src/book-info.js:140
 msgid "Edited by"
-msgstr ""
+msgstr "تحرير"
 
 #: src/book-info.js:141
 msgid "Narrated by"
-msgstr ""
+msgstr "سرد"
 
 #: src/book-info.js:142
 msgid "Illustrated by"
-msgstr ""
+msgstr "رسوم"
 
 #: src/book-info.js:143
 msgid "Produced by"
-msgstr ""
+msgstr "إنتاج"
 
 #: src/book-info.js:144
 msgid "Artwork by"
-msgstr ""
+msgstr "أعمال فنية"
 
 #: src/book-info.js:145
-#, fuzzy
 msgid "Color by"
-msgstr "اللون"
+msgstr "تلوين"
 
 #: src/book-info.js:146
-#, fuzzy
 msgid "Contributors"
-msgstr "محتويات"
+msgstr "المساهمون"
 
 #: src/book-info.js:147 src/library.js:82 src/ui/navbar.ui:299
 msgid "Identifier"
@@ -362,17 +366,17 @@ msgstr "حول هذا الكتاب"
 #: src/book-viewer.js:27
 #, javascript-format
 msgid "Loc. %s of %s"
-msgstr ""
+msgstr "الموضع %s من %s"
 
 #: src/book-viewer.js:28
 #, javascript-format
 msgid "Page %s of %s"
-msgstr ""
+msgstr "الصفحة %s من %s"
 
 #: src/book-viewer.js:29
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Page %s"
-msgstr "صفحة"
+msgstr "الصفحة %s"
 
 #: src/book-viewer.js:32
 msgid "Footnote"
@@ -384,39 +388,35 @@ msgstr "انتقل إلى الملحوظة السفلية"
 
 #: src/book-viewer.js:34
 msgid "Endnote"
-msgstr ""
+msgstr "حاشية ختامية"
 
 #: src/book-viewer.js:35
-#, fuzzy
 msgid "Go to Endnote"
-msgstr "انتقل إلى الملحوظة السفلية"
+msgstr "انتقل إلى الحاشية الختامية"
 
 #: src/book-viewer.js:36
 msgid "Note"
-msgstr ""
+msgstr "ملاحظة"
 
 #: src/book-viewer.js:37
-#, fuzzy
 msgid "Go to Note"
-msgstr "انتقل إلى الملحوظة السفلية"
+msgstr "انتقل إلى الملاحظة"
 
 #: src/book-viewer.js:38
-#, fuzzy
 msgid "Definition"
-msgstr "لم يتم العثور على تعريفات"
+msgstr "تعريف"
 
 #: src/book-viewer.js:39
-#, fuzzy
 msgid "Go to Definition"
-msgstr "لم يتم العثور على تعريفات"
+msgstr "انتقل إلى التعريف"
 
 #: src/book-viewer.js:40
 msgid "Bibliography"
-msgstr ""
+msgstr "قائمة المراجع"
 
 #: src/book-viewer.js:41
 msgid "Go to Bibliography"
-msgstr ""
+msgstr "انتقل إلى قائمة المراجع"
 
 #: src/book-viewer.js:776
 msgid "Remove bookmark"
@@ -443,38 +443,38 @@ msgstr "تم حذف المقطع المختار"
 msgid ""
 "‘%s’\n"
 "—%s, “%s”, p. %s"
-msgstr ""
+msgstr "«%s»\n—%s، «%s»، ص %s"
 
 #: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”, p. %s"
-msgstr ""
+msgstr "«%s»\n—«%s»، ص %s"
 
 #: src/book-viewer.js:1041
 #, javascript-format
 msgid "‘%s’ (p. %s)"
-msgstr ""
+msgstr "«%s» (ص %s)"
 
 #: src/book-viewer.js:1044
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”"
-msgstr ""
+msgstr "«%s»\n—%s، «%s»"
 
 #: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”"
-msgstr ""
+msgstr "«%s»\n—«%s»"
 
 #: src/book-viewer.js:1047
 #, javascript-format
 msgid "‘%s’"
-msgstr ""
+msgstr "«%s»"
 
 #: src/book-viewer.js:1065
 #, javascript-format
@@ -492,12 +492,11 @@ msgstr "من %d"
 
 #: src/library.js:51
 msgid "Loading"
-msgstr ""
+msgstr "جارٍ التحميل"
 
 #: src/library.js:52
-#, fuzzy
 msgid "Failed to Load"
-msgstr "تم النسخ إلى الحافظة"
+msgstr "تعذر التحميل"
 
 #: src/library.js:53 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
@@ -505,7 +504,7 @@ msgstr "إعادة تحميل"
 
 #: src/library.js:55
 msgid "See All"
-msgstr ""
+msgstr "عرض الكل"
 
 #: src/library.js:56 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
@@ -513,40 +512,39 @@ msgstr "إبحث"
 
 #: src/library.js:57
 msgid "Filter"
-msgstr ""
+msgstr "تصفية"
 
 #: src/library.js:59 src/library.js:61
 msgid "Download"
-msgstr ""
+msgstr "تنزيل"
 
 #: src/library.js:60
 msgid "Buy"
-msgstr ""
+msgstr "شراء"
 
 #: src/library.js:62
-#, fuzzy
 msgid "Preview"
-msgstr "السابق"
+msgstr "معاينة"
 
 #: src/library.js:63
 msgid "Sample"
-msgstr ""
+msgstr "عينة"
 
 #: src/library.js:64
 msgid "Borrow"
-msgstr ""
+msgstr "استعارة"
 
 #: src/library.js:65
 msgid "Subscribe"
-msgstr ""
+msgstr "اشتراك"
 
 #: src/library.js:67
 msgid "Free"
-msgstr ""
+msgstr "مجاني"
 
 #: src/library.js:69
 msgid "First"
-msgstr ""
+msgstr "الأول"
 
 #: src/library.js:70 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
 #: src/ui/tts-box.ui:136
@@ -560,25 +558,23 @@ msgstr "التالي"
 
 #: src/library.js:72
 msgid "Last"
-msgstr ""
+msgstr "الأخير"
 
 #: src/library.js:74
-#, fuzzy
 msgid "Search Terms"
-msgstr "إبحث"
+msgstr "عبارات البحث"
 
 #: src/library.js:76
 msgid "Title"
-msgstr ""
+msgstr "العنوان"
 
 #: src/library.js:77
 msgid "Author"
-msgstr ""
+msgstr "المؤلف"
 
 #: src/library.js:78
-#, fuzzy
 msgid "Contributor"
-msgstr "محتويات"
+msgstr "المساهم"
 
 #: src/library.js:460
 msgid "Remove Book?"
@@ -594,39 +590,36 @@ msgid "Remove"
 msgstr "إزالة"
 
 #: src/library.js:494
-#, fuzzy
 msgid "Failed to Open"
-msgstr "تم النسخ إلى الحافظة"
+msgstr "تعذر الفتح"
 
 #: src/library.js:495
 msgid "Could not open the file with the selected application"
-msgstr ""
+msgstr "تعذر فتح الملف بالتطبيق المحدد"
 
 #: src/library.js:666
 msgid "Download Failed"
-msgstr ""
+msgstr "فشل التنزيل"
 
 #: src/library.js:720
 msgid "Rename…"
-msgstr ""
+msgstr "إعادة تسمية…"
 
 #: src/library.js:741 src/library.js:742
 msgid "Rename"
-msgstr ""
+msgstr "إعادة تسمية"
 
 #: src/library.js:747
 msgid "Name"
-msgstr ""
+msgstr "الاسم"
 
 #: src/library.js:762
-#, fuzzy
 msgid "All Books"
-msgstr "قائمة الكتاب"
+msgstr "جميع الكتب"
 
 #: src/library.js:768
-#, fuzzy
 msgid "Add Catalog…"
-msgstr "اضف ملاحظة…"
+msgstr "إضافة فهرس…"
 
 #: src/library.js:835 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
 #: src/ui/library.ui:102
@@ -635,26 +628,26 @@ msgstr "المكتبة"
 
 #: src/library.js:843
 msgid "Catalogs"
-msgstr ""
+msgstr "الفهارس"
 
 #: src/library.js:886
 msgid "Catalog removed"
-msgstr ""
+msgstr "أُزيل الفهرس"
 
 #: src/library.js:976 src/library.js:981
 msgid "Add Catalog"
-msgstr ""
+msgstr "إضافة فهرس"
 
 #: src/library.js:977
 msgid "Add"
-msgstr ""
+msgstr "إضافة"
 
 #: src/library.js:982
 #, javascript-format
 msgid ""
 "You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
 "More…</a>"
-msgstr ""
+msgstr "يمكنك تصفح الكتب وتنزيلها من فهارس OPDS. <a href=\"%s\">اعرف المزيد…</a>"
 
 #: src/library.js:986
 msgid "URL"
@@ -669,7 +662,7 @@ msgstr "قاموس"
 msgid ""
 "From <a id=\"link\">Wiktionary</a>, released under the <a href=\"%s\">CC BY-"
 "SA License</a>."
-msgstr ""
+msgstr "من <a id=\"link\">ويكاموس</a>، منشور بموجب <a href=\"%s\">رخصة CC BY-SA</a>."
 
 #: src/selection-tools.js:38 src/selection-tools.js:51
 msgid "No Definitions Found"
@@ -688,7 +681,7 @@ msgstr "ويكيبيديا"
 msgid ""
 "From <a id=\"link\">Wikipedia</a>, released under the <a href=\"%s\">CC BY-"
 "SA License</a>."
-msgstr ""
+msgstr "من <a id=\"link\">ويكيبيديا</a>، منشور بموجب <a href=\"%s\">رخصة CC BY-SA</a>."
 
 #: src/selection-tools.js:52
 msgid "Search on Wikipedia"
@@ -707,9 +700,8 @@ msgid "Cannot retrieve translation"
 msgstr "يتعذر استرداد الترجمة"
 
 #: src/selection-tools.js:67
-#, fuzzy
 msgid "Search…"
-msgstr "إبحث"
+msgstr "بحث…"
 
 #: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
@@ -749,20 +741,19 @@ msgstr "نورد"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "أسود خالص"
 
 #: src/themes.js:58
 msgid "Rosepine"
 msgstr "Rosepine"
 
 #: src/tts.js:235
-#, fuzzy
 msgid "Text-to-Speech Error"
-msgstr "تحويل النص إلى كلام"
+msgstr "خطأ في تحويل النص إلى كلام"
 
 #: src/tts.js:236
 msgid "Make sure Speech Dispatcher is installed and working on your system"
-msgstr ""
+msgstr "تأكد من تثبيت Speech Dispatcher وتشغيله على نظامك"
 
 #: src/ui/annotation-popover.ui:13
 msgid "Highlight Style"
@@ -962,7 +953,7 @@ msgstr "افتح في نافذة جديدة"
 
 #: src/ui/book-item.ui:9 src/ui/book-row.ui:9
 msgid "Open with External App"
-msgstr ""
+msgstr "فتح بتطبيق خارجي"
 
 #: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:26
 msgid "Export Annotations…"
@@ -1001,9 +992,8 @@ msgid "Match Diacritics"
 msgstr "مطابقة علامات التشكيل"
 
 #: src/ui/book-viewer.ui:88
-#, fuzzy
 msgid "Scrolled Mode"
-msgstr "تمرير النص"
+msgstr "وضع التمرير"
 
 #: src/ui/book-viewer.ui:92
 msgid "Invert Colors in Dark Mode"
@@ -1011,7 +1001,7 @@ msgstr "عكس الألوان في الوضع الداكن"
 
 #: src/ui/book-viewer.ui:96
 msgid "Autohide Cursor"
-msgstr ""
+msgstr "إخفاء المؤشر تلقائيًا"
 
 #: src/ui/book-viewer.ui:100
 msgid "Show Selection Popup"
@@ -1031,12 +1021,11 @@ msgstr "تفاصيل"
 
 #: src/ui/book-viewer.ui:196
 msgid "Open Another File…"
-msgstr ""
+msgstr "فتح ملف آخر…"
 
 #: src/ui/book-viewer.ui:248
-#, fuzzy
 msgid "Pin Sidebar"
-msgstr "الشريط الجانبي"
+msgstr "تثبيت الشريط الجانبي"
 
 #: src/ui/book-viewer.ui:256
 msgid "Book Menu"
@@ -1060,7 +1049,7 @@ msgstr "المقاطع المختارة"
 
 #: src/ui/book-viewer.ui:401
 msgid "Select some text to add annotations"
-msgstr ""
+msgstr "حدد نصًا لإضافة تعليق توضيحي"
 
 #: src/ui/book-viewer.ui:431
 msgid "Filter annotations…"
@@ -1068,16 +1057,15 @@ msgstr "مرشح المقاطع المختارة"
 
 #: src/ui/book-viewer.ui:445
 msgid "Bookmarks"
-msgstr ""
+msgstr "العلامات المرجعية"
 
 #: src/ui/book-viewer.ui:456
-#, fuzzy
 msgid "No Bookmarks"
-msgstr "حذف الBookmark"
+msgstr "لا توجد علامات مرجعية"
 
 #: src/ui/book-viewer.ui:457
 msgid "Add some bookmarks to see them here"
-msgstr ""
+msgstr "أضف علامات مرجعية لتظهر هنا"
 
 #: src/ui/book-viewer.ui:496 src/ui/library-view.ui:42
 msgid "No Results Found"
@@ -1097,15 +1085,15 @@ msgstr "اتبع نمط النظام"
 
 #: src/ui/book-viewer.ui:609 src/ui/library.ui:150
 msgid "Light Style"
-msgstr ""
+msgstr "النمط الفاتح"
 
 #: src/ui/book-viewer.ui:619 src/ui/library.ui:160
 msgid "Dark Style"
-msgstr ""
+msgstr "النمط الداكن"
 
 #: src/ui/book-viewer.ui:634 src/ui/library.ui:35
 msgid "Fullscreen"
-msgstr ""
+msgstr "ملء الشاشة"
 
 #: src/ui/export-dialog.ui:5
 msgid "Export Annotations"
@@ -1157,23 +1145,21 @@ msgid "Rotate 90° Clockwise"
 msgstr "تدوير 90° في اتجاه عقارب الساعة"
 
 #: src/ui/import-dialog.ui:7
-#, fuzzy
 msgid "Import Annotations"
-msgstr "استيراد المقاطع المختارة…"
+msgstr "استيراد التعليقات التوضيحية"
 
 #: src/ui/import-dialog.ui:21
 msgid "Import"
 msgstr "استيراد"
 
 #: src/ui/import-dialog.ui:33
-#, fuzzy
 msgid ""
 "The identifier doesn’t match. These annotations may not be for this book."
-msgstr "ليس لديك أية مقاطع مختارة لهذا الكتاب"
+msgstr "المعرّف غير مطابق. قد لا تكون هذه التعليقات التوضيحية لهذا الكتاب."
 
 #: src/ui/import-dialog.ui:34
 msgid "Import Anyway"
-msgstr ""
+msgstr "استيراد على أي حال"
 
 #: src/ui/library.ui:11
 msgid "List View"
@@ -1196,14 +1182,12 @@ msgid "Main Menu"
 msgstr "القائمة الرئيسية"
 
 #: src/ui/library.ui:119
-#, fuzzy
 msgid "Open"
-msgstr "إفتح…"
+msgstr "فتح"
 
 #: src/ui/library.ui:126
-#, fuzzy
 msgid "Library Menu"
-msgstr "المكتبة"
+msgstr "قائمة المكتبة"
 
 #: src/ui/library.ui:184
 msgid "Search library…"
@@ -1239,7 +1223,7 @@ msgstr "إيقاف السرد"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
-msgstr ""
+msgstr "السرد"
 
 #: src/ui/navbar.ui:178
 msgid "Time Left in Section"
@@ -1291,12 +1275,11 @@ msgstr "تحدث من هنا"
 
 #: src/ui/selection-popover.ui:36
 msgid "Copy with Citation"
-msgstr ""
+msgstr "نسخ مع الاقتباس المرجعي"
 
 #: src/ui/selection-popover.ui:40
-#, fuzzy
 msgid "Copy Identifier"
-msgstr "معرّف"
+msgstr "نسخ المعرّف"
 
 #: src/ui/selection-popover.ui:44
 msgid "Print Selection…"
@@ -1324,11 +1307,11 @@ msgstr "درجة الصوت"
 
 #: src/ui/tts-box.ui:144
 msgid "Play/Pause"
-msgstr ""
+msgstr "تشغيل/إيقاف مؤقت"
 
 #: src/ui/tts-box.ui:162
 msgid "Stop"
-msgstr ""
+msgstr "إيقاف"
 
 #: src/ui/view-preferences-window.ui:5
 msgid "Font"
@@ -1356,11 +1339,11 @@ msgstr "الخط الأساسي"
 
 #: src/ui/view-preferences-window.ui:47
 msgid "Serif"
-msgstr ""
+msgstr "خط ذو زوائد"
 
 #: src/ui/view-preferences-window.ui:48
 msgid "Sans-serif"
-msgstr ""
+msgstr "خط بلا زوائد"
 
 #: src/ui/view-preferences-window.ui:56
 msgid "Font Weight"
@@ -1404,7 +1387,7 @@ msgstr "فائق السماكة"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"
-msgstr ""
+msgstr "تجاوز خط الناشر"
 
 #: src/ui/view-preferences-window.ui:92
 msgid "Serif Font"
@@ -1435,9 +1418,8 @@ msgid "Full Justification"
 msgstr "نص مضبوط بالكامل"
 
 #: src/ui/view-preferences-window.ui:167
-#, fuzzy
 msgid "Hyphenation"
-msgstr "واصلة تلقائية"
+msgstr "وصل الكلمات عند نهاية السطر"
 
 #: src/ui/view-preferences-window.ui:183
 msgid "Margins"
@@ -1473,9 +1455,8 @@ msgid "Behavior"
 msgstr "السلوك"
 
 #: src/ui/view-preferences-window.ui:267
-#, fuzzy
 msgid "Reduce Animation"
-msgstr "%d مقطع مختار"
+msgstr "تقليل الحركة"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"

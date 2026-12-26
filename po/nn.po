@@ -24,14 +24,13 @@ msgid "Foliate"
 msgstr "Foliate"
 
 #: data/com.github.johnfactotum.Foliate.desktop.in:5
-#, fuzzy
 msgid "E-Book Viewer"
-msgstr "E-bok Framsynar"
+msgstr "E-boklesar"
 
 #: data/com.github.johnfactotum.Foliate.desktop.in:6
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:493
 msgid "Read e-books in style"
-msgstr ""
+msgstr "Les e-bøker med stil"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/com.github.johnfactotum.Foliate.desktop.in:14
@@ -45,230 +44,218 @@ msgid ""
 "Discover a new chapter in reading with Foliate, the modern e-book reader "
 "tailored for GNOME. Immerse yourself in a distraction-free interface, with "
 "customization features designed to match your unique preferences."
-msgstr ""
+msgstr "Oppdag eit nytt kapittel i lesinga med Foliate, den moderne e-boklesaren tilpassa GNOME. Fordjup deg i eit grensesnitt utan distraksjonar, med innstillingar tilpassa dine preferansar."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:11
 msgid "Features include:"
-msgstr ""
+msgstr "Funksjonar:"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:13
 msgid "Open EPUB, Mobipocket, Kindle, FB2, CBZ, and PDF files"
-msgstr ""
+msgstr "Opna EPUB-, Mobipocket-, Kindle-, FB2-, CBZ- og PDF-filer"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:14
 msgid "Paginated mode and scrolled mode"
-msgstr ""
+msgstr "Sidevising og rullevising"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:15
 msgid "Customize font and line-spacing"
-msgstr ""
+msgstr "Tilpass skrifttype og linjeavstand"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:16
 msgid "Light, sepia, dark, and invert mode"
-msgstr ""
+msgstr "Lys, sepia, mørk og invertert modus"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:17
 msgid "Reading progress slider with chapter marks"
-msgstr ""
+msgstr "Glidebrytar for leseframdrift med kapittelmerke"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:18
-#, fuzzy
 msgid "Bookmarks and annotations"
-msgstr "Kommentarar"
+msgstr "Bokmerke og merknader"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:19
-#, fuzzy
 msgid "Find in book"
-msgstr "Finn i bok"
+msgstr "Søk i boka"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:20
 msgid "Quick dictionary lookup"
-msgstr ""
+msgstr "Raskt ordbokoppslag"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Oppdatert for GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Lagt til støtte for fram- og tilbakeknappane på musa"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
 msgid "Improved text wrapping in headings"
-msgstr ""
+msgstr "Betre tekstbryting i overskrifter"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Betre standardstil for lenkjer"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Retta vising av tabellar i FB2-bøker"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
 msgid "Updated translations"
-msgstr ""
+msgstr "Oppdaterte omsetjingar"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Ymse forbetringar og feilrettingar, mellom anna eit fornya omsetjingsverktøy, betre fokushandtering og raskare, skarpare PDF-vising."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
-msgstr ""
+msgstr "Retta avkorta kapittelslutt når kapittelet byrjar med sideskift"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:83
 msgid "Fixed incorrect text wrapping in tables"
-msgstr ""
+msgstr "Retta feil tekstbryting i tabellar"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:84
 msgid "Fixed a performance issue with OPDS catalogs"
-msgstr ""
+msgstr "Retta eit ytingsproblem med OPDS-katalogar"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:92
 msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
-msgstr ""
+msgstr "Lagt til støtte for OPDS-katalogar, medrekna OPDS 2.0"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:93
 msgid "Added option to override publisher font"
-msgstr ""
+msgstr "Lagt til val for å overstyra skrifttypen til forlaget"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:94
 msgid "Added option to reduce animation"
-msgstr ""
+msgstr "Lagt til val for å redusera animasjonar"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:95
 msgid "Added support for JPEG XL in CBZ"
-msgstr ""
+msgstr "Lagt til støtte for JPEG XL i CBZ"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:96
 msgid "Fixed getting file from Tracker in Flatpak"
-msgstr ""
+msgstr "Retta henting av filer frå Tracker i Flatpak"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:97
 msgid "Fixed parsing of non-year-only first-century and BCE dates"
-msgstr ""
+msgstr "Retta tolking av datoar frå første hundreåret og før vår tidsrekning som inneheld meir enn årstalet"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:107
 msgid ""
 "Foliate has been rewritten from scratch with a new e-book rendering library "
 "and the latest platform libraries, GTK 4 and Libadwaita, with refreshed UI "
 "and improved performance."
-msgstr ""
+msgstr "Foliate er skrive på nytt frå grunnen av med eit nytt bibliotek for e-bokvising og dei nyaste plattformbiblioteka GTK 4 og Libadwaita, med fornya grensesnitt og betre yting."
 
 #: src/annotations.js:137 src/annotations.js:172
-#, fuzzy
 msgid "Bookmark deleted"
-msgstr "Bokmerkjer"
+msgstr "Bokmerke sletta"
 
 #: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:966
 #: src/library.js:887
 msgid "Undo"
-msgstr ""
+msgstr "Angra"
 
 #: src/annotations.js:437
 msgid "Underline"
-msgstr ""
+msgstr "Understrek"
 
 #: src/annotations.js:438
 msgid "Squiggly"
-msgstr ""
+msgstr "Bølgjete understrek"
 
 #: src/annotations.js:439
 msgid "Strikethrough"
-msgstr ""
+msgstr "Gjennomstreking"
 
 #: src/annotations.js:440
 msgid "Yellow"
-msgstr ""
+msgstr "Gul"
 
 #: src/annotations.js:441
-#, fuzzy
 msgid "Orange"
-msgstr "Andre endringar:"
+msgstr "Oransje"
 
 #: src/annotations.js:442
-#, fuzzy
 msgid "Red"
-msgstr "Last opp på nytt"
+msgstr "Raud"
 
 #: src/annotations.js:443
 msgid "Magenta"
-msgstr ""
+msgstr "Magenta"
 
 #: src/annotations.js:444
 msgid "Aqua"
-msgstr ""
+msgstr "Turkis"
 
 #: src/annotations.js:445
 msgid "Lime"
-msgstr ""
+msgstr "Limegrøn"
 
 #: src/annotations.js:446
-#, fuzzy
 msgid "Custom Color…"
-msgstr "Vel eigendefinert farge"
+msgstr "Eigentilpassa farge…"
 
 #: src/annotations.js:498
-#, fuzzy
 msgid "Custom"
-msgstr "Egendefinert tema"
+msgstr "Eigentilpassa"
 
 #: src/annotations.js:592
-#, fuzzy
 msgid "JSON Files"
-msgstr "Alle filer"
+msgstr "JSON-filer"
 
 #: src/annotations.js:597 src/app.js:65
 msgid "All Files"
 msgstr "Alle filer"
 
 #: src/annotations.js:606 src/annotations.js:634 src/ui/book-viewer.ui:400
-#, fuzzy
 msgid "No Annotations"
-msgstr "Kommentarar"
+msgstr "Ingen merknader"
 
 #: src/annotations.js:607
 msgid "The imported file has no annotations"
-msgstr ""
+msgstr "Den importerte fila har ingen merknader"
 
 #: src/annotations.js:625
-#, fuzzy
 msgid "Cannot Import Annotations"
-msgstr "Importer kommentarar…"
+msgstr "Kan ikkje importera merknader"
 
 #: src/annotations.js:626 src/book-viewer.js:874 src/library.js:666
-#, fuzzy
 msgid "An error occurred"
-msgstr "Eit problem oppstod."
+msgstr "Det oppstod ein feil"
 
 #: src/annotations.js:635
 msgid "You don’t have any annotations for this book"
-msgstr ""
+msgstr "Du har ingen merknader for denne boka"
 
 #: src/annotations.js:648
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Annotations for “%s”"
-msgstr "Kommentarar"
+msgstr "Merknader til «%s»"
 
 #: src/annotations.js:649
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "%d Annotation"
 msgid_plural "%d Annotations"
-msgstr[0] "Kommentarar"
-msgstr[1] "Kommentarar"
+msgstr[0] "%d merknad"
+msgstr[1] "%d merknader"
 
 #: src/app.js:52
-#, fuzzy
 msgid "E-Book Files"
-msgstr "E-bok filer"
+msgstr "E-bokfiler"
 
 #: src/app.js:164 src/book-viewer.js:30
 msgid "Close"
-msgstr ""
+msgstr "Lukk"
 
 #: src/app.js:181 src/library.js:54 src/library.js:463
 #: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
@@ -279,19 +266,19 @@ msgstr "Avbryt"
 #, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Kunne ikkje importera %d bok"
+msgstr[1] "Kunne ikkje importera %d bøker"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Importerte %d bok"
+msgstr[1] "Importerte %d bøker"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Kunne ikkje importera bøker"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -301,9 +288,8 @@ msgid "translator-credits"
 msgstr "Kay Siver Bø"
 
 #: src/app.js:507
-#, fuzzy
 msgid "Source Code"
-msgstr "Kjelde: "
+msgstr "Kjeldekode"
 
 #: src/book-info.js:133 src/library.js:79
 msgid "Publisher"
@@ -311,53 +297,49 @@ msgstr "Utgivar"
 
 #. Translators: This is the heading for the publication date.
 #: src/book-info.js:135 src/library.js:80
-#, fuzzy
 msgid "Published"
-msgstr "Utgivar"
+msgstr "Utgjeven"
 
 #. Translators: This is the heading for the modified date.
 #: src/book-info.js:137
-#, fuzzy
 msgid "Updated"
-msgstr "Oppdater"
+msgstr "Oppdatert"
 
 #: src/book-info.js:138 src/library.js:81
 msgid "Language"
 msgstr "Språk"
 
 #: src/book-info.js:139
-#, fuzzy
 msgid "Translated by"
-msgstr "Omsett"
+msgstr "Omsett av"
 
 #: src/book-info.js:140
 msgid "Edited by"
-msgstr ""
+msgstr "Redigert av"
 
 #: src/book-info.js:141
 msgid "Narrated by"
-msgstr ""
+msgstr "Lese av"
 
 #: src/book-info.js:142
 msgid "Illustrated by"
-msgstr ""
+msgstr "Illustrert av"
 
 #: src/book-info.js:143
 msgid "Produced by"
-msgstr ""
+msgstr "Produsert av"
 
 #: src/book-info.js:144
 msgid "Artwork by"
-msgstr ""
+msgstr "Illustrasjonar av"
 
 #: src/book-info.js:145
 msgid "Color by"
-msgstr ""
+msgstr "Fargelagd av"
 
 #: src/book-info.js:146
-#, fuzzy
 msgid "Contributors"
-msgstr "Innhald"
+msgstr "Bidragsytarar"
 
 #: src/book-info.js:147 src/library.js:82 src/ui/navbar.ui:299
 msgid "Identifier"
@@ -371,126 +353,115 @@ msgstr "Om denne boka"
 #: src/book-viewer.js:27
 #, javascript-format
 msgid "Loc. %s of %s"
-msgstr ""
+msgstr "Pos. %s av %s"
 
 #: src/book-viewer.js:28
 #, javascript-format
 msgid "Page %s of %s"
-msgstr ""
+msgstr "Side %s av %s"
 
 #: src/book-viewer.js:29
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Page %s"
-msgstr "Neste side"
+msgstr "Side %s"
 
 #: src/book-viewer.js:32
-#, fuzzy
 msgid "Footnote"
-msgstr "Gå til neste side"
+msgstr "Fotnote"
 
 #: src/book-viewer.js:33
-#, fuzzy
 msgid "Go to Footnote"
-msgstr "Gå til neste side"
+msgstr "Gå til fotnote"
 
 #: src/book-viewer.js:34
 msgid "Endnote"
-msgstr ""
+msgstr "Sluttnote"
 
 #: src/book-viewer.js:35
-#, fuzzy
 msgid "Go to Endnote"
-msgstr "Gå til neste side"
+msgstr "Gå til sluttnote"
 
 #: src/book-viewer.js:36
 msgid "Note"
-msgstr ""
+msgstr "Notat"
 
 #: src/book-viewer.js:37
-#, fuzzy
 msgid "Go to Note"
-msgstr "Gå til neste side"
+msgstr "Gå til notat"
 
 #: src/book-viewer.js:38
-#, fuzzy
 msgid "Definition"
-msgstr "Ingen resultat funnet"
+msgstr "Definisjon"
 
 #: src/book-viewer.js:39
-#, fuzzy
 msgid "Go to Definition"
-msgstr "Gå til plassering"
+msgstr "Gå til definisjon"
 
 #: src/book-viewer.js:40
 msgid "Bibliography"
-msgstr ""
+msgstr "Bibliografi"
 
 #: src/book-viewer.js:41
 msgid "Go to Bibliography"
-msgstr ""
+msgstr "Gå til bibliografi"
 
 #: src/book-viewer.js:776
-#, fuzzy
 msgid "Remove bookmark"
-msgstr "Fjern bok"
+msgstr "Fjern bokmerke"
 
 #: src/book-viewer.js:777
-#, fuzzy
 msgid "Add bookmark"
-msgstr "Legg til bøker"
+msgstr "Legg til bokmerke"
 
 #: src/book-viewer.js:872
-#, fuzzy
 msgid "File not found"
-msgstr "Fant ikkje fil."
+msgstr "Fann ikkje fila"
 
 #: src/book-viewer.js:873
-#, fuzzy
 msgid "File type not supported"
-msgstr "Filtype ikkje støtta."
+msgstr "Filtypen er ikkje støtta"
 
 #: src/book-viewer.js:965
-#, fuzzy
 msgid "Annotation deleted"
-msgstr "Kommentar"
+msgstr "Merknad sletta"
 
 #: src/book-viewer.js:1038
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”, p. %s"
-msgstr ""
+msgstr "«%s»\n—%s, «%s», s. %s"
 
 #: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”, p. %s"
-msgstr ""
+msgstr "«%s»\n—«%s», s. %s"
 
 #: src/book-viewer.js:1041
 #, javascript-format
 msgid "‘%s’ (p. %s)"
-msgstr ""
+msgstr "«%s» (s. %s)"
 
 #: src/book-viewer.js:1044
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”"
-msgstr ""
+msgstr "«%s»\n—%s, «%s»"
 
 #: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”"
-msgstr ""
+msgstr "«%s»\n—«%s»"
 
 #: src/book-viewer.js:1047
 #, javascript-format
 msgid "‘%s’"
-msgstr ""
+msgstr "«%s»"
 
 #: src/book-viewer.js:1065
 #, javascript-format
@@ -508,11 +479,11 @@ msgstr "av %d"
 
 #: src/library.js:51
 msgid "Loading"
-msgstr ""
+msgstr "Lastar"
 
 #: src/library.js:52
 msgid "Failed to Load"
-msgstr ""
+msgstr "Kunne ikkje lasta"
 
 #: src/library.js:53 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
@@ -520,7 +491,7 @@ msgstr "Last opp på nytt"
 
 #: src/library.js:55
 msgid "See All"
-msgstr ""
+msgstr "Vis alle"
 
 #: src/library.js:56 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
@@ -528,39 +499,39 @@ msgstr "Søk"
 
 #: src/library.js:57
 msgid "Filter"
-msgstr ""
+msgstr "Filtrer"
 
 #: src/library.js:59 src/library.js:61
 msgid "Download"
-msgstr ""
+msgstr "Last ned"
 
 #: src/library.js:60
 msgid "Buy"
-msgstr ""
+msgstr "Kjøp"
 
 #: src/library.js:62
 msgid "Preview"
-msgstr ""
+msgstr "Førehandsvising"
 
 #: src/library.js:63
 msgid "Sample"
-msgstr ""
+msgstr "Prøve"
 
 #: src/library.js:64
 msgid "Borrow"
-msgstr ""
+msgstr "Lån"
 
 #: src/library.js:65
 msgid "Subscribe"
-msgstr ""
+msgstr "Abonner"
 
 #: src/library.js:67
 msgid "Free"
-msgstr ""
+msgstr "Gratis"
 
 #: src/library.js:69
 msgid "First"
-msgstr ""
+msgstr "Første"
 
 #: src/library.js:70 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
 #: src/ui/tts-box.ui:136
@@ -574,34 +545,31 @@ msgstr "Neste"
 
 #: src/library.js:72
 msgid "Last"
-msgstr ""
+msgstr "Siste"
 
 #: src/library.js:74
-#, fuzzy
 msgid "Search Terms"
-msgstr "Søk"
+msgstr "Søkjeord"
 
 #: src/library.js:76
 msgid "Title"
-msgstr ""
+msgstr "Tittel"
 
 #: src/library.js:77
 msgid "Author"
-msgstr ""
+msgstr "Forfattar"
 
 #: src/library.js:78
-#, fuzzy
 msgid "Contributor"
-msgstr "Innhald"
+msgstr "Bidragsytar"
 
 #: src/library.js:460
-#, fuzzy
 msgid "Remove Book?"
-msgstr "Fjern bok"
+msgstr "Fjerna bok?"
 
 #: src/library.js:461
 msgid "Reading progress, annotations, and bookmarks will be permanently lost"
-msgstr ""
+msgstr "Leseframdrift, merknader og bokmerke vil gå tapt for godt"
 
 #: src/library.js:464 src/library.js:721 src/ui/book-item.ui:25
 #: src/ui/book-row.ui:25
@@ -610,37 +578,35 @@ msgstr "Fjern"
 
 #: src/library.js:494
 msgid "Failed to Open"
-msgstr ""
+msgstr "Kunne ikkje opna"
 
 #: src/library.js:495
 msgid "Could not open the file with the selected application"
-msgstr ""
+msgstr "Kunne ikkje opna fila med det valde programmet"
 
 #: src/library.js:666
 msgid "Download Failed"
-msgstr ""
+msgstr "Nedlasting mislukkast"
 
 #: src/library.js:720
 msgid "Rename…"
-msgstr ""
+msgstr "Gje nytt namn…"
 
 #: src/library.js:741 src/library.js:742
 msgid "Rename"
-msgstr ""
+msgstr "Gje nytt namn"
 
 #: src/library.js:747
 msgid "Name"
-msgstr ""
+msgstr "Namn"
 
 #: src/library.js:762
-#, fuzzy
 msgid "All Books"
-msgstr "Meny"
+msgstr "Alle bøker"
 
 #: src/library.js:768
-#, fuzzy
 msgid "Add Catalog…"
-msgstr "Legg til bøker…"
+msgstr "Legg til katalog…"
 
 #: src/library.js:835 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
 #: src/ui/library.ui:102
@@ -649,26 +615,26 @@ msgstr "Bibliotek"
 
 #: src/library.js:843
 msgid "Catalogs"
-msgstr ""
+msgstr "Katalogar"
 
 #: src/library.js:886
 msgid "Catalog removed"
-msgstr ""
+msgstr "Katalog fjerna"
 
 #: src/library.js:976 src/library.js:981
 msgid "Add Catalog"
-msgstr ""
+msgstr "Legg til katalog"
 
 #: src/library.js:977
 msgid "Add"
-msgstr ""
+msgstr "Legg til"
 
 #: src/library.js:982
 #, javascript-format
 msgid ""
 "You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
 "More…</a>"
-msgstr ""
+msgstr "Du kan bla gjennom og lasta ned bøker frå OPDS-katalogar. <a href=\"%s\">Les meir…</a>"
 
 #: src/library.js:986
 msgid "URL"
@@ -676,23 +642,22 @@ msgstr "URL"
 
 #: src/selection-tools.js:33
 msgid "Dictionary"
-msgstr ""
+msgstr "Ordbok"
 
 #: src/selection-tools.js:37
 #, javascript-format
 msgid ""
 "From <a id=\"link\">Wiktionary</a>, released under the <a href=\"%s\">CC BY-"
 "SA License</a>."
-msgstr ""
+msgstr "Frå <a id=\"link\">Wiktionary</a>, utgjeven under <a href=\"%s\">CC BY-SA-lisensen</a>."
 
 #: src/selection-tools.js:38 src/selection-tools.js:51
-#, fuzzy
 msgid "No Definitions Found"
-msgstr "Ingen resultat funnet"
+msgstr "Fann ingen definisjonar"
 
 #: src/selection-tools.js:39
 msgid "Search on Wiktionary"
-msgstr ""
+msgstr "Søk på Wiktionary"
 
 #: src/selection-tools.js:46
 msgid "Wikipedia"
@@ -703,12 +668,11 @@ msgstr "Wikipedia"
 msgid ""
 "From <a id=\"link\">Wikipedia</a>, released under the <a href=\"%s\">CC BY-"
 "SA License</a>."
-msgstr ""
+msgstr "Frå <a id=\"link\">Wikipedia</a>, utgjeven under <a href=\"%s\">CC BY-SA-lisensen</a>."
 
 #: src/selection-tools.js:52
-#, fuzzy
 msgid "Search on Wikipedia"
-msgstr "Wikipedia"
+msgstr "Søk på Wikipedia"
 
 #: src/selection-tools.js:59
 msgid "Translate"
@@ -716,16 +680,15 @@ msgstr "Omsett"
 
 #: src/selection-tools.js:65
 msgid "Translation by Google Translate"
-msgstr ""
+msgstr "Omsetjing frå Google Omsetjar"
 
 #: src/selection-tools.js:66
 msgid "Cannot retrieve translation"
-msgstr ""
+msgstr "Kan ikkje henta omsetjing"
 
 #: src/selection-tools.js:67
-#, fuzzy
 msgid "Search…"
-msgstr "Søk"
+msgstr "Søk…"
 
 #: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
@@ -733,27 +696,27 @@ msgstr "Standard"
 
 #: src/themes.js:13
 msgid "Gray"
-msgstr ""
+msgstr "Grå"
 
 #: src/themes.js:18
 msgid "Sepia"
-msgstr ""
+msgstr "Sepia"
 
 #: src/themes.js:23
 msgid "Grass"
-msgstr ""
+msgstr "Gras"
 
 #: src/themes.js:28
 msgid "Cherry"
-msgstr ""
+msgstr "Kirsebær"
 
 #: src/themes.js:33
 msgid "Sky"
-msgstr ""
+msgstr "Himmel"
 
 #: src/themes.js:38
 msgid "Solarized"
-msgstr ""
+msgstr "Solarized"
 
 #: src/themes.js:43
 msgid "Gruvbox"
@@ -761,29 +724,27 @@ msgstr "Gruvbox"
 
 #: src/themes.js:48
 msgid "Nord"
-msgstr ""
+msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Heilt svart"
 
 #: src/themes.js:58
 msgid "Rosepine"
 msgstr "Rosepine"
 
 #: src/tts.js:235
-#, fuzzy
 msgid "Text-to-Speech Error"
-msgstr "Tekst-til-Tale"
+msgstr "Feil med talesyntese"
 
 #: src/tts.js:236
 msgid "Make sure Speech Dispatcher is installed and working on your system"
-msgstr ""
+msgstr "Kontroller at Speech Dispatcher er installert og fungerer på systemet ditt"
 
 #: src/ui/annotation-popover.ui:13
-#, fuzzy
 msgid "Highlight Style"
-msgstr "Høydepunkt"
+msgstr "Uthevingsstil"
 
 #: src/ui/annotation-popover.ui:20 src/ui/annotation-row.ui:63
 #: src/ui/bookmark-row.ui:33
@@ -796,9 +757,8 @@ msgid "Menu"
 msgstr "Meny"
 
 #: src/ui/annotation-popover.ui:47
-#, fuzzy
 msgid "Add Note…"
-msgstr "Legg til bøker…"
+msgstr "Legg til notat…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
 msgid "Window"
@@ -884,9 +844,8 @@ msgstr "Hopp til neste posisjon"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
-#, fuzzy
 msgid "Sidebar"
-msgstr "Vis sidemeny"
+msgstr "Sidepanel"
 
 #: src/ui/book-help-overlay.ui:67
 msgid "Toggle Sidebar"
@@ -914,20 +873,18 @@ msgstr "Vising"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
-#, fuzzy
 msgid "Zoom In"
 msgstr "Zoom inn"
 
 #: src/ui/book-help-overlay.ui:114 src/ui/book-viewer.ui:567
 #: src/ui/image-viewer.ui:41
-#, fuzzy
 msgid "Zoom Out"
 msgstr "Zoom ut"
 
 #: src/ui/book-help-overlay.ui:120 src/ui/book-viewer.ui:574
 #: src/ui/image-viewer.ui:48
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Tilbakestill zoom"
 
 #: src/ui/book-help-overlay.ui:132
 msgid "Toggle Scrolled Mode"
@@ -975,15 +932,15 @@ msgstr "Skriv ut…"
 
 #: src/ui/book-help-overlay.ui:266 src/ui/book-viewer.ui:110
 msgid "Inspector"
-msgstr ""
+msgstr "Inspektør"
 
 #: src/ui/book-item.ui:5 src/ui/book-row.ui:5
 msgid "Open in New Window"
-msgstr ""
+msgstr "Opna i nytt vindauge"
 
 #: src/ui/book-item.ui:9 src/ui/book-row.ui:9
 msgid "Open with External App"
-msgstr ""
+msgstr "Opna med eksternt program"
 
 #: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:26
 msgid "Export Annotations…"
@@ -1002,39 +959,36 @@ msgid "About Foliate"
 msgstr "Om Foliate"
 
 #: src/ui/book-viewer.ui:44
-#, fuzzy
 msgid "All Sections"
-msgstr "Samlingar"
+msgstr "Alle kapittel"
 
 #: src/ui/book-viewer.ui:49
-#, fuzzy
 msgid "Current Section"
-msgstr "Noverande kapittel"
+msgstr "Gjeldande kapittel"
 
 #: src/ui/book-viewer.ui:56
 msgid "Match Whole Words Only"
-msgstr ""
+msgstr "Berre heile ord"
 
 #: src/ui/book-viewer.ui:60
 msgid "Match Case"
-msgstr ""
+msgstr "Skil mellom store og små bokstavar"
 
 #: src/ui/book-viewer.ui:64
 msgid "Match Diacritics"
-msgstr ""
+msgstr "Ta omsyn til diakritiske teikn"
 
 #: src/ui/book-viewer.ui:88
-#, fuzzy
 msgid "Scrolled Mode"
-msgstr "Rulla"
+msgstr "Rullevising"
 
 #: src/ui/book-viewer.ui:92
 msgid "Invert Colors in Dark Mode"
-msgstr ""
+msgstr "Inverter fargar i mørk modus"
 
 #: src/ui/book-viewer.ui:96
 msgid "Autohide Cursor"
-msgstr ""
+msgstr "Skjul musepeikaren automatisk"
 
 #: src/ui/book-viewer.ui:100
 msgid "Show Selection Popup"
@@ -1042,39 +996,35 @@ msgstr "Vis meny for tekstutval"
 
 #: src/ui/book-viewer.ui:106
 msgid "Print…"
-msgstr ""
+msgstr "Skriv ut…"
 
 #: src/ui/book-viewer.ui:170
 msgid "Book Cannot Be Opened"
-msgstr ""
+msgstr "Boka kan ikkje opnast"
 
 #: src/ui/book-viewer.ui:180
 msgid "Details"
 msgstr "Detaljer"
 
 #: src/ui/book-viewer.ui:196
-#, fuzzy
 msgid "Open Another File…"
-msgstr "Opne fil"
+msgstr "Opna ei anna fil…"
 
 #: src/ui/book-viewer.ui:248
-#, fuzzy
 msgid "Pin Sidebar"
-msgstr "Vis sidemeny"
+msgstr "Fest sidepanelet"
 
 #: src/ui/book-viewer.ui:256
-#, fuzzy
 msgid "Book Menu"
-msgstr "Meny"
+msgstr "Bokmeny"
 
 #: src/ui/book-viewer.ui:263 src/ui/selection-popover.ui:17
 msgid "Find"
 msgstr "Søk"
 
 #: src/ui/book-viewer.ui:279
-#, fuzzy
 msgid "Find in book…"
-msgstr "Finn i bok"
+msgstr "Søk i boka…"
 
 #: src/ui/book-viewer.ui:316
 msgid "Contents"
@@ -1085,77 +1035,68 @@ msgid "Annotations"
 msgstr "Kommentarar"
 
 #: src/ui/book-viewer.ui:401
-#, fuzzy
 msgid "Select some text to add annotations"
-msgstr "Ingen kommentarar"
+msgstr "Merk tekst for å leggja til merknader"
 
 #: src/ui/book-viewer.ui:431
-#, fuzzy
 msgid "Filter annotations…"
-msgstr "Søk i kommentarar"
+msgstr "Filtrer merknader…"
 
 #: src/ui/book-viewer.ui:445
 msgid "Bookmarks"
 msgstr "Bokmerkjer"
 
 #: src/ui/book-viewer.ui:456
-#, fuzzy
 msgid "No Bookmarks"
-msgstr "Bokmerkjer"
+msgstr "Ingen bokmerke"
 
 #: src/ui/book-viewer.ui:457
 msgid "Add some bookmarks to see them here"
-msgstr ""
+msgstr "Legg til bokmerke for å sjå dei her"
 
 #: src/ui/book-viewer.ui:496 src/ui/library-view.ui:42
-#, fuzzy
 msgid "No Results Found"
-msgstr "Ingen resultat funnet"
+msgstr "Fann ingen resultat"
 
 #: src/ui/book-viewer.ui:497 src/ui/library-view.ui:43
-#, fuzzy
 msgid "Try a different search"
-msgstr "Prøv eit anna søk."
+msgstr "Prøv eit anna søk"
 
 #: src/ui/book-viewer.ui:554
-#, fuzzy
 msgid "View Menu"
-msgstr "Meny"
+msgstr "Visingsmeny"
 
 #: src/ui/book-viewer.ui:599 src/ui/library.ui:140
 msgid "Follow System Style"
-msgstr ""
+msgstr "Følg systemstilen"
 
 #: src/ui/book-viewer.ui:609 src/ui/library.ui:150
-#, fuzzy
 msgid "Light Style"
-msgstr "Lys"
+msgstr "Lys stil"
 
 #: src/ui/book-viewer.ui:619 src/ui/library.ui:160
-#, fuzzy
 msgid "Dark Style"
-msgstr "Mørk-modus"
+msgstr "Mørk stil"
 
 #: src/ui/book-viewer.ui:634 src/ui/library.ui:35
 msgid "Fullscreen"
 msgstr "Fullskjerm"
 
 #: src/ui/export-dialog.ui:5
-#, fuzzy
 msgid "Export Annotations"
-msgstr "Eksporter kommentarar…"
+msgstr "Eksporter merknader"
 
 #: src/ui/export-dialog.ui:16
 msgid "Export"
-msgstr ""
+msgstr "Eksporter"
 
 #: src/ui/export-dialog.ui:28
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 #: src/ui/export-dialog.ui:29
 msgid "Choose “JSON” if you plan on importing annotations back to Foliate"
-msgstr ""
+msgstr "Vel «JSON» om du vil importera merknader tilbake til Foliate"
 
 #: src/ui/export-dialog.ui:33
 msgid "JSON"
@@ -1178,24 +1119,20 @@ msgid "Copy"
 msgstr "Kopier"
 
 #: src/ui/image-viewer.ui:10
-#, fuzzy
 msgid "Save As…"
-msgstr "Lagra som"
+msgstr "Lagra som…"
 
 #: src/ui/image-viewer.ui:25
-#, fuzzy
 msgid "Rotate 90° Counter-Clockwise"
 msgstr "Roter 90° mot klokka"
 
 #: src/ui/image-viewer.ui:32
-#, fuzzy
 msgid "Rotate 90° Clockwise"
 msgstr "Roter 90° med klokka"
 
 #: src/ui/import-dialog.ui:7
-#, fuzzy
 msgid "Import Annotations"
-msgstr "Importer kommentarar…"
+msgstr "Importer merknader"
 
 #: src/ui/import-dialog.ui:21
 msgid "Import"
@@ -1204,21 +1141,19 @@ msgstr "Importer"
 #: src/ui/import-dialog.ui:33
 msgid ""
 "The identifier doesn’t match. These annotations may not be for this book."
-msgstr ""
+msgstr "Identifikatoren samsvarar ikkje. Desse merknadene høyrer kanskje til ei anna bok."
 
 #: src/ui/import-dialog.ui:34
 msgid "Import Anyway"
-msgstr ""
+msgstr "Importer likevel"
 
 #: src/ui/library.ui:11
-#, fuzzy
 msgid "List View"
-msgstr "Vis"
+msgstr "Listevising"
 
 #: src/ui/library.ui:16
-#, fuzzy
 msgid "Grid View"
-msgstr "Vis"
+msgstr "Rutenettvising"
 
 #: src/ui/library.ui:25 src/ui/library-view.ui:27
 msgid "Open…"
@@ -1229,24 +1164,20 @@ msgid "Import…"
 msgstr "Importer…"
 
 #: src/ui/library.ui:76
-#, fuzzy
 msgid "Main Menu"
-msgstr "Meny"
+msgstr "Hovudmeny"
 
 #: src/ui/library.ui:119
-#, fuzzy
 msgid "Open"
-msgstr "Opne…"
+msgstr "Opna"
 
 #: src/ui/library.ui:126
-#, fuzzy
 msgid "Library Menu"
-msgstr "Bibliotek"
+msgstr "Bibliotekmeny"
 
 #: src/ui/library.ui:184
-#, fuzzy
 msgid "Search library…"
-msgstr "Søkjer…"
+msgstr "Søk i biblioteket…"
 
 #: src/ui/library.ui:218 src/ui/navbar.ui:22
 msgid "Back"
@@ -1257,14 +1188,12 @@ msgid "Forward"
 msgstr "Framover"
 
 #: src/ui/library-view.ui:21
-#, fuzzy
 msgid "No Books Yet"
-msgstr "Ingen bøker endå"
+msgstr "Ingen bøker enno"
 
 #: src/ui/library-view.ui:22
-#, fuzzy
 msgid "Open a book to start reading"
-msgstr "Opne ei bok for å starte lesinga."
+msgstr "Opna ei bok for å byrja å lesa"
 
 #: src/ui/navbar.ui:62 src/ui/navbar.ui:269
 msgid "Location"
@@ -1280,54 +1209,47 @@ msgstr "Stopp opplesinga"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
-msgstr ""
+msgstr "Opplesing"
 
 #: src/ui/navbar.ui:178
-#, fuzzy
 msgid "Time Left in Section"
-msgstr "Gjenståande tid i bok"
+msgstr "Tid att av kapittelet"
 
 #: src/ui/navbar.ui:208
-#, fuzzy
 msgid "Time Left in Book"
-msgstr "Gjenståande tid i bok"
+msgstr "Tid att av boka"
 
 #: src/ui/navbar.ui:242 src/ui/view-preferences-window.ui:180
-#, fuzzy
 msgid "Page"
-msgstr "Neste side"
+msgstr "Side"
 
 #: src/ui/navbar.ui:325
 msgid "Paste and Go"
-msgstr ""
+msgstr "Lim inn og gå"
 
 #: src/ui/navbar.ui:338
 msgid "Section"
 msgstr "Seksjon"
 
 #: src/ui/navbar.ui:404
-#, fuzzy
 msgid "First Section"
-msgstr "Noverande kapittel"
+msgstr "Første kapittel"
 
 #: src/ui/navbar.ui:413
-#, fuzzy
 msgid "Previous Section"
-msgstr "Gå tilbake til forrige plassering"
+msgstr "Førre kapittel"
 
 #: src/ui/navbar.ui:421
 msgid "Jump To…"
-msgstr ""
+msgstr "Hopp til…"
 
 #: src/ui/navbar.ui:430
-#, fuzzy
 msgid "Next Section"
-msgstr "Noverande kapittel"
+msgstr "Neste kapittel"
 
 #: src/ui/navbar.ui:439
-#, fuzzy
 msgid "Last Section"
-msgstr "Seksjon"
+msgstr "Siste kapittel"
 
 #: src/ui/selection-popover.ui:12
 msgid "Highlight"
@@ -1339,17 +1261,15 @@ msgstr "Snakk frå her"
 
 #: src/ui/selection-popover.ui:36
 msgid "Copy with Citation"
-msgstr ""
+msgstr "Kopier med kjeldetilvising"
 
 #: src/ui/selection-popover.ui:40
-#, fuzzy
 msgid "Copy Identifier"
-msgstr "Identifikator"
+msgstr "Kopier identifikator"
 
 #: src/ui/selection-popover.ui:44
-#, fuzzy
 msgid "Print Selection…"
-msgstr "Noverande kapittel"
+msgstr "Skriv ut utval…"
 
 #: src/ui/tts-box.ui:13
 msgid "Speech engine"
@@ -1361,7 +1281,7 @@ msgstr "Røyst"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
-msgstr ""
+msgstr "Fart"
 
 #: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
 msgid "Right-click to reset"
@@ -1369,11 +1289,11 @@ msgstr "Høgreklikk for å nullstilla"
 
 #: src/ui/tts-box.ui:87
 msgid "Pitch"
-msgstr ""
+msgstr "Tonehøgd"
 
 #: src/ui/tts-box.ui:144
 msgid "Play/Pause"
-msgstr ""
+msgstr "Spel av / Pause"
 
 #: src/ui/tts-box.ui:162
 msgid "Stop"
@@ -1381,36 +1301,35 @@ msgstr "Stopp"
 
 #: src/ui/view-preferences-window.ui:5
 msgid "Font"
-msgstr ""
+msgstr "Skrift"
 
 #: src/ui/view-preferences-window.ui:9
 msgid "Font Size"
-msgstr ""
+msgstr "Skriftstorleik"
 
 #: src/ui/view-preferences-window.ui:12
 msgid "Default Font Size"
-msgstr ""
+msgstr "Standard skriftstorleik"
 
 #: src/ui/view-preferences-window.ui:25
 msgid "Minimum Font Size"
-msgstr ""
+msgstr "Minste skriftstorleik"
 
 #: src/ui/view-preferences-window.ui:40
 msgid "Font Family"
-msgstr ""
+msgstr "Skriftfamilie"
 
 #: src/ui/view-preferences-window.ui:43
 msgid "Default Font"
-msgstr ""
+msgstr "Standard skrifttype"
 
 #: src/ui/view-preferences-window.ui:47
-#, fuzzy
 msgid "Serif"
-msgstr "Serier"
+msgstr "Seriff"
 
 #: src/ui/view-preferences-window.ui:48
 msgid "Sans-serif"
-msgstr ""
+msgstr "Utan seriffar"
 
 #: src/ui/view-preferences-window.ui:56
 msgid "Font Weight"
@@ -1454,19 +1373,19 @@ msgstr "Svært feit"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"
-msgstr ""
+msgstr "Overstyr skrifttypen til forlaget"
 
 #: src/ui/view-preferences-window.ui:92
 msgid "Serif Font"
-msgstr ""
+msgstr "Seriffskrift"
 
 #: src/ui/view-preferences-window.ui:105
 msgid "Sans-Serif Font"
-msgstr ""
+msgstr "Skrift utan seriffar"
 
 #: src/ui/view-preferences-window.ui:118
 msgid "Monospace Font"
-msgstr ""
+msgstr "Skrift med fast breidd"
 
 #: src/ui/view-preferences-window.ui:135
 msgid "Layout"
@@ -1474,21 +1393,19 @@ msgstr "Formgjeving"
 
 #: src/ui/view-preferences-window.ui:139
 msgid "Paragraph"
-msgstr ""
+msgstr "Avsnitt"
 
 #: src/ui/view-preferences-window.ui:142
-#, fuzzy
 msgid "Line Height"
-msgstr "Lys"
+msgstr "Linjehøgd"
 
 #: src/ui/view-preferences-window.ui:156
 msgid "Full Justification"
 msgstr "Blokkjustert"
 
 #: src/ui/view-preferences-window.ui:167
-#, fuzzy
 msgid "Hyphenation"
-msgstr "Auto-orddeling"
+msgstr "Orddeling"
 
 #: src/ui/view-preferences-window.ui:183
 msgid "Margins"
@@ -1496,23 +1413,23 @@ msgstr "Margar"
 
 #: src/ui/view-preferences-window.ui:197
 msgid "Maximum Number of Columns"
-msgstr ""
+msgstr "Høgste tal på spalter"
 
 #: src/ui/view-preferences-window.ui:210
 msgid "Maximum Inline Size"
-msgstr ""
+msgstr "Største storleik langs tekstretninga"
 
 #: src/ui/view-preferences-window.ui:211
 msgid "Maximum column width (horizontal writing) or height (vertical writing)"
-msgstr ""
+msgstr "Største spaltebreidd (vassrett skrift) eller høgd (loddrett skrift)"
 
 #: src/ui/view-preferences-window.ui:224
 msgid "Maximum Block Size"
-msgstr ""
+msgstr "Største blokkstorleik"
 
 #: src/ui/view-preferences-window.ui:225
 msgid "Maximum height (horizontal writing) or width (vertical writing)"
-msgstr ""
+msgstr "Største høgd (vassrett skrift) eller breidd (loddrett skrift)"
 
 #: src/ui/view-preferences-window.ui:242
 msgid "Color"
@@ -1523,9 +1440,8 @@ msgid "Behavior"
 msgstr "Åtferd"
 
 #: src/ui/view-preferences-window.ui:267
-#, fuzzy
 msgid "Reduce Animation"
-msgstr "Kommentarar"
+msgstr "Reduser animasjonar"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"
@@ -1545,7 +1461,7 @@ msgstr "Vis ein markør i margen ved spalta som vert lesen"
 
 #: src/utils.js:167
 msgid "Copied to clipboard"
-msgstr ""
+msgstr "Kopiert til utklippstavla"
 
 #, fuzzy
 #~ msgid "Book"
