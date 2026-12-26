@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.johnfactotum.Foliate\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:11+0200\n"
+"POT-Creation-Date: 2026-12-26 22:00+0200\n"
 "PO-Revision-Date: 2020-07-06 13:17+0800\n"
 "Last-Translator: OIS <mistresssilvara@hotmail.com>\n"
 "Language-Team: \n"
@@ -29,7 +29,7 @@ msgid "E-Book Viewer"
 msgstr "Visor de eLibres"
 
 #: data/com.github.johnfactotum.Foliate.desktop.in:6
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:475
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:493
 msgid "Read e-books in style"
 msgstr ""
 
@@ -164,8 +164,8 @@ msgstr ""
 msgid "Bookmark deleted"
 msgstr "Marca-págines"
 
-#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:957
-#: src/library.js:883
+#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:966
+#: src/library.js:887
 msgid "Undo"
 msgstr ""
 
@@ -240,7 +240,7 @@ msgstr ""
 msgid "Cannot Import Annotations"
 msgstr "Importar anotationes..."
 
-#: src/annotations.js:626 src/book-viewer.js:865 src/library.js:662
+#: src/annotations.js:626 src/book-viewer.js:874 src/library.js:666
 #, fuzzy
 msgid "An error occurred"
 msgstr "Un errore evenit."
@@ -266,51 +266,51 @@ msgstr[1] "Anotationes"
 msgid "E-Book Files"
 msgstr "Files de e-libres"
 
-#: src/app.js:152 src/book-viewer.js:30
+#: src/app.js:164 src/book-viewer.js:30
 msgid "Close"
 msgstr ""
 
-#: src/app.js:169 src/library.js:50 src/library.js:459
+#: src/app.js:181 src/library.js:54 src/library.js:463
 #: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
 msgid "Cancel"
 msgstr ""
 
-#: src/app.js:213
+#: src/app.js:225
 #, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app.js:220
+#: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app.js:226
+#: src/app.js:238
 msgid "Could not import books"
 msgstr ""
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
 #. One translator per line.
-#: src/app.js:482
+#: src/app.js:500
 msgid "translator-credits"
 msgstr "OIS <mistresssilvara@hotmail.com>"
 
-#: src/app.js:489
+#: src/app.js:507
 #, fuzzy
 msgid "Source Code"
 msgstr "Orígine: "
 
-#: src/book-info.js:133 src/library.js:75
+#: src/book-info.js:133 src/library.js:79
 msgid "Publisher"
 msgstr "Publicator"
 
 #. Translators: This is the heading for the publication date.
-#: src/book-info.js:135 src/library.js:76
+#: src/book-info.js:135 src/library.js:80
 #, fuzzy
 msgid "Published"
 msgstr "Publicator"
@@ -321,7 +321,7 @@ msgstr "Publicator"
 msgid "Updated"
 msgstr "Actualisar"
 
-#: src/book-info.js:138 src/library.js:77
+#: src/book-info.js:138 src/library.js:81
 msgid "Language"
 msgstr "Lingue"
 
@@ -359,7 +359,7 @@ msgstr ""
 msgid "Contributors"
 msgstr "Contenete"
 
-#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:291
+#: src/book-info.js:147 src/library.js:82 src/ui/navbar.ui:299
 msgid "Identifier"
 msgstr "Identificator"
 
@@ -429,75 +429,75 @@ msgstr ""
 msgid "Go to Bibliography"
 msgstr ""
 
-#: src/book-viewer.js:769
+#: src/book-viewer.js:776
 #, fuzzy
 msgid "Remove bookmark"
 msgstr "Remover li libre"
 
-#: src/book-viewer.js:770
+#: src/book-viewer.js:777
 #, fuzzy
 msgid "Add bookmark"
 msgstr "Adjunter libres"
 
-#: src/book-viewer.js:863
+#: src/book-viewer.js:872
 #, fuzzy
 msgid "File not found"
 msgstr "File ne esset trovat."
 
-#: src/book-viewer.js:864
+#: src/book-viewer.js:873
 #, fuzzy
 msgid "File type not supported"
 msgstr "Tip de file ne es suportat."
 
-#: src/book-viewer.js:956
+#: src/book-viewer.js:965
 #, fuzzy
 msgid "Annotation deleted"
 msgstr "Anotation"
 
-#: src/book-viewer.js:1029
+#: src/book-viewer.js:1038
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”, p. %s"
 msgstr ""
 
-#: src/book-viewer.js:1031
+#: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”, p. %s"
 msgstr ""
 
-#: src/book-viewer.js:1032
+#: src/book-viewer.js:1041
 #, javascript-format
 msgid "‘%s’ (p. %s)"
 msgstr ""
 
-#: src/book-viewer.js:1035
+#: src/book-viewer.js:1044
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”"
 msgstr ""
 
-#: src/book-viewer.js:1037
+#: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”"
 msgstr ""
 
-#: src/book-viewer.js:1038
+#: src/book-viewer.js:1047
 #, javascript-format
 msgid "‘%s’"
 msgstr ""
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 #, javascript-format
 msgid "Image from “%s”"
 msgstr "Image ex «%s»"
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 msgid "Image"
 msgstr "Image"
 
@@ -506,171 +506,171 @@ msgstr "Image"
 msgid "of %d"
 msgstr "ex %d"
 
-#: src/library.js:47
+#: src/library.js:51
 msgid "Loading"
 msgstr ""
 
-#: src/library.js:48
+#: src/library.js:52
 msgid "Failed to Load"
 msgstr ""
 
-#: src/library.js:49 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
+#: src/library.js:53 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
 msgstr "Recargar"
 
-#: src/library.js:51
+#: src/library.js:55
 msgid "See All"
 msgstr ""
 
-#: src/library.js:52 src/ui/library.ui:174 src/ui/library.ui:232
+#: src/library.js:56 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
 msgstr "Serchar"
 
-#: src/library.js:53
+#: src/library.js:57
 msgid "Filter"
 msgstr ""
 
-#: src/library.js:55 src/library.js:57
+#: src/library.js:59 src/library.js:61
 msgid "Download"
 msgstr ""
 
-#: src/library.js:56
+#: src/library.js:60
 msgid "Buy"
 msgstr ""
 
-#: src/library.js:58
+#: src/library.js:62
 msgid "Preview"
 msgstr ""
 
-#: src/library.js:59
+#: src/library.js:63
 msgid "Sample"
 msgstr ""
 
-#: src/library.js:60
+#: src/library.js:64
 msgid "Borrow"
 msgstr ""
 
-#: src/library.js:61
+#: src/library.js:65
 msgid "Subscribe"
 msgstr ""
 
-#: src/library.js:63
+#: src/library.js:67
 msgid "Free"
 msgstr ""
 
-#: src/library.js:65
+#: src/library.js:69
 msgid "First"
 msgstr ""
 
-#: src/library.js:66 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
-#: src/ui/tts-box.ui:114
+#: src/library.js:70 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
+#: src/ui/tts-box.ui:136
 msgid "Previous"
 msgstr ""
 
-#: src/library.js:67 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:132
-#: src/ui/tts-box.ui:131
+#: src/library.js:71 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:140
+#: src/ui/tts-box.ui:153
 msgid "Next"
 msgstr ""
 
-#: src/library.js:68
-msgid "Last"
-msgstr ""
-
-#: src/library.js:70
-#, fuzzy
-msgid "Search Terms"
-msgstr "Serchar"
-
 #: src/library.js:72
-msgid "Title"
-msgstr ""
-
-#: src/library.js:73
-msgid "Author"
+msgid "Last"
 msgstr ""
 
 #: src/library.js:74
 #, fuzzy
+msgid "Search Terms"
+msgstr "Serchar"
+
+#: src/library.js:76
+msgid "Title"
+msgstr ""
+
+#: src/library.js:77
+msgid "Author"
+msgstr ""
+
+#: src/library.js:78
+#, fuzzy
 msgid "Contributor"
 msgstr "Contenete"
 
-#: src/library.js:456
+#: src/library.js:460
 #, fuzzy
 msgid "Remove Book?"
 msgstr "Remover li libre"
 
-#: src/library.js:457
+#: src/library.js:461
 msgid "Reading progress, annotations, and bookmarks will be permanently lost"
 msgstr ""
 
-#: src/library.js:460 src/library.js:717 src/ui/book-item.ui:25
+#: src/library.js:464 src/library.js:721 src/ui/book-item.ui:25
 #: src/ui/book-row.ui:25
 msgid "Remove"
 msgstr ""
 
-#: src/library.js:490
+#: src/library.js:494
 msgid "Failed to Open"
 msgstr ""
 
-#: src/library.js:491
+#: src/library.js:495
 msgid "Could not open the file with the selected application"
 msgstr ""
 
-#: src/library.js:662
+#: src/library.js:666
 msgid "Download Failed"
 msgstr ""
 
-#: src/library.js:716
+#: src/library.js:720
 msgid "Rename…"
 msgstr ""
 
-#: src/library.js:737 src/library.js:738
+#: src/library.js:741 src/library.js:742
 msgid "Rename"
 msgstr ""
 
-#: src/library.js:743
+#: src/library.js:747
 msgid "Name"
 msgstr ""
 
-#: src/library.js:758
+#: src/library.js:762
 #, fuzzy
 msgid "All Books"
 msgstr "Menú"
 
-#: src/library.js:764
+#: src/library.js:768
 #, fuzzy
 msgid "Add Catalog…"
 msgstr "Adjunter libres..."
 
-#: src/library.js:831 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
+#: src/library.js:835 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
 #: src/ui/library.ui:102
 msgid "Library"
 msgstr "Biblioteca"
 
-#: src/library.js:839
+#: src/library.js:843
 msgid "Catalogs"
 msgstr ""
 
-#: src/library.js:882
+#: src/library.js:886
 msgid "Catalog removed"
 msgstr ""
 
-#: src/library.js:972 src/library.js:977
+#: src/library.js:976 src/library.js:981
 msgid "Add Catalog"
 msgstr ""
 
-#: src/library.js:973
+#: src/library.js:977
 msgid "Add"
 msgstr ""
 
-#: src/library.js:978
+#: src/library.js:982
 #, javascript-format
 msgid ""
 "You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
 "More…</a>"
 msgstr ""
 
-#: src/library.js:982
+#: src/library.js:986
 msgid "URL"
 msgstr ""
 
@@ -771,12 +771,12 @@ msgstr ""
 msgid "Rosepine"
 msgstr ""
 
-#: src/tts.js:162
+#: src/tts.js:235
 #, fuzzy
 msgid "Text-to-Speech Error"
 msgstr "Parlation"
 
-#: src/tts.js:163
+#: src/tts.js:236
 msgid "Make sure Speech Dispatcher is installed and working on your system"
 msgstr ""
 
@@ -1198,7 +1198,7 @@ msgstr ""
 msgid "Org Mode"
 msgstr ""
 
-#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:310 src/ui/selection-popover.ui:7
+#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:318 src/ui/selection-popover.ui:7
 msgid "Copy"
 msgstr "Copiar"
 
@@ -1293,7 +1293,7 @@ msgstr "Hay ancor null libres"
 msgid "Open a book to start reading"
 msgstr "Aperte un libre por comensar letion."
 
-#: src/ui/navbar.ui:62 src/ui/navbar.ui:261
+#: src/ui/navbar.ui:62 src/ui/navbar.ui:269
 msgid "Location"
 msgstr "Localisation"
 
@@ -1301,53 +1301,57 @@ msgstr "Localisation"
 msgid "Play/Pause Narration"
 msgstr ""
 
-#: src/ui/navbar.ui:99
+#: src/ui/navbar.ui:97
+msgid "Stop Narration"
+msgstr ""
+
+#: src/ui/navbar.ui:107
 msgid "Narration"
 msgstr ""
 
-#: src/ui/navbar.ui:170
+#: src/ui/navbar.ui:178
 #, fuzzy
 msgid "Time Left in Section"
 msgstr "Témpor restant in li libre"
 
-#: src/ui/navbar.ui:200
+#: src/ui/navbar.ui:208
 #, fuzzy
 msgid "Time Left in Book"
 msgstr "Témpor restant in li libre"
 
-#: src/ui/navbar.ui:234 src/ui/view-preferences-window.ui:180
+#: src/ui/navbar.ui:242 src/ui/view-preferences-window.ui:180
 #, fuzzy
 msgid "Page"
 msgstr "Sequent págine"
 
-#: src/ui/navbar.ui:317
+#: src/ui/navbar.ui:325
 msgid "Paste and Go"
 msgstr ""
 
-#: src/ui/navbar.ui:330
+#: src/ui/navbar.ui:338
 msgid "Section"
 msgstr "Section"
 
-#: src/ui/navbar.ui:396
+#: src/ui/navbar.ui:404
 #, fuzzy
 msgid "First Section"
 msgstr "Li actual capitul"
 
-#: src/ui/navbar.ui:405
+#: src/ui/navbar.ui:413
 #, fuzzy
 msgid "Previous Section"
 msgstr "Retornar al precedent localisation"
 
-#: src/ui/navbar.ui:413
+#: src/ui/navbar.ui:421
 msgid "Jump To…"
 msgstr ""
 
-#: src/ui/navbar.ui:422
+#: src/ui/navbar.ui:430
 #, fuzzy
 msgid "Next Section"
 msgstr "Li actual capitul"
 
-#: src/ui/navbar.ui:431
+#: src/ui/navbar.ui:439
 #, fuzzy
 msgid "Last Section"
 msgstr "Section"
@@ -1375,23 +1379,31 @@ msgid "Print Selection…"
 msgstr "Li actual capitul"
 
 #: src/ui/tts-box.ui:13
+msgid "Speech engine"
+msgstr ""
+
+#: src/ui/tts-box.ui:33
 #, fuzzy
 msgid "Voice"
 msgstr "Actor"
 
-#: src/ui/tts-box.ui:33
+#: src/ui/tts-box.ui:53
 msgid "Speed"
 msgstr ""
 
-#: src/ui/tts-box.ui:66
+#: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
+msgid "Right-click to reset"
+msgstr ""
+
+#: src/ui/tts-box.ui:87
 msgid "Pitch"
 msgstr ""
 
-#: src/ui/tts-box.ui:122
+#: src/ui/tts-box.ui:144
 msgid "Play/Pause"
 msgstr ""
 
-#: src/ui/tts-box.ui:140
+#: src/ui/tts-box.ui:162
 msgid "Stop"
 msgstr ""
 

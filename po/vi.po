@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.johnfactotum.Foliate\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:11+0200\n"
+"POT-Creation-Date: 2026-12-26 22:00+0200\n"
 "PO-Revision-Date: 2025-11-24 06:52+0700\n"
 "Last-Translator: Loc Huynh <huynhloc.contact@gmail.com>\n"
 "Language-Team: \n"
@@ -28,7 +28,7 @@ msgid "E-Book Viewer"
 msgstr "Trình xem e-book"
 
 #: data/com.github.johnfactotum.Foliate.desktop.in:6
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:475
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:493
 msgid "Read e-books in style"
 msgstr "Đọc e-book một cách phong cách"
 
@@ -170,8 +170,8 @@ msgstr ""
 msgid "Bookmark deleted"
 msgstr "Đã xóa đánh dấu"
 
-#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:957
-#: src/library.js:883
+#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:966
+#: src/library.js:887
 msgid "Undo"
 msgstr "Hoàn tác"
 
@@ -239,7 +239,7 @@ msgstr "Tệp đã nhập không có chú thích"
 msgid "Cannot Import Annotations"
 msgstr "Không Thể Nhập Chú Thích"
 
-#: src/annotations.js:626 src/book-viewer.js:865 src/library.js:662
+#: src/annotations.js:626 src/book-viewer.js:874 src/library.js:666
 msgid "An error occurred"
 msgstr "Đã xảy ra lỗi"
 
@@ -262,48 +262,48 @@ msgstr[0] "%d Chú Thích"
 msgid "E-Book Files"
 msgstr "Tệp E-Book"
 
-#: src/app.js:152 src/book-viewer.js:30
+#: src/app.js:164 src/book-viewer.js:30
 msgid "Close"
 msgstr "Đóng"
 
-#: src/app.js:169 src/library.js:50 src/library.js:459
+#: src/app.js:181 src/library.js:54 src/library.js:463
 #: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/app.js:213
+#: src/app.js:225
 #, fuzzy, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
 msgstr[0] "Tải Thất Bại"
 
-#: src/app.js:220
+#: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
 msgstr[0] ""
 
-#: src/app.js:226
+#: src/app.js:238
 msgid "Could not import books"
 msgstr ""
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
 #. One translator per line.
-#: src/app.js:482
+#: src/app.js:500
 msgid "translator-credits"
 msgstr "Loc Huynh <huynhloc.contact@gmail.com>"
 
-#: src/app.js:489
+#: src/app.js:507
 msgid "Source Code"
 msgstr "Mã Nguồn"
 
-#: src/book-info.js:133 src/library.js:75
+#: src/book-info.js:133 src/library.js:79
 msgid "Publisher"
 msgstr "Nhà Xuất Bản"
 
 #. Translators: This is the heading for the publication date.
-#: src/book-info.js:135 src/library.js:76
+#: src/book-info.js:135 src/library.js:80
 msgid "Published"
 msgstr "Phát Hành"
 
@@ -312,7 +312,7 @@ msgstr "Phát Hành"
 msgid "Updated"
 msgstr "Cập Nhật"
 
-#: src/book-info.js:138 src/library.js:77
+#: src/book-info.js:138 src/library.js:81
 msgid "Language"
 msgstr "Ngôn Ngữ"
 
@@ -348,7 +348,7 @@ msgstr "Tô màu bởi"
 msgid "Contributors"
 msgstr "Người Đóng Góp"
 
-#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:291
+#: src/book-info.js:147 src/library.js:82 src/ui/navbar.ui:299
 msgid "Identifier"
 msgstr "Định Danh"
 
@@ -412,27 +412,27 @@ msgstr "Tài Liệu Tham Khảo"
 msgid "Go to Bibliography"
 msgstr "Đi tới Tài Liệu Tham Khảo"
 
-#: src/book-viewer.js:769
+#: src/book-viewer.js:776
 msgid "Remove bookmark"
 msgstr "Xóa đánh dấu"
 
-#: src/book-viewer.js:770
+#: src/book-viewer.js:777
 msgid "Add bookmark"
 msgstr "Thêm đánh dấu"
 
-#: src/book-viewer.js:863
+#: src/book-viewer.js:872
 msgid "File not found"
 msgstr "Không tìm thấy tệp"
 
-#: src/book-viewer.js:864
+#: src/book-viewer.js:873
 msgid "File type not supported"
 msgstr "Loại tệp không được hỗ trợ"
 
-#: src/book-viewer.js:956
+#: src/book-viewer.js:965
 msgid "Annotation deleted"
 msgstr "Đã xóa chú thích"
 
-#: src/book-viewer.js:1029
+#: src/book-viewer.js:1038
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -441,7 +441,7 @@ msgstr ""
 "‘%s’\n"
 "—%s, “%s”, tr. %s"
 
-#: src/book-viewer.js:1031
+#: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -450,12 +450,12 @@ msgstr ""
 "‘%s’\n"
 "—“%s”, tr. %s"
 
-#: src/book-viewer.js:1032
+#: src/book-viewer.js:1041
 #, javascript-format
 msgid "‘%s’ (p. %s)"
 msgstr "‘%s’ (tr. %s)"
 
-#: src/book-viewer.js:1035
+#: src/book-viewer.js:1044
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -464,7 +464,7 @@ msgstr ""
 "‘%s’\n"
 "—%s, “%s”"
 
-#: src/book-viewer.js:1037
+#: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -473,17 +473,17 @@ msgstr ""
 "‘%s’\n"
 "—“%s”"
 
-#: src/book-viewer.js:1038
+#: src/book-viewer.js:1047
 #, javascript-format
 msgid "‘%s’"
 msgstr "‘%s’"
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 #, javascript-format
 msgid "Image from “%s”"
 msgstr "Hình ảnh từ “%s”"
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 msgid "Image"
 msgstr "Hình ảnh"
 
@@ -492,159 +492,159 @@ msgstr "Hình ảnh"
 msgid "of %d"
 msgstr "trong %d"
 
-#: src/library.js:47
+#: src/library.js:51
 msgid "Loading"
 msgstr "Đang tải"
 
-#: src/library.js:48
+#: src/library.js:52
 msgid "Failed to Load"
 msgstr "Tải Thất Bại"
 
-#: src/library.js:49 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
+#: src/library.js:53 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
 msgstr "Tải Lại"
 
-#: src/library.js:51
+#: src/library.js:55
 msgid "See All"
 msgstr "Xem Tất Cả"
 
-#: src/library.js:52 src/ui/library.ui:174 src/ui/library.ui:232
+#: src/library.js:56 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
 msgstr "Tìm Kiếm"
 
-#: src/library.js:53
+#: src/library.js:57
 msgid "Filter"
 msgstr "Lọc"
 
-#: src/library.js:55 src/library.js:57
+#: src/library.js:59 src/library.js:61
 msgid "Download"
 msgstr "Tải Xuống"
 
-#: src/library.js:56
+#: src/library.js:60
 msgid "Buy"
 msgstr "Mua"
 
-#: src/library.js:58
+#: src/library.js:62
 msgid "Preview"
 msgstr "Xem Trước"
 
-#: src/library.js:59
+#: src/library.js:63
 msgid "Sample"
 msgstr "Mẫu"
 
-#: src/library.js:60
+#: src/library.js:64
 msgid "Borrow"
 msgstr "Mượn"
 
-#: src/library.js:61
+#: src/library.js:65
 msgid "Subscribe"
 msgstr "Đăng Ký"
 
-#: src/library.js:63
+#: src/library.js:67
 msgid "Free"
 msgstr "Miễn Phí"
 
-#: src/library.js:65
+#: src/library.js:69
 msgid "First"
 msgstr "Đầu Tiên"
 
-#: src/library.js:66 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
-#: src/ui/tts-box.ui:114
+#: src/library.js:70 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
+#: src/ui/tts-box.ui:136
 msgid "Previous"
 msgstr "Trước"
 
-#: src/library.js:67 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:132
-#: src/ui/tts-box.ui:131
+#: src/library.js:71 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:140
+#: src/ui/tts-box.ui:153
 msgid "Next"
 msgstr "Tiếp"
 
-#: src/library.js:68
+#: src/library.js:72
 msgid "Last"
 msgstr "Cuối Cùng"
 
-#: src/library.js:70
+#: src/library.js:74
 msgid "Search Terms"
 msgstr "Từ Khóa Tìm Kiếm"
 
-#: src/library.js:72
+#: src/library.js:76
 msgid "Title"
 msgstr "Tiêu Đề"
 
-#: src/library.js:73
+#: src/library.js:77
 msgid "Author"
 msgstr "Tác Giả"
 
-#: src/library.js:74
+#: src/library.js:78
 msgid "Contributor"
 msgstr "Người Đóng Góp"
 
-#: src/library.js:456
+#: src/library.js:460
 msgid "Remove Book?"
 msgstr "Xóa Sách?"
 
-#: src/library.js:457
+#: src/library.js:461
 msgid "Reading progress, annotations, and bookmarks will be permanently lost"
 msgstr "Tiến độ đọc, chú thích và đánh dấu sẽ bị mất vĩnh viễn"
 
-#: src/library.js:460 src/library.js:717 src/ui/book-item.ui:25
+#: src/library.js:464 src/library.js:721 src/ui/book-item.ui:25
 #: src/ui/book-row.ui:25
 msgid "Remove"
 msgstr "Xóa"
 
-#: src/library.js:490
+#: src/library.js:494
 msgid "Failed to Open"
 msgstr "Mở Thất Bại"
 
-#: src/library.js:491
+#: src/library.js:495
 msgid "Could not open the file with the selected application"
 msgstr "Không thể mở tệp bằng ứng dụng đã chọn"
 
-#: src/library.js:662
+#: src/library.js:666
 msgid "Download Failed"
 msgstr "Tải Xuống Thất Bại"
 
-#: src/library.js:716
+#: src/library.js:720
 msgid "Rename…"
 msgstr "Đổi Tên…"
 
-#: src/library.js:737 src/library.js:738
+#: src/library.js:741 src/library.js:742
 msgid "Rename"
 msgstr "Đổi Tên"
 
-#: src/library.js:743
+#: src/library.js:747
 msgid "Name"
 msgstr "Tên"
 
-#: src/library.js:758
+#: src/library.js:762
 msgid "All Books"
 msgstr "Tất Cả Sách"
 
-#: src/library.js:764
+#: src/library.js:768
 msgid "Add Catalog…"
 msgstr "Thêm Danh Mục…"
 
-#: src/library.js:831 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
+#: src/library.js:835 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
 #: src/ui/library.ui:102
 msgid "Library"
 msgstr "Thư Viện"
 
-#: src/library.js:839
+#: src/library.js:843
 msgid "Catalogs"
 msgstr "Danh Mục"
 
-#: src/library.js:882
+#: src/library.js:886
 msgid "Catalog removed"
 msgstr "Đã xóa Danh Mục"
 
-#: src/library.js:972 src/library.js:977
+#: src/library.js:976 src/library.js:981
 msgid "Add Catalog"
 msgstr "Thêm Danh Mục"
 
-#: src/library.js:973
+#: src/library.js:977
 msgid "Add"
 msgstr "Thêm"
 
-#: src/library.js:978
+#: src/library.js:982
 #, javascript-format
 msgid ""
 "You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
@@ -653,7 +653,7 @@ msgstr ""
 "Bạn có thể duyệt và tải sách từ các danh mục OPDS. <a href=\"%s\">Tìm hiểu "
 "thêm…</a>"
 
-#: src/library.js:982
+#: src/library.js:986
 msgid "URL"
 msgstr "URL"
 
@@ -755,11 +755,11 @@ msgstr ""
 msgid "Rosepine"
 msgstr ""
 
-#: src/tts.js:162
+#: src/tts.js:235
 msgid "Text-to-Speech Error"
 msgstr "Lỗi Chuyển Văn Bản Thành Giọng Nói"
 
-#: src/tts.js:163
+#: src/tts.js:236
 msgid "Make sure Speech Dispatcher is installed and working on your system"
 msgstr ""
 "Hãy đảm bảo Speech Dispatcher đã được cài đặt và hoạt động trên hệ thống của "
@@ -1167,7 +1167,7 @@ msgstr "Markdown"
 msgid "Org Mode"
 msgstr "Org Mode"
 
-#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:310 src/ui/selection-popover.ui:7
+#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:318 src/ui/selection-popover.ui:7
 msgid "Copy"
 msgstr "Sao Chép"
 
@@ -1251,7 +1251,7 @@ msgstr "Chưa Có Sách"
 msgid "Open a book to start reading"
 msgstr "Mở một cuốn sách để bắt đầu đọc"
 
-#: src/ui/navbar.ui:62 src/ui/navbar.ui:261
+#: src/ui/navbar.ui:62 src/ui/navbar.ui:269
 msgid "Location"
 msgstr "Vị Trí"
 
@@ -1261,47 +1261,53 @@ msgstr "Vị Trí"
 msgid "Play/Pause Narration"
 msgstr "Phát/Tạm Dừng"
 
-#: src/ui/navbar.ui:99
+#: src/ui/navbar.ui:97
+#, fuzzy
+#| msgid "Narration"
+msgid "Stop Narration"
+msgstr "Đọc To"
+
+#: src/ui/navbar.ui:107
 msgid "Narration"
 msgstr "Đọc To"
 
-#: src/ui/navbar.ui:170
+#: src/ui/navbar.ui:178
 msgid "Time Left in Section"
 msgstr "Thời Gian Còn Lại trong Chương"
 
-#: src/ui/navbar.ui:200
+#: src/ui/navbar.ui:208
 msgid "Time Left in Book"
 msgstr "Thời Gian Còn Lại trong Sách"
 
-#: src/ui/navbar.ui:234 src/ui/view-preferences-window.ui:180
+#: src/ui/navbar.ui:242 src/ui/view-preferences-window.ui:180
 msgid "Page"
 msgstr "Trang"
 
-#: src/ui/navbar.ui:317
+#: src/ui/navbar.ui:325
 msgid "Paste and Go"
 msgstr "Dán và Đi Tới"
 
-#: src/ui/navbar.ui:330
+#: src/ui/navbar.ui:338
 msgid "Section"
 msgstr "Chương"
 
-#: src/ui/navbar.ui:396
+#: src/ui/navbar.ui:404
 msgid "First Section"
 msgstr "Chương Đầu"
 
-#: src/ui/navbar.ui:405
+#: src/ui/navbar.ui:413
 msgid "Previous Section"
 msgstr "Chương Trước"
 
-#: src/ui/navbar.ui:413
+#: src/ui/navbar.ui:421
 msgid "Jump To…"
 msgstr "Nhảy Tới…"
 
-#: src/ui/navbar.ui:422
+#: src/ui/navbar.ui:430
 msgid "Next Section"
 msgstr "Chương Tiếp"
 
-#: src/ui/navbar.ui:431
+#: src/ui/navbar.ui:439
 msgid "Last Section"
 msgstr "Chương Cuối"
 
@@ -1326,22 +1332,30 @@ msgid "Print Selection…"
 msgstr "In Phần Đã Chọn…"
 
 #: src/ui/tts-box.ui:13
-msgid "Voice"
+msgid "Speech engine"
 msgstr ""
 
 #: src/ui/tts-box.ui:33
+msgid "Voice"
+msgstr ""
+
+#: src/ui/tts-box.ui:53
 msgid "Speed"
 msgstr "Tốc Độ"
 
-#: src/ui/tts-box.ui:66
+#: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
+msgid "Right-click to reset"
+msgstr ""
+
+#: src/ui/tts-box.ui:87
 msgid "Pitch"
 msgstr "Âm Độ"
 
-#: src/ui/tts-box.ui:122
+#: src/ui/tts-box.ui:144
 msgid "Play/Pause"
 msgstr "Phát/Tạm Dừng"
 
-#: src/ui/tts-box.ui:140
+#: src/ui/tts-box.ui:162
 msgid "Stop"
 msgstr "Dừng"
 

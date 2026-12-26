@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.johnfactotum.Foliate\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:11+0200\n"
+"POT-Creation-Date: 2026-12-26 22:00+0200\n"
 "PO-Revision-Date: 2025-02-17 20:00+0100\n"
 "Last-Translator: Pavel Fric <pavelfric@seznam.cz>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -28,7 +28,7 @@ msgid "E-Book Viewer"
 msgstr "Prohlížeč elektronických knih"
 
 #: data/com.github.johnfactotum.Foliate.desktop.in:6
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:475
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:493
 msgid "Read e-books in style"
 msgstr "Stylové čtení elektronických knih"
 
@@ -172,8 +172,8 @@ msgstr ""
 msgid "Bookmark deleted"
 msgstr "Záložka smazána"
 
-#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:957
-#: src/library.js:883
+#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:966
+#: src/library.js:887
 msgid "Undo"
 msgstr "Zpět"
 
@@ -241,7 +241,7 @@ msgstr "Zavedený soubor nemá žádné poznámky"
 msgid "Cannot Import Annotations"
 msgstr "Nelze zavést poznámky"
 
-#: src/annotations.js:626 src/book-viewer.js:865 src/library.js:662
+#: src/annotations.js:626 src/book-viewer.js:874 src/library.js:666
 msgid "An error occurred"
 msgstr "Vyskytla se chyba"
 
@@ -266,16 +266,16 @@ msgstr[2] "%d poznámek"
 msgid "E-Book Files"
 msgstr "Soubory elektronických knih"
 
-#: src/app.js:152 src/book-viewer.js:30
+#: src/app.js:164 src/book-viewer.js:30
 msgid "Close"
 msgstr "Zavřít"
 
-#: src/app.js:169 src/library.js:50 src/library.js:459
+#: src/app.js:181 src/library.js:54 src/library.js:463
 #: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: src/app.js:213
+#: src/app.js:225
 #, fuzzy, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
@@ -283,7 +283,7 @@ msgstr[0] "Nepodařilo se nahrát"
 msgstr[1] "Nepodařilo se nahrát"
 msgstr[2] "Nepodařilo se nahrát"
 
-#: src/app.js:220
+#: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
@@ -291,27 +291,27 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/app.js:226
+#: src/app.js:238
 msgid "Could not import books"
 msgstr ""
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
 #. One translator per line.
-#: src/app.js:482
+#: src/app.js:500
 msgid "translator-credits"
 msgstr "Pavel Fric <pavelfric@seznam.cz>"
 
-#: src/app.js:489
+#: src/app.js:507
 msgid "Source Code"
 msgstr "Zdrojový kód"
 
-#: src/book-info.js:133 src/library.js:75
+#: src/book-info.js:133 src/library.js:79
 msgid "Publisher"
 msgstr "Vydavatel"
 
 #. Translators: This is the heading for the publication date.
-#: src/book-info.js:135 src/library.js:76
+#: src/book-info.js:135 src/library.js:80
 msgid "Published"
 msgstr "Zveřejněno"
 
@@ -320,7 +320,7 @@ msgstr "Zveřejněno"
 msgid "Updated"
 msgstr "Aktualizováno"
 
-#: src/book-info.js:138 src/library.js:77
+#: src/book-info.js:138 src/library.js:81
 msgid "Language"
 msgstr "Jazyk"
 
@@ -356,7 +356,7 @@ msgstr "Barevné provedení podle"
 msgid "Contributors"
 msgstr "Přispěvatelé"
 
-#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:291
+#: src/book-info.js:147 src/library.js:82 src/ui/navbar.ui:299
 msgid "Identifier"
 msgstr "Identifikátor"
 
@@ -420,27 +420,27 @@ msgstr "Seznam použité literatury"
 msgid "Go to Bibliography"
 msgstr "Jít na seznam použité literatury"
 
-#: src/book-viewer.js:769
+#: src/book-viewer.js:776
 msgid "Remove bookmark"
 msgstr "Odstranit záložku"
 
-#: src/book-viewer.js:770
+#: src/book-viewer.js:777
 msgid "Add bookmark"
 msgstr "Přidat záložku"
 
-#: src/book-viewer.js:863
+#: src/book-viewer.js:872
 msgid "File not found"
 msgstr "Soubor nenalezen"
 
-#: src/book-viewer.js:864
+#: src/book-viewer.js:873
 msgid "File type not supported"
 msgstr "Typ souboru nepodporován"
 
-#: src/book-viewer.js:956
+#: src/book-viewer.js:965
 msgid "Annotation deleted"
 msgstr "Poznámka smazána"
 
-#: src/book-viewer.js:1029
+#: src/book-viewer.js:1038
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -449,7 +449,7 @@ msgstr ""
 "‘%s’\n"
 "—%s, “%s”, s. %s"
 
-#: src/book-viewer.js:1031
+#: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -458,12 +458,12 @@ msgstr ""
 "‘%s’\n"
 "—“%s”, s. %s"
 
-#: src/book-viewer.js:1032
+#: src/book-viewer.js:1041
 #, javascript-format
 msgid "‘%s’ (p. %s)"
 msgstr "‘%s’ (s. %s)"
 
-#: src/book-viewer.js:1035
+#: src/book-viewer.js:1044
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -472,7 +472,7 @@ msgstr ""
 "‘%s’\n"
 "—%s, “%s”"
 
-#: src/book-viewer.js:1037
+#: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -481,17 +481,17 @@ msgstr ""
 "‘%s’\n"
 "—“%s”"
 
-#: src/book-viewer.js:1038
+#: src/book-viewer.js:1047
 #, javascript-format
 msgid "‘%s’"
 msgstr "‘%s’"
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 #, javascript-format
 msgid "Image from “%s”"
 msgstr "Obrázek z “%s”"
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 msgid "Image"
 msgstr "Obrázek"
 
@@ -500,159 +500,159 @@ msgstr "Obrázek"
 msgid "of %d"
 msgstr "z %d"
 
-#: src/library.js:47
+#: src/library.js:51
 msgid "Loading"
 msgstr "Nahrává se"
 
-#: src/library.js:48
+#: src/library.js:52
 msgid "Failed to Load"
 msgstr "Nepodařilo se nahrát"
 
-#: src/library.js:49 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
+#: src/library.js:53 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
 msgstr "Nahrát znovu"
 
-#: src/library.js:51
+#: src/library.js:55
 msgid "See All"
 msgstr "Zobrazit vše"
 
-#: src/library.js:52 src/ui/library.ui:174 src/ui/library.ui:232
+#: src/library.js:56 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
 msgstr "Hledat"
 
-#: src/library.js:53
+#: src/library.js:57
 msgid "Filter"
 msgstr "Filtr"
 
-#: src/library.js:55 src/library.js:57
+#: src/library.js:59 src/library.js:61
 msgid "Download"
 msgstr "Stáhnout"
 
-#: src/library.js:56
+#: src/library.js:60
 msgid "Buy"
 msgstr "Koupit"
 
-#: src/library.js:58
+#: src/library.js:62
 msgid "Preview"
 msgstr "Náhled"
 
-#: src/library.js:59
+#: src/library.js:63
 msgid "Sample"
 msgstr "Ukázka"
 
-#: src/library.js:60
+#: src/library.js:64
 msgid "Borrow"
 msgstr "Půjčit"
 
-#: src/library.js:61
+#: src/library.js:65
 msgid "Subscribe"
 msgstr "Odebírat"
 
-#: src/library.js:63
+#: src/library.js:67
 msgid "Free"
 msgstr "Zdarma"
 
-#: src/library.js:65
+#: src/library.js:69
 msgid "First"
 msgstr "První"
 
-#: src/library.js:66 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
-#: src/ui/tts-box.ui:114
+#: src/library.js:70 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
+#: src/ui/tts-box.ui:136
 msgid "Previous"
 msgstr "Předchozí"
 
-#: src/library.js:67 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:132
-#: src/ui/tts-box.ui:131
+#: src/library.js:71 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:140
+#: src/ui/tts-box.ui:153
 msgid "Next"
 msgstr "Další"
 
-#: src/library.js:68
+#: src/library.js:72
 msgid "Last"
 msgstr "Poslední"
 
-#: src/library.js:70
+#: src/library.js:74
 msgid "Search Terms"
 msgstr "Vyhledávací podmínky"
 
-#: src/library.js:72
+#: src/library.js:76
 msgid "Title"
 msgstr "Název"
 
-#: src/library.js:73
+#: src/library.js:77
 msgid "Author"
 msgstr "Spisovatel"
 
-#: src/library.js:74
+#: src/library.js:78
 msgid "Contributor"
 msgstr "Přispěvatel"
 
-#: src/library.js:456
+#: src/library.js:460
 msgid "Remove Book?"
 msgstr "Odstranit knihu?"
 
-#: src/library.js:457
+#: src/library.js:461
 msgid "Reading progress, annotations, and bookmarks will be permanently lost"
 msgstr "Postup čtení, poznámky a záložky budou trvale ztraceny"
 
-#: src/library.js:460 src/library.js:717 src/ui/book-item.ui:25
+#: src/library.js:464 src/library.js:721 src/ui/book-item.ui:25
 #: src/ui/book-row.ui:25
 msgid "Remove"
 msgstr "Odstranit"
 
-#: src/library.js:490
+#: src/library.js:494
 msgid "Failed to Open"
 msgstr "Nepodařilo se otevřít"
 
-#: src/library.js:491
+#: src/library.js:495
 msgid "Could not open the file with the selected application"
 msgstr "Soubor se pomocí vybrané aplikace nepodařilo otevřít"
 
-#: src/library.js:662
+#: src/library.js:666
 msgid "Download Failed"
 msgstr "Nepodařilo se stáhnout"
 
-#: src/library.js:716
+#: src/library.js:720
 msgid "Rename…"
 msgstr "_Přejmenovat"
 
-#: src/library.js:737 src/library.js:738
+#: src/library.js:741 src/library.js:742
 msgid "Rename"
 msgstr "Přejmenovat"
 
-#: src/library.js:743
+#: src/library.js:747
 msgid "Name"
 msgstr "Název"
 
-#: src/library.js:758
+#: src/library.js:762
 msgid "All Books"
 msgstr "Všechny knihy"
 
-#: src/library.js:764
+#: src/library.js:768
 msgid "Add Catalog…"
 msgstr "Přidat seznam..."
 
-#: src/library.js:831 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
+#: src/library.js:835 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
 #: src/ui/library.ui:102
 msgid "Library"
 msgstr "Knihovna"
 
-#: src/library.js:839
+#: src/library.js:843
 msgid "Catalogs"
 msgstr "Seznamy"
 
-#: src/library.js:882
+#: src/library.js:886
 msgid "Catalog removed"
 msgstr "Seznam odstraněn"
 
-#: src/library.js:972 src/library.js:977
+#: src/library.js:976 src/library.js:981
 msgid "Add Catalog"
 msgstr "Přidat seznam"
 
-#: src/library.js:973
+#: src/library.js:977
 msgid "Add"
 msgstr "Přidat"
 
-#: src/library.js:978
+#: src/library.js:982
 #, javascript-format
 msgid ""
 "You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
@@ -661,7 +661,7 @@ msgstr ""
 "Můžete si prohlížet a stahovat knihy ze seznamů OPDS. <a href=\"%s\">Learn "
 "More…</a>"
 
-#: src/library.js:982
+#: src/library.js:986
 msgid "URL"
 msgstr "Adresa (URL)"
 
@@ -763,11 +763,11 @@ msgstr ""
 msgid "Rosepine"
 msgstr ""
 
-#: src/tts.js:162
+#: src/tts.js:235
 msgid "Text-to-Speech Error"
 msgstr "Chyba při převodu textu na řeč"
 
-#: src/tts.js:163
+#: src/tts.js:236
 msgid "Make sure Speech Dispatcher is installed and working on your system"
 msgstr ""
 "Ověřte, že je v systému nainstalován a funguje program Speech Dispatcher."
@@ -1176,7 +1176,7 @@ msgstr "Markdown"
 msgid "Org Mode"
 msgstr "Organizační režim"
 
-#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:310 src/ui/selection-popover.ui:7
+#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:318 src/ui/selection-popover.ui:7
 msgid "Copy"
 msgstr "Kopírovat"
 
@@ -1259,7 +1259,7 @@ msgstr "Dosud žádné knihy"
 msgid "Open a book to start reading"
 msgstr "Otevřete knihu a začněte číst"
 
-#: src/ui/navbar.ui:62 src/ui/navbar.ui:261
+#: src/ui/navbar.ui:62 src/ui/navbar.ui:269
 msgid "Location"
 msgstr "Místo"
 
@@ -1269,47 +1269,53 @@ msgstr "Místo"
 msgid "Play/Pause Narration"
 msgstr "Přehrát/Pozastavit"
 
-#: src/ui/navbar.ui:99
+#: src/ui/navbar.ui:97
+#, fuzzy
+#| msgid "Narration"
+msgid "Stop Narration"
+msgstr "Vyprávění"
+
+#: src/ui/navbar.ui:107
 msgid "Narration"
 msgstr "Vyprávění"
 
-#: src/ui/navbar.ui:170
+#: src/ui/navbar.ui:178
 msgid "Time Left in Section"
 msgstr "Zbývající čas v oddílu"
 
-#: src/ui/navbar.ui:200
+#: src/ui/navbar.ui:208
 msgid "Time Left in Book"
 msgstr "Zbývající čas v knize"
 
-#: src/ui/navbar.ui:234 src/ui/view-preferences-window.ui:180
+#: src/ui/navbar.ui:242 src/ui/view-preferences-window.ui:180
 msgid "Page"
 msgstr "Strana"
 
-#: src/ui/navbar.ui:317
+#: src/ui/navbar.ui:325
 msgid "Paste and Go"
 msgstr "Vložit a spustit"
 
-#: src/ui/navbar.ui:330
+#: src/ui/navbar.ui:338
 msgid "Section"
 msgstr "Oddíl"
 
-#: src/ui/navbar.ui:396
+#: src/ui/navbar.ui:404
 msgid "First Section"
 msgstr "První oddíl"
 
-#: src/ui/navbar.ui:405
+#: src/ui/navbar.ui:413
 msgid "Previous Section"
 msgstr "Předchozí oddíl"
 
-#: src/ui/navbar.ui:413
+#: src/ui/navbar.ui:421
 msgid "Jump To…"
 msgstr "Přejít na..."
 
-#: src/ui/navbar.ui:422
+#: src/ui/navbar.ui:430
 msgid "Next Section"
 msgstr "Další oddíl"
 
-#: src/ui/navbar.ui:431
+#: src/ui/navbar.ui:439
 msgid "Last Section"
 msgstr "Poslední oddíl"
 
@@ -1334,23 +1340,31 @@ msgid "Print Selection…"
 msgstr "Vytisknout výběr…"
 
 #: src/ui/tts-box.ui:13
+msgid "Speech engine"
+msgstr ""
+
+#: src/ui/tts-box.ui:33
 #, fuzzy
 msgid "Voice"
 msgstr "Hlasový herec"
 
-#: src/ui/tts-box.ui:33
+#: src/ui/tts-box.ui:53
 msgid "Speed"
 msgstr "Rychlost"
 
-#: src/ui/tts-box.ui:66
+#: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
+msgid "Right-click to reset"
+msgstr ""
+
+#: src/ui/tts-box.ui:87
 msgid "Pitch"
 msgstr "Výška tónu"
 
-#: src/ui/tts-box.ui:122
+#: src/ui/tts-box.ui:144
 msgid "Play/Pause"
 msgstr "Přehrát/Pozastavit"
 
-#: src/ui/tts-box.ui:140
+#: src/ui/tts-box.ui:162
 msgid "Stop"
 msgstr "Zastavit"
 

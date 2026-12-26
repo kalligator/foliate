@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.johnfactotum.Foliate\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:11+0200\n"
+"POT-Creation-Date: 2026-12-26 22:00+0200\n"
 "PO-Revision-Date: 2025-04-04 10:17+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
@@ -30,7 +30,7 @@ msgid "E-Book Viewer"
 msgstr "电子书查看器"
 
 #: data/com.github.johnfactotum.Foliate.desktop.in:6
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:475
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:493
 msgid "Read e-books in style"
 msgstr "别具风格地阅读电子书"
 
@@ -170,8 +170,8 @@ msgstr ""
 msgid "Bookmark deleted"
 msgstr "书签已删除"
 
-#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:957
-#: src/library.js:883
+#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:966
+#: src/library.js:887
 msgid "Undo"
 msgstr "撤消"
 
@@ -239,7 +239,7 @@ msgstr "导入的文件没有笔记"
 msgid "Cannot Import Annotations"
 msgstr "无法导入笔记"
 
-#: src/annotations.js:626 src/book-viewer.js:865 src/library.js:662
+#: src/annotations.js:626 src/book-viewer.js:874 src/library.js:666
 msgid "An error occurred"
 msgstr "发生了一个错误"
 
@@ -262,51 +262,51 @@ msgstr[0] "%d 条笔记"
 msgid "E-Book Files"
 msgstr "电子书文件"
 
-#: src/app.js:152 src/book-viewer.js:30
+#: src/app.js:164 src/book-viewer.js:30
 msgid "Close"
 msgstr "关闭"
 
-#: src/app.js:169 src/library.js:50 src/library.js:459
+#: src/app.js:181 src/library.js:54 src/library.js:463
 #: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
 msgid "Cancel"
 msgstr "取消"
 
-#: src/app.js:213
+#: src/app.js:225
 #, fuzzy, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
 msgstr[0] "加载失败"
 
-#: src/app.js:220
+#: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
 msgstr[0] ""
 
-#: src/app.js:226
+#: src/app.js:238
 msgid "Could not import books"
 msgstr ""
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
 #. One translator per line.
-#: src/app.js:482
+#: src/app.js:500
 msgid "translator-credits"
 msgstr ""
 "王滋涵 Zephyr Wang <wi24rd@fedoraproject.org>\n"
 "Tranquilo Chan <cdh4227@foxmail.com>\n"
 "lumingzh <lumingzh@qq.com>"
 
-#: src/app.js:489
+#: src/app.js:507
 msgid "Source Code"
 msgstr "源代码"
 
-#: src/book-info.js:133 src/library.js:75
+#: src/book-info.js:133 src/library.js:79
 msgid "Publisher"
 msgstr "出版社"
 
 #. Translators: This is the heading for the publication date.
-#: src/book-info.js:135 src/library.js:76
+#: src/book-info.js:135 src/library.js:80
 msgid "Published"
 msgstr "出版日期"
 
@@ -315,7 +315,7 @@ msgstr "出版日期"
 msgid "Updated"
 msgstr "更新日期"
 
-#: src/book-info.js:138 src/library.js:77
+#: src/book-info.js:138 src/library.js:81
 msgid "Language"
 msgstr "语言"
 
@@ -351,7 +351,7 @@ msgstr "上色"
 msgid "Contributors"
 msgstr "贡献者"
 
-#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:291
+#: src/book-info.js:147 src/library.js:82 src/ui/navbar.ui:299
 msgid "Identifier"
 msgstr "标识符"
 
@@ -415,27 +415,27 @@ msgstr "参考文献"
 msgid "Go to Bibliography"
 msgstr "前往参考文献"
 
-#: src/book-viewer.js:769
+#: src/book-viewer.js:776
 msgid "Remove bookmark"
 msgstr "移除书签"
 
-#: src/book-viewer.js:770
+#: src/book-viewer.js:777
 msgid "Add bookmark"
 msgstr "添加书签"
 
-#: src/book-viewer.js:863
+#: src/book-viewer.js:872
 msgid "File not found"
 msgstr "文件未找到"
 
-#: src/book-viewer.js:864
+#: src/book-viewer.js:873
 msgid "File type not supported"
 msgstr "不支持的文件类型"
 
-#: src/book-viewer.js:956
+#: src/book-viewer.js:965
 msgid "Annotation deleted"
 msgstr "笔记已删除"
 
-#: src/book-viewer.js:1029
+#: src/book-viewer.js:1038
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -444,7 +444,7 @@ msgstr ""
 "‘%s’\n"
 "—%s, “%s”, p. %s"
 
-#: src/book-viewer.js:1031
+#: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -453,12 +453,12 @@ msgstr ""
 "‘%s’\n"
 "—“%s”, p. %s"
 
-#: src/book-viewer.js:1032
+#: src/book-viewer.js:1041
 #, javascript-format
 msgid "‘%s’ (p. %s)"
 msgstr "‘%s’ (p. %s)"
 
-#: src/book-viewer.js:1035
+#: src/book-viewer.js:1044
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -467,7 +467,7 @@ msgstr ""
 "‘%s’\n"
 "—%s, “%s”"
 
-#: src/book-viewer.js:1037
+#: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -476,17 +476,17 @@ msgstr ""
 "‘%s’\n"
 "—“%s”"
 
-#: src/book-viewer.js:1038
+#: src/book-viewer.js:1047
 #, javascript-format
 msgid "‘%s’"
 msgstr "‘%s’"
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 #, javascript-format
 msgid "Image from “%s”"
 msgstr "图片来自 “%s”"
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 msgid "Image"
 msgstr "图片"
 
@@ -495,166 +495,166 @@ msgstr "图片"
 msgid "of %d"
 msgstr "共 %d"
 
-#: src/library.js:47
+#: src/library.js:51
 msgid "Loading"
 msgstr "加载中"
 
-#: src/library.js:48
+#: src/library.js:52
 msgid "Failed to Load"
 msgstr "加载失败"
 
-#: src/library.js:49 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
+#: src/library.js:53 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
 msgstr "重新载入"
 
-#: src/library.js:51
+#: src/library.js:55
 msgid "See All"
 msgstr "查看全部"
 
-#: src/library.js:52 src/ui/library.ui:174 src/ui/library.ui:232
+#: src/library.js:56 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
 msgstr "搜索"
 
-#: src/library.js:53
+#: src/library.js:57
 msgid "Filter"
 msgstr "筛选器"
 
-#: src/library.js:55 src/library.js:57
+#: src/library.js:59 src/library.js:61
 msgid "Download"
 msgstr "下载"
 
-#: src/library.js:56
+#: src/library.js:60
 msgid "Buy"
 msgstr "购买"
 
-#: src/library.js:58
+#: src/library.js:62
 msgid "Preview"
 msgstr "预览"
 
-#: src/library.js:59
+#: src/library.js:63
 msgid "Sample"
 msgstr "样品"
 
-#: src/library.js:60
+#: src/library.js:64
 msgid "Borrow"
 msgstr "借阅"
 
-#: src/library.js:61
+#: src/library.js:65
 msgid "Subscribe"
 msgstr "订阅"
 
-#: src/library.js:63
+#: src/library.js:67
 msgid "Free"
 msgstr "免费"
 
-#: src/library.js:65
+#: src/library.js:69
 msgid "First"
 msgstr "首页"
 
-#: src/library.js:66 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
-#: src/ui/tts-box.ui:114
+#: src/library.js:70 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
+#: src/ui/tts-box.ui:136
 msgid "Previous"
 msgstr "上页"
 
-#: src/library.js:67 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:132
-#: src/ui/tts-box.ui:131
+#: src/library.js:71 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:140
+#: src/ui/tts-box.ui:153
 msgid "Next"
 msgstr "下页"
 
-#: src/library.js:68
+#: src/library.js:72
 msgid "Last"
 msgstr "尾页"
 
-#: src/library.js:70
+#: src/library.js:74
 msgid "Search Terms"
 msgstr "搜索方式"
 
-#: src/library.js:72
+#: src/library.js:76
 msgid "Title"
 msgstr "标题"
 
-#: src/library.js:73
+#: src/library.js:77
 msgid "Author"
 msgstr "作者"
 
-#: src/library.js:74
+#: src/library.js:78
 msgid "Contributor"
 msgstr "贡献者"
 
-#: src/library.js:456
+#: src/library.js:460
 msgid "Remove Book?"
 msgstr "删除书籍吗？"
 
-#: src/library.js:457
+#: src/library.js:461
 msgid "Reading progress, annotations, and bookmarks will be permanently lost"
 msgstr "阅读进度、笔记和书签将永远丢失"
 
-#: src/library.js:460 src/library.js:717 src/ui/book-item.ui:25
+#: src/library.js:464 src/library.js:721 src/ui/book-item.ui:25
 #: src/ui/book-row.ui:25
 msgid "Remove"
 msgstr "移除"
 
-#: src/library.js:490
+#: src/library.js:494
 msgid "Failed to Open"
 msgstr "打开失败"
 
-#: src/library.js:491
+#: src/library.js:495
 msgid "Could not open the file with the selected application"
 msgstr "无法使用选择的应用程序打开该文件"
 
-#: src/library.js:662
+#: src/library.js:666
 msgid "Download Failed"
 msgstr "下载失败"
 
-#: src/library.js:716
+#: src/library.js:720
 msgid "Rename…"
 msgstr "重命名…"
 
-#: src/library.js:737 src/library.js:738
+#: src/library.js:741 src/library.js:742
 msgid "Rename"
 msgstr "重命名"
 
-#: src/library.js:743
+#: src/library.js:747
 msgid "Name"
 msgstr "名称"
 
-#: src/library.js:758
+#: src/library.js:762
 msgid "All Books"
 msgstr "所有书籍"
 
-#: src/library.js:764
+#: src/library.js:768
 msgid "Add Catalog…"
 msgstr "添加书目…"
 
-#: src/library.js:831 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
+#: src/library.js:835 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
 #: src/ui/library.ui:102
 msgid "Library"
 msgstr "书库"
 
-#: src/library.js:839
+#: src/library.js:843
 msgid "Catalogs"
 msgstr "书目"
 
-#: src/library.js:882
+#: src/library.js:886
 msgid "Catalog removed"
 msgstr "书目已移除"
 
-#: src/library.js:972 src/library.js:977
+#: src/library.js:976 src/library.js:981
 msgid "Add Catalog"
 msgstr "添加书目"
 
-#: src/library.js:973
+#: src/library.js:977
 msgid "Add"
 msgstr "添加"
 
-#: src/library.js:978
+#: src/library.js:982
 #, javascript-format
 msgid ""
 "You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
 "More…</a>"
 msgstr "您可以从 OPDS 书目浏览和下载书籍。<a href=\"%s\">了解更多…</a>"
 
-#: src/library.js:982
+#: src/library.js:986
 msgid "URL"
 msgstr "网址"
 
@@ -756,11 +756,11 @@ msgstr ""
 msgid "Rosepine"
 msgstr ""
 
-#: src/tts.js:162
+#: src/tts.js:235
 msgid "Text-to-Speech Error"
 msgstr "文字转语音出错"
 
-#: src/tts.js:163
+#: src/tts.js:236
 msgid "Make sure Speech Dispatcher is installed and working on your system"
 msgstr "请确保语音调度器已在您的系统上安装并工作正常"
 
@@ -1166,7 +1166,7 @@ msgstr "Markdown"
 msgid "Org Mode"
 msgstr "Org 模式"
 
-#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:310 src/ui/selection-popover.ui:7
+#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:318 src/ui/selection-popover.ui:7
 msgid "Copy"
 msgstr "复制"
 
@@ -1249,7 +1249,7 @@ msgstr "尚无书籍"
 msgid "Open a book to start reading"
 msgstr "打开书籍开始阅读"
 
-#: src/ui/navbar.ui:62 src/ui/navbar.ui:261
+#: src/ui/navbar.ui:62 src/ui/navbar.ui:269
 msgid "Location"
 msgstr "位置"
 
@@ -1259,47 +1259,53 @@ msgstr "位置"
 msgid "Play/Pause Narration"
 msgstr "播放/暂停"
 
-#: src/ui/navbar.ui:99
+#: src/ui/navbar.ui:97
+#, fuzzy
+#| msgid "Narration"
+msgid "Stop Narration"
+msgstr "朗读"
+
+#: src/ui/navbar.ui:107
 msgid "Narration"
 msgstr "朗读"
 
-#: src/ui/navbar.ui:170
+#: src/ui/navbar.ui:178
 msgid "Time Left in Section"
 msgstr "本章节剩余时间"
 
-#: src/ui/navbar.ui:200
+#: src/ui/navbar.ui:208
 msgid "Time Left in Book"
 msgstr "本书籍剩余时间"
 
-#: src/ui/navbar.ui:234 src/ui/view-preferences-window.ui:180
+#: src/ui/navbar.ui:242 src/ui/view-preferences-window.ui:180
 msgid "Page"
 msgstr "页"
 
-#: src/ui/navbar.ui:317
+#: src/ui/navbar.ui:325
 msgid "Paste and Go"
 msgstr "粘贴并前往"
 
-#: src/ui/navbar.ui:330
+#: src/ui/navbar.ui:338
 msgid "Section"
 msgstr "章节"
 
-#: src/ui/navbar.ui:396
+#: src/ui/navbar.ui:404
 msgid "First Section"
 msgstr "首个章节"
 
-#: src/ui/navbar.ui:405
+#: src/ui/navbar.ui:413
 msgid "Previous Section"
 msgstr "上一章节"
 
-#: src/ui/navbar.ui:413
+#: src/ui/navbar.ui:421
 msgid "Jump To…"
 msgstr "跳转至…"
 
-#: src/ui/navbar.ui:422
+#: src/ui/navbar.ui:430
 msgid "Next Section"
 msgstr "下一章节"
 
-#: src/ui/navbar.ui:431
+#: src/ui/navbar.ui:439
 msgid "Last Section"
 msgstr "最后章节"
 
@@ -1324,23 +1330,31 @@ msgid "Print Selection…"
 msgstr "打印选区…"
 
 #: src/ui/tts-box.ui:13
+msgid "Speech engine"
+msgstr ""
+
+#: src/ui/tts-box.ui:33
 #, fuzzy
 msgid "Voice"
 msgstr "配音"
 
-#: src/ui/tts-box.ui:33
+#: src/ui/tts-box.ui:53
 msgid "Speed"
 msgstr "语速"
 
-#: src/ui/tts-box.ui:66
+#: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
+msgid "Right-click to reset"
+msgstr ""
+
+#: src/ui/tts-box.ui:87
 msgid "Pitch"
 msgstr "音高"
 
-#: src/ui/tts-box.ui:122
+#: src/ui/tts-box.ui:144
 msgid "Play/Pause"
 msgstr "播放/暂停"
 
-#: src/ui/tts-box.ui:140
+#: src/ui/tts-box.ui:162
 msgid "Stop"
 msgstr "停止"
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.johnfactotum.Foliate\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:11+0200\n"
+"POT-Creation-Date: 2026-12-26 22:00+0200\n"
 "PO-Revision-Date: 2025-03-12 08:00+0300\n"
 "Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Language-Team: Türkçe <takim@gnome.org.tr>\n"
@@ -29,7 +29,7 @@ msgid "E-Book Viewer"
 msgstr "E-Kitap Görüntüleyici"
 
 #: data/com.github.johnfactotum.Foliate.desktop.in:6
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:475
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:493
 msgid "Read e-books in style"
 msgstr "E-kitapları şık biçimde okuyun"
 
@@ -170,8 +170,8 @@ msgstr ""
 msgid "Bookmark deleted"
 msgstr "Yer imi silindi"
 
-#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:957
-#: src/library.js:883
+#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:966
+#: src/library.js:887
 msgid "Undo"
 msgstr "Geri Al"
 
@@ -239,7 +239,7 @@ msgstr "İçe aktarılan dosyada not yok"
 msgid "Cannot Import Annotations"
 msgstr "Notlar İçe Aktarılamadı"
 
-#: src/annotations.js:626 src/book-viewer.js:865 src/library.js:662
+#: src/annotations.js:626 src/book-viewer.js:874 src/library.js:666
 msgid "An error occurred"
 msgstr "Hata oluştu"
 
@@ -262,50 +262,50 @@ msgstr[0] "%d Not"
 msgid "E-Book Files"
 msgstr "E-Kitap Dosyaları"
 
-#: src/app.js:152 src/book-viewer.js:30
+#: src/app.js:164 src/book-viewer.js:30
 msgid "Close"
 msgstr "Kapat"
 
-#: src/app.js:169 src/library.js:50 src/library.js:459
+#: src/app.js:181 src/library.js:54 src/library.js:463
 #: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
 msgid "Cancel"
 msgstr "İptal"
 
-#: src/app.js:213
+#: src/app.js:225
 #, fuzzy, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
 msgstr[0] "Yüklenemedi"
 
-#: src/app.js:220
+#: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
 msgstr[0] ""
 
-#: src/app.js:226
+#: src/app.js:238
 msgid "Could not import books"
 msgstr ""
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
 #. One translator per line.
-#: src/app.js:482
+#: src/app.js:500
 msgid "translator-credits"
 msgstr ""
 "Sabri Ünal <libreajans@gmail.com>\n"
 "Emin Tufan Çetin <etcetin@gmail.com>"
 
-#: src/app.js:489
+#: src/app.js:507
 msgid "Source Code"
 msgstr "Kaynak Kodu"
 
-#: src/book-info.js:133 src/library.js:75
+#: src/book-info.js:133 src/library.js:79
 msgid "Publisher"
 msgstr "Yayımcı"
 
 #. Translators: This is the heading for the publication date.
-#: src/book-info.js:135 src/library.js:76
+#: src/book-info.js:135 src/library.js:80
 msgid "Published"
 msgstr "Yayın"
 
@@ -314,7 +314,7 @@ msgstr "Yayın"
 msgid "Updated"
 msgstr "Güncellenme"
 
-#: src/book-info.js:138 src/library.js:77
+#: src/book-info.js:138 src/library.js:81
 msgid "Language"
 msgstr "Dil"
 
@@ -350,7 +350,7 @@ msgstr "Renk"
 msgid "Contributors"
 msgstr "Katkıda Bulunanlar"
 
-#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:291
+#: src/book-info.js:147 src/library.js:82 src/ui/navbar.ui:299
 msgid "Identifier"
 msgstr "Tanımlayıcı"
 
@@ -415,28 +415,28 @@ msgid "Go to Bibliography"
 msgstr "Kaynakçaya Git"
 
 # Konumu gereği başlık düzeni tercih edildi.
-#: src/book-viewer.js:769
+#: src/book-viewer.js:776
 msgid "Remove bookmark"
 msgstr "Yer İmini Kaldır"
 
 # Konumu gereği başlık düzeni tercih edildi.
-#: src/book-viewer.js:770
+#: src/book-viewer.js:777
 msgid "Add bookmark"
 msgstr "Yer İmi Ekle"
 
-#: src/book-viewer.js:863
+#: src/book-viewer.js:872
 msgid "File not found"
 msgstr "Dosya bulunamadı"
 
-#: src/book-viewer.js:864
+#: src/book-viewer.js:873
 msgid "File type not supported"
 msgstr "Dosya türü desteklenmiyor"
 
-#: src/book-viewer.js:956
+#: src/book-viewer.js:965
 msgid "Annotation deleted"
 msgstr "Not silindi"
 
-#: src/book-viewer.js:1029
+#: src/book-viewer.js:1038
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -445,7 +445,7 @@ msgstr ""
 "‘%s’\n"
 "—%s, “%s”, s. %s"
 
-#: src/book-viewer.js:1031
+#: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -454,12 +454,12 @@ msgstr ""
 "‘%s’\n"
 "—“%s”, s. %s"
 
-#: src/book-viewer.js:1032
+#: src/book-viewer.js:1041
 #, javascript-format
 msgid "‘%s’ (p. %s)"
 msgstr "‘%s’ (s. %s)"
 
-#: src/book-viewer.js:1035
+#: src/book-viewer.js:1044
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -468,7 +468,7 @@ msgstr ""
 "‘%s’\n"
 "—%s, “%s”"
 
-#: src/book-viewer.js:1037
+#: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -477,17 +477,17 @@ msgstr ""
 "‘%s’\n"
 "—“%s”"
 
-#: src/book-viewer.js:1038
+#: src/book-viewer.js:1047
 #, javascript-format
 msgid "‘%s’"
 msgstr "‘%s’"
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 #, javascript-format
 msgid "Image from “%s”"
 msgstr "“%s” kaynağından resim"
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 msgid "Image"
 msgstr "Resim"
 
@@ -496,159 +496,159 @@ msgstr "Resim"
 msgid "of %d"
 msgstr "/ %d"
 
-#: src/library.js:47
+#: src/library.js:51
 msgid "Loading"
 msgstr "Yükleniyor"
 
-#: src/library.js:48
+#: src/library.js:52
 msgid "Failed to Load"
 msgstr "Yüklenemedi"
 
-#: src/library.js:49 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
+#: src/library.js:53 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
 msgstr "Yeniden Yükle"
 
-#: src/library.js:51
+#: src/library.js:55
 msgid "See All"
 msgstr "Tümünü Gör"
 
-#: src/library.js:52 src/ui/library.ui:174 src/ui/library.ui:232
+#: src/library.js:56 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
 msgstr "Ara"
 
-#: src/library.js:53
+#: src/library.js:57
 msgid "Filter"
 msgstr "Süz"
 
-#: src/library.js:55 src/library.js:57
+#: src/library.js:59 src/library.js:61
 msgid "Download"
 msgstr "İndir"
 
-#: src/library.js:56
+#: src/library.js:60
 msgid "Buy"
 msgstr "Satın Al"
 
-#: src/library.js:58
+#: src/library.js:62
 msgid "Preview"
 msgstr "Ön İzle"
 
-#: src/library.js:59
+#: src/library.js:63
 msgid "Sample"
 msgstr "Örnek"
 
-#: src/library.js:60
+#: src/library.js:64
 msgid "Borrow"
 msgstr "Ödünç Al"
 
-#: src/library.js:61
+#: src/library.js:65
 msgid "Subscribe"
 msgstr "Abone Al"
 
-#: src/library.js:63
+#: src/library.js:67
 msgid "Free"
 msgstr "Ücretsiz"
 
-#: src/library.js:65
+#: src/library.js:69
 msgid "First"
 msgstr "İlk"
 
-#: src/library.js:66 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
-#: src/ui/tts-box.ui:114
+#: src/library.js:70 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
+#: src/ui/tts-box.ui:136
 msgid "Previous"
 msgstr "Önceki"
 
-#: src/library.js:67 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:132
-#: src/ui/tts-box.ui:131
+#: src/library.js:71 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:140
+#: src/ui/tts-box.ui:153
 msgid "Next"
 msgstr "Sonraki"
 
-#: src/library.js:68
+#: src/library.js:72
 msgid "Last"
 msgstr "En Son"
 
-#: src/library.js:70
+#: src/library.js:74
 msgid "Search Terms"
 msgstr "Arama Terimleri"
 
-#: src/library.js:72
+#: src/library.js:76
 msgid "Title"
 msgstr "Başlık"
 
-#: src/library.js:73
+#: src/library.js:77
 msgid "Author"
 msgstr "Yazar"
 
-#: src/library.js:74
+#: src/library.js:78
 msgid "Contributor"
 msgstr "Katkıda Bulunanlar"
 
-#: src/library.js:456
+#: src/library.js:460
 msgid "Remove Book?"
 msgstr "Kitap Kaldırılsın Mı?"
 
-#: src/library.js:457
+#: src/library.js:461
 msgid "Reading progress, annotations, and bookmarks will be permanently lost"
 msgstr "Okuma ilerlemesi, notlar ve yer imleri kalıcı olarak kaybedilecek"
 
-#: src/library.js:460 src/library.js:717 src/ui/book-item.ui:25
+#: src/library.js:464 src/library.js:721 src/ui/book-item.ui:25
 #: src/ui/book-row.ui:25
 msgid "Remove"
 msgstr "Kaldır"
 
-#: src/library.js:490
+#: src/library.js:494
 msgid "Failed to Open"
 msgstr "Açılamadı"
 
-#: src/library.js:491
+#: src/library.js:495
 msgid "Could not open the file with the selected application"
 msgstr "Seçili uygulamayla dosya açılamadı"
 
-#: src/library.js:662
+#: src/library.js:666
 msgid "Download Failed"
 msgstr "İndirilemedi"
 
-#: src/library.js:716
+#: src/library.js:720
 msgid "Rename…"
 msgstr "Yeniden Adlandır…"
 
-#: src/library.js:737 src/library.js:738
+#: src/library.js:741 src/library.js:742
 msgid "Rename"
 msgstr "Yeniden Adlandır"
 
-#: src/library.js:743
+#: src/library.js:747
 msgid "Name"
 msgstr "Ad"
 
-#: src/library.js:758
+#: src/library.js:762
 msgid "All Books"
 msgstr "Tüm Kitaplar"
 
-#: src/library.js:764
+#: src/library.js:768
 msgid "Add Catalog…"
 msgstr "Katalog Ekle…"
 
-#: src/library.js:831 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
+#: src/library.js:835 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
 #: src/ui/library.ui:102
 msgid "Library"
 msgstr "Kitaplık"
 
-#: src/library.js:839
+#: src/library.js:843
 msgid "Catalogs"
 msgstr "Kataloglar"
 
-#: src/library.js:882
+#: src/library.js:886
 msgid "Catalog removed"
 msgstr "Katalog kaldırıldı"
 
-#: src/library.js:972 src/library.js:977
+#: src/library.js:976 src/library.js:981
 msgid "Add Catalog"
 msgstr "Katalog Ekle"
 
-#: src/library.js:973
+#: src/library.js:977
 msgid "Add"
 msgstr "Ekle"
 
-#: src/library.js:978
+#: src/library.js:982
 #, javascript-format
 msgid ""
 "You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
@@ -657,7 +657,7 @@ msgstr ""
 "OPDS kataloglarından kitaplara göz atabilir ve indirebilirsiniz. <a "
 "href=\"%s\">Daha Fazla Bilgi…</a>"
 
-#: src/library.js:982
+#: src/library.js:986
 msgid "URL"
 msgstr "URL"
 
@@ -759,11 +759,11 @@ msgstr ""
 msgid "Rosepine"
 msgstr ""
 
-#: src/tts.js:162
+#: src/tts.js:235
 msgid "Text-to-Speech Error"
 msgstr "Metinden Sese Hatası"
 
-#: src/tts.js:163
+#: src/tts.js:236
 msgid "Make sure Speech Dispatcher is installed and working on your system"
 msgstr ""
 "Speech Dispatcher’ın sisteminizde kurulu ve çalışır olduğundan emin olun"
@@ -1174,7 +1174,7 @@ msgstr "Markdown"
 msgid "Org Mode"
 msgstr "Organizasyon Kipi"
 
-#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:310 src/ui/selection-popover.ui:7
+#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:318 src/ui/selection-popover.ui:7
 msgid "Copy"
 msgstr "Kopyala"
 
@@ -1257,7 +1257,7 @@ msgstr "Henüz Kitap Yok"
 msgid "Open a book to start reading"
 msgstr "Okumaya başlamak için kitap açın"
 
-#: src/ui/navbar.ui:62 src/ui/navbar.ui:261
+#: src/ui/navbar.ui:62 src/ui/navbar.ui:269
 msgid "Location"
 msgstr "Konum"
 
@@ -1267,47 +1267,53 @@ msgstr "Konum"
 msgid "Play/Pause Narration"
 msgstr "Oynat/Beklet"
 
-#: src/ui/navbar.ui:99
+#: src/ui/navbar.ui:97
+#, fuzzy
+#| msgid "Narration"
+msgid "Stop Narration"
+msgstr "Öyküleme"
+
+#: src/ui/navbar.ui:107
 msgid "Narration"
 msgstr "Öyküleme"
 
-#: src/ui/navbar.ui:170
+#: src/ui/navbar.ui:178
 msgid "Time Left in Section"
 msgstr "Bölümde Kalan Zaman"
 
-#: src/ui/navbar.ui:200
+#: src/ui/navbar.ui:208
 msgid "Time Left in Book"
 msgstr "Kitapta Kalan Zaman"
 
-#: src/ui/navbar.ui:234 src/ui/view-preferences-window.ui:180
+#: src/ui/navbar.ui:242 src/ui/view-preferences-window.ui:180
 msgid "Page"
 msgstr "Sayfa"
 
-#: src/ui/navbar.ui:317
+#: src/ui/navbar.ui:325
 msgid "Paste and Go"
 msgstr "Yapıştır ve Git"
 
-#: src/ui/navbar.ui:330
+#: src/ui/navbar.ui:338
 msgid "Section"
 msgstr "Bölüm"
 
-#: src/ui/navbar.ui:396
+#: src/ui/navbar.ui:404
 msgid "First Section"
 msgstr "İlk Bölüm"
 
-#: src/ui/navbar.ui:405
+#: src/ui/navbar.ui:413
 msgid "Previous Section"
 msgstr "Önceki Bölüm"
 
-#: src/ui/navbar.ui:413
+#: src/ui/navbar.ui:421
 msgid "Jump To…"
 msgstr "Git…"
 
-#: src/ui/navbar.ui:422
+#: src/ui/navbar.ui:430
 msgid "Next Section"
 msgstr "Sonraki Bölüm"
 
-#: src/ui/navbar.ui:431
+#: src/ui/navbar.ui:439
 msgid "Last Section"
 msgstr "Son Bölüm"
 
@@ -1332,22 +1338,30 @@ msgid "Print Selection…"
 msgstr "Seçimi Yazdır…"
 
 #: src/ui/tts-box.ui:13
-msgid "Voice"
+msgid "Speech engine"
 msgstr ""
 
 #: src/ui/tts-box.ui:33
+msgid "Voice"
+msgstr ""
+
+#: src/ui/tts-box.ui:53
 msgid "Speed"
 msgstr "Hız"
 
-#: src/ui/tts-box.ui:66
+#: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
+msgid "Right-click to reset"
+msgstr ""
+
+#: src/ui/tts-box.ui:87
 msgid "Pitch"
 msgstr "Ses Tonu"
 
-#: src/ui/tts-box.ui:122
+#: src/ui/tts-box.ui:144
 msgid "Play/Pause"
 msgstr "Oynat/Beklet"
 
-#: src/ui/tts-box.ui:140
+#: src/ui/tts-box.ui:162
 msgid "Stop"
 msgstr "Durdur"
 

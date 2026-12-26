@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.github.johnfactotum.Foliate\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 21:11+0200\n"
+"POT-Creation-Date: 2026-12-26 22:00+0200\n"
 "PO-Revision-Date: 2024-12-28 13:22+0330\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: \n"
@@ -28,7 +28,7 @@ msgid "E-Book Viewer"
 msgstr "بیننده رایاکتاب"
 
 #: data/com.github.johnfactotum.Foliate.desktop.in:6
-#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:475
+#: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:493
 msgid "Read e-books in style"
 msgstr "خوانش رایاکتاب در سبک"
 
@@ -168,8 +168,8 @@ msgstr ""
 msgid "Bookmark deleted"
 msgstr "نشانک حذف شد"
 
-#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:957
-#: src/library.js:883
+#: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:966
+#: src/library.js:887
 msgid "Undo"
 msgstr "واگرد"
 
@@ -237,7 +237,7 @@ msgstr "سند درون‌ریزی‌ شده بدون حاشیه است"
 msgid "Cannot Import Annotations"
 msgstr "عدم امکان درون‌ریزی یادداشت‌ها"
 
-#: src/annotations.js:626 src/book-viewer.js:865 src/library.js:662
+#: src/annotations.js:626 src/book-viewer.js:874 src/library.js:666
 msgid "An error occurred"
 msgstr "خطایی رخ داد"
 
@@ -261,52 +261,52 @@ msgstr[1] "%d یادداشت"
 msgid "E-Book Files"
 msgstr "سندهای رایاکتاب"
 
-#: src/app.js:152 src/book-viewer.js:30
+#: src/app.js:164 src/book-viewer.js:30
 msgid "Close"
 msgstr "بستن"
 
-#: src/app.js:169 src/library.js:50 src/library.js:459
+#: src/app.js:181 src/library.js:54 src/library.js:463
 #: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
 msgid "Cancel"
 msgstr "لغو"
 
-#: src/app.js:213
+#: src/app.js:225
 #, fuzzy, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
 msgstr[0] "شکست در بار کردن"
 msgstr[1] "شکست در بار کردن"
 
-#: src/app.js:220
+#: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app.js:226
+#: src/app.js:238
 msgid "Could not import books"
 msgstr ""
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
 #. One translator per line.
-#: src/app.js:482
+#: src/app.js:500
 msgid "translator-credits"
 msgstr ""
 "میثم پورگنجی <p.g.meysam@gmail.com>\n"
 "دانیال بهزادی <dani.behzi@ubuntu.com>"
 
-#: src/app.js:489
+#: src/app.js:507
 msgid "Source Code"
 msgstr "منبع کد"
 
-#: src/book-info.js:133 src/library.js:75
+#: src/book-info.js:133 src/library.js:79
 msgid "Publisher"
 msgstr "ناشر"
 
 #. Translators: This is the heading for the publication date.
-#: src/book-info.js:135 src/library.js:76
+#: src/book-info.js:135 src/library.js:80
 msgid "Published"
 msgstr "انتشار"
 
@@ -315,7 +315,7 @@ msgstr "انتشار"
 msgid "Updated"
 msgstr "بروزرسانی"
 
-#: src/book-info.js:138 src/library.js:77
+#: src/book-info.js:138 src/library.js:81
 msgid "Language"
 msgstr "زبان"
 
@@ -351,7 +351,7 @@ msgstr "رنگ به دست"
 msgid "Contributors"
 msgstr "مشارکت‌کنندگان"
 
-#: src/book-info.js:147 src/library.js:78 src/ui/navbar.ui:291
+#: src/book-info.js:147 src/library.js:82 src/ui/navbar.ui:299
 msgid "Identifier"
 msgstr "شناسه"
 
@@ -415,27 +415,27 @@ msgstr "کتاب‌شناسی"
 msgid "Go to Bibliography"
 msgstr "رفتن به کتاب‌شناسی"
 
-#: src/book-viewer.js:769
+#: src/book-viewer.js:776
 msgid "Remove bookmark"
 msgstr "برداشتن نشانک"
 
-#: src/book-viewer.js:770
+#: src/book-viewer.js:777
 msgid "Add bookmark"
 msgstr "افزودن نشانک"
 
-#: src/book-viewer.js:863
+#: src/book-viewer.js:872
 msgid "File not found"
 msgstr "سند یافت نشد"
 
-#: src/book-viewer.js:864
+#: src/book-viewer.js:873
 msgid "File type not supported"
 msgstr "نوع سند پشتیبانی نمی‌شود"
 
-#: src/book-viewer.js:956
+#: src/book-viewer.js:965
 msgid "Annotation deleted"
 msgstr "یادداشت حذف شد"
 
-#: src/book-viewer.js:1029
+#: src/book-viewer.js:1038
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -444,7 +444,7 @@ msgstr ""
 "‘%s’\n"
 "—%s, “%s”، ص. %s"
 
-#: src/book-viewer.js:1031
+#: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -453,12 +453,12 @@ msgstr ""
 "‘%s’\n"
 "—“%s”، ص. %s"
 
-#: src/book-viewer.js:1032
+#: src/book-viewer.js:1041
 #, javascript-format
 msgid "‘%s’ (p. %s)"
 msgstr "‘%s’ (ص. %s)"
 
-#: src/book-viewer.js:1035
+#: src/book-viewer.js:1044
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -467,7 +467,7 @@ msgstr ""
 "«%s»\n"
 "— %s، «%s»"
 
-#: src/book-viewer.js:1037
+#: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
@@ -476,17 +476,17 @@ msgstr ""
 "«%s»\n"
 "— «%s»"
 
-#: src/book-viewer.js:1038
+#: src/book-viewer.js:1047
 #, javascript-format
 msgid "‘%s’"
 msgstr "«%s»"
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 #, javascript-format
 msgid "Image from “%s”"
 msgstr "تصویر از “%s”"
 
-#: src/book-viewer.js:1056
+#: src/book-viewer.js:1065
 msgid "Image"
 msgstr "تصویر"
 
@@ -495,159 +495,159 @@ msgstr "تصویر"
 msgid "of %d"
 msgstr "از %d"
 
-#: src/library.js:47
+#: src/library.js:51
 msgid "Loading"
 msgstr "بار کردن"
 
-#: src/library.js:48
+#: src/library.js:52
 msgid "Failed to Load"
 msgstr "شکست در بار کردن"
 
-#: src/library.js:49 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
+#: src/library.js:53 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
 msgstr "بازخوانی"
 
-#: src/library.js:51
+#: src/library.js:55
 msgid "See All"
 msgstr "دیدن همه"
 
-#: src/library.js:52 src/ui/library.ui:174 src/ui/library.ui:232
+#: src/library.js:56 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
 msgstr "جست‌وجو"
 
-#: src/library.js:53
+#: src/library.js:57
 msgid "Filter"
 msgstr "پالایش"
 
-#: src/library.js:55 src/library.js:57
+#: src/library.js:59 src/library.js:61
 msgid "Download"
 msgstr "بارگیری"
 
-#: src/library.js:56
+#: src/library.js:60
 msgid "Buy"
 msgstr "خرید"
 
-#: src/library.js:58
+#: src/library.js:62
 msgid "Preview"
 msgstr "پیش‌نمایش"
 
-#: src/library.js:59
+#: src/library.js:63
 msgid "Sample"
 msgstr "نمونه"
 
-#: src/library.js:60
+#: src/library.js:64
 msgid "Borrow"
 msgstr "قرض"
 
-#: src/library.js:61
+#: src/library.js:65
 msgid "Subscribe"
 msgstr "اشتراک"
 
-#: src/library.js:63
+#: src/library.js:67
 msgid "Free"
 msgstr "رایگان"
 
-#: src/library.js:65
+#: src/library.js:69
 msgid "First"
 msgstr "نخستین"
 
-#: src/library.js:66 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
-#: src/ui/tts-box.ui:114
+#: src/library.js:70 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
+#: src/ui/tts-box.ui:136
 msgid "Previous"
 msgstr "پیشین"
 
-#: src/library.js:67 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:132
-#: src/ui/tts-box.ui:131
+#: src/library.js:71 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:140
+#: src/ui/tts-box.ui:153
 msgid "Next"
 msgstr "بعدی"
 
-#: src/library.js:68
+#: src/library.js:72
 msgid "Last"
 msgstr "آخرین"
 
-#: src/library.js:70
+#: src/library.js:74
 msgid "Search Terms"
 msgstr "عبارت‌های جست‌وجو"
 
-#: src/library.js:72
+#: src/library.js:76
 msgid "Title"
 msgstr "عنوان"
 
-#: src/library.js:73
+#: src/library.js:77
 msgid "Author"
 msgstr "نگارنده"
 
-#: src/library.js:74
+#: src/library.js:78
 msgid "Contributor"
 msgstr "مشارکت‌کننده"
 
-#: src/library.js:456
+#: src/library.js:460
 msgid "Remove Book?"
 msgstr "حذف کتاب؟"
 
-#: src/library.js:457
+#: src/library.js:461
 msgid "Reading progress, annotations, and bookmarks will be permanently lost"
 msgstr "پیشرفت خواندن، یادداشت‌ها و نشانک‌ها برای همیشه از دست خواهند رفت"
 
-#: src/library.js:460 src/library.js:717 src/ui/book-item.ui:25
+#: src/library.js:464 src/library.js:721 src/ui/book-item.ui:25
 #: src/ui/book-row.ui:25
 msgid "Remove"
 msgstr "برداشتن"
 
-#: src/library.js:490
+#: src/library.js:494
 msgid "Failed to Open"
 msgstr "شکست در گشودن"
 
-#: src/library.js:491
+#: src/library.js:495
 msgid "Could not open the file with the selected application"
 msgstr "نتوانست پرونده را با برنامهٔ گزیده بگشاید"
 
-#: src/library.js:662
+#: src/library.js:666
 msgid "Download Failed"
 msgstr "بارگیری شکست خورد"
 
-#: src/library.js:716
+#: src/library.js:720
 msgid "Rename…"
 msgstr "تغییر نام…"
 
-#: src/library.js:737 src/library.js:738
+#: src/library.js:741 src/library.js:742
 msgid "Rename"
 msgstr "تغییر نام"
 
-#: src/library.js:743
+#: src/library.js:747
 msgid "Name"
 msgstr "نام"
 
-#: src/library.js:758
+#: src/library.js:762
 msgid "All Books"
 msgstr "همهٔ کتاب‌ها"
 
-#: src/library.js:764
+#: src/library.js:768
 msgid "Add Catalog…"
 msgstr "افزودن کالانما…"
 
-#: src/library.js:831 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
+#: src/library.js:835 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
 #: src/ui/library.ui:102
 msgid "Library"
 msgstr "کتابخانه"
 
-#: src/library.js:839
+#: src/library.js:843
 msgid "Catalogs"
 msgstr "کالانماها"
 
-#: src/library.js:882
+#: src/library.js:886
 msgid "Catalog removed"
 msgstr "کالانما برداشته شد"
 
-#: src/library.js:972 src/library.js:977
+#: src/library.js:976 src/library.js:981
 msgid "Add Catalog"
 msgstr "افزودن کالانما"
 
-#: src/library.js:973
+#: src/library.js:977
 msgid "Add"
 msgstr "افزودن"
 
-#: src/library.js:978
+#: src/library.js:982
 #, javascript-format
 msgid ""
 "You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
@@ -656,7 +656,7 @@ msgstr ""
 "می‌توانید کتاب‌ها را از کالانماهای OPDS مرور و بارگیری کنید. <a "
 "href=\"%s\">دانستن بیش‌تر…</a>"
 
-#: src/library.js:982
+#: src/library.js:986
 msgid "URL"
 msgstr "نشانی"
 
@@ -758,11 +758,11 @@ msgstr ""
 msgid "Rosepine"
 msgstr ""
 
-#: src/tts.js:162
+#: src/tts.js:235
 msgid "Text-to-Speech Error"
 msgstr "خطای گفتاربه‌متن"
 
-#: src/tts.js:163
+#: src/tts.js:236
 msgid "Make sure Speech Dispatcher is installed and working on your system"
 msgstr ""
 "اطمینان حاصل کنید که Speech Dispatcher بر روی سیستم شما نصب است و کار می‌کند"
@@ -1171,7 +1171,7 @@ msgstr "مارک‌دون"
 msgid "Org Mode"
 msgstr "حالت Org"
 
-#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:310 src/ui/selection-popover.ui:7
+#: src/ui/image-viewer.ui:6 src/ui/navbar.ui:318 src/ui/selection-popover.ui:7
 msgid "Copy"
 msgstr "رونوشت"
 
@@ -1254,7 +1254,7 @@ msgstr "هنوز بدون کتاب"
 msgid "Open a book to start reading"
 msgstr "کتابی را برای آغاز مطالعه باز کنید"
 
-#: src/ui/navbar.ui:62 src/ui/navbar.ui:261
+#: src/ui/navbar.ui:62 src/ui/navbar.ui:269
 msgid "Location"
 msgstr "مکان"
 
@@ -1264,47 +1264,53 @@ msgstr "مکان"
 msgid "Play/Pause Narration"
 msgstr "پخش/وقفه"
 
-#: src/ui/navbar.ui:99
+#: src/ui/navbar.ui:97
+#, fuzzy
+#| msgid "Narration"
+msgid "Stop Narration"
+msgstr "روایت"
+
+#: src/ui/navbar.ui:107
 msgid "Narration"
 msgstr "روایت"
 
-#: src/ui/navbar.ui:170
+#: src/ui/navbar.ui:178
 msgid "Time Left in Section"
 msgstr "زمان مانده از بخش"
 
-#: src/ui/navbar.ui:200
+#: src/ui/navbar.ui:208
 msgid "Time Left in Book"
 msgstr "زمان مانده از کتاب"
 
-#: src/ui/navbar.ui:234 src/ui/view-preferences-window.ui:180
+#: src/ui/navbar.ui:242 src/ui/view-preferences-window.ui:180
 msgid "Page"
 msgstr "صفحه"
 
-#: src/ui/navbar.ui:317
+#: src/ui/navbar.ui:325
 msgid "Paste and Go"
 msgstr "بچسبان و برو"
 
-#: src/ui/navbar.ui:330
+#: src/ui/navbar.ui:338
 msgid "Section"
 msgstr "بخش"
 
-#: src/ui/navbar.ui:396
+#: src/ui/navbar.ui:404
 msgid "First Section"
 msgstr "بخش اول"
 
-#: src/ui/navbar.ui:405
+#: src/ui/navbar.ui:413
 msgid "Previous Section"
 msgstr "بخش قبلی"
 
-#: src/ui/navbar.ui:413
+#: src/ui/navbar.ui:421
 msgid "Jump To…"
 msgstr "جهش به…"
 
-#: src/ui/navbar.ui:422
+#: src/ui/navbar.ui:430
 msgid "Next Section"
 msgstr "بخش بعدی"
 
-#: src/ui/navbar.ui:431
+#: src/ui/navbar.ui:439
 msgid "Last Section"
 msgstr "بخش آخر"
 
@@ -1329,22 +1335,30 @@ msgid "Print Selection…"
 msgstr "چاپ انتخاب‌شده…"
 
 #: src/ui/tts-box.ui:13
-msgid "Voice"
+msgid "Speech engine"
 msgstr ""
 
 #: src/ui/tts-box.ui:33
+msgid "Voice"
+msgstr ""
+
+#: src/ui/tts-box.ui:53
 msgid "Speed"
 msgstr "سرعت"
 
-#: src/ui/tts-box.ui:66
+#: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
+msgid "Right-click to reset"
+msgstr ""
+
+#: src/ui/tts-box.ui:87
 msgid "Pitch"
 msgstr "گام"
 
-#: src/ui/tts-box.ui:122
+#: src/ui/tts-box.ui:144
 msgid "Play/Pause"
 msgstr "پخش/وقفه"
 
-#: src/ui/tts-box.ui:140
+#: src/ui/tts-box.ui:162
 msgid "Stop"
 msgstr "توقف"
 
