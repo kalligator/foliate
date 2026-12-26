@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm22~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Add bounded MOBI text decoding and malformed record checks, preserving legacy text behavior.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sat, 26 Dec 2026 21:33:14 -0000
+
 foliate (4.~really3.3.0-1+kpm21~rc1~ubuntu24.04) noble; urgency=medium
 
   * Persist per-book narration position using real word marks or actual utterance starts, with safe navigation and throttled checkpoints.

@@ -13,7 +13,7 @@ pr	title	contributor	draft	upstream_url	status
 163	Fix `external-link` event emitting `href_` instead of `href`	djinnalexio	False	https://github.com/johnfactotum/foliate-js/pull/163	Imported; actual original external href/query event verified
 162	Handle missing epub:type in landmarks	RuneShell	False	https://github.com/johnfactotum/foliate-js/pull/162	Imported; missing landmark type repro passed
 161	Fix PDF opening with null outline destinations	AhmadRun	False	https://github.com/johnfactotum/foliate-js/pull/161	Imported; synthetic null outline repro passed
-160	Protect against malformed MOBI records	carlkibler	True	https://github.com/johnfactotum/foliate-js/pull/160	Pending individual verification
+160	Protect against malformed MOBI records	carlkibler	True	https://github.com/johnfactotum/foliate-js/pull/160	Imported adapted draft; three original Node tests and seven native valid/malformed MOBI tests passed, finite text/dictionary/record limits; no claim of complete compressed-resource safety
 159	Let embedders disable paginator touch swipes	carlkibler	False	https://github.com/johnfactotum/foliate-js/pull/159	Imported; native synthetic swipe disable and default tested
 158	Allow configuring page-turn animation duration	carlkibler	False	https://github.com/johnfactotum/foliate-js/pull/158	Imported; native animation duration and zero-duration tested
 156	Turnpage Safety validation to prevent crashing global arrow key handlers	dragonkin550	False	https://github.com/johnfactotum/foliate-js/pull/156	Superseded by #152 original and stronger shared valid-index/finally safeguard
