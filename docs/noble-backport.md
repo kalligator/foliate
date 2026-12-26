@@ -1,0 +1,37 @@
+# Foliate 3.3.0 — Ubuntu 24.04 native backport
+
+An unofficial GPL fork of [John Factotum's Foliate](https://github.com/johnfactotum/foliate).
+The original Git history, GPL license, app identity and contributor commits are preserved.
+The `gtk4` branch is the untouched upstream snapshot; `noble-backport` is based on upstream release tag 3.3.0, commit 6846cf6, and the pinned foliate-js submodule. The later upstream development branch requires GJS 1.82 and libadwaita 1.8; this backport deliberately does not upgrade the desktop's shared dependencies.
+
+## Build from source on Ubuntu Noble
+
+Inspect the APT simulation before installing any build dependencies. It must not upgrade or remove runtime libraries.
+
+```bash
+git clone --branch noble-backport --recurse-submodules https://github.com/kalligator/foliate.git
+cd foliate
+apt-get -s --no-install-recommends --no-remove install \
+  debhelper-compat=13 gettext meson pkg-config libglib2.0-dev libgjs-dev \
+  libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev desktop-file-utils appstream
+sudo apt-get install --no-install-recommends --no-remove \
+  debhelper-compat=13 gettext meson pkg-config libglib2.0-dev libgjs-dev \
+  libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev desktop-file-utils appstream
+dpkg-checkbuilddeps
+dpkg-buildpackage -us -uc -b
+dpkg-deb -f ../foliate_4.~really3.3.0-1+kpm1~ubuntu24.04_all.deb Version Depends
+apt-get -s --no-remove install ../foliate_4.~really3.3.0-1+kpm1~ubuntu24.04_all.deb
+```
+
+Only install after a disposable profile test confirms reader rendering and the final APT simulation changes Foliate only. Back up the current version's package, native Foliate data/config and DConf namespace before updating; preserve Flatpak data separately. Backport package version uses Ubuntu's existing version convention so this app replaces the distribution package rather than introducing a duplicate launcher. If needed, use the saved distribution .deb with `apt install --allow-downgrades /path/to/old.deb`; do not automatically restore an older profile over newer reading data.
+
+## Verification so far
+
+Built with GJS 1.80.2, GTK 4.14.5, libadwaita 1.5.0 and WebKitGTK 2.52.6.
+Meson dependency checks are enabled. `dpkg-checkbuilddeps`, JavaScript syntax checks, strict schema dry run, and packaged installation succeeded. No shared GUI runtime packages were upgraded or removed.
+
+An isolated Xvfb/D-Bus test at 120 DPI opened a synthetic four-chapter EPUB at 130% zoom and displayed each distinct chapter with consistent dark Solarized colors, font size 19 and publisher-font override enabled. The zoom remained 1.3 across the chapters; a manual zoom increase persisted across restart. A separate local EPUB rendered two distinct chapters at 130% with the same settings. The installed native desktop association also opened the book. Private books and screenshots are not included.
+
+The code blocks patch is imported, but an exhaustive preformatted-block test, fixed-layout/PDF, TTS, touch, high-DPI, and live light/dark/invert matrix are still pending. Do not equate imported fixes with fully verified upstream issue resolution.
+
+See [upstream backlog](upstream-backlog.md) for all original contributors and status. Original author metadata is retained on every imported commit; the backport's own corrections follow separately.

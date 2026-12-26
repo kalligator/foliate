@@ -5,6 +5,13 @@
 
 Read books in style.
 
+> **Unofficial community fork:** this branch backports Foliate 3.3.0 to
+> Ubuntu 24.04 / elementary OS 8's native GTK and libadwaita. It is not
+> an official upstream release. Original project: [johnfactotum/foliate](https://github.com/johnfactotum/foliate).
+> Original contributors retain authorship and credit under the existing GPL license.
+> See the [native build instructions](docs/noble-backport.md) and
+> [upstream PR / issue backlog](docs/upstream-backlog.md).
+
 ![Screenshot](data/screenshots/screenshot.png)
 
 ## Installation
@@ -13,7 +20,7 @@ Read books in style.
 
 - `gjs` (>= 1.76)
 - `gtk4` (>= 4.12)
-- `libadwaita` (>= 1.7; `gir1.2-adw-1` in Debian-based distros)
+- `libadwaita` (>= 1.5; `gir1.2-adw-1` in Debian-based distros)
 - `webkitgtk-6.0` (`webkitgtk6.0` in Fedora; `gir1.2-webkit-6.0` in Debian-based distros)
 
 #### Optional Dependencies

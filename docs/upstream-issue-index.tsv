@@ -1,0 +1,315 @@
+issue	title	labels	upstream_url	status
+1760	catalogs.json is incorrectly shown as a book and crashes list view		https://github.com/johnfactotum/foliate/issues/1760	Pending individual verification
+1759	A way to remove the location count in the footer.	enhancement	https://github.com/johnfactotum/foliate/issues/1759	Pending individual verification
+1756	Reader view partly blank (white area) when GNOME text-scaling-factor is 1.25	bug	https://github.com/johnfactotum/foliate/issues/1756	Pending individual verification
+1755	Add Dracula Theme Support	enhancement	https://github.com/johnfactotum/foliate/issues/1755	Pending individual verification
+1753	Grey blank patches unexpectedly display mistake	bug	https://github.com/johnfactotum/foliate/issues/1753	Pending individual verification
+1748	Wrong page numbers and header in RTL layouts	bug	https://github.com/johnfactotum/foliate/issues/1748	Pending individual verification
+1746	Connection: failed to receive credentials: Expecting to read a single byte for receiving credentials but read zero bytes	bug	https://github.com/johnfactotum/foliate/issues/1746	Pending individual verification
+1744	Paginated mode renders broken/partial columns in certain EPUBs; resizing window temporarily fixes it	bug	https://github.com/johnfactotum/foliate/issues/1744	Pending individual verification
+1742	Pages got cut in half all the time	bug	https://github.com/johnfactotum/foliate/issues/1742	Pending individual verification
+1741	Audio playback in EPUBs stutters, jumps positions and breaks on seek (WebKitGTK WebKitWebSrc / blob: sources)	bug	https://github.com/johnfactotum/foliate/issues/1741	Pending individual verification
+1738	Spanish Wiktionary support		https://github.com/johnfactotum/foliate/issues/1738	Pending individual verification
+1737	'Book Cannot Be Opened   File not found'-message	bug	https://github.com/johnfactotum/foliate/issues/1737	Pending individual verification
+1735	Light/dark styles are reversed when changed	bug	https://github.com/johnfactotum/foliate/issues/1735	Pending individual verification
+1734	Text in popups are white on white / black on dark gray	bug	https://github.com/johnfactotum/foliate/issues/1734	Pending individual verification
+1733	external links have query args stripped	bug	https://github.com/johnfactotum/foliate/issues/1733	Pending individual verification
+1732	Messed up zoom on new chapter	bug	https://github.com/johnfactotum/foliate/issues/1732	Pending individual verification
+1722	Buggy zoom on entering a new chapter	bug	https://github.com/johnfactotum/foliate/issues/1722	Pending individual verification
+1719	<ctrl>c does not copy the selection (the selection popover Copy button works)		https://github.com/johnfactotum/foliate/issues/1719	Pending individual verification
+1718	pixelated zoom in PDF files	bug	https://github.com/johnfactotum/foliate/issues/1718	Pending individual verification
+1717	Add possibility to open markdown files directly	enhancement	https://github.com/johnfactotum/foliate/issues/1717	Pending individual verification
+1716	The font that I liked has bugs with displaying	bug	https://github.com/johnfactotum/foliate/issues/1716	Pending individual verification
+1712	One specific epub not working	bug	https://github.com/johnfactotum/foliate/issues/1712	Pending individual verification
+1708	Reopen Book	bug	https://github.com/johnfactotum/foliate/issues/1708	Pending individual verification
+1707	Content overflows/shifts right after navigating back, in both paginated and continuous scroll mode	bug	https://github.com/johnfactotum/foliate/issues/1707	Pending individual verification
+1706	Foliate doesn't launch anymore	bug	https://github.com/johnfactotum/foliate/issues/1706	Pending individual verification
+1705	Default sans font is clipped by the following line even though there is enough space between lines	bug	https://github.com/johnfactotum/foliate/issues/1705	Pending individual verification
+1704	Window sizes seem unintentionally linked during resizing	bug	https://github.com/johnfactotum/foliate/issues/1704	Pending individual verification
+1703	"""Override Publisher Font"" doesn't override publisher line height"	bug	https://github.com/johnfactotum/foliate/issues/1703	Pending individual verification
+1702	Mark book as completed	enhancement	https://github.com/johnfactotum/foliate/issues/1702	Pending individual verification
+1701	Mishandling of <img srcset=...>	bug	https://github.com/johnfactotum/foliate/issues/1701	Pending individual verification
+1699	Unpainted white borders appear at the bottom and right edges when zoom level is < 100% in paginated dark mode	bug	https://github.com/johnfactotum/foliate/issues/1699	Pending individual verification
+1698	Leaving the fullscreen mode via double-click doesn't work, this seems inconsistent	enhancement	https://github.com/johnfactotum/foliate/issues/1698	Pending individual verification
+1697	page and text size promblems	bug	https://github.com/johnfactotum/foliate/issues/1697	Pending individual verification
+1695	ubuntu pdf not able to view single page	bug	https://github.com/johnfactotum/foliate/issues/1695	Pending individual verification
+1692	Getting the error: Failed to load 403 Forbidden module code@foliate-opds:///opds/main.js:637:33	bug	https://github.com/johnfactotum/foliate/issues/1692	Pending individual verification
+1691	Text column is too wide for viewport when reopening a document in scroll mode	bug	https://github.com/johnfactotum/foliate/issues/1691	Pending individual verification
+1690	Layout gets misaligned as you turn pages	bug	https://github.com/johnfactotum/foliate/issues/1690	Pending individual verification
+1689	Expose Read Aloud as an MPRIS player for media keys/headsets		https://github.com/johnfactotum/foliate/issues/1689	Pending individual verification
+1688	TTS resume can jump to first visible page in two-page PDF layout		https://github.com/johnfactotum/foliate/issues/1688	Pending individual verification
+1687	Speak from Here fails for PDF/fixed-layout selections with WrongDocumentError		https://github.com/johnfactotum/foliate/issues/1687	Pending individual verification
+1685	Foliate now insists on showing simultaneously 3 pages instead of 2, and alters font size spontaneously	bug	https://github.com/johnfactotum/foliate/issues/1685	Pending individual verification
+1684	Mapped drives	bug	https://github.com/johnfactotum/foliate/issues/1684	Pending individual verification
+1683	App crashes when using Gnome Screen Keyboard	bug	https://github.com/johnfactotum/foliate/issues/1683	Pending individual verification
+1682	I can't change any of the settings	bug	https://github.com/johnfactotum/foliate/issues/1682	Pending individual verification
+1681	2 in 1 support	enhancement	https://github.com/johnfactotum/foliate/issues/1681	Pending individual verification
+1680	Very choppy animations and uses discreate GPU	bug	https://github.com/johnfactotum/foliate/issues/1680	Pending individual verification
+1679	flatpack version on steam deck doesn't render some epub files	bug	https://github.com/johnfactotum/foliate/issues/1679	Pending individual verification
+1678	No files render	bug	https://github.com/johnfactotum/foliate/issues/1678	Pending individual verification
+1675	Missing toolbar/menu icon in Flatpak build under XFCE/Cinnamon (GTK4/libadwaita rendering issue?)	bug	https://github.com/johnfactotum/foliate/issues/1675	Pending individual verification
+1673	Paginated mode: chapter change renders with wrong margins/text wrapping after zoom change until another zoom triggers reflow	bug	https://github.com/johnfactotum/foliate/issues/1673	Pending individual verification
+1672	meson setup build` failed	bug	https://github.com/johnfactotum/foliate/issues/1672	Pending individual verification
+1671	Layout breaks when navigating to a new section at non-100% zoom	bug	https://github.com/johnfactotum/foliate/issues/1671	Pending individual verification
+1670	Freeze after opening EPUB on Ubuntu 26 (Wayland) – WebKit crash after first page	bug	https://github.com/johnfactotum/foliate/issues/1670	Pending individual verification
+1669	The layout is chaotic when using text scale	bug	https://github.com/johnfactotum/foliate/issues/1669	Pending individual verification
+1665	Single column setting doesn't work for PDFs	bug	https://github.com/johnfactotum/foliate/issues/1665	Pending individual verification
+1663	Text overlap in translation popup when translating selected text	bug	https://github.com/johnfactotum/foliate/issues/1663	Pending individual verification
+1662	Blurry rendering and publisher font overriding problems	bug	https://github.com/johnfactotum/foliate/issues/1662	Pending individual verification
+1659	Foliate crashes every time upon listing fonts,	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1659	Pending individual verification
+1656	Academic Research Project: openSSF OSPS Baseline Survey		https://github.com/johnfactotum/foliate/issues/1656	Pending individual verification
+1654	30-second freeze when opening book from library if Tracker is not running	bug	https://github.com/johnfactotum/foliate/issues/1654	Pending individual verification
+1653	Catalogue tabs broken	bug	https://github.com/johnfactotum/foliate/issues/1653	Pending individual verification
+1650	Touch pen annotation support	question	https://github.com/johnfactotum/foliate/issues/1650	Pending individual verification
+1646	Foliate display blank screen in Cosmic-epoch	bug	https://github.com/johnfactotum/foliate/issues/1646	Pending individual verification
+1645	TTS pitch and reading speed doesn't change	bug	https://github.com/johnfactotum/foliate/issues/1645	Pending individual verification
+1644	edit hotkeys + pages left in chapter	enhancement	https://github.com/johnfactotum/foliate/issues/1644	Pending individual verification
+1642	Search not working in PDFs	bug	https://github.com/johnfactotum/foliate/issues/1642	Pending individual verification
+1641	Add black background color, add back custom themes	enhancement	https://github.com/johnfactotum/foliate/issues/1641	Pending individual verification
+1639	Crash / Freeze when opening specific EPUB — third page blank (Flatpak, GNOME runtime 49)	bug	https://github.com/johnfactotum/foliate/issues/1639	Pending individual verification
+1629	Font hinting and LCD antialiasing	enhancement	https://github.com/johnfactotum/foliate/issues/1629	Pending individual verification
+1624	Long code blocks are not displayed beyond the page.	bug	https://github.com/johnfactotum/foliate/issues/1624	Pending individual verification
+1623	Import multiple books or folder	enhancement	https://github.com/johnfactotum/foliate/issues/1623	Pending individual verification
+1622	Can't open files or add books in flatpak	bug	https://github.com/johnfactotum/foliate/issues/1622	Pending individual verification
+1621	How to access preferences? GNOME 49 on Wayland	question	https://github.com/johnfactotum/foliate/issues/1621	Pending individual verification
+1620	Please add MangaMeeya change page animation type :)	enhancement	https://github.com/johnfactotum/foliate/issues/1620	Pending individual verification
+1614	Unable to open newly added book	bug	https://github.com/johnfactotum/foliate/issues/1614	Pending individual verification
+1613	Discord RPC status support	enhancement	https://github.com/johnfactotum/foliate/issues/1613	Pending individual verification
+1609	Inhibit system idling while viewing a document in maximized mode	enhancement	https://github.com/johnfactotum/foliate/issues/1609	Pending individual verification
+1608	Book covers aren't showing in the grid view		https://github.com/johnfactotum/foliate/issues/1608	Pending individual verification
+1599	Multiple columns in portrait mode/vertical window	enhancement	https://github.com/johnfactotum/foliate/issues/1599	Pending individual verification
+1598	Screen flashes when changing page in a .pdf or .cbz	enhancement	https://github.com/johnfactotum/foliate/issues/1598	Pending individual verification
+1597	Please allow book page colour to be independent of app theme.	enhancement	https://github.com/johnfactotum/foliate/issues/1597	Pending individual verification
+1596	Please allow window bar to NOT auto-hide	enhancement	https://github.com/johnfactotum/foliate/issues/1596	Pending individual verification
+1595	the translation window shows very small letters	bug	https://github.com/johnfactotum/foliate/issues/1595	Pending individual verification
+1593	Foliate flatpak won't open ebooks in Cyrillic		https://github.com/johnfactotum/foliate/issues/1593	Pending individual verification
+1592	Please allow to import books from the command line	enhancement	https://github.com/johnfactotum/foliate/issues/1592	Pending individual verification
+1591	Foliate flatpak and text-to-speech	question	https://github.com/johnfactotum/foliate/issues/1591	Pending individual verification
+1590	Visible line between columns	enhancement	https://github.com/johnfactotum/foliate/issues/1590	Pending individual verification
+1589	Foliate isn't rendering div tags background-image, is that expected behavior?	question	https://github.com/johnfactotum/foliate/issues/1589	Pending individual verification
+1588	🔊 Add a button to listen the pronunciation in the `Dictionary` menu	enhancement	https://github.com/johnfactotum/foliate/issues/1588	Pending individual verification
+1587	Mismatched - Reader Dark Theme uses GNOME 47 (OLD) Colors	bug	https://github.com/johnfactotum/foliate/issues/1587	Pending individual verification
+1585	Flathub version is broken and doesn't work with Cyrillic files or text-to-speech (even after setting the recommended environment variable in Flatseal like it described in troubleshooting.md)	bug	https://github.com/johnfactotum/foliate/issues/1585	Pending individual verification
+1582	Blank book covers		https://github.com/johnfactotum/foliate/issues/1582	Pending individual verification
+1580	Scrolling breaks after switching workspaces on Hyprland (Wayland)	bug	https://github.com/johnfactotum/foliate/issues/1580	Pending individual verification
+1575	Add Common Zoom Keybindings (Ctrl+Plus/Minus, Ctrl+Scroll)	enhancement	https://github.com/johnfactotum/foliate/issues/1575	Pending individual verification
+1573	TTS starts from a wrong position	bug	https://github.com/johnfactotum/foliate/issues/1573	Pending individual verification
+1571	Session stored in cloud in order to remember last page of a book on different devices	enhancement	https://github.com/johnfactotum/foliate/issues/1571	Pending individual verification
+1569	Include piper-tts in the flatpak	enhancement	https://github.com/johnfactotum/foliate/issues/1569	Pending individual verification
+1568	Foliate does not show mobi manga correctly	bug	https://github.com/johnfactotum/foliate/issues/1568	Pending individual verification
+1567	Please add a option to set an app installed on operating system as dictionary for offline use 	enhancement	https://github.com/johnfactotum/foliate/issues/1567	Pending individual verification
+1563	In scrolled mode, going back a page (PageUp) on the cover page gets stuck	bug	https://github.com/johnfactotum/foliate/issues/1563	Pending individual verification
+1559	Support in built read aloud audio	enhancement	https://github.com/johnfactotum/foliate/issues/1559	Pending individual verification
+1552	Allow specifying wiki	enhancement	https://github.com/johnfactotum/foliate/issues/1552	Pending individual verification
+1545	Implement continuous mode for scrolling	enhancement	https://github.com/johnfactotum/foliate/issues/1545	Pending individual verification
+1543	Reading area broken after zooming in and out.	bug	https://github.com/johnfactotum/foliate/issues/1543	Pending individual verification
+1539	Images (some) are distorted (stretched horizontally) with increasing zoom / width	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1539	Pending individual verification
+1538	segfault	bug	https://github.com/johnfactotum/foliate/issues/1538	Pending individual verification
+1537	CTRL+selecting starts translation	enhancement	https://github.com/johnfactotum/foliate/issues/1537	Pending individual verification
+1533	Foliate dies with SIGABRT when plugging in or removing external monitor	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1533	Pending individual verification
+1531	Foliate can't load epubs on Archlinux 6.12.30-1-lts	bug	https://github.com/johnfactotum/foliate/issues/1531	Pending individual verification
+1526	Bitter Pro Semi-Bold font crashes foliate	bug	https://github.com/johnfactotum/foliate/issues/1526	Pending individual verification
+1525	Gjs-CRITICAL **: Attempting to run a JS callback during shutdown	bug	https://github.com/johnfactotum/foliate/issues/1525	Pending individual verification
+1524	Color scheme only follows system theme if GTK_THEME=sometheme:dark -- org.gnome.desktop.interface color-scheme is insufficient	bug	https://github.com/johnfactotum/foliate/issues/1524	Pending individual verification
+1523	Using speech-dispatcher on Linux, does Foliate set the book’s language? Or can we select a voice?	question	https://github.com/johnfactotum/foliate/issues/1523	Pending individual verification
+1521	Overlay crashes the app.	bug	https://github.com/johnfactotum/foliate/issues/1521	Pending individual verification
+1519	Japanese brackets and punctuation	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1519	Pending individual verification
+1517	An error occurred while rendering the annotations of the body of the book	bug	https://github.com/johnfactotum/foliate/issues/1517	Pending individual verification
+1516	Foliate keeps crashing when opening ePubs	bug	https://github.com/johnfactotum/foliate/issues/1516	Pending individual verification
+1514	Drop caps need alignment	question	https://github.com/johnfactotum/foliate/issues/1514	Pending individual verification
+1513	Preferences window forces center position and dims background	bug	https://github.com/johnfactotum/foliate/issues/1513	Pending individual verification
+1505	Unable to open foliate from terminal, only possible through file manager.	bug	https://github.com/johnfactotum/foliate/issues/1505	Pending individual verification
+1504	WebKit crashed with hyphenation	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1504	Pending individual verification
+1503	Foliate Crashes When Opening Spanish-Language Books on Fedora 41	bug	https://github.com/johnfactotum/foliate/issues/1503	Pending individual verification
+1501	Change language encoding	enhancement	https://github.com/johnfactotum/foliate/issues/1501	Pending individual verification
+1500	Cannot store OPDS credential info	bug, flatpak	https://github.com/johnfactotum/foliate/issues/1500	Pending individual verification
+1498	Error loading books in OPDS Catalog	bug	https://github.com/johnfactotum/foliate/issues/1498	Pending individual verification
+1493	Listing by ages and visual look	enhancement	https://github.com/johnfactotum/foliate/issues/1493	Pending individual verification
+1489	"How to set a given book as finished, or to a ""100%""?"	question	https://github.com/johnfactotum/foliate/issues/1489	Pending individual verification
+1488	why there is no indicate of italic in heading in dark mode?	question	https://github.com/johnfactotum/foliate/issues/1488	Pending individual verification
+1485	add theme settings onto library's settings menu	enhancement	https://github.com/johnfactotum/foliate/issues/1485	Pending individual verification
+1482	Footnote popups are hard to open on touch devices	enhancement	https://github.com/johnfactotum/foliate/issues/1482	Pending individual verification
+1478	Disabling 'Full justification' switch does not disable full justification	bug	https://github.com/johnfactotum/foliate/issues/1478	Pending individual verification
+1477	Show full file names.  Path might be useful too...	enhancement	https://github.com/johnfactotum/foliate/issues/1477	Pending individual verification
+1472	Foliate produced faulty book .json file and can't start because of it	bug	https://github.com/johnfactotum/foliate/issues/1472	Pending individual verification
+1469	Press on left or right side of screen should move page forward-backward on touchscreen	enhancement	https://github.com/johnfactotum/foliate/issues/1469	Pending individual verification
+1466	Can't launch normally after the first usage	bug	https://github.com/johnfactotum/foliate/issues/1466	Pending individual verification
+1462	Font weight & aliasing issues in dark mode	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1462	Pending individual verification
+1457	[Feature Request] Add Media Browser	enhancement	https://github.com/johnfactotum/foliate/issues/1457	Pending individual verification
+1456	Text to speech does not work	bug	https://github.com/johnfactotum/foliate/issues/1456	Pending individual verification
+1455	Scrolling is miserable in continuous scroll mode	bug	https://github.com/johnfactotum/foliate/issues/1455	Pending individual verification
+1454	"The public domain guttenberg book ""Simple Sabotage"" is crashing foliate, possibly this is in 'gjs' component."	bug, works for me	https://github.com/johnfactotum/foliate/issues/1454	Pending individual verification
+1453	Crash on fn key press	bug	https://github.com/johnfactotum/foliate/issues/1453	Pending individual verification
+1451	Wish to understand hyphenation support a bit better, appears partially present.	question	https://github.com/johnfactotum/foliate/issues/1451	Pending individual verification
+1450	Some specific fonts crash in the font picker	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1450	Pending individual verification
+1449	Need to click on a font twice before it gets set on a fresh launch	bug	https://github.com/johnfactotum/foliate/issues/1449	Pending individual verification
+1448	Indicate that the font size is in px	enhancement	https://github.com/johnfactotum/foliate/issues/1448	Pending individual verification
+1447	How to open Kindel books? 	question	https://github.com/johnfactotum/foliate/issues/1447	Pending individual verification
+1442	Default font drop-down should include the Monospaced option	enhancement	https://github.com/johnfactotum/foliate/issues/1442	Pending individual verification
+1439	UX/UI issue: the close button not being always visible for a non-fullscreen window seems confusing	bug	https://github.com/johnfactotum/foliate/issues/1439	Pending individual verification
+1437	Load failed, 403 Forbidden, and Gjs-CRITICAL errors on Ubuntu 24.10	bug, duplicate	https://github.com/johnfactotum/foliate/issues/1437	Pending individual verification
+1434	Skip the endnote box.	enhancement	https://github.com/johnfactotum/foliate/issues/1434	Pending individual verification
+1432	Open book from app	question	https://github.com/johnfactotum/foliate/issues/1432	Pending individual verification
+1431	Support for plain text (txt) files	enhancement	https://github.com/johnfactotum/foliate/issues/1431	Pending individual verification
+1430	Generate epubcfi from unique text	enhancement	https://github.com/johnfactotum/foliate/issues/1430	Pending individual verification
+1424	Add Kiwix as an alternate for Wikipedia	enhancement	https://github.com/johnfactotum/foliate/issues/1424	Pending individual verification
+1411	Crash upon opening any book.	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1411	Pending individual verification
+1409	Triple click selection doesn't work	bug	https://github.com/johnfactotum/foliate/issues/1409	Pending individual verification
+1402	Show the speaking button in a traduction window	enhancement	https://github.com/johnfactotum/foliate/issues/1402	Pending individual verification
+1400	Cannot open context menu on touchscreen	bug	https://github.com/johnfactotum/foliate/issues/1400	Pending individual verification
+1398	Bi-directional kobo notes and highlights sync	enhancement	https://github.com/johnfactotum/foliate/issues/1398	Pending individual verification
+1396	PDF - display in single page mode 	enhancement	https://github.com/johnfactotum/foliate/issues/1396	Pending individual verification
+1390	Crashes always	bug, need info	https://github.com/johnfactotum/foliate/issues/1390	Pending individual verification
+1389	Won't add Annotations to pdf files.	bug	https://github.com/johnfactotum/foliate/issues/1389	Pending individual verification
+1385	"Downloading books from Internet Archive sets default filename to ""cors_get.php"""	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1385	Pending individual verification
+1379	I hope that all content can be scrolled with the mouse when using scroll mode	enhancement	https://github.com/johnfactotum/foliate/issues/1379	Pending individual verification
+1371	Add setting for sidebar location	enhancement	https://github.com/johnfactotum/foliate/issues/1371	Pending individual verification
+1370	Foliate won't use piper options?	bug	https://github.com/johnfactotum/foliate/issues/1370	Pending individual verification
+1369	Trying to make Foliate appimage	question	https://github.com/johnfactotum/foliate/issues/1369	Pending individual verification
+1364	FR: Use paragraph number for citation	enhancement	https://github.com/johnfactotum/foliate/issues/1364	Pending individual verification
+1363	Bring back support for StarDict dictionaries	enhancement	https://github.com/johnfactotum/foliate/issues/1363	Pending individual verification
+1361	When in remote repositories (Internet archive, ect built in), the screen flashes	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1361	Pending individual verification
+1356	Dual Screen Mode	enhancement	https://github.com/johnfactotum/foliate/issues/1356	Pending individual verification
+1353	Foliate crashes upon adding OPDS url	bug, need info	https://github.com/johnfactotum/foliate/issues/1353	Pending individual verification
+1351	Consistent crash upon expanding the annotation type menu	bug, need info	https://github.com/johnfactotum/foliate/issues/1351	Pending individual verification
+1346	Segfault(often but not always) when copying text	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1346	Pending individual verification
+1345	Allow trusted books to load contents from the internet	enhancement	https://github.com/johnfactotum/foliate/issues/1345	Pending individual verification
+1344	Resizing one foliate instance would causes the other foliate instance will also resize	bug	https://github.com/johnfactotum/foliate/issues/1344	Pending individual verification
+1338	Improve SVG viewer	bug	https://github.com/johnfactotum/foliate/issues/1338	Pending individual verification
+1332	Line Height and Justification do not apply to some books	bug	https://github.com/johnfactotum/foliate/issues/1332	Pending individual verification
+1331	High Contrast Dark Mode	enhancement	https://github.com/johnfactotum/foliate/issues/1331	Pending individual verification
+1320	Option to watch folders	enhancement	https://github.com/johnfactotum/foliate/issues/1320	Pending individual verification
+1318	Offset value for pagination	enhancement	https://github.com/johnfactotum/foliate/issues/1318	Pending individual verification
+1315	syntax highlighting of code blocks only works for default theme	bug	https://github.com/johnfactotum/foliate/issues/1315	Pending individual verification
+1311	Synchronize page turn with text-to-speech	question	https://github.com/johnfactotum/foliate/issues/1311	Pending individual verification
+1310	List keyboard shortcuts	enhancement	https://github.com/johnfactotum/foliate/issues/1310	Pending individual verification
+1304	[Bug Report] Unable to open a pdf file	bug	https://github.com/johnfactotum/foliate/issues/1304	Pending individual verification
+1297	No keyboard shortcuts for searching through books library	enhancement	https://github.com/johnfactotum/foliate/issues/1297	Pending individual verification
+1293	Suggestion on making a real favorite reading list	enhancement	https://github.com/johnfactotum/foliate/issues/1293	Pending individual verification
+1281	FR - more control over read-aloud	enhancement	https://github.com/johnfactotum/foliate/issues/1281	Pending individual verification
+1277	cannot switch to japanese input method	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1277	Pending individual verification
+1274	Option to Open File Location	enhancement	https://github.com/johnfactotum/foliate/issues/1274	Pending individual verification
+1268	Horizontal Writing Mode	enhancement	https://github.com/johnfactotum/foliate/issues/1268	Pending individual verification
+1266	Can you add the ability to do dictionary lookup quicker and in more languages?	enhancement	https://github.com/johnfactotum/foliate/issues/1266	Pending individual verification
+1264	Bash completion	enhancement	https://github.com/johnfactotum/foliate/issues/1264	Pending individual verification
+1263	Styling tweak specific to dark mode to reduce glare from images/photos	enhancement	https://github.com/johnfactotum/foliate/issues/1263	Pending individual verification
+1262	Container support	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1262	Pending individual verification
+1256	Keyboard shortcut for Read Aloud (TTS)	enhancement	https://github.com/johnfactotum/foliate/issues/1256	Pending individual verification
+1255	In non-default themes, Text are not fully rendered (bottom part missing)	bug	https://github.com/johnfactotum/foliate/issues/1255	Pending individual verification
+1252	Error: The I/O read operation failed.	bug, snap	https://github.com/johnfactotum/foliate/issues/1252	Pending individual verification
+1250	No prefences or themes option in menu	bug	https://github.com/johnfactotum/foliate/issues/1250	Pending individual verification
+1248	Screen keyboard doesn't work in catalogs	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1248	Pending individual verification
+1247	High contrast doesn't work in catalogs	bug	https://github.com/johnfactotum/foliate/issues/1247	Pending individual verification
+1241	footnote popup scroll bar does not react to mouse clicks	bug, works for me	https://github.com/johnfactotum/foliate/issues/1241	Pending individual verification
+1239	Consider using libspelling	enhancement	https://github.com/johnfactotum/foliate/issues/1239	Pending individual verification
+1238	Consider bumping version number	bug	https://github.com/johnfactotum/foliate/issues/1238	Pending individual verification
+1229	Allow exporting annotations as a PDF	enhancement	https://github.com/johnfactotum/foliate/issues/1229	Pending individual verification
+1228	Support .acsm files	enhancement	https://github.com/johnfactotum/foliate/issues/1228	Pending individual verification
+1225	Touch swipe gestures do not work on fixed layout books	bug	https://github.com/johnfactotum/foliate/issues/1225	Pending individual verification
+1211	How to get back click to turn page	enhancement	https://github.com/johnfactotum/foliate/issues/1211	Pending individual verification
+1205	Bulk delete books from app library	enhancement	https://github.com/johnfactotum/foliate/issues/1205	Pending individual verification
+1202	Support for Interactive ePub	enhancement	https://github.com/johnfactotum/foliate/issues/1202	Pending individual verification
+1199	[Accessibility] Add scrolling and zooming support for graphics tablet pens as in Okular	enhancement	https://github.com/johnfactotum/foliate/issues/1199	Pending individual verification
+1194	Numbered chapters in TOC	enhancement	https://github.com/johnfactotum/foliate/issues/1194	Pending individual verification
+1192	option to disable popup 	bug	https://github.com/johnfactotum/foliate/issues/1192	Pending individual verification
+1182	[Feature Request] Some features.	enhancement	https://github.com/johnfactotum/foliate/issues/1182	Pending individual verification
+1176	Include note with copied highlight content	enhancement	https://github.com/johnfactotum/foliate/issues/1176	Pending individual verification
+1172	Aggregate search results from multiple OPDS feeds	enhancement	https://github.com/johnfactotum/foliate/issues/1172	Pending individual verification
+1162	Add option to choose default action for selected text	enhancement	https://github.com/johnfactotum/foliate/issues/1162	Pending individual verification
+1158	A checkbox or button to set current book zoom as default for all books	enhancement	https://github.com/johnfactotum/foliate/issues/1158	Pending individual verification
+1157	Zooming via mouse wheel	enhancement	https://github.com/johnfactotum/foliate/issues/1157	Pending individual verification
+1152	Exported annotations (to HTML) do not include highlighted images	enhancement	https://github.com/johnfactotum/foliate/issues/1152	Pending individual verification
+1151	Ability to change underline and squiggly color	enhancement	https://github.com/johnfactotum/foliate/issues/1151	Pending individual verification
+1150	accessibility: main application arias inaccessible to assistive technology users	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1150	Pending individual verification
+1142	Don't use libadwaita	enhancement	https://github.com/johnfactotum/foliate/issues/1142	Pending individual verification
+1106	Memory leaks	bug	https://github.com/johnfactotum/foliate/issues/1106	Pending individual verification
+1102	Snap: Failed to spawn child process “/usr/lib/x86_64-linux-gnu/webkitgtk-6.0/WebKitNetworkProcess”	bug, snap	https://github.com/johnfactotum/foliate/issues/1102	Pending individual verification
+1095	Show note if the cursor hovers over it	enhancement	https://github.com/johnfactotum/foliate/issues/1095	Pending individual verification
+1094	Show note icon if the highlight contains note	enhancement	https://github.com/johnfactotum/foliate/issues/1094	Pending individual verification
+1084	wrong page turn animation	bug	https://github.com/johnfactotum/foliate/issues/1084	Pending individual verification
+1061	Adjust character spacing?	enhancement	https://github.com/johnfactotum/foliate/issues/1061	Pending individual verification
+997	Ability to open book at specified position	enhancement	https://github.com/johnfactotum/foliate/issues/997	Pending individual verification
+994	[Feature Request] Support OPDS-PSE	enhancement	https://github.com/johnfactotum/foliate/issues/994	Pending individual verification
+981	Include possibility to run external program in the way how xpdf does it, to capture reference	enhancement	https://github.com/johnfactotum/foliate/issues/981	Pending individual verification
+980	[Feature request] Ability to export word list of dictionary searches	enhancement	https://github.com/johnfactotum/foliate/issues/980	Pending individual verification
+970	Store annotations directly on Hypothes.is server	enhancement, integration	https://github.com/johnfactotum/foliate/issues/970	Pending individual verification
+942	Flathub version 2.6.4 unreliable/fails-to opening /run/user/{uid}/doc/{id} books.	bug, help wanted, flatpak	https://github.com/johnfactotum/foliate/issues/942	Pending individual verification
+927	Support LCP	enhancement	https://github.com/johnfactotum/foliate/issues/927	Pending individual verification
+926	Readwise Support	enhancement, integration	https://github.com/johnfactotum/foliate/issues/926	Pending individual verification
+922	Not able to zoom in beyond 100 % when reading fixed-layout epubs	bug	https://github.com/johnfactotum/foliate/issues/922	Pending individual verification
+916	Blurry fonts on HiDPI display	bug, need info	https://github.com/johnfactotum/foliate/issues/916	Pending individual verification
+910	More efficient search in text with punctuation marks	enhancement	https://github.com/johnfactotum/foliate/issues/910	Pending individual verification
+884	Page turns on mouse wheel scroll is not exactly responsive	enhancement	https://github.com/johnfactotum/foliate/issues/884	Pending individual verification
+877	Foliate doesn't retain OPDS credentials between sessions	bug, flatpak	https://github.com/johnfactotum/foliate/issues/877	Pending individual verification
+849	Read/write/import/export highlights from calibre	enhancement	https://github.com/johnfactotum/foliate/issues/849	Pending individual verification
+846	wiktionary searches broken for Chinese and Korean	bug	https://github.com/johnfactotum/foliate/issues/846	Pending individual verification
+843	Support Calibre series metadata in EPUB2	enhancement	https://github.com/johnfactotum/foliate/issues/843	Pending individual verification
+841	PicoTTS offline Text-to-Speech support	enhancement	https://github.com/johnfactotum/foliate/issues/841	Pending individual verification
+818	Support KFX file 	enhancement	https://github.com/johnfactotum/foliate/issues/818	Pending individual verification
+791	Integrate with a custom translator/dictionary	enhancement	https://github.com/johnfactotum/foliate/issues/791	Pending individual verification
+773	Customizable kbd	enhancement	https://github.com/johnfactotum/foliate/issues/773	Pending individual verification
+762	Accessibility: unlabeled buttons	bug	https://github.com/johnfactotum/foliate/issues/762	Pending individual verification
+761	Accessibility: enable caret navigation.	enhancement	https://github.com/johnfactotum/foliate/issues/761	Pending individual verification
+760	Accessibility: keyboard navigation loses focus	bug	https://github.com/johnfactotum/foliate/issues/760	Pending individual verification
+758	Anki extension/plugin from definition	enhancement	https://github.com/johnfactotum/foliate/issues/758	Pending individual verification
+745	Support viewing comic books as right-to-left documents	enhancement	https://github.com/johnfactotum/foliate/issues/745	Pending individual verification
+730	Method to bulk-add  books, perhaps file with book's full path per line?	enhancement	https://github.com/johnfactotum/foliate/issues/730	Pending individual verification
+728	Yellow highlighted text isn't very perceivable in night mode	bug	https://github.com/johnfactotum/foliate/issues/728	Pending individual verification
+683	Word/character count under 'About this book'	enhancement	https://github.com/johnfactotum/foliate/issues/683	Pending individual verification
+680	OPDS: allow bypassing TLS certificate errors	enhancement	https://github.com/johnfactotum/foliate/issues/680	Pending individual verification
+641	HTML support	enhancement	https://github.com/johnfactotum/foliate/issues/641	Pending individual verification
+618	Offer/suggest Mimic as a TTS reader in the preferences?	enhancement, integration	https://github.com/johnfactotum/foliate/issues/618	Pending individual verification
+606	Foliate downloads but does not open ebooks downloaded from Calibre-web	bug	https://github.com/johnfactotum/foliate/issues/606	Pending individual verification
+597	Add dashboard with landing page	enhancement	https://github.com/johnfactotum/foliate/issues/597	Pending individual verification
+585	HTML dictionary definitions are not rendered correctly.	bug	https://github.com/johnfactotum/foliate/issues/585	Pending individual verification
+584	Progress Sync with KOReader	enhancement, integration	https://github.com/johnfactotum/foliate/issues/584	Pending individual verification
+582	Hide missing files in Library View	enhancement	https://github.com/johnfactotum/foliate/issues/582	Pending individual verification
+570	Ability to Group Content	enhancement	https://github.com/johnfactotum/foliate/issues/570	Pending individual verification
+565	Allow floating sidebar for secondary monitor display	enhancement	https://github.com/johnfactotum/foliate/issues/565	Pending individual verification
+564	Add hover effect in actual text when hovering over annotations in the sidebar	enhancement	https://github.com/johnfactotum/foliate/issues/564	Pending individual verification
+561	Show publisher, publication year and file type in detailed library view	enhancement	https://github.com/johnfactotum/foliate/issues/561	Pending individual verification
+559	Notify users when new ebooks are made available via a particular OPDS source	enhancement	https://github.com/johnfactotum/foliate/issues/559	Pending individual verification
+558	Notify users when an ebook has been updated by the publisher	enhancement	https://github.com/johnfactotum/foliate/issues/558	Pending individual verification
+555	"Way to disable page navigation on scroll (mousewheel) event, in ""Automatic"" mode?"	enhancement	https://github.com/johnfactotum/foliate/issues/555	Pending individual verification
+540	Get a keyboard shortcut for translating action	enhancement	https://github.com/johnfactotum/foliate/issues/540	Pending individual verification
+539	Could you add the option to search (CTRL+F) only through the page?	enhancement	https://github.com/johnfactotum/foliate/issues/539	Pending individual verification
+532	Catalogs: Improve horizontal scrolling book lists	enhancement	https://github.com/johnfactotum/foliate/issues/532	Pending individual verification
+515	Show ebooks by the same author	enhancement	https://github.com/johnfactotum/foliate/issues/515	Pending individual verification
+507	Auto-scroll mode for reading?  	enhancement	https://github.com/johnfactotum/foliate/issues/507	Pending individual verification
+489	[Feature request] Select a word with one LKM click	enhancement	https://github.com/johnfactotum/foliate/issues/489	Pending individual verification
+482	Is there possible for foliate to integrate with the synchronized data of Moon+ reader?	enhancement, integration	https://github.com/johnfactotum/foliate/issues/482	Pending individual verification
+471	Ephemeral mode	enhancement	https://github.com/johnfactotum/foliate/issues/471	Pending individual verification
+458	Add Home/End hotkeys	enhancement	https://github.com/johnfactotum/foliate/issues/458	Pending individual verification
+448	Add more OPDS catalogs to default selection	enhancement, integration	https://github.com/johnfactotum/foliate/issues/448	Pending individual verification
+447	Ability to edit book metadata	enhancement	https://github.com/johnfactotum/foliate/issues/447	Pending individual verification
+442	Add drag and drop in library component	enhancement	https://github.com/johnfactotum/foliate/issues/442	Pending individual verification
+435	Don't depend on the unique identifier being unique to only one book	bug	https://github.com/johnfactotum/foliate/issues/435	Pending individual verification
+417	Can't open certain cbr files	bug	https://github.com/johnfactotum/foliate/issues/417	Pending individual verification
+407	Add option to return to default settings	enhancement	https://github.com/johnfactotum/foliate/issues/407	Pending individual verification
+401	foliate could not open file	bug, snap	https://github.com/johnfactotum/foliate/issues/401	Pending individual verification
+396	Improvements to  Library View	enhancement	https://github.com/johnfactotum/foliate/issues/396	Pending individual verification
+392	Window/background transparency	enhancement	https://github.com/johnfactotum/foliate/issues/392	Pending individual verification
+390	Speed-reading feature	enhancement	https://github.com/johnfactotum/foliate/issues/390	Pending individual verification
+383	Distinguish between hard and soft returns in note-taking popover to improve workflow	enhancement	https://github.com/johnfactotum/foliate/issues/383	Pending individual verification
+377	Decouple highlighting text from note-taking	enhancement	https://github.com/johnfactotum/foliate/issues/377	Pending individual verification
+372	Add Coleman-Liau and automated readability index	enhancement, integration	https://github.com/johnfactotum/foliate/issues/372	Pending individual verification
+370	Improvements to Notes	enhancement	https://github.com/johnfactotum/foliate/issues/370	Pending individual verification
+368	Add keyboard shortcuts to tooltips	enhancement	https://github.com/johnfactotum/foliate/issues/368	Pending individual verification
+366	Enable pinch and mouse wheel to zoom/move on image viewer	enhancement, help wanted, good first issue	https://github.com/johnfactotum/foliate/issues/366	Pending individual verification
+359	Plugins	enhancement	https://github.com/johnfactotum/foliate/issues/359	Pending individual verification
+343	Support traditional titlebar/menubar interface	enhancement	https://github.com/johnfactotum/foliate/issues/343	Pending individual verification
+341	[Feature Request] WPM Count Adjustments	enhancement	https://github.com/johnfactotum/foliate/issues/341	Pending individual verification
+336	Android build	enhancement	https://github.com/johnfactotum/foliate/issues/336	Pending individual verification
+305	Shortcut for note highlight 	enhancement	https://github.com/johnfactotum/foliate/issues/305	Pending individual verification
+286	[Feature Request] Name Bookmarks	enhancement	https://github.com/johnfactotum/foliate/issues/286	Pending individual verification
+277	Add reading group/peer annotation mode	enhancement	https://github.com/johnfactotum/foliate/issues/277	Pending individual verification
+259	[Feature request] Import Annotations	enhancement, integration	https://github.com/johnfactotum/foliate/issues/259	Pending individual verification
+230	[Feature request] Automatically hide bottom progress panel in fullscreen mode same way as mouse pointer 	enhancement	https://github.com/johnfactotum/foliate/issues/230	Pending individual verification
+218	Ship foliate with sample epub	enhancement	https://github.com/johnfactotum/foliate/issues/218	Pending individual verification
+207	Touchscreen text selection/highlighting	bug	https://github.com/johnfactotum/foliate/issues/207	Pending individual verification
+187	[Feature Request] Step by single page in dual page mode	enhancement	https://github.com/johnfactotum/foliate/issues/187	Pending individual verification
+181	[Feature Request] optional support for tabs	enhancement	https://github.com/johnfactotum/foliate/issues/181	Pending individual verification
+154	[Feature request] Sync position with FBReader	enhancement, integration	https://github.com/johnfactotum/foliate/issues/154	Pending individual verification
+140	[feature request] send book to device	enhancement, integration	https://github.com/johnfactotum/foliate/issues/140	Pending individual verification
+139	[Feature request] Add pdf and djvu support	enhancement	https://github.com/johnfactotum/foliate/issues/139	Pending individual verification
+115	Windows build	help wanted	https://github.com/johnfactotum/foliate/issues/115	Pending individual verification
