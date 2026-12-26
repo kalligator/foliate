@@ -15,8 +15,14 @@ cp -a "$repo/src" "$d/src"
 dpkg-deb -x "$pkg" "$d/root"
 glib-compile-schemas "$d/root/usr/share/glib-2.0/schemas"
 sed "s@'/usr/share'@'$d/root/usr/share'@g" "$d/root/usr/bin/foliate" > "$d/launch.js"
+scenario=${NOBLE_PAGINATION_SCENARIO:-long}
+case "$scenario" in
+  long) probe="$here/probe.js"; zooms=(1.0 0.8 1.3);;
+  mixed) probe="$here/probe-mixed.js"; zooms=(1.0 1.25);;
+  *) echo "Unknown pagination scenario: $scenario" >&2; exit 2;;
+esac
 python3 "$here/fixture.py" "$d/long.epub"
-python3 - "$d/src/reader/reader.js" "$here/probe.js" <<'PY'
+python3 - "$d/src/reader/reader.js" "$probe" <<'PY'
 from pathlib import Path
 import sys
 p=Path(sys.argv[1]); s=p.read_text()
@@ -26,7 +32,7 @@ p.write_text(s.replace(needle, needle+"\n"+Path(sys.argv[2]).read_text(), 1))
 PY
 glib-compile-resources --sourcedir="$d/src" --target="$d/root/usr/share/com.github.johnfactotum.Foliate/com.github.johnfactotum.Foliate.gresource" "$d/src/gresource.xml"
 export d
-for zoom in 1.0 0.8 1.3; do
+for zoom in "${zooms[@]}"; do
   profile="$d/z$zoom"
   mkdir -p "$profile"/{data,config,cache,runtime}; chmod 700 "$profile/runtime"
   cat > "$profile/bus.conf" <<EOF

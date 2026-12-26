@@ -1,12 +1,12 @@
 issue	title	labels	upstream_url	status
-1760	catalogs.json is incorrectly shown as a book and crashes list view		https://github.com/johnfactotum/foliate/issues/1760	Pending individual verification
+1760	catalogs.json is incorrectly shown as a book and crashes list view		https://github.com/johnfactotum/foliate/issues/1760	Fixed in kpm4; reproduced blank row, verified filtering without file changes
 1759	A way to remove the location count in the footer.	enhancement	https://github.com/johnfactotum/foliate/issues/1759	Pending individual verification
 1756	Reader view partly blank (white area) when GNOME text-scaling-factor is 1.25	bug	https://github.com/johnfactotum/foliate/issues/1756	Pending individual verification
 1755	Add Dracula Theme Support	enhancement	https://github.com/johnfactotum/foliate/issues/1755	Pending individual verification
 1753	Grey blank patches unexpectedly display mistake	bug	https://github.com/johnfactotum/foliate/issues/1753	Pending individual verification
 1748	Wrong page numbers and header in RTL layouts	bug	https://github.com/johnfactotum/foliate/issues/1748	Pending individual verification
 1746	Connection: failed to receive credentials: Expecting to read a single byte for receiving credentials but read zero bytes	bug	https://github.com/johnfactotum/foliate/issues/1746	Pending individual verification
-1744	Paginated mode renders broken/partial columns in certain EPUBs; resizing window temporarily fixes it	bug	https://github.com/johnfactotum/foliate/issues/1744	Pending individual verification
+1744	Paginated mode renders broken/partial columns in certain EPUBs; resizing window temporarily fixes it	bug	https://github.com/johnfactotum/foliate/issues/1744	Mixed long/short resize stress passed; real intermittent issue unresolved
 1742	Pages got cut in half all the time	bug	https://github.com/johnfactotum/foliate/issues/1742	Pending individual verification
 1741	Audio playback in EPUBs stutters, jumps positions and breaks on seek (WebKitGTK WebKitWebSrc / blob: sources)	bug	https://github.com/johnfactotum/foliate/issues/1741	Pending individual verification
 1738	Spanish Wiktionary support		https://github.com/johnfactotum/foliate/issues/1738	Pending individual verification
@@ -35,11 +35,11 @@ issue	title	labels	upstream_url	status
 1695	ubuntu pdf not able to view single page	bug	https://github.com/johnfactotum/foliate/issues/1695	Pending individual verification
 1692	Getting the error: Failed to load 403 Forbidden module code@foliate-opds:///opds/main.js:637:33	bug	https://github.com/johnfactotum/foliate/issues/1692	Pending individual verification
 1691	Text column is too wide for viewport when reopening a document in scroll mode	bug	https://github.com/johnfactotum/foliate/issues/1691	Pending individual verification
-1690	Layout gets misaligned as you turn pages	bug	https://github.com/johnfactotum/foliate/issues/1690	Pending individual verification
+1690	Layout gets misaligned as you turn pages	bug	https://github.com/johnfactotum/foliate/issues/1690	Related clipping; synthetic tests pass, actual reproduction pending
 1689	Expose Read Aloud as an MPRIS player for media keys/headsets		https://github.com/johnfactotum/foliate/issues/1689	Pending individual verification
 1688	TTS resume can jump to first visible page in two-page PDF layout		https://github.com/johnfactotum/foliate/issues/1688	Pending individual verification
 1687	Speak from Here fails for PDF/fixed-layout selections with WrongDocumentError		https://github.com/johnfactotum/foliate/issues/1687	Pending individual verification
-1685	Foliate now insists on showing simultaneously 3 pages instead of 2, and alters font size spontaneously	bug	https://github.com/johnfactotum/foliate/issues/1685	Pending individual verification
+1685	Foliate now insists on showing simultaneously 3 pages instead of 2, and alters font size spontaneously	bug	https://github.com/johnfactotum/foliate/issues/1685	Related clipping; zoom/restart sequence still pending
 1684	Mapped drives	bug	https://github.com/johnfactotum/foliate/issues/1684	Pending individual verification
 1683	App crashes when using Gnome Screen Keyboard	bug	https://github.com/johnfactotum/foliate/issues/1683	Pending individual verification
 1682	I can't change any of the settings	bug	https://github.com/johnfactotum/foliate/issues/1682	Pending individual verification

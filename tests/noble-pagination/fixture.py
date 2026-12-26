@@ -1,9 +1,11 @@
 """Generate an original, deterministic long EPUB for pagination tests."""
 from pathlib import Path
 import sys
+import os
 import zipfile
 
 output = Path(sys.argv[1])
+mixed = os.environ.get("NOBLE_PAGINATION_SCENARIO") == "mixed"
 chapters = ["ALPHA CHAPTER", "BRAVO CHAPTER", "CHARLIE CHAPTER", "DELTA CHAPTER"]
 with zipfile.ZipFile(output, "w") as archive:
     archive.writestr("mimetype", "application/epub+zip", compress_type=zipfile.ZIP_STORED)
@@ -14,5 +16,7 @@ with zipfile.ZipFile(output, "w") as archive:
     links = "".join(f'<li><a href="c{i}.xhtml">{name}</a></li>' for i, name in enumerate(chapters))
     archive.writestr("nav.xhtml", f'<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head><body><nav epub:type="toc"><ol>{links}</ol></nav></body></html>')
     for i, name in enumerate(chapters):
-        paragraphs = "".join(f'<p>Chapter {i+1}, paragraph {j+1}. A steady reading surface should show complete columns. The observer notes the size of the viewport, the spread count, and the alignment of the rendered frame. Each paragraph is long enough to wrap across several lines. Moving to a new page or chapter must not change its typography or crop the visible text.</p>' for j in range(72))
-        archive.writestr(f"c{i}.xhtml", f'<html xmlns="http://www.w3.org/1999/xhtml"><head><title>{name}</title></head><body><h1>{name}</h1>{paragraphs}</body></html>')
+        paragraphs = "".join(f'<p>Chapter {i+1}, paragraph {j+1}. A steady reading surface should show complete columns. The observer notes the size of the viewport, the spread count, and the alignment of the rendered frame. Each paragraph is long enough to wrap across several lines. Moving to a new page or chapter must not change its typography or crop the visible text.</p>' for j in range(220 if mixed and i == 0 else 1 if mixed else 72))
+        # Long prose plus short sections reproduces the structure described in #1744.
+        style = '<style>p {font-size:small;text-align:justify}</style>' if mixed else ''
+        archive.writestr(f"c{i}.xhtml", f'<html xmlns="http://www.w3.org/1999/xhtml"><head><title>{name}</title>{style}</head><body><h1>{name}</h1>{paragraphs}</body></html>')
