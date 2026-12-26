@@ -783,20 +783,16 @@ msgid "Add Note…"
 msgstr "添加笔记…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
-#, fuzzy
 msgid "Window"
-msgstr "新建窗口"
+msgstr "窗口"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "保存文件"
+msgstr "打开文件"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "导入"
+msgstr "导入文件"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -804,31 +800,28 @@ msgid "Open a Copy"
 msgstr "打开副本"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "全屏"
+msgstr "切换全屏"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
-#, fuzzy
 msgid "Close Window"
-msgstr "新建窗口"
+msgstr "关闭窗口"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "退出"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "常规"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "显示应用信息"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "主菜单"
+msgstr "打开菜单"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
@@ -836,47 +829,40 @@ msgid "Keyboard Shortcuts"
 msgstr "快捷键"
 
 #: src/ui/book-help-overlay.ui:10
-#, fuzzy
 msgid "Navigation"
-msgstr "朗读"
+msgstr "导航"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "上页"
+msgstr "上一页"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "下页"
+msgstr "下一页"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "向左翻页"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "滚动模式"
+msgstr "向下滚动"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "滚动模式"
+msgstr "向上滚动"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "向右翻页"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "上一位置"
+msgstr "跳转到上一位置"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "下一页"
+msgstr "跳转到下一位置"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
@@ -884,33 +870,28 @@ msgid "Sidebar"
 msgstr "侧边栏"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "使用侧边栏"
+msgstr "切换侧栏"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "切换目录"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "无笔记"
+msgstr "切换批注"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "无书签"
+msgstr "切换书签"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "使用侧边栏"
+msgstr "切换搜索"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "查看器"
+msgstr "视图"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
@@ -928,56 +909,46 @@ msgid "Reset Zoom"
 msgstr "重置缩放"
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "滚动模式"
+msgstr "切换滚动模式"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "当前章节"
+msgstr "显示当前位置"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "书签和笔记"
+msgstr "为当前位置添加书签"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "搜索"
+msgstr "搜索时"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "打印选区…"
+msgstr "选中文本时"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "章节"
+msgstr "复制所选内容"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "章节"
+msgstr "搜索所选内容"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "前往参考文献"
+msgstr "前往书库"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "显示书籍信息"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
 msgstr "偏好设置"
 
 #: src/ui/book-help-overlay.ui:260
-#, fuzzy
 msgid "Print..."
 msgstr "打印…"
 
@@ -1211,10 +1182,8 @@ msgid "Open…"
 msgstr "打开…"
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "导入"
+msgstr "导入…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
@@ -1329,9 +1298,8 @@ msgid "Speech engine"
 msgstr "语音合成引擎"
 
 #: src/ui/tts-box.ui:33
-#, fuzzy
 msgid "Voice"
-msgstr "配音"
+msgstr "语音"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1386,48 +1354,44 @@ msgid "Sans-serif"
 msgstr "无衬线"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
-#| msgid "Line Height"
 msgid "Font Weight"
-msgstr "行高"
+msgstr "字重"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "极细"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "特细"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
-#| msgid "Light Style"
 msgid "Light"
-msgstr "亮色样式"
+msgstr "细"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "常规"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "中等"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "半粗"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "粗"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "特粗"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "极粗"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"

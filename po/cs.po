@@ -791,20 +791,16 @@ msgid "Add Note…"
 msgstr "Přidat poznámku..."
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
-#, fuzzy
 msgid "Window"
-msgstr "Nové okno"
+msgstr "Okno"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "Uložit soubor"
+msgstr "Otevřít soubor"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "Zavést"
+msgstr "Importovat soubory"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -812,31 +808,28 @@ msgid "Open a Copy"
 msgstr "Otevřít kopii"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Celá obrazovka"
+msgstr "Přepnout režim celé obrazovky"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
-#, fuzzy
 msgid "Close Window"
-msgstr "Nové okno"
+msgstr "Zavřít okno"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "Ukončit"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "Obecné"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "Zobrazit informace o aplikaci"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "Hlavní nabídka"
+msgstr "Otevřít nabídku"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
@@ -844,47 +837,40 @@ msgid "Keyboard Shortcuts"
 msgstr "Klávesové zkratky"
 
 #: src/ui/book-help-overlay.ui:10
-#, fuzzy
 msgid "Navigation"
-msgstr "Vyprávění"
+msgstr "Navigace"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "Předchozí"
+msgstr "Předchozí stránka"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "Další"
+msgstr "Následující stránka"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "Přejít doleva"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "Režim posouvání"
+msgstr "Posunout dolů"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "Režim posouvání"
+msgstr "Posunout nahoru"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "Přejít doprava"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "Jít zpět na předchozí místo"
+msgstr "Přejít na předchozí pozici"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "Jít na další stranu"
+msgstr "Přejít na následující pozici"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
@@ -892,33 +878,28 @@ msgid "Sidebar"
 msgstr "Postranní pruh"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "Použít postranní pruh"
+msgstr "Přepnout postranní panel"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "Přepnout obsah"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "Žádné poznámky"
+msgstr "Přepnout poznámky"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "Žádné záložky"
+msgstr "Přepnout záložky"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "Použít postranní pruh"
+msgstr "Přepnout hledání"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "Prohlížeč"
+msgstr "Zobrazení"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
@@ -936,58 +917,48 @@ msgid "Reset Zoom"
 msgstr "Obnovit výchozí zvětšení"
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "Režim posouvání"
+msgstr "Přepnout režim posouvání"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "Nynější oddíl"
+msgstr "Zobrazit aktuální pozici"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "Záložky a poznámky"
+msgstr "Přidat záložku na aktuální pozici"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "Hledat"
+msgstr "Při hledání"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "Vytisknout výběr…"
+msgstr "Při výběru"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "Oddíl"
+msgstr "Kopírovat výběr"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "Oddíl"
+msgstr "Hledat výběr"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "Jít na seznam použité literatury"
+msgstr "Přejít do knihovny"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "Zobrazit informace o knize"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
 msgstr "Nastavení"
 
 #: src/ui/book-help-overlay.ui:260
-#, fuzzy
 msgid "Print..."
-msgstr "Tisk…"
+msgstr "Tisknout…"
 
 #: src/ui/book-help-overlay.ui:266 src/ui/book-viewer.ui:110
 msgid "Inspector"
@@ -1221,10 +1192,8 @@ msgid "Open…"
 msgstr "Otevřít..."
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "Zavést"
+msgstr "Importovat…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
@@ -1339,9 +1308,8 @@ msgid "Speech engine"
 msgstr "Nástroj pro syntézu řeči"
 
 #: src/ui/tts-box.ui:33
-#, fuzzy
 msgid "Voice"
-msgstr "Hlasový herec"
+msgstr "Hlas"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1396,48 +1364,44 @@ msgid "Sans-serif"
 msgstr "Bezpatkové"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
-#| msgid "Line Height"
 msgid "Font Weight"
-msgstr "Výška řádku"
+msgstr "Tloušťka písma"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "Tenké"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "Velmi lehké"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
-#| msgid "Light Style"
 msgid "Light"
-msgstr "Světlý vzhled"
+msgstr "Lehké"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "Normální"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "Střední"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "Polotučné"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "Tučné"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "Velmi tučné"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "Nejtučnější"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"

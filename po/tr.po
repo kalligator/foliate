@@ -787,20 +787,16 @@ msgid "Add Note…"
 msgstr "Not Ekle…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
-#, fuzzy
 msgid "Window"
-msgstr "Yeni Pencere"
+msgstr "Pencere"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "JSON Dosyaları"
+msgstr "Dosya Aç"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "İçe Aktar"
+msgstr "Dosyaları İçe Aktar"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -809,79 +805,69 @@ msgstr "Kopya Aç"
 
 # Konumu gereği başlık düzeni tercih edildi.
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Tam Ekran"
+msgstr "Tam Ekranı Aç/Kapat"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
-#, fuzzy
 msgid "Close Window"
-msgstr "Yeni Pencere"
+msgstr "Pencereyi Kapat"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "Çık"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "Genel"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "Uygulama Bilgilerini Göster"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "Ana Menü"
+msgstr "Menüyü Aç"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Klavye Kısayolları"
 
 #: src/ui/book-help-overlay.ui:10
-#, fuzzy
 msgid "Navigation"
-msgstr "Öyküleme"
+msgstr "Gezinme"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "Önceki"
+msgstr "Önceki Sayfa"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "Sonraki"
+msgstr "Sonraki Sayfa"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "Sola Git"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "Kaydırmalı Kip"
+msgstr "Aşağı Kaydır"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "Kaydırmalı Kip"
+msgstr "Yukarı Kaydır"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "Sağa Git"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "Önceki Bölüm"
+msgstr "Önceki Konuma Atla"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "Sonraki Bölüm"
+msgstr "Sonraki Konuma Atla"
 
 # Konumu gereği başlık düzeni tercih edildi.
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
@@ -891,33 +877,28 @@ msgstr "Kenar çubuğu"
 
 # Konumu gereği başlık düzeni tercih edildi.
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "Kenar çubuğu"
+msgstr "Kenar Çubuğunu Göster/Gizle"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "İçindekileri Göster/Gizle"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "Not Yok"
+msgstr "Ek Açıklamaları Göster/Gizle"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "Yer İmi Yok"
+msgstr "Yer İmlerini Göster/Gizle"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "Ara"
+msgstr "Aramayı Göster/Gizle"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "Menüyü Göster"
+msgstr "Görünüm"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
@@ -935,56 +916,46 @@ msgid "Reset Zoom"
 msgstr "Yakınlaştırmayı Sıfırla"
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "Kaydırmalı Kip"
+msgstr "Kaydırma Kipini Değiştir"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "Geçerli Bölüm"
+msgstr "Geçerli Konumu Göster"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "Yer imleri ve notlar"
+msgstr "Geçerli Konumu Yer İmlerine Ekle"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "Ara"
+msgstr "Arama Sırasında"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "Seçimi Yazdır…"
+msgstr "Metin Seçiliyken"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "Bölüm"
+msgstr "Seçimi Kopyala"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "Bölüm"
+msgstr "Seçimi Ara"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "Kaynakçaya Git"
+msgstr "Kitaplığa Git"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "Kitap Bilgilerini Göster"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
-msgstr ""
+msgstr "Tercihler"
 
 #: src/ui/book-help-overlay.ui:260
-#, fuzzy
 msgid "Print..."
 msgstr "Yazdır…"
 
@@ -1219,10 +1190,8 @@ msgid "Open…"
 msgstr "Aç…"
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "İçe Aktar"
+msgstr "İçe Aktar…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
@@ -1338,7 +1307,7 @@ msgstr "Konuşma sentezi motoru"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
-msgstr ""
+msgstr "Ses"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1393,48 +1362,44 @@ msgid "Sans-serif"
 msgstr "Sans-serif"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
-#| msgid "Line Height"
 msgid "Font Weight"
-msgstr "Satır Yüksekliği"
+msgstr "Yazı Tipi Ağırlığı"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "İnce"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "Çok Hafif"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
-#| msgid "Light Style"
 msgid "Light"
-msgstr "Açık Biçem"
+msgstr "Hafif"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "Normal"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "Orta"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "Yarı Kalın"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "Kalın"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "Çok Kalın"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "En Kalın"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"

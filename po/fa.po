@@ -786,20 +786,16 @@ msgid "Add Note…"
 msgstr "افزودن حاشیه…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
-#, fuzzy
 msgid "Window"
-msgstr "پنجرهٔ جدید"
+msgstr "پنجره"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "سندهای JSON"
+msgstr "گشودن پرونده"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "درون‌ریزی"
+msgstr "درون‌ریزی پرونده‌ها"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -807,79 +803,69 @@ msgid "Open a Copy"
 msgstr "گشودن یک رونوشت"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "تمام‌صفحه"
+msgstr "تعویض حالت تمام‌صفحه"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
-#, fuzzy
 msgid "Close Window"
-msgstr "پنجرهٔ جدید"
+msgstr "بستن پنجره"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "خروج"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "عمومی"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "نمایش اطّلاعات برنامه"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "فهرست اصلی"
+msgstr "گشودن فهرست"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "میان‌بُرهای صفحه‌کلید"
 
 #: src/ui/book-help-overlay.ui:10
-#, fuzzy
 msgid "Navigation"
-msgstr "روایت"
+msgstr "پیمایش"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "پیشین"
+msgstr "صفحهٔ پیشین"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "بعدی"
+msgstr "صفحهٔ بعدی"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "رفتن به چپ"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "حالت پیوسته"
+msgstr "لغزش به پایین"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "حالت پیوسته"
+msgstr "لغزش به بالا"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "رفتن به راست"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "بخش قبلی"
+msgstr "پرش به مکان پیشین"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "بخش بعدی"
+msgstr "پرش به مکان بعدی"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
@@ -887,33 +873,28 @@ msgid "Sidebar"
 msgstr "نوار کناری"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "نوار کناری"
+msgstr "نمایش یا نهفتن نوار کناری"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "نمایش یا نهفتن فهرست مطالب"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "بدون یادداشت"
+msgstr "نمایش یا نهفتن حاشیه‌نویسی‌ها"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "بدون نشانک"
+msgstr "نمایش یا نهفتن نشانک‌ها"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "جست‌وجو"
+msgstr "نمایش یا نهفتن جست‌وجو"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "بیننده"
+msgstr "نما"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
@@ -931,56 +912,46 @@ msgid "Reset Zoom"
 msgstr "بازنشانی زوم"
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "حالت پیوسته"
+msgstr "تعویض حالت لغزش"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "بخش حاضر"
+msgstr "نمایش مکان کنونی"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "نشانک‌ها و یادداشت‌ها"
+msgstr "نشانک‌گذاری مکان کنونی"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "جست‌وجو"
+msgstr "هنگام جست‌وجو"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "چاپ انتخاب‌شده…"
+msgstr "با متن گزیده"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "بخش"
+msgstr "رونوشت گزینش"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "بخش"
+msgstr "جست‌وجوی گزینش"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "رفتن به کتاب‌شناسی"
+msgstr "رفتن به کتابخانه"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "نمایش اطّلاعات کتاب"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
-msgstr ""
+msgstr "ترجیحات"
 
 #: src/ui/book-help-overlay.ui:260
-#, fuzzy
 msgid "Print..."
 msgstr "چاپ…"
 
@@ -1216,10 +1187,8 @@ msgid "Open…"
 msgstr "گشودن…"
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "درون‌ریزی"
+msgstr "درون‌ریزی…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
@@ -1335,7 +1304,7 @@ msgstr "موتور تبدیل متن به گفتار"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
-msgstr ""
+msgstr "صدا"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1390,48 +1359,44 @@ msgid "Sans-serif"
 msgstr "بی‌سرکش"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
-#| msgid "Line Height"
 msgid "Font Weight"
-msgstr "ارتفاع خط"
+msgstr "وزن قلم"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "نازک"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "بسیار سبک"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
-#| msgid "Light Style"
 msgid "Light"
-msgstr "سبک روشن"
+msgstr "سبک"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "معمولی"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "نیمه‌ضخیم"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "ضخیم"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "بسیار ضخیم"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "فوق‌ضخیم"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"

@@ -796,20 +796,16 @@ msgid "Add Note…"
 msgstr "Añadir nota…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
-#, fuzzy
 msgid "Window"
-msgstr "Ventana nueva"
+msgstr "Ventana"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "Archivos JSON"
+msgstr "Abrir archivo"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "Importar"
+msgstr "Importar archivos"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -817,79 +813,69 @@ msgid "Open a Copy"
 msgstr "Abrir una copia"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Pantalla completa"
+msgstr "Alternar pantalla completa"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
-#, fuzzy
 msgid "Close Window"
-msgstr "Ventana nueva"
+msgstr "Cerrar ventana"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "Salir"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "General"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "Mostrar información de la aplicación"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "Menú principal"
+msgstr "Abrir menú"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Atajos de teclado"
 
 #: src/ui/book-help-overlay.ui:10
-#, fuzzy
 msgid "Navigation"
-msgstr "Narración"
+msgstr "Navegación"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "Anterior"
+msgstr "Página anterior"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "Siguiente"
+msgstr "Página siguiente"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "Ir a la izquierda"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "Modo de desplazamiento"
+msgstr "Desplazar hacia abajo"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "Modo de desplazamiento"
+msgstr "Desplazar hacia arriba"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "Ir a la derecha"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "Sección anterior"
+msgstr "Saltar a la ubicación anterior"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "Siguiente sección"
+msgstr "Saltar a la ubicación siguiente"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
@@ -897,33 +883,28 @@ msgid "Sidebar"
 msgstr "Barra lateral"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "Barra lateral"
+msgstr "Mostrar u ocultar la barra lateral"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "Mostrar u ocultar el índice"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "No hay anotaciones"
+msgstr "Mostrar u ocultar las anotaciones"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "No hay marcadores"
+msgstr "Mostrar u ocultar los marcadores"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "Buscar"
+msgstr "Mostrar u ocultar la búsqueda"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "Visor"
+msgstr "Vista"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
@@ -941,56 +922,46 @@ msgid "Reset Zoom"
 msgstr "Restablecer ampliación"
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "Modo de desplazamiento"
+msgstr "Alternar el modo de desplazamiento"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "Sección actual"
+msgstr "Mostrar ubicación actual"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "Marcadores y anotaciones"
+msgstr "Marcar ubicación actual"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "Buscar"
+msgstr "Durante la búsqueda"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "Imprimir selección…"
+msgstr "Con una selección"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "Sección"
+msgstr "Copiar selección"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "Sección"
+msgstr "Buscar selección"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "Ir a la bibliografía"
+msgstr "Ir a la biblioteca"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "Mostrar información del libro"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
-msgstr ""
+msgstr "Preferencias"
 
 #: src/ui/book-help-overlay.ui:260
-#, fuzzy
 msgid "Print..."
 msgstr "Imprimir…"
 
@@ -1226,10 +1197,8 @@ msgid "Open…"
 msgstr "Abrir…"
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "Importar"
+msgstr "Importar…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
@@ -1345,7 +1314,7 @@ msgstr "Motor de síntesis de voz"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
-msgstr ""
+msgstr "Voz"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1400,48 +1369,44 @@ msgid "Sans-serif"
 msgstr "Sans-serif"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
-#| msgid "Line Height"
 msgid "Font Weight"
-msgstr "Altura de línea"
+msgstr "Grosor de la tipografía"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "Fina"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "Extraligera"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
-#| msgid "Light Style"
 msgid "Light"
-msgstr "Estilo claro"
+msgstr "Ligera"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "Normal"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "Media"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "Seminegrita"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "Negrita"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "Extranegrita"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "Ultranegrita"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"

@@ -814,10 +814,8 @@ msgid "Open File"
 msgstr "Otwarcie pliku"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "Importuj"
+msgstr "Importuj pliki"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -962,10 +960,8 @@ msgid "Selection Search"
 msgstr "Wyszukanie zaznaczenia"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "Przejdź do bibliografii"
+msgstr "Przejdź do biblioteki"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
@@ -973,7 +969,7 @@ msgstr "Wyświetlenie informacji o książce"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
-msgstr ""
+msgstr "Preferencje"
 
 #: src/ui/book-help-overlay.ui:260
 msgid "Print..."
@@ -1212,10 +1208,8 @@ msgid "Open…"
 msgstr "Otwórz…"
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "Importuj"
+msgstr "Importuj…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
@@ -1331,7 +1325,7 @@ msgstr "Mechanizm syntezy mowy"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
-msgstr ""
+msgstr "Głos"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1386,48 +1380,44 @@ msgid "Sans-serif"
 msgstr "Bezszeryfowa"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
-#| msgid "Line Height"
 msgid "Font Weight"
-msgstr "Wysokość wiersza"
+msgstr "Grubość czcionki"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "Cienka"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "Bardzo lekka"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
-#| msgid "Light Style"
 msgid "Light"
-msgstr "Jasny styl"
+msgstr "Lekka"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "Zwykła"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "Średnia"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "Półgruba"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "Pogrubiona"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "Bardzo gruba"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "Najgrubsza"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"

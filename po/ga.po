@@ -802,20 +802,16 @@ msgid "Add Note…"
 msgstr "Cuir Nóta leis…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
-#, fuzzy
 msgid "Window"
-msgstr "Fuinneog Nua"
+msgstr "Fuinneog"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "Comhaid JSON"
+msgstr "Oscail comhad"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "Iompórtáil"
+msgstr "Iompórtáil comhaid"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -823,79 +819,69 @@ msgid "Open a Copy"
 msgstr "Oscail Cóip"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Lánscáileán"
+msgstr "Scoránaigh lánscáileán"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
-#, fuzzy
 msgid "Close Window"
-msgstr "Fuinneog Nua"
+msgstr "Dún an fhuinneog"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "Scoir"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "Ginearálta"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "Taispeáin eolas faoin bhfeidhmchlár"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "Príomh-Roghchlár"
+msgstr "Oscail an roghchlár"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Aicearraí méarchláir"
 
 #: src/ui/book-help-overlay.ui:10
-#, fuzzy
 msgid "Navigation"
-msgstr "Insint"
+msgstr "Nascleanúint"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "Roimhe Seo"
+msgstr "An leathanach roimhe seo"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "Ar Aghaidh"
+msgstr "An chéad leathanach eile"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "Téigh ar chlé"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "Mód Scrollaithe"
+msgstr "Scrollaigh síos"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "Mód Scrollaithe"
+msgstr "Scrollaigh suas"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "Téigh ar dheis"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "An Roinn Roimhe Seo"
+msgstr "Téigh chuig an suíomh roimhe seo"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "An Chéad Roinn Eile"
+msgstr "Téigh chuig an chéad suíomh eile"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
@@ -903,33 +889,28 @@ msgid "Sidebar"
 msgstr "Barra taobh"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "Barra taobh"
+msgstr "Scoránaigh an barra taoibh"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "Scoránaigh an clár ábhair"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "Gan aon nótaí"
+msgstr "Scoránaigh nótaí"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "Gan Leabharmharcanna"
+msgstr "Scoránaigh leabharmharcanna"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "Cuardaigh"
+msgstr "Scoránaigh cuardach"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "Féach ar an Roghchlár"
+msgstr "Amharc"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
@@ -947,56 +928,46 @@ msgid "Reset Zoom"
 msgstr "Athshocraigh Zúmáil"
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "Mód Scrollaithe"
+msgstr "Scoránaigh mód scrollaithe"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "An Rannóg Reatha"
+msgstr "Taispeáin an suíomh reatha"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "Leabharmharcanna agus nótaí"
+msgstr "Leabharmharcáil an suíomh reatha"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "Cuardaigh"
+msgstr "Agus tú ag cuardach"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "Rogha Priontála…"
+msgstr "Le roghnúchán"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "Roinn"
+msgstr "Cóipeáil an roghnúchán"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "Roinn"
+msgstr "Cuardaigh an roghnúchán"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "Téigh go dtí an Leabharliosta"
+msgstr "Téigh go dtí an leabharlann"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "Taispeáin eolas faoin leabhar"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
-msgstr ""
+msgstr "Sainroghanna"
 
 #: src/ui/book-help-overlay.ui:260
-#, fuzzy
 msgid "Print..."
 msgstr "Priontáil…"
 
@@ -1233,10 +1204,8 @@ msgid "Open…"
 msgstr "Oscail…"
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "Iompórtáil"
+msgstr "Iompórtáil…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
@@ -1352,7 +1321,7 @@ msgstr "Inneall sintéise cainte"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
-msgstr ""
+msgstr "Guth"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1407,48 +1376,44 @@ msgid "Sans-serif"
 msgstr "Sans-serif"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
-#| msgid "Line Height"
 msgid "Font Weight"
-msgstr "Airde Líne"
+msgstr "Meáchan an chló"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "Tanaí"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "An-éadrom"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
-#| msgid "Light Style"
 msgid "Light"
-msgstr "Stíl Éadrom"
+msgstr "Éadrom"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "Gnáth"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "Meánach"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "Leath-throm"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "Trom"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "An-trom"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "Fíorthrom"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"

@@ -822,20 +822,16 @@ msgid "Add Note…"
 msgstr "Gehitu oharra…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
-#, fuzzy
 msgid "Window"
-msgstr "Leiho berria"
+msgstr "Leihoa"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "Gorde fitxategia"
+msgstr "Ireki fitxategia"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "Inportatu"
+msgstr "Inportatu fitxategiak"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -843,31 +839,28 @@ msgid "Open a Copy"
 msgstr "Ireki kopia bat"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Pantaila osoa"
+msgstr "Txandakatu pantaila osoa"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
-#, fuzzy
 msgid "Close Window"
-msgstr "Leiho berria"
+msgstr "Itxi leihoa"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "Irten"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "Orokorra"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "Erakutsi aplikazioaren informazioa"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "Menu nagusia"
+msgstr "Ireki menua"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
@@ -875,47 +868,40 @@ msgid "Keyboard Shortcuts"
 msgstr "Laster-teklak"
 
 #: src/ui/book-help-overlay.ui:10
-#, fuzzy
 msgid "Navigation"
-msgstr "Narrazioa"
+msgstr "Nabigazioa"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "Aurrekoa"
+msgstr "Aurreko orria"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "Hurrengoa"
+msgstr "Hurrengo orria"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "Joan ezkerrera"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "Korritzeko modua"
+msgstr "Korritu beherantz"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "Korritzeko modua"
+msgstr "Korritu gorantz"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "Joan eskuinera"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "Joan aurreko kokalekura"
+msgstr "Jauzi aurreko kokalekura"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "Joan hurrengo atalera"
+msgstr "Jauzi hurrengo kokalekura"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
@@ -924,43 +910,36 @@ msgid "Sidebar"
 msgstr "Alboko panela"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "Zabaldu alboko panela"
+msgstr "Txandakatu alboko barra"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "Txandakatu aurkibidea"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "Oharrik ez"
+msgstr "Txandakatu oharrak"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "Ez dago laster-markarik"
+msgstr "Txandakatu laster-markak"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "Zabaldu alboko panela"
+msgstr "Txandakatu bilaketa"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "Ikusgaiua"
+msgstr "Ikuspegia"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
-#, fuzzy
 msgid "Zoom In"
 msgstr "Handiagotu"
 
 #: src/ui/book-help-overlay.ui:114 src/ui/book-viewer.ui:567
 #: src/ui/image-viewer.ui:41
-#, fuzzy
 msgid "Zoom Out"
 msgstr "Txikiagotu"
 
@@ -970,56 +949,46 @@ msgid "Reset Zoom"
 msgstr "Berrezarri zooma"
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "Korritzeko modua"
+msgstr "Txandakatu korritze modua"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "Uneko atala"
+msgstr "Erakutsi uneko kokalekua"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "Laster-markak eta oharrak"
+msgstr "Markatu uneko kokalekua"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "Bilatu"
+msgstr "Bilaketan"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "Inprimatu hautapena…"
+msgstr "Hautapena dagoenean"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "Atala"
+msgstr "Kopiatu hautapena"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "Atala"
+msgstr "Bilatu hautapena"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "Joan bibiografiara"
+msgstr "Joan liburutegira"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "Erakutsi liburuaren informazioa"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
 msgstr "Hobespenak"
 
 #: src/ui/book-help-overlay.ui:260
-#, fuzzy
 msgid "Print..."
 msgstr "Inprimatu…"
 
@@ -1228,7 +1197,6 @@ msgid "Copy"
 msgstr "Kopiatu"
 
 #: src/ui/image-viewer.ui:10
-#, fuzzy
 msgid "Save As…"
 msgstr "Gorde honela…"
 
@@ -1277,18 +1245,14 @@ msgid "Open…"
 msgstr "Ireki…"
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "Inportatu"
+msgstr "Inportatu…"
 
 #: src/ui/library.ui:76
-#, fuzzy
 msgid "Main Menu"
 msgstr "Menu nagusia"
 
 #: src/ui/library.ui:119
-#, fuzzy
 msgid "Open"
 msgstr "Ireki"
 
@@ -1411,7 +1375,7 @@ msgstr "Hizketa-sintesiko motorra"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
-msgstr ""
+msgstr "Ahotsa"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1469,46 +1433,44 @@ msgid "Sans-serif"
 msgstr "Sans-serif"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
 msgid "Font Weight"
-msgstr "Lerroaren altuera"
+msgstr "Letra-tipoaren lodiera"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "Mehea"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "Oso arina"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
 msgid "Light"
-msgstr "Estilo argia"
+msgstr "Arina"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "Arrunta"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "Ertaina"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "Erdi lodia"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "Lodia"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "Oso lodia"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "Lodiena"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"

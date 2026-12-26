@@ -782,20 +782,16 @@ msgid "Add Note…"
 msgstr "Megjegyzés hozzáadása..."
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
-#, fuzzy
 msgid "Window"
-msgstr "Új ablak"
+msgstr "Ablak"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "JSON fájlok"
+msgstr "Fájl megnyitása"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "Importálás"
+msgstr "Fájlok importálása"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -803,79 +799,69 @@ msgid "Open a Copy"
 msgstr "Másodpéldány megnyitása"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Teljes képernyő"
+msgstr "Teljes képernyő váltása"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
-#, fuzzy
 msgid "Close Window"
-msgstr "Új ablak"
+msgstr "Ablak bezárása"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "Kilépés"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "Általános"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "Alkalmazásinformációk megjelenítése"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "Főmenü"
+msgstr "Menü megnyitása"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Gyorsbillentyűk"
 
 #: src/ui/book-help-overlay.ui:10
-#, fuzzy
 msgid "Navigation"
-msgstr "Felolvasás"
+msgstr "Navigáció"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "Előző"
+msgstr "Előző oldal"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "Következő"
+msgstr "Következő oldal"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "Ugrás balra"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "Folyamatos görgetés"
+msgstr "Görgetés lefelé"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "Folyamatos görgetés"
+msgstr "Görgetés felfelé"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "Ugrás jobbra"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "Előző szakasz"
+msgstr "Ugrás az előző helyre"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "Következő szakasz"
+msgstr "Ugrás a következő helyre"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
@@ -883,33 +869,28 @@ msgid "Sidebar"
 msgstr "Oldalsáv"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "Oldalsáv"
+msgstr "Oldalsáv megjelenítése vagy elrejtése"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "Tartalomjegyzék megjelenítése vagy elrejtése"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "Nincsenek feljegyzések"
+msgstr "Jegyzetek megjelenítése vagy elrejtése"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "Nincsenek könyvjelzők"
+msgstr "Könyvjelzők megjelenítése vagy elrejtése"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "Keresés"
+msgstr "Keresés megjelenítése vagy elrejtése"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "Olvasó"
+msgstr "Nézet"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
@@ -927,58 +908,48 @@ msgid "Reset Zoom"
 msgstr "Eredeti méret visszaállítása"
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "Folyamatos görgetés"
+msgstr "Görgetett mód váltása"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "Aktuális szakasz"
+msgstr "Jelenlegi hely megjelenítése"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "Könyjelzők és feljegyzések"
+msgstr "Jelenlegi hely könyvjelzőzése"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "Keresés"
+msgstr "Keresés közben"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "Kijelölés nyomtatása..."
+msgstr "Kijelölés esetén"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "Szakasz"
+msgstr "Kijelölés másolása"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "Szakasz"
+msgstr "Kijelölés keresése"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "Ugrás a forrásjegyzékre"
+msgstr "Ugrás a könyvtárba"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "Könyvinformációk megjelenítése"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
-msgstr ""
+msgstr "Beállítások"
 
 #: src/ui/book-help-overlay.ui:260
-#, fuzzy
 msgid "Print..."
-msgstr "Nyomtatás..."
+msgstr "Nyomtatás…"
 
 #: src/ui/book-help-overlay.ui:266 src/ui/book-viewer.ui:110
 msgid "Inspector"
@@ -1214,10 +1185,8 @@ msgid "Open…"
 msgstr "Megnyitás..."
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "Importálás"
+msgstr "Importálás…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
@@ -1333,7 +1302,7 @@ msgstr "Beszédszintetizáló motor"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
-msgstr ""
+msgstr "Hang"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1388,48 +1357,44 @@ msgid "Sans-serif"
 msgstr "Talpatlan"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
-#| msgid "Line Height"
 msgid "Font Weight"
-msgstr "Sormagasság"
+msgstr "Betűvastagság"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "Vékony"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "Extra könnyű"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
-#| msgid "Light Style"
 msgid "Light"
-msgstr "Világos mód"
+msgstr "Könnyű"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "Normál"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "Közepes"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "Félkövér"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "Kövér"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "Extra kövér"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "Nagyon kövér"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"

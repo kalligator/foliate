@@ -269,7 +269,7 @@ msgstr ""
 #: src/app.js:181 src/library.js:54 src/library.js:463
 #: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
 msgid "Cancel"
-msgstr ""
+msgstr "Batal"
 
 #: src/app.js:225
 #, fuzzy, javascript-format
@@ -515,9 +515,8 @@ msgid "See All"
 msgstr ""
 
 #: src/library.js:56 src/ui/library.ui:174 src/ui/library.ui:232
-#, fuzzy
 msgid "Search"
-msgstr "Mencari…"
+msgstr "Cari"
 
 #: src/library.js:57
 msgid "Filter"
@@ -558,7 +557,7 @@ msgstr ""
 #: src/library.js:70 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
 #: src/ui/tts-box.ui:136
 msgid "Previous"
-msgstr ""
+msgstr "Sebelumnya"
 
 #: src/library.js:71 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:140
 #: src/ui/tts-box.ui:153
@@ -599,7 +598,7 @@ msgstr ""
 #: src/library.js:464 src/library.js:721 src/ui/book-item.ui:25
 #: src/ui/book-row.ui:25
 msgid "Remove"
-msgstr ""
+msgstr "Hapus"
 
 #: src/library.js:494
 #, fuzzy
@@ -639,7 +638,7 @@ msgstr "Buka Berkas…"
 #: src/library.js:835 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
 #: src/ui/library.ui:102
 msgid "Library"
-msgstr ""
+msgstr "Album"
 
 #: src/library.js:843
 msgid "Catalogs"
@@ -783,7 +782,7 @@ msgstr "Sorot"
 #: src/ui/annotation-popover.ui:20 src/ui/annotation-row.ui:63
 #: src/ui/bookmark-row.ui:33
 msgid "Delete"
-msgstr ""
+msgstr "Hapus"
 
 #: src/ui/annotation-popover.ui:28 src/ui/book-item.ui:65 src/ui/book-row.ui:79
 #: src/ui/image-viewer.ui:62
@@ -797,17 +796,15 @@ msgstr "Buka Berkas…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
 msgid "Window"
-msgstr ""
+msgstr "Jendela"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "Buka berkas"
+msgstr "Buka Berkas"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
 msgid "Import Files"
-msgstr "Ekspor Anotasi…"
+msgstr "Impor Berkas"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -815,30 +812,28 @@ msgid "Open a Copy"
 msgstr ""
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Layar Penuh"
+msgstr "Alihkan Layar Penuh"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
 msgid "Close Window"
-msgstr ""
+msgstr "Tutup Jendela"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "Keluar"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "Umum"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "Tampilkan Informasi Aplikasi"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "Lihat"
+msgstr "Buka Menu"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
@@ -847,90 +842,76 @@ msgstr "Pintasan Keyboard"
 
 #: src/ui/book-help-overlay.ui:10
 msgid "Navigation"
-msgstr ""
+msgstr "Navigasi"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "Kembali ke lokasi sebelumnya"
+msgstr "Halaman Sebelumnya"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "Halaman berikutnya"
+msgstr "Halaman Berikutnya"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "Ke Kiri"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "Gulir"
+msgstr "Gulir ke Bawah"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "Gulir"
+msgstr "Gulir ke Atas"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "Ke Kanan"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "Kembali ke lokasi sebelumnya"
+msgstr "Lompat ke Lokasi Sebelumnya"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "Pergi ke halaman berikutnya"
+msgstr "Lompat ke Lokasi Berikutnya"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
-#, fuzzy
 msgid "Sidebar"
-msgstr "Tampilkan penanda buku"
+msgstr "Bilah sisi"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "Tampilkan penanda buku"
+msgstr "Alihkan Bilah Sisi"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "Alihkan Daftar Isi"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "Anotasi"
+msgstr "Alihkan Anotasi"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "Penanda buku"
+msgstr "Alihkan Markah"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "Tampilkan penanda buku"
+msgstr "Alihkan Pencarian"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "Lihat"
+msgstr "Tampilan"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
-#, fuzzy
 msgid "Zoom In"
 msgstr "Perbesar"
 
 #: src/ui/book-help-overlay.ui:114 src/ui/book-viewer.ui:567
 #: src/ui/image-viewer.ui:41
-#, fuzzy
 msgid "Zoom Out"
 msgstr "Perkecil"
 
@@ -940,47 +921,40 @@ msgid "Reset Zoom"
 msgstr ""
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "Gulir"
+msgstr "Alihkan Mode Gulir"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "Bagian saat ini"
+msgstr "Tampilkan Lokasi Saat Ini"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "Anotasi"
+msgstr "Tandai Lokasi Saat Ini"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "Mencari…"
+msgstr "Saat Mencari"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "Bagian saat ini"
+msgstr "Dengan Teks Terpilih"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "Seleksi"
+msgstr "Salin Pilihan"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "Seleksi"
+msgstr "Cari Pilihan"
 
 #: src/ui/book-help-overlay.ui:207
 msgid "Go to Library"
-msgstr ""
+msgstr "Ke Pustaka"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "Tampilkan Informasi Buku"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
@@ -988,7 +962,7 @@ msgstr "Preferensi"
 
 #: src/ui/book-help-overlay.ui:260
 msgid "Print..."
-msgstr ""
+msgstr "Cetak…"
 
 #: src/ui/book-help-overlay.ui:266 src/ui/book-viewer.ui:110
 msgid "Inspector"
@@ -996,7 +970,7 @@ msgstr ""
 
 #: src/ui/book-item.ui:5 src/ui/book-row.ui:5
 msgid "Open in New Window"
-msgstr ""
+msgstr "Buka di Jendela Baru"
 
 #: src/ui/book-item.ui:9 src/ui/book-row.ui:9
 msgid "Open with External App"
@@ -1009,7 +983,7 @@ msgstr "Ekspor Anotasi…"
 
 #: src/ui/book-viewer.ui:6
 msgid "New Window"
-msgstr ""
+msgstr "Jendela Baru"
 
 #: src/ui/book-viewer.ui:22
 #, fuzzy
@@ -1061,7 +1035,7 @@ msgstr "Tampilkan menu pilihan teks"
 
 #: src/ui/book-viewer.ui:106
 msgid "Print…"
-msgstr ""
+msgstr "Cetak…"
 
 #: src/ui/book-viewer.ui:170
 msgid "Book Cannot Be Opened"
@@ -1069,7 +1043,7 @@ msgstr ""
 
 #: src/ui/book-viewer.ui:180
 msgid "Details"
-msgstr ""
+msgstr "Rincian"
 
 #: src/ui/book-viewer.ui:196
 #, fuzzy
@@ -1087,7 +1061,7 @@ msgstr ""
 
 #: src/ui/book-viewer.ui:263 src/ui/selection-popover.ui:17
 msgid "Find"
-msgstr ""
+msgstr "Cari"
 
 #: src/ui/book-viewer.ui:279
 #, fuzzy
@@ -1095,9 +1069,8 @@ msgid "Find in book…"
 msgstr "Temukan dalam buku"
 
 #: src/ui/book-viewer.ui:316
-#, fuzzy
 msgid "Contents"
-msgstr "Tampilkan daftar isi"
+msgstr "Isi"
 
 #: src/ui/book-viewer.ui:389
 msgid "Annotations"
@@ -1165,7 +1138,7 @@ msgstr "Ekspor Anotasi…"
 
 #: src/ui/export-dialog.ui:16
 msgid "Export"
-msgstr ""
+msgstr "Ekspor"
 
 #: src/ui/export-dialog.ui:28
 msgid "Format"
@@ -1196,9 +1169,8 @@ msgid "Copy"
 msgstr "Salin"
 
 #: src/ui/image-viewer.ui:10
-#, fuzzy
 msgid "Save As…"
-msgstr "Simpan berkas"
+msgstr "Simpan Sebagai…"
 
 #: src/ui/image-viewer.ui:25
 msgid "Rotate 90° Counter-Clockwise"
@@ -1215,7 +1187,7 @@ msgstr "Ekspor Anotasi…"
 
 #: src/ui/import-dialog.ui:21
 msgid "Import"
-msgstr ""
+msgstr "Impor"
 
 #: src/ui/import-dialog.ui:33
 msgid ""
@@ -1232,27 +1204,24 @@ msgid "List View"
 msgstr "Lihat"
 
 #: src/ui/library.ui:16
-#, fuzzy
 msgid "Grid View"
-msgstr "Lihat"
+msgstr "Tampilan Kisi"
 
 #: src/ui/library.ui:25 src/ui/library-view.ui:27
 msgid "Open…"
 msgstr "Buka…"
 
 #: src/ui/library.ui:29
-#, fuzzy
 msgid "Import…"
-msgstr "Ekspor Anotasi…"
+msgstr "Impor…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
-msgstr ""
+msgstr "Menu Utama"
 
 #: src/ui/library.ui:119
-#, fuzzy
 msgid "Open"
-msgstr "Buka…"
+msgstr "Buka"
 
 #: src/ui/library.ui:126
 msgid "Library Menu"
@@ -1269,7 +1238,7 @@ msgstr ""
 
 #: src/ui/library.ui:225 src/ui/navbar.ui:36
 msgid "Forward"
-msgstr ""
+msgstr "Maju"
 
 #: src/ui/library-view.ui:21
 #, fuzzy
@@ -1282,9 +1251,8 @@ msgid "Open a book to start reading"
 msgstr "Buka buku untuk memulai membaca"
 
 #: src/ui/navbar.ui:62 src/ui/navbar.ui:269
-#, fuzzy
 msgid "Location"
-msgstr "Kembali ke lokasi sebelumnya"
+msgstr "Lokasi"
 
 #: src/ui/navbar.ui:89
 msgid "Play/Pause Narration"
@@ -1374,11 +1342,11 @@ msgstr "Mesin sintesis ucapan"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
-msgstr ""
+msgstr "Suara"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
-msgstr ""
+msgstr "Kecepatan"
 
 #: src/ui/tts-box.ui:63 src/ui/tts-box.ui:97
 msgid "Right-click to reset"
@@ -1394,11 +1362,11 @@ msgstr ""
 
 #: src/ui/tts-box.ui:162
 msgid "Stop"
-msgstr ""
+msgstr "Berhenti"
 
 #: src/ui/view-preferences-window.ui:5
 msgid "Font"
-msgstr ""
+msgstr "Fonta"
 
 #: src/ui/view-preferences-window.ui:9
 #, fuzzy
@@ -1416,7 +1384,7 @@ msgstr ""
 
 #: src/ui/view-preferences-window.ui:40
 msgid "Font Family"
-msgstr ""
+msgstr "Keluarga Fonta"
 
 #: src/ui/view-preferences-window.ui:43
 msgid "Default Font"
@@ -1431,46 +1399,44 @@ msgid "Sans-serif"
 msgstr ""
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
 msgid "Font Weight"
-msgstr "Terang"
+msgstr "Ketebalan Font"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "Tipis"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "Ekstra Ringan"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
 msgid "Light"
-msgstr "Terang"
+msgstr "Ringan"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "Normal"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "Sedang"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "Semi Tebal"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "Tebal"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "Ekstra Tebal"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "Sangat Tebal"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"
@@ -1486,7 +1452,7 @@ msgstr ""
 
 #: src/ui/view-preferences-window.ui:118
 msgid "Monospace Font"
-msgstr ""
+msgstr "Font Monospace"
 
 #: src/ui/view-preferences-window.ui:135
 msgid "Layout"
@@ -1536,11 +1502,11 @@ msgstr ""
 
 #: src/ui/view-preferences-window.ui:242
 msgid "Color"
-msgstr ""
+msgstr "Warna"
 
 #: src/ui/view-preferences-window.ui:261
 msgid "Behavior"
-msgstr ""
+msgstr "Perilaku"
 
 #: src/ui/view-preferences-window.ui:267
 #, fuzzy

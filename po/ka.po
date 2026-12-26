@@ -786,20 +786,16 @@ msgid "Add Note…"
 msgstr "შენიშვნის დამატება…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
-#, fuzzy
 msgid "Window"
-msgstr "ახალი ფანჯარა"
+msgstr "ფანჯარა"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "JSON ფაილები"
+msgstr "ფაილის გახსნა"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "შემოტანა"
+msgstr "ფაილების შემოტანა"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -807,79 +803,69 @@ msgid "Open a Copy"
 msgstr "ასლის გახსნა"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "სრულ ეკრანზე"
+msgstr "სრულ ეკრანზე რეჟიმის გადართვა"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
-#, fuzzy
 msgid "Close Window"
-msgstr "ახალი ფანჯარა"
+msgstr "ფანჯრის დახურვა"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "გასვლა"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "ზოგადი"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "აპლიკაციის ინფორმაციის ჩვენება"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "მთავარი მენიუ"
+msgstr "მენიუს გახსნა"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "კლავიატურის მალსახმობები"
 
 #: src/ui/book-help-overlay.ui:10
-#, fuzzy
 msgid "Navigation"
-msgstr "თხრობა"
+msgstr "ნავიგაცია"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "წინა"
+msgstr "წინა გვერდი"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "შემდეგი"
+msgstr "შემდეგი გვერდი"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "მარცხნივ გადასვლა"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "გადახვევის რეჟიმი"
+msgstr "ქვემოთ გადახვევა"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "გადახვევის რეჟიმი"
+msgstr "ზემოთ გადახვევა"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "მარჯვნივ გადასვლა"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "წინა სექცია"
+msgstr "წინა მდებარეობაზე გადასვლა"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "შემდეგი სექცია"
+msgstr "შემდეგ მდებარეობაზე გადასვლა"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
@@ -887,33 +873,28 @@ msgid "Sidebar"
 msgstr "გვერდითი პანელი"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "გვერდითი პანელი"
+msgstr "გვერდითი ზოლის გადართვა"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "სარჩევის გადართვა"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "ანოტაციების გარეშე"
+msgstr "ანოტაციების გადართვა"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "სანიშნეების გარეშე"
+msgstr "სანიშნების გადართვა"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "ძებნა"
+msgstr "ძებნის გადართვა"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "ხედის მენიუ"
+msgstr "ხედი"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
@@ -931,56 +912,46 @@ msgid "Reset Zoom"
 msgstr "გადიდების ჩამოყრა"
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "გადახვევის რეჟიმი"
+msgstr "გადახვევის რეჟიმის გადართვა"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "მიმდინარე სექცია"
+msgstr "მიმდინარე მდებარეობის ჩვენება"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "სანიშნეები და ანოტაციები"
+msgstr "მიმდინარე მდებარეობის მონიშვნა"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "ძებნა"
+msgstr "ძებნისას"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "მონიშნულის დაბეჭდვა…"
+msgstr "მონიშნული ტექსტით"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "განყოფილება"
+msgstr "მონიშნულის კოპირება"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "განყოფილება"
+msgstr "მონიშნულის ძებნა"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "ბიბლიოგრაფიაზე გადასვლა"
+msgstr "ბიბლიოთეკაში გადასვლა"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "წიგნის ინფორმაციის ჩვენება"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
-msgstr ""
+msgstr "პარამეტრები"
 
 #: src/ui/book-help-overlay.ui:260
-#, fuzzy
 msgid "Print..."
 msgstr "ბეჭდვა…"
 
@@ -1215,10 +1186,8 @@ msgid "Open…"
 msgstr "გახსნა…"
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "შემოტანა"
+msgstr "შემოტანა…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
@@ -1334,7 +1303,7 @@ msgstr "მეტყველების სინთეზის ძრავ�
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
-msgstr ""
+msgstr "ხმა"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1389,48 +1358,44 @@ msgid "Sans-serif"
 msgstr "Sans-serif"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
-#| msgid "Line Height"
 msgid "Font Weight"
-msgstr "ხაზის სიმაღლე"
+msgstr "შრიფტის სისქე"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "თხელი"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "ძალიან მსუბუქი"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
-#| msgid "Light Style"
 msgid "Light"
-msgstr "ღია სტილი"
+msgstr "მსუბუქი"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "ჩვეულებრივი"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "საშუალო"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "ნახევრად მსხვილი"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "მსხვილი"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "ძალიან მსხვილი"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "ყველაზე მსხვილი"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"

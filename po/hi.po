@@ -786,20 +786,16 @@ msgid "Add Note…"
 msgstr "टिप्पणी जोड़ें…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
-#, fuzzy
 msgid "Window"
-msgstr "नई विंडो"
+msgstr "विंडो"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "फ़ाइल सहेजें"
+msgstr "फ़ाइल खोलें"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
-#| msgid "Import"
 msgid "Import Files"
-msgstr "आयात"
+msgstr "फ़ाइलें आयात करें"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -807,31 +803,28 @@ msgid "Open a Copy"
 msgstr "एक प्रति खोलें"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "पूर्णस्क्रीन"
+msgstr "पूर्ण स्क्रीन टॉगल करें"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
-#, fuzzy
 msgid "Close Window"
-msgstr "नई विंडो"
+msgstr "विंडो बंद करें"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "बाहर निकलें"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "सामान्य"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "ऐप की जानकारी दिखाएँ"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "मुख्य मेनू"
+msgstr "मेनू खोलें"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
@@ -839,47 +832,40 @@ msgid "Keyboard Shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
 
 #: src/ui/book-help-overlay.ui:10
-#, fuzzy
 msgid "Navigation"
-msgstr "वर्णन"
+msgstr "नेविगेशन"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "पिछला"
+msgstr "पिछला पृष्ठ"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
-msgstr "अगला"
+msgstr "अगला पृष्ठ"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "बाईं ओर जाएँ"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "स्क्रॉल का मोड"
+msgstr "नीचे स्क्रॉल करें"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "स्क्रॉल का मोड"
+msgstr "ऊपर स्क्रॉल करें"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "दाईं ओर जाएँ"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "पिछले स्थान पर वापस जाएँ"
+msgstr "पिछले स्थान पर जाएँ"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "अगले खंड पर जाएँ"
+msgstr "अगले स्थान पर जाएँ"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
@@ -887,33 +873,28 @@ msgid "Sidebar"
 msgstr "पार्श्वपट्टी"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "साइडबार टॉगल करें"
+msgstr "पार्श्वपट्टी दिखाएँ या छिपाएँ"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "विषय-सूची दिखाएँ या छिपाएँ"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "कोई एनोटेशन नहीं"
+msgstr "टिप्पणियाँ दिखाएँ या छिपाएँ"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "कोई पुस्तचिह्न नहीं"
+msgstr "पुस्तक-चिह्न दिखाएँ या छिपाएँ"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "साइडबार टॉगल करें"
+msgstr "खोज दिखाएँ या छिपाएँ"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "दर्शक"
+msgstr "दृश्य"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
@@ -931,58 +912,48 @@ msgid "Reset Zoom"
 msgstr "ज़ूम रीसेट"
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "स्क्रॉल का मोड"
+msgstr "स्क्रॉल मोड टॉगल करें"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "वर्तमान अनुभाग"
+msgstr "वर्तमान स्थान दिखाएँ"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "पुस्तचिन्ह और एनोटेशन"
+msgstr "वर्तमान स्थान पर पुस्तक-चिह्न लगाएँ"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "खोजें"
+msgstr "खोज के दौरान"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "चयन प्रिंट करें…"
+msgstr "चयन होने पर"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "अनुभाग"
+msgstr "चयन कॉपी करें"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "अनुभाग"
+msgstr "चयन खोजें"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Go to Bibliography"
 msgid "Go to Library"
-msgstr "ग्रंथसूची पर जाएं"
+msgstr "पुस्तकालय पर जाएँ"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "पुस्तक की जानकारी दिखाएँ"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
 msgstr "प्राथमिकताएँ"
 
 #: src/ui/book-help-overlay.ui:260
-#, fuzzy
 msgid "Print..."
-msgstr "प्रिंट…"
+msgstr "प्रिंट करें…"
 
 #: src/ui/book-help-overlay.ui:266 src/ui/book-viewer.ui:110
 msgid "Inspector"
@@ -1215,10 +1186,8 @@ msgid "Open…"
 msgstr "खोलें…"
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import"
 msgid "Import…"
-msgstr "आयात"
+msgstr "आयात करें…"
 
 #: src/ui/library.ui:76
 msgid "Main Menu"
@@ -1334,7 +1303,7 @@ msgstr "वाक् संश्लेषण इंजन"
 
 #: src/ui/tts-box.ui:33
 msgid "Voice"
-msgstr ""
+msgstr "आवाज़"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1389,48 +1358,44 @@ msgid "Sans-serif"
 msgstr "सैन्स-सेरिफ़"
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
-#| msgid "Line Height"
 msgid "Font Weight"
-msgstr "रेखा की ऊंचाई"
+msgstr "फ़ॉन्ट भार"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "पतला"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "अत्यंत हल्का"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
-#| msgid "Light Style"
 msgid "Light"
-msgstr "हल्की शैली"
+msgstr "हल्का"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "सामान्य"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "मध्यम"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "अर्ध-मोटा"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "मोटा"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "अधिक मोटा"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "अत्यंत मोटा"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"

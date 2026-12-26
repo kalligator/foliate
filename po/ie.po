@@ -273,7 +273,7 @@ msgstr ""
 #: src/app.js:181 src/library.js:54 src/library.js:463
 #: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
 msgid "Cancel"
-msgstr ""
+msgstr "Anullar"
 
 #: src/app.js:225
 #, javascript-format
@@ -565,12 +565,12 @@ msgstr ""
 #: src/library.js:70 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
 #: src/ui/tts-box.ui:136
 msgid "Previous"
-msgstr ""
+msgstr "Precedent"
 
 #: src/library.js:71 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:140
 #: src/ui/tts-box.ui:153
 msgid "Next"
-msgstr ""
+msgstr "Sequent"
 
 #: src/library.js:72
 msgid "Last"
@@ -606,7 +606,7 @@ msgstr ""
 #: src/library.js:464 src/library.js:721 src/ui/book-item.ui:25
 #: src/ui/book-row.ui:25
 msgid "Remove"
-msgstr ""
+msgstr "Remover"
 
 #: src/library.js:494
 msgid "Failed to Open"
@@ -729,7 +729,7 @@ msgstr "Serchar"
 
 #: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
-msgstr ""
+msgstr "Predefinit"
 
 #: src/themes.js:13
 msgid "Gray"
@@ -802,17 +802,15 @@ msgstr "Adjunter libres..."
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
 msgid "Window"
-msgstr ""
+msgstr "Fenestre"
 
 #: src/ui/app-help-overlay.ui:14 src/ui/book-help-overlay.ui:189
-#, fuzzy
 msgid "Open File"
-msgstr "Gardar li file"
+msgstr "Aperter un file"
 
 #: src/ui/app-help-overlay.ui:20 src/ui/book-help-overlay.ui:195
-#, fuzzy
 msgid "Import Files"
-msgstr "Importar anotationes..."
+msgstr "Importar files"
 
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
@@ -820,30 +818,28 @@ msgid "Open a Copy"
 msgstr "Aperter un copie"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
-#, fuzzy
 msgid "Toggle Fullscreen"
-msgstr "Plen-ecran"
+msgstr "Alternar plen ecran"
 
 #: src/ui/app-help-overlay.ui:38 src/ui/book-help-overlay.ui:213
 msgid "Close Window"
-msgstr ""
+msgstr "Cluder li fenestre"
 
 #: src/ui/app-help-overlay.ui:44 src/ui/book-help-overlay.ui:219
 msgid "Quit"
-msgstr ""
+msgstr "Surtir"
 
 #: src/ui/app-help-overlay.ui:51 src/ui/book-help-overlay.ui:226
 msgid "General"
-msgstr ""
+msgstr "General"
 
 #: src/ui/app-help-overlay.ui:55 src/ui/book-help-overlay.ui:236
 msgid "Show App Information"
-msgstr ""
+msgstr "Monstrar information pri li application"
 
 #: src/ui/app-help-overlay.ui:61 src/ui/book-help-overlay.ui:242
-#, fuzzy
 msgid "Open Menu"
-msgstr "Menú"
+msgstr "Aperter li menú"
 
 #: src/ui/app-help-overlay.ui:67 src/ui/book-help-overlay.ui:254
 #: src/ui/book-viewer.ui:32 src/ui/library.ui:47
@@ -852,45 +848,39 @@ msgstr "Rapid-tastes"
 
 #: src/ui/book-help-overlay.ui:10
 msgid "Navigation"
-msgstr ""
+msgstr "Navigation"
 
 #: src/ui/book-help-overlay.ui:14
-#, fuzzy
 msgid "Previous Page"
-msgstr "Retornar al precedent localisation"
+msgstr "Precedent págine"
 
 #: src/ui/book-help-overlay.ui:20
-#, fuzzy
 msgid "Next Page"
 msgstr "Sequent págine"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
-msgstr ""
+msgstr "Ear a levul"
 
 #: src/ui/book-help-overlay.ui:32
-#, fuzzy
 msgid "Scroll Down"
-msgstr "Rulat"
+msgstr "Rular ad bass"
 
 #: src/ui/book-help-overlay.ui:38
-#, fuzzy
 msgid "Scroll Up"
-msgstr "Rulat"
+msgstr "Rular ad alt"
 
 #: src/ui/book-help-overlay.ui:44
 msgid "Go Right"
-msgstr ""
+msgstr "Ear a dextri"
 
 #: src/ui/book-help-overlay.ui:50
-#, fuzzy
 msgid "Jump to Previous Location"
-msgstr "Retornar al precedent localisation"
+msgstr "Saltar al precedent position"
 
 #: src/ui/book-help-overlay.ui:56
-#, fuzzy
 msgid "Jump to Next Location"
-msgstr "Ear al sequent págine"
+msgstr "Saltar al sequent position"
 
 #: src/ui/book-help-overlay.ui:63 src/ui/book-viewer.ui:540
 #: src/ui/library.ui:111 src/ui/library.ui:210
@@ -899,33 +889,28 @@ msgid "Sidebar"
 msgstr "Monstrar li panel láteral"
 
 #: src/ui/book-help-overlay.ui:67
-#, fuzzy
 msgid "Toggle Sidebar"
-msgstr "Usar li panel láteral"
+msgstr "Alternar li lateral panel"
 
 #: src/ui/book-help-overlay.ui:73
 msgid "Toggle Table of Contents"
-msgstr ""
+msgstr "Alternar li tábul de materies"
 
 #: src/ui/book-help-overlay.ui:79
-#, fuzzy
 msgid "Toggle Annotations"
-msgstr "Anotationes"
+msgstr "Alternar li annotationes"
 
 #: src/ui/book-help-overlay.ui:85
-#, fuzzy
 msgid "Toggle Bookmarks"
-msgstr "Marca-págines"
+msgstr "Alternar li marca-págines"
 
 #: src/ui/book-help-overlay.ui:91
-#, fuzzy
 msgid "Toggle Search"
-msgstr "Usar li panel láteral"
+msgstr "Alternar li sercha"
 
 #: src/ui/book-help-overlay.ui:98
-#, fuzzy
 msgid "View"
-msgstr "Menú"
+msgstr "Viste"
 
 #: src/ui/book-help-overlay.ui:108 src/ui/book-viewer.ui:583
 #: src/ui/image-viewer.ui:55
@@ -945,49 +930,40 @@ msgid "Reset Zoom"
 msgstr ""
 
 #: src/ui/book-help-overlay.ui:132
-#, fuzzy
 msgid "Toggle Scrolled Mode"
-msgstr "Rulat"
+msgstr "Alternar li mode de rulation"
 
 #: src/ui/book-help-overlay.ui:138
-#, fuzzy
 msgid "Show Current Location"
-msgstr "Li actual capitul"
+msgstr "Monstrar li actual position"
 
 #: src/ui/book-help-overlay.ui:144
-#, fuzzy
 msgid "Bookmark Current Location"
-msgstr "Anotationes"
+msgstr "Marcar li actual position"
 
 #: src/ui/book-help-overlay.ui:151
-#, fuzzy
 msgid "In Search"
-msgstr "Serchar"
+msgstr "In sercha"
 
 #: src/ui/book-help-overlay.ui:168
-#, fuzzy
 msgid "With Selection"
-msgstr "Li actual capitul"
+msgstr "Con selection"
 
 #: src/ui/book-help-overlay.ui:172
-#, fuzzy
 msgid "Selection Copy"
-msgstr "Section"
+msgstr "Copiar li selection"
 
 #: src/ui/book-help-overlay.ui:178
-#, fuzzy
 msgid "Selection Search"
-msgstr "Section"
+msgstr "Serchar li selection"
 
 #: src/ui/book-help-overlay.ui:207
-#, fuzzy
-#| msgid "Library"
 msgid "Go to Library"
-msgstr "Biblioteca"
+msgstr "Ear al biblioteca"
 
 #: src/ui/book-help-overlay.ui:230
 msgid "Show Book Information"
-msgstr ""
+msgstr "Monstrar information pri li libre"
 
 #: src/ui/book-help-overlay.ui:248 src/ui/book-viewer.ui:82
 msgid "Preferences"
@@ -995,7 +971,7 @@ msgstr "Preferenties"
 
 #: src/ui/book-help-overlay.ui:260
 msgid "Print..."
-msgstr ""
+msgstr "Printar…"
 
 #: src/ui/book-help-overlay.ui:266 src/ui/book-viewer.ui:110
 msgid "Inspector"
@@ -1175,7 +1151,7 @@ msgstr ""
 
 #: src/ui/export-dialog.ui:28
 msgid "Format"
-msgstr ""
+msgstr "Formate"
 
 #: src/ui/export-dialog.ui:29
 msgid "Choose “JSON” if you plan on importing annotations back to Foliate"
@@ -1223,7 +1199,7 @@ msgstr "Importar anotationes..."
 
 #: src/ui/import-dialog.ui:21
 msgid "Import"
-msgstr ""
+msgstr "Importar"
 
 #: src/ui/import-dialog.ui:33
 msgid ""
@@ -1249,10 +1225,8 @@ msgid "Open…"
 msgstr "Aperter..."
 
 #: src/ui/library.ui:29
-#, fuzzy
-#| msgid "Import Annotations…"
 msgid "Import…"
-msgstr "Importar anotationes..."
+msgstr "Importar…"
 
 #: src/ui/library.ui:76
 #, fuzzy
@@ -1260,9 +1234,8 @@ msgid "Main Menu"
 msgstr "Menú"
 
 #: src/ui/library.ui:119
-#, fuzzy
 msgid "Open"
-msgstr "Aperter..."
+msgstr "Aperter"
 
 #: src/ui/library.ui:126
 #, fuzzy
@@ -1276,7 +1249,7 @@ msgstr "Sercha..."
 
 #: src/ui/library.ui:218 src/ui/navbar.ui:22
 msgid "Back"
-msgstr ""
+msgstr "Retro"
 
 #: src/ui/library.ui:225 src/ui/navbar.ui:36
 msgid "Forward"
@@ -1382,9 +1355,8 @@ msgid "Speech engine"
 msgstr "Motor de sintese de voce"
 
 #: src/ui/tts-box.ui:33
-#, fuzzy
 msgid "Voice"
-msgstr "Actor"
+msgstr "Voce"
 
 #: src/ui/tts-box.ui:53
 msgid "Speed"
@@ -1404,11 +1376,11 @@ msgstr ""
 
 #: src/ui/tts-box.ui:162
 msgid "Stop"
-msgstr ""
+msgstr "Stoppar"
 
 #: src/ui/view-preferences-window.ui:5
 msgid "Font"
-msgstr ""
+msgstr "Fonde"
 
 #: src/ui/view-preferences-window.ui:9
 msgid "Font Size"
@@ -1440,46 +1412,44 @@ msgid "Sans-serif"
 msgstr ""
 
 #: src/ui/view-preferences-window.ui:56
-#, fuzzy
 msgid "Font Weight"
-msgstr "Altore de lineas"
+msgstr "Gravore del fonte"
 
 #: src/ui/view-preferences-window.ui:61
 msgid "Thin"
-msgstr ""
+msgstr "Tenui"
 
 #: src/ui/view-preferences-window.ui:62
 msgid "Extra Light"
-msgstr ""
+msgstr "Extra levi"
 
 #: src/ui/view-preferences-window.ui:63
-#, fuzzy
 msgid "Light"
-msgstr "Lucid"
+msgstr "Levi"
 
 #: src/ui/view-preferences-window.ui:64
 msgid "Regular"
-msgstr ""
+msgstr "Regulari"
 
 #: src/ui/view-preferences-window.ui:65
 msgid "Medium"
-msgstr ""
+msgstr "Medial"
 
 #: src/ui/view-preferences-window.ui:66
 msgid "Semi Bold"
-msgstr ""
+msgstr "Semi grass"
 
 #: src/ui/view-preferences-window.ui:67
 msgid "Bold"
-msgstr ""
+msgstr "Grass"
 
 #: src/ui/view-preferences-window.ui:68
 msgid "Extra Bold"
-msgstr ""
+msgstr "Extra grass"
 
 #: src/ui/view-preferences-window.ui:69
 msgid "Black"
-msgstr ""
+msgstr "Ultra grass"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"
@@ -1550,7 +1520,7 @@ msgstr ""
 
 #: src/ui/view-preferences-window.ui:261
 msgid "Behavior"
-msgstr ""
+msgstr "Conduida"
 
 #: src/ui/view-preferences-window.ui:267
 #, fuzzy
