@@ -45,7 +45,7 @@ export const ImageViewer = GObject.registerClass({
         this._image.add_controller(utils.connect(new Gtk.GestureZoom(), {
             'begin': () => this.#pinchScale = this.#scale,
             'scale-changed': (_, scale) => {
-                this.#scale = this.#pinchScale * scale
+                this.#scale = this.#boundedScale(this.#pinchScale * scale)
                 this.#update()
             },
         }))
@@ -54,10 +54,11 @@ export const ImageViewer = GObject.registerClass({
         }), {
             'scroll': (controller, _, dy) => {
                 const state = controller.get_current_event_state()
-                if (state & Gdk.ModifierType.CONTROL_MASK) {
+                if (state & Gdk.ModifierType.CONTROL_MASK && dy !== 0) {
                     this.zoom(dy < 0 ? 0.1 : -0.1)
                     return true
                 }
+                return false
             },
         }))
         this.insert_action_group('img', this.actionGroup)
@@ -75,8 +76,13 @@ export const ImageViewer = GObject.registerClass({
     }
     zoom(d) {
         if (d == null) this.#scale = 1
-        else this.#scale += d
+        else this.#scale = this.#boundedScale(this.#scale + d)
         this.#update()
+    }
+    #boundedScale(scale) {
+        // Preserve the original zoom limits for every input method.
+        // Control-wheel and pinch must not request zero or unbounded images.
+        return Number.isFinite(scale) ? Math.min(3, Math.max(0.25, scale)) : this.#scale
     }
     rotate(degree) {
         this.#rotation = (this.#rotation + degree) % 360
@@ -86,14 +92,15 @@ export const ImageViewer = GObject.registerClass({
         const { pixbuf } = this
         const { width, height } = pixbuf
         const scale = this.#scale
-        this._image.set_pixbuf(pixbuf.scale_simple(width * scale, height * scale,
+        this._image.set_pixbuf(pixbuf.scale_simple(Math.max(1, Math.round(width * scale)),
+            Math.max(1, Math.round(height * scale)),
             GdkPixbuf.InterpType.BILINEAR).rotate_simple(this.#rotation))
         this.#updateActions()
     }
     #updateActions() {
         const scale = this.#scale
-        this.actionGroup.lookup_action('zoom-in').enabled = true
-        this.actionGroup.lookup_action('zoom-out').enabled = true
+        this.actionGroup.lookup_action('zoom-in').enabled = scale < 3
+        this.actionGroup.lookup_action('zoom-out').enabled = scale > 0.25
         this.actionGroup.lookup_action('zoom-restore').enabled = scale !== 1
     }
 })
