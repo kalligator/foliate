@@ -252,6 +252,7 @@ class Reader {
     // the marker currently shown, as `{ column, ratio, section }`, or `null`
     #marker = null
     #narrationEpoch = 0
+    #narrationMoveDepth = 0
     #narrationMarkerDirty = false
     // where the reader was at the last relocation
     // a marker is only made obsolete when the position actually moved,
@@ -264,32 +265,70 @@ class Reader {
         hyphenate: true,
         invert: false,
     }
-    startNarration() {
+    startNarration(saved) {
         const tts = this.view.tts
         if (!tts) return
         const range = this.view.lastLocation?.range
+        if (saved?.cfi) try {
+            const { index, anchor } = this.view.resolveCFI(saved.cfi) ?? {}
+            const content = this.view.renderer.getContents().find(x => x.doc === tts.doc)
+            if (content?.index === index && index === saved.index && typeof anchor === 'function') {
+                const target = anchor(tts.doc)
+                // Resume only from the same reading viewport, or a target still
+                // visible after reflow. Never navigate back to an old chapter.
+                if (target?.startContainer && (saved.viewport === this.view.lastLocation?.cfi
+                    || (range?.startContainer?.ownerDocument === tts.doc
+                        && range.isPointInRange(target.startContainer, target.startOffset)))) {
+                    const ssml = tts.from(target)
+                    if (ssml) return ssml
+                }
+            }
+        } catch (e) { console.debug('Narration anchor no longer resolves', e) }
         return range?.startContainer?.ownerDocument === tts.doc
             ? tts.from(range) : tts.start()
     }
+    #rememberNarration(range, precision) {
+        if (!range) return
+        const doc = range.startContainer.ownerDocument
+        const content = this.view.renderer.getContents().find(x => x.doc === doc)
+        if (!content) return
+        try {
+            const anchor = range.cloneRange()
+            anchor.collapse(true)
+            const cfi = this.view.getCFI(content.index, anchor)
+            emit({ type: 'narration-position', position: {
+                cfi, index: content.index, precision, viewport: this.view.lastLocation?.cfi ?? null,
+            } })
+        } catch (e) { console.debug('Could not anchor narration', e) }
+    }
+    async #duringNarrationMove(move) {
+        this.#narrationMoveDepth++
+        try { return await move() }
+        finally { this.#narrationMoveDepth-- }
+    }
     async followNarrationStart() {
-        if (!this.#showReadingMarker) return
         const tts = this.view.tts
         const range = tts?.getSpeechRange()
         if (!range) return
+        // The engine has actually started this unit. Even without word marks,
+        // its start is meaningful, unlike an estimated speaking position.
+        this.#rememberNarration(range, 'utterance')
+        if (!this.#showReadingMarker) return
         const epoch = ++this.#narrationEpoch
         // BEGIN corresponds to a real utterance. Engines without word marks
         // can still follow its source block, rather than estimating words.
-        await this.view.renderer.scrollToAnchor?.(range, true)
+        await this.#duringNarrationMove(() => this.view.renderer.scrollToAnchor?.(range, true))
         this.#markNarrationRange(range, epoch)
     }
     async setNarrationMark(mark) {
         const tts = this.view.tts
         const range = tts?.getSpeechRange(mark)
         if (!range) return
+        this.#rememberNarration(range, 'mark')
         const epoch = ++this.#narrationEpoch
         // Preserve the established word-mark scrolling behavior even when the
         // optional margin marker is disabled.
-        await tts.setMark(mark)
+        await this.#duringNarrationMove(() => tts.setMark(mark))
         this.#markNarrationRange(range, epoch)
     }
     stopNarrationTracking() {
@@ -324,7 +363,7 @@ class Reader {
         const renderer = this.view.renderer
         const before = renderer.index ?? renderer.getContents()[0]?.index
         if (before == null || typeof renderer.nextSection !== 'function') return false
-        await renderer.nextSection()
+        await this.#duringNarrationMove(() => renderer.nextSection())
         const after = renderer.index ?? renderer.getContents()[0]?.index
         return after != null && before !== after
     }
@@ -530,7 +569,12 @@ class Reader {
     }
     #handleEvents() {
         this.view.addEventListener('relocate', e => {
-            const { cfi, section } = e.detail
+            const { cfi, section, reason } = e.detail
+            // Handle renderer-native page/touch turns and scrolling, not the
+            // selection-anchor relocations issued by speech itself.
+            if (!this.#narrationMoveDepth && this.#lastCFI !== null && cfi !== this.#lastCFI
+                && ['page', 'snap', 'scroll'].includes(reason))
+                emit({ type: 'manual-navigation' })
             // the reader also relocates without going anywhere, e.g. when re-rendering
             // after a resize, so only a change of position — turning pages —
             // is what makes the marker point at the wrong place
@@ -591,11 +635,13 @@ class Reader {
             e.preventDefault()
             emit({ type: 'external-link', ...e.detail })
         })
-        this.view.addEventListener('link', e =>
+        this.view.addEventListener('link', e => {
+            emit({ type: 'manual-navigation' })
             this.#footnoteHandler.handle(this.book, e)?.catch(err => {
                 console.warn(err)
                 this.view.goTo(e.detail.href)
-            }))
+            })
+        })
         this.view.addEventListener('load', e => this.#onLoad(e))
         this.view.history.addEventListener('index-change', e => {
             const { canGoBack, canGoForward } = e.target

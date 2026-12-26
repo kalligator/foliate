@@ -195,6 +195,7 @@ GObject.registerClass({
     Signals: {
         'book-ready': { param_types: [GObject.TYPE_JSOBJECT] },
         'manual-navigation': {},
+        'narration-position': { param_types: [GObject.TYPE_JSOBJECT] },
         'book-error': { param_types: [GObject.TYPE_JSOBJECT] },
         'dialog-open': { param_types: [GObject.TYPE_JSOBJECT] },
         'dialog-close': { param_types: [GObject.TYPE_JSOBJECT] },
@@ -269,6 +270,7 @@ GObject.registerClass({
                 initSelection()
             }
             else if (payload.type === 'pinch-zoom') this.#pinchFactor = payload.scale
+            else if (payload.type === 'manual-navigation') this.emit('manual-navigation')
             else if (payload.type === 'history-index-change') {
                 this.actionGroup.lookup_action('back').enabled = payload.canGoBack
                 this.actionGroup.lookup_action('forward').enabled = payload.canGoForward
@@ -321,10 +323,10 @@ GObject.registerClass({
         gestureForward.set_button(9)
         gestureBack.set_button(8)
         this.#webView.add_controller(utils.connect(gestureForward, {
-            'pressed': () => this.#exec('reader.view.history.forward'),
+            'pressed': () => this.forward(),
         }))
         this.#webView.add_controller(utils.connect(gestureBack, {
-            'pressed': () => this.#exec('reader.view.history.back'),
+            'pressed': () => this.back(),
         }))
 
         const applyStyle = () => this.#applyStyle().catch(e => console.error(e))
@@ -475,13 +477,13 @@ GObject.registerClass({
     forward() { return this.#manualExec('reader.view.history.forward') }
     search(x) { return this.#webView.iter('reader.view.search', x) }
     clearSearch() { return this.#webView.iter('reader.view.clearSearch') }
-    showAnnotation(x) { return this.#exec('reader.view.showAnnotation', x) }
+    showAnnotation(x) { return this.#manualExec('reader.view.showAnnotation', x) }
     addAnnotation(x) { return this.#exec('reader.view.addAnnotation', x) }
     deleteAnnotation(x) { return this.#exec('reader.view.deleteAnnotation', x) }
     print() { return this.#exec('reader.print') }
     showReadingMarker(x) { return this.#exec('reader.restoreMarker', x) }
     initTTS(x) { return this.#exec('reader.view.initTTS', x) }
-    ttsStart() { return this.#exec('reader.startNarration') }
+    ttsStart(position) { return this.#exec('reader.startNarration', position ?? null) }
     ttsNextSection() { return this.#exec('reader.advanceNarrationSection') }
     ttsPrev(x) { return this.#exec('reader.view.tts.prev', x) }
     ttsNext(x) { return this.#exec('reader.view.tts.next', x) }
@@ -625,6 +627,10 @@ export const BookViewer = GObject.registerClass({
             'show-image': (_, x) => this.#showImage(x),
             'reading-marker-set': (_, { marker }) => this.#data?.saveReadingMarker(marker),
             'reading-marker-clear': () => this.#data?.clearReadingMarker(),
+            'narration-position': (_, { position }) => {
+                if (this._navbar.tts_box.state === 'playing')
+                    this.#data?.rememberNarrationPosition(position)
+            },
             'show-selection': (_, x) => this.#showSelection(x),
             'dialog-open': () => {
                 this._headerbar_revealer.visible = false
@@ -798,10 +804,11 @@ export const BookViewer = GObject.registerClass({
         // TTS
         this._view.connect('manual-navigation', () => {
             if (this._navbar.tts_box.state !== 'stopped') this._navbar.tts_box.stop()
+            this.#data?.clearNarrationPosition()
         })
         utils.connect(this._navbar.tts_box, {
             'init': () => this._view.initTTS(),
-            'start': () => this._view.ttsStart(),
+            'start': () => this._view.ttsStart(this.#data?.narrationPosition),
             'resume': () => this._view.ttsResume(),
             'backward': () => this._view.ttsPrev(),
             'forward': () => this._view.ttsNext(),
@@ -809,7 +816,10 @@ export const BookViewer = GObject.registerClass({
             'forward-paused': () => this._view.ttsNext(true),
             'highlight': (_, mark) => this._view.ttsSetMark(mark),
             'utterance-begin': () => this._view.ttsUtteranceBegin(),
-            'narration-inactive': () => this._view.ttsInactive().catch(console.error),
+            'narration-inactive': () => {
+                this.#data?.flushNarrationPosition()
+                this._view.ttsInactive().catch(console.error)
+            },
             'next-section': () => this._view.ttsNextSection(),
         })
         utils.connect(this._navbar.media_overlay_box, {
@@ -1051,8 +1061,10 @@ export const BookViewer = GObject.registerClass({
                         : format.vprintf(_('‘%s’'), [text])
             utils.setClipboardText(result, this.root)
         }
-        else if (action === 'speak-from-here')
+        else if (action === 'speak-from-here') {
+            this.#data?.clearNarrationPosition()
             this._navbar.tts_box.speak(payload.ssml)
+        }
     }
     #createOverlay({ index }) {
         if (!this.#data) return
@@ -1161,7 +1173,10 @@ export const BookViewer = GObject.registerClass({
     showHelpOverlay() {
         utils.showHelpOverlay('book-help-overlay', this.root)
     }
-    stopNarration() { return this._navbar.tts_box.kill() }
+    stopNarration() {
+        this.#data?.flushNarrationPosition()
+        return this._navbar.tts_box.kill()
+    }
     vfunc_unroot() {
         this.stopNarration()
         this._view.viewSettings.unbindSettings()

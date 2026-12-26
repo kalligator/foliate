@@ -98,6 +98,59 @@ export class BookData {
         this.storage.set('readingMarker', null, false)
         this.#writeNow()
     }
+    #narrationDirty = false
+    #narrationCheckpoint = 0
+    #lastNarrationWrite = 0
+    get narrationPosition() {
+        const position = this.storage.get('narrationPosition', null)
+        if (!position || typeof position.cfi !== 'string'
+            || !Number.isInteger(position.index) || position.index < 0
+            || !['mark', 'utterance'].includes(position.precision)) return null
+        return position
+    }
+    rememberNarrationPosition(position) {
+        // Only a local CFI, not the spoken text or voice audio, is stored.
+        this.storage.set('narrationPosition', position, false)
+        this.#narrationDirty = true
+        // Coalesce word marks to at most one checkpoint every five seconds.
+        // The first actual utterance is recorded immediately; normal pause,
+        // stop and close still flush the latest position synchronously.
+        const elapsed = GLib.get_monotonic_time() - this.#lastNarrationWrite
+        if (!this.#lastNarrationWrite || elapsed >= 5_000_000) this.flushNarrationPosition()
+        else if (!this.#narrationCheckpoint) {
+            this.#narrationCheckpoint = GLib.timeout_add(GLib.PRIORITY_DEFAULT_IDLE,
+                Math.ceil((5_000_000 - elapsed) / 1000), () => {
+                    this.#narrationCheckpoint = 0
+                    this.flushNarrationPosition()
+                    return GLib.SOURCE_REMOVE
+                })
+        }
+    }
+    #cancelNarrationCheckpoint() {
+        if (this.#narrationCheckpoint) GLib.source_remove(this.#narrationCheckpoint)
+        this.#narrationCheckpoint = 0
+    }
+    flushNarrationPosition() {
+        this.#cancelNarrationCheckpoint()
+        if (!this.#narrationDirty) return
+        const position = this.narrationPosition
+        if (position) {
+            this.storage.set('narrationPosition', {
+                ...position, viewport: this.storage.get('lastLocation', null) ?? position.viewport,
+            }, false)
+            this.#writeNow()
+            this.#lastNarrationWrite = GLib.get_monotonic_time()
+        }
+        this.#narrationDirty = false
+    }
+    clearNarrationPosition() {
+        this.#cancelNarrationCheckpoint()
+        this.#lastNarrationWrite = 0
+        this.#narrationDirty = false
+        if (!this.narrationPosition) return
+        this.storage.set('narrationPosition', null, false)
+        this.#writeNow()
+    }
     #writeNow() {
         try {
             this.storage.saveNow()
@@ -152,6 +205,7 @@ class BookDataStore {
         const views = this.#views.get(key)
         views.delete(view)
         if (!views.size) {
+            this.#map.get(key)?.flushNarrationPosition()
             this.#map.delete(key)
             this.#views.delete(key)
         }
