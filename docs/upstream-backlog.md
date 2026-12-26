@@ -53,3 +53,15 @@ Priority: reproducible data-loss/crash/security bugs; reader layout, appearance 
 - [#1699](https://github.com/johnfactotum/foliate/issues/1699), [#1756](https://github.com/johnfactotum/foliate/issues/1756): white region and text scaling; reproduce across WebKit versions, scaling and reader modes. Not declared fixed.
 - [#1760](https://github.com/johnfactotum/foliate/issues/1760): catalog JSON shown as book and list crash; reproduce with synthetic library before touching real user data.
 - [#1703](https://github.com/johnfactotum/foliate/issues/1703): publisher line-height override.
+
+## Release gate: whole paginated spreads
+
+A two-column EPUB must settle on two complete columns, never show clipped fragments of preceding or following columns after page turns, chapter changes, resizing, or zoom. This remains open, not solved by the short-chapter smoke test. Relevant upstream reports: [#1690](https://github.com/johnfactotum/foliate/issues/1690), [#1685](https://github.com/johnfactotum/foliate/issues/1685), [#1543](https://github.com/johnfactotum/foliate/issues/1543), [#1669](https://github.com/johnfactotum/foliate/issues/1669), [#1756](https://github.com/johnfactotum/foliate/issues/1756).
+
+Review existing renderer patches before inventing a new fix:
+
+- [foliate-js #165](https://github.com/johnfactotum/foliate-js/pull/165), [@islam-adli](https://github.com/islam-adli): keeps loading chapter iframes in layout, addressing WebKit's effective zoom initialization even at nominal 100%; alternative to the existing #1723 zoom workaround. Evaluate separately, then avoid redundant workarounds if verified.
+- [foliate-js #179](https://github.com/johnfactotum/foliate-js/pull/179), [@r13922134](https://github.com/r13922134): prevents delayed touch snap interrupting an active chapter change.
+- [foliate-js #166](https://github.com/johnfactotum/foliate-js/pull/166), [@tokyovigilante](https://github.com/tokyovigilante): guard measurement, restyling and render while a section is not ready.
+
+Test long multi-page original synthetic EPUBs (not just one-page chapters), both 100% and fractional zoom, 100% and 125% interface text scaling, multiple page/chapter transitions and resizing, including dark mode. Measure frame/viewport geometry and page-boundary alignment, and inspect settled rendered spreads. Preserve original contributor attribution. Only implement an additional correction once the existing relevant patches have been evaluated and the fault demonstrably remains.
