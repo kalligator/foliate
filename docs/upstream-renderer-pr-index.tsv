@@ -1,0 +1,41 @@
+pr	title	contributor	draft	upstream_url	status
+189	Fixed layout: keep the current place when a spread fails to load	fairnightzz	False	https://github.com/johnfactotum/foliate-js/pull/189	Imported; verified failed fixed-layout load and retry
+188	Paginator: keep the current place when a section fails to load	fairnightzz	False	https://github.com/johnfactotum/foliate-js/pull/188	Imported; verified failed paginated load and retry
+187	EPUB: speed up opening books with many files	fairnightzz	False	https://github.com/johnfactotum/foliate-js/pull/187	Imported; 10135 path equivalence checks passed, synthetic plain path faster
+180	Allow starting a media overlay at an EPUB href	diregoblin	False	https://github.com/johnfactotum/foliate-js/pull/180	Pending individual verification
+179	Prevent a touch snap from interrupting an active chapter turn	r13922134	False	https://github.com/johnfactotum/foliate-js/pull/179	Imported; original WebKit race test passed
+178	Preserve EPUB SVG XLink targets and follow them in the reader	r13922134	False	https://github.com/johnfactotum/foliate-js/pull/178	Pending individual verification
+177	TTS: skip ruby annotations in generated SSML	r13922134	False	https://github.com/johnfactotum/foliate-js/pull/177	Pending individual verification
+174	Align horizontal headers and footers with page order	Boulea7	False	https://github.com/johnfactotum/foliate-js/pull/174	Pending individual verification
+168	Media Overlay: compare section index when finding highlighted doc	W-Floyd	False	https://github.com/johnfactotum/foliate-js/pull/168	Pending individual verification
+166	Paginator: lay out, restyle and measure a View only while it is loaded	tokyovigilante	False	https://github.com/johnfactotum/foliate-js/pull/166	Imported; mixed-layout stress passed
+165	Keep chapter frames in layout to preserve WebKit zoom	islam-adli	False	https://github.com/johnfactotum/foliate-js/pull/165	Imported; combined pagination tests pass, actual clipping open
+163	Fix `external-link` event emitting `href_` instead of `href`	djinnalexio	False	https://github.com/johnfactotum/foliate-js/pull/163	Imported; actual original external href/query event verified
+162	Handle missing epub:type in landmarks	RuneShell	False	https://github.com/johnfactotum/foliate-js/pull/162	Imported; missing landmark type repro passed
+161	Fix PDF opening with null outline destinations	AhmadRun	False	https://github.com/johnfactotum/foliate-js/pull/161	Imported; synthetic null outline repro passed
+160	Protect against malformed MOBI records	carlkibler	True	https://github.com/johnfactotum/foliate-js/pull/160	Pending individual verification
+159	Let embedders disable paginator touch swipes	carlkibler	False	https://github.com/johnfactotum/foliate-js/pull/159	Pending individual verification
+158	Allow configuring page-turn animation duration	carlkibler	False	https://github.com/johnfactotum/foliate-js/pull/158	Pending individual verification
+156	Turnpage Safety validation to prevent crashing global arrow key handlers	dragonkin550	False	https://github.com/johnfactotum/foliate-js/pull/156	Pending individual verification
+154	Fix quote images never rendering	xiaolai	False	https://github.com/johnfactotum/foliate-js/pull/154	Pending individual verification
+153	Fix search dropping excerpt text and throwing on some matches	xiaolai	False	https://github.com/johnfactotum/foliate-js/pull/153	Imported; contributor search DOM suite 20/20, baseline failed eight assertions then threw
+152	Check that page index is valid in #turnPage	dexgs	False	https://github.com/johnfactotum/foliate-js/pull/152	Pending individual verification
+148	fix: prevent page swipe when selecting text on mobile (#86)	GabrielBaiano	False	https://github.com/johnfactotum/foliate-js/pull/148	Pending individual verification
+144	Add respread method to Fixed Layout renderer	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/144	Pending individual verification
+142	Paginator: guard render against null iframe body	ericecook	False	https://github.com/johnfactotum/foliate-js/pull/142	Compare with #166 (claimed superseded)
+139	Fixed layout: unscaled size and safe center	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/139	Pending individual verification
+138	Add overlayer to fixed-layout renderer	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/138	Pending individual verification
+136	Reuse pdf's text and annotation layers if they already exist	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/136	Pending individual verification
+135	fix: pure-JS SHA-1 fallback for IDPF font deobfuscation on http:// contexts (#121)	vtushar06	False	https://github.com/johnfactotum/foliate-js/pull/135	Pending individual verification
+134	Compare extensions on a lowercased copy of the path in .cbz	svera	False	https://github.com/johnfactotum/foliate-js/pull/134	Imported; uppercase/archive path checks passed
+130	fix: single column mode not working for pdfs	Skazitron	False	https://github.com/johnfactotum/foliate-js/pull/130	Pending individual verification
+127	Fix PDF text-to-speech crashes	4rdii	False	https://github.com/johnfactotum/foliate-js/pull/127	Pending individual verification
+120	Bump serialize-javascript and @rollup/plugin-terser	app/dependabot	False	https://github.com/johnfactotum/foliate-js/pull/120	Pending individual verification
+116	Enable cfi filter usage for epubs	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/116	Pending individual verification
+105	Update pdf.js import path to resolve build errors	Pasithea0	False	https://github.com/johnfactotum/foliate-js/pull/105	Pending individual verification
+97	Fix null error related to the behavior of ResizeObserver on Firefox & Safari	InfiniteRain	False	https://github.com/johnfactotum/foliate-js/pull/97	Compare with #166 (claimed superseded)
+71	Add book format identifier string to the book interface	Protected	False	https://github.com/johnfactotum/foliate-js/pull/71	Pending individual verification
+69	Dynamic spreads in fixed-layout and smart spreads in comic-books	Protected	False	https://github.com/johnfactotum/foliate-js/pull/69	Pending individual verification
+65	Add reached-start and reached-end CustomEvents	DialBird	False	https://github.com/johnfactotum/foliate-js/pull/65	Pending individual verification
+62	fixed-layout method for obtaining current render details	Protected	False	https://github.com/johnfactotum/foliate-js/pull/62	Pending individual verification
+56	Added support for .cbr, .cbt and .cb7	Protected	False	https://github.com/johnfactotum/foliate-js/pull/56	Pending individual verification

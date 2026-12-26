@@ -1,0 +1,52 @@
+issue	title	labels	upstream_url	status
+190	Security report: please share a private contact		https://github.com/johnfactotum/foliate-js/issues/190	Pending individual verification
+186	An EPUB 2 chapter marked text/x-oeb1-document displays its XHTML source		https://github.com/johnfactotum/foliate-js/issues/186	Pending individual verification
+185	A failed section load triggers an uncaught TypeError in View.getCFI		https://github.com/johnfactotum/foliate-js/issues/185	Verified via #188 synthetic failed section and retry
+184	EPUB 2 books with a dc-metadata wrapper fail to open		https://github.com/johnfactotum/foliate-js/issues/184	Pending individual verification
+183	Navigation stays pending when Chromium cannot display a DTBook section		https://github.com/johnfactotum/foliate-js/issues/183	Pending individual verification
+182	A chapter with %23 in its manifest path leaves the previous chapter on screen		https://github.com/johnfactotum/foliate-js/issues/182	Pending individual verification
+181	Navigation stalls on a standalone SVG spine item in a reflowable EPUB		https://github.com/johnfactotum/foliate-js/issues/181	Pending individual verification
+176	A link's navigation can be undone by the paginator's own move queued for the next frame (touch snap, focus scroll)		https://github.com/johnfactotum/foliate-js/issues/176	Pending individual verification
+175	Loader rewrites SVG links (<a xlink:href>) to blob: URLs, so they lose their target		https://github.com/johnfactotum/foliate-js/issues/175	Pending individual verification
+172	Read images from zip file in fb2		https://github.com/johnfactotum/foliate-js/issues/172	Pending individual verification
+170	Paginator.render() can lay out a section that has no <body> yet (TypeError: Cannot destructure property 'style')		https://github.com/johnfactotum/foliate-js/issues/170	Pending individual verification
+169	Paginator copies a section's background url() into the host page, outside the section's CSP		https://github.com/johnfactotum/foliate-js/issues/169	Pending individual verification
+167	Media overlay: `find` callback in highlight handler assigns `index` instead of comparing		https://github.com/johnfactotum/foliate-js/issues/167	Pending individual verification
+164	Feature Request: Support chapter-relative page numbers and progress		https://github.com/johnfactotum/foliate-js/issues/164	Pending individual verification
+157	Large iframe width messed up ebooks that used media queries		https://github.com/johnfactotum/foliate-js/issues/157	Pending individual verification
+150	Paginator's ResizeObserver can render against a detached or bodyless section document		https://github.com/johnfactotum/foliate-js/issues/150	Pending individual verification
+149	#turnPage() promise never settles when snap() calls #goTo() mid-turn		https://github.com/johnfactotum/foliate-js/issues/149	Pending individual verification
+146	`Array.prototype.at()` requirement breaks older Android WebView, and the original error is swallowed		https://github.com/johnfactotum/foliate-js/issues/146	Pending individual verification
+140	letter-spacing and word-spacing issue with pdf.js		https://github.com/johnfactotum/foliate-js/issues/140	Pending individual verification
+133	Expose consistent page-turn metadata for native swipe pagination		https://github.com/johnfactotum/foliate-js/issues/133	Pending individual verification
+124	Ruby tags break rendering and search context	bug	https://github.com/johnfactotum/foliate-js/issues/124	Pending individual verification
+121	SHA-1 fallback for IDPF font deobfuscation on non-secure (http://) contexts	enhancement	https://github.com/johnfactotum/foliate-js/issues/121	Pending individual verification
+108	Request: optimized paginator		https://github.com/johnfactotum/foliate-js/issues/108	Pending individual verification
+104	When switching layouts, sometimes the body can inherit the styles from the chapter title.		https://github.com/johnfactotum/foliate-js/issues/104	Pending individual verification
+94	I need help using foliateJs in Nextjs project	question	https://github.com/johnfactotum/foliate-js/issues/94	Pending individual verification
+86	On iOS, the text selection gesture is treated as a swipe to navigate to the next or previous page		https://github.com/johnfactotum/foliate-js/issues/86	Pending individual verification
+84	Page layout shifts right when selecting text on Chrome Android		https://github.com/johnfactotum/foliate-js/issues/84	Pending individual verification
+83	Highlight on fixed-layout epub		https://github.com/johnfactotum/foliate-js/issues/83	Pending individual verification
+81	Is loading from memory supported?		https://github.com/johnfactotum/foliate-js/issues/81	Pending individual verification
+79	Pinch zoom breaks the touch paging on firefox for android		https://github.com/johnfactotum/foliate-js/issues/79	Pending individual verification
+78	fix tts.js to exclude ruby annotations	bug	https://github.com/johnfactotum/foliate-js/issues/78	Pending individual verification
+73	Fixed layout : Navigation slider : Tickers are not equally spreaded		https://github.com/johnfactotum/foliate-js/issues/73	Pending individual verification
+67	Part of the content is hidden when zoomed in fixed layout	bug	https://github.com/johnfactotum/foliate-js/issues/67	Pending individual verification
+66	Feature request: make it possible to dynamically set `spread` for FixedLayout at runtime	enhancement	https://github.com/johnfactotum/foliate-js/issues/66	Pending individual verification
+64	CSP inside iframe		https://github.com/johnfactotum/foliate-js/issues/64	Pending individual verification
+55	vite+electron 读取pdf 有问题		https://github.com/johnfactotum/foliate-js/issues/55	Pending individual verification
+54	PDF reader missing swipeleft / swiperight support and vertical scroll		https://github.com/johnfactotum/foliate-js/issues/54	Pending individual verification
+52	Image maxWidth/maxHeight bug	bug	https://github.com/johnfactotum/foliate-js/issues/52	Pending individual verification
+51	Scrolled mode sets NaNpx max-width/max-height	bug	https://github.com/johnfactotum/foliate-js/issues/51	Pending individual verification
+42	Electron version of foliate-js	discussion	https://github.com/johnfactotum/foliate-js/issues/42	Pending individual verification
+40	Unable to navigate to a particular page using epub cfi	bug	https://github.com/johnfactotum/foliate-js/issues/40	Pending individual verification
+33	docx and txt not working	enhancement	https://github.com/johnfactotum/foliate-js/issues/33	Pending individual verification
+32	[feat] use space key to page down, use shift space key to page up	enhancement	https://github.com/johnfactotum/foliate-js/issues/32	Pending individual verification
+30	"How to retrieve the selection range/CFI from ""onselectionchange""?"	question	https://github.com/johnfactotum/foliate-js/issues/30	Pending individual verification
+28	Few questions about loading epub	question	https://github.com/johnfactotum/foliate-js/issues/28	Pending individual verification
+27	typescript version of foliate js	enhancement	https://github.com/johnfactotum/foliate-js/issues/27	Pending individual verification
+26	Appreciate your input	question	https://github.com/johnfactotum/foliate-js/issues/26	Pending individual verification
+22	Feature Request: Add Support for DAISY Formatted eBooks	enhancement	https://github.com/johnfactotum/foliate-js/issues/22	Pending individual verification
+21	Consider the CSS Custom Highlight API	enhancement	https://github.com/johnfactotum/foliate-js/issues/21	Pending individual verification
+19	Request Vue integration	enhancement	https://github.com/johnfactotum/foliate-js/issues/19	Pending individual verification
+15	Images not specified in .opf can't be loaded	enhancement	https://github.com/johnfactotum/foliate-js/issues/15	Pending individual verification

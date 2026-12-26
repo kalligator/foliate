@@ -13,7 +13,7 @@ issue	title	labels	upstream_url	status
 1737	'Book Cannot Be Opened   File not found'-message	bug	https://github.com/johnfactotum/foliate/issues/1737	Pending individual verification
 1735	Light/dark styles are reversed when changed	bug	https://github.com/johnfactotum/foliate/issues/1735	Pending individual verification
 1734	Text in popups are white on white / black on dark gray	bug	https://github.com/johnfactotum/foliate/issues/1734	Pending individual verification
-1733	external links have query args stripped	bug	https://github.com/johnfactotum/foliate/issues/1733	Pending individual verification
+1733	external links have query args stripped	bug	https://github.com/johnfactotum/foliate/issues/1733	Fixed via renderer upstream #129 + #163; original external href/query event verified on Noble WebKit
 1732	Messed up zoom on new chapter	bug	https://github.com/johnfactotum/foliate/issues/1732	Pending individual verification
 1722	Buggy zoom on entering a new chapter	bug	https://github.com/johnfactotum/foliate/issues/1722	Pending individual verification
 1719	<ctrl>c does not copy the selection (the selection popover Copy button works)		https://github.com/johnfactotum/foliate/issues/1719	Pending individual verification
@@ -56,7 +56,7 @@ issue	title	labels	upstream_url	status
 1665	Single column setting doesn't work for PDFs	bug	https://github.com/johnfactotum/foliate/issues/1665	Pending individual verification
 1663	Text overlap in translation popup when translating selected text	bug	https://github.com/johnfactotum/foliate/issues/1663	Pending individual verification
 1662	Blurry rendering and publisher font overriding problems	bug	https://github.com/johnfactotum/foliate/issues/1662	Pending individual verification
-1659	Foliate crashes every time upon listing fonts,	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1659	Pending individual verification
+1659	Foliate crashes every time upon listing fonts,	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1659	Related GTK font-picker listing crash; safer family-only picker; exact report fixture pending
 1656	Academic Research Project: openSSF OSPS Baseline Survey		https://github.com/johnfactotum/foliate/issues/1656	Pending individual verification
 1654	30-second freeze when opening book from library if Tracker is not running	bug	https://github.com/johnfactotum/foliate/issues/1654	Pending individual verification
 1653	Catalogue tabs broken	bug	https://github.com/johnfactotum/foliate/issues/1653	Pending individual verification
