@@ -188,6 +188,8 @@ GObject.registerClass({
     #dialogOpened = false
     #sectionIndex = null
     #zoomFix = 0
+    #zoomPulse = null
+    #zoomSettings = utils.settings('viewer.view')
     fontSettings = new FontSettings({
         'serif': 'Serif 12',
         'sans-serif': 'Sans 12',
@@ -284,10 +286,23 @@ GObject.registerClass({
         this.viewSettings.connectAll(applyStyle)
         this.fontSettings.connectAll(applyStyle)
         this.connect('book-ready', applyStyle)
-        Adw.StyleManager.get_default().connect('notify::dark', applyStyle)
+        const styleManager = Adw.StyleManager.get_default()
+        const darkHandler = styleManager.connect('notify::dark', applyStyle)
+        this.connect('destroy', () => {
+            styleManager.disconnect(darkHandler)
+            ++this.#zoomFix
+            this.#zoomPulse = null
+        })
 
         this.#webView.connect('notify::zoom-level', webView => {
             const z = webView.zoom_level
+            if (this.#zoomPulse && Math.abs(z - this.#zoomPulse.temporary) >= 0.0001) {
+                this.#zoomPulse = null
+                ++this.#zoomFix
+            }
+            if (!this.#zoomPulse && this.#zoomSettings
+                && this.#zoomSettings.get_double('zoom-level') !== z)
+                this.#zoomSettings.set_double('zoom-level', z)
             this.actionGroup.lookup_action('zoom-out').enabled = z > 0.2
             this.actionGroup.lookup_action('zoom-in').enabled = z < 4
         })
@@ -305,6 +320,10 @@ GObject.registerClass({
 
         this.actionGroup.lookup_action('back').enabled = false
         this.actionGroup.lookup_action('forward').enabled = false
+        // Persist the user's zoom, not transient WebKit relayout nudges.
+        if (this.#zoomSettings)
+            this.#webView.zoom_level = Math.max(0.2, Math.min(4,
+                this.#zoomSettings.get_double('zoom-level')))
     }
     #exec(...args) {
         return this.#webView.exec(...args).catch(e => console.error(e))
@@ -351,6 +370,7 @@ GObject.registerClass({
         return true
     }
     open(file) {
+        this.#restoreZoomPulse()
         this.#bookReady = false
         this.#sectionIndex = null
         if (file) this.#path = file.get_path()
@@ -360,9 +380,26 @@ GObject.registerClass({
     reload() {
         this.open()
     }
-    zoomIn() { this.#webView.zoom_level += 0.1 }
-    zoomOut() { this.#webView.zoom_level -= 0.1 }
-    zoomRestore() { this.#webView.zoom_level = 1 }
+    #restoreZoomPulse() {
+        const pulse = this.#zoomPulse
+        if (!pulse) return
+        this.#zoomPulse = null
+        ++this.#zoomFix
+        if (Math.abs(this.#webView.zoom_level - pulse.temporary) < 0.0001)
+            this.#webView.zoom_level = pulse.original
+    }
+    zoomIn() {
+        this.#restoreZoomPulse()
+        this.#webView.zoom_level = Math.min(4, this.#webView.zoom_level + 0.1)
+    }
+    zoomOut() {
+        this.#restoreZoomPulse()
+        this.#webView.zoom_level = Math.max(0.2, this.#webView.zoom_level - 0.1)
+    }
+    zoomRestore() {
+        this.#restoreZoomPulse()
+        this.#webView.zoom_level = 1
+    }
     // WebKitGTK sizes a newly opened chapter as if the zoom were 100%. The
     // text shrinks into the top-left and leaves empty space along the bottom
     // and right. Any zoom change forces a second layout, which is correct.
@@ -370,16 +407,17 @@ GObject.registerClass({
     async #fixWebKitSectionZoom(sectionIndex) {
         if (sectionIndex == null || sectionIndex === this.#sectionIndex) return
         this.#sectionIndex = sectionIndex
+        this.#restoreZoomPulse()
         const z = this.#webView.zoom_level
         if (Math.abs(z - 1) < 0.0005) return
         const token = ++this.#zoomFix
         const delta = z <= 4 - 0.001 ? 0.001 : -0.001
+        this.#zoomPulse = { original: z, temporary: z + delta }
         this.#webView.zoom_level = z + delta
         // 80ms is long enough for WebKit to lay the chapter out again.
         await utils.wait(80)
         if (token !== this.#zoomFix) return
-        if (Math.abs(this.#webView.zoom_level - (z + delta)) < 0.0001)
-            this.#webView.zoom_level = z
+        this.#restoreZoomPulse()
     }
     inspector() {
         this.#webView.get_inspector().show()
@@ -526,8 +564,6 @@ export const BookViewer = GObject.registerClass({
         utils.bindSettings('viewer', this, ['fold-sidebar', 'highlight-color'])
         this._view.fontSettings.bindSettings('viewer.font')
         this._view.viewSettings.bindSettings('viewer.view')
-        utils.settings('viewer.view')?.bind('zoom-level',
-            this._view.webView, 'zoom-level', Gio.SettingsBindFlags.DEFAULT)
         this._view.webView.connect('notify::zoom-level', webView =>
             this._zoom_button.label = format.percent(webView.zoom_level))
         this._zoom_button.label = format.percent(this._view.webView.zoom_level)
