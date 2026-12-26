@@ -22,6 +22,8 @@ GObject.registerClass({
             return_type: GObject.TYPE_JSOBJECT,
         },
         'next-section': { return_type: GObject.TYPE_JSOBJECT },
+        'utterance-begin': { return_type: GObject.TYPE_JSOBJECT },
+        'narration-inactive': {},
         'voice-changed': {},
     },
     InternalChildren: [
@@ -203,7 +205,9 @@ GObject.registerClass({
     }
     get stopButton() { return this._stop_button }
     set state(state) {
+        const wasPlaying = this.#state === 'playing'
         this.#state = state
+        if (wasPlaying && state !== 'playing') this.emit('narration-inactive')
         this._play_button.icon_name = state === 'playing'
             ? 'media-playback-pause-symbolic'
             : 'media-playback-start-symbolic'
@@ -235,7 +239,12 @@ GObject.registerClass({
         let state, beginAt = 0, marked = false
         for await (const { mark, code } of iter) {
             if (!this.#current(generation) || this.state !== 'playing') break
-            if (code === '701') beginAt = GLib.get_monotonic_time()
+            if (code === '701') {
+                beginAt = GLib.get_monotonic_time()
+                // Optional marker painting must not delay receipt of END: an
+                // instant/unsupported utterance must still fail closed.
+                this.emit('utterance-begin')?.catch(console.error)
+            }
             if (mark) {
                 marked = true
                 await this.emit('highlight', mark)

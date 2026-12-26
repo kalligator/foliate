@@ -251,6 +251,8 @@ class Reader {
     #showReadingMarker = false
     // the marker currently shown, as `{ column, ratio, section }`, or `null`
     #marker = null
+    #narrationEpoch = 0
+    #narrationMarkerDirty = false
     // where the reader was at the last relocation
     // a marker is only made obsolete when the position actually moved,
     // which is how turning pages is told apart from a mere re-render
@@ -267,6 +269,55 @@ class Reader {
         const range = this.view.lastLocation?.range
         return range?.startContainer?.ownerDocument === tts?.doc
             ? tts.from(range) : tts.start()
+    }
+    async followNarrationStart() {
+        if (!this.#showReadingMarker) return
+        const tts = this.view.tts
+        const range = tts?.getSpeechRange()
+        if (!range) return
+        const epoch = ++this.#narrationEpoch
+        // BEGIN corresponds to a real utterance. Engines without word marks
+        // can still follow its source block, rather than estimating words.
+        await this.view.renderer.scrollToAnchor(range, true)
+        this.#markNarrationRange(range, epoch)
+    }
+    async setNarrationMark(mark) {
+        const tts = this.view.tts
+        const range = tts?.getSpeechRange(mark)
+        if (!range) return
+        const epoch = ++this.#narrationEpoch
+        // Preserve the established word-mark scrolling behavior even when the
+        // optional margin marker is disabled.
+        await tts.setMark(mark)
+        this.#markNarrationRange(range, epoch)
+    }
+    stopNarrationTracking() {
+        ++this.#narrationEpoch
+        // Persist the last actual spoken position only at pause/stop. Avoid
+        // rewriting the book's JSON on every word notification.
+        if (this.#narrationMarkerDirty && this.#marker)
+            emit({ type: 'reading-marker-set', marker: this.#marker })
+        this.#narrationMarkerDirty = false
+    }
+    #markNarrationRange(range, epoch) {
+        if (!this.#showReadingMarker || epoch !== this.#narrationEpoch) return
+        const doc = range.startContainer.ownerDocument
+        if (!this.view.renderer.getContents().some(x => x.doc === doc)) return
+        const frame = doc.defaultView?.frameElement
+        if (!frame) return
+        const frameBounds = frame.getBoundingClientRect()
+        const sx = frame.offsetWidth ? frameBounds.width / frame.offsetWidth : 1
+        const sy = frame.offsetHeight ? frameBounds.height / frame.offsetHeight : 1
+        // A block may span pages. Use its first visible text rectangle, not
+        // the union of all columns or an off-screen coordinate.
+        for (const rect of range.getClientRects()) {
+            if (!(rect.width > 0 && rect.height > 0)) continue
+            const r = frameRect(frameBounds, rect, sx, sy)
+            const point = { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }
+            if (!pointIsInView(point)) continue
+            this.#setMarker(point.x, point.y, false)
+            break
+        }
     }
     async advanceNarrationSection() {
         const renderer = this.view.renderer
@@ -439,7 +490,7 @@ class Reader {
     }
     // mark the column nearest to the point that was clicked
     // any previous marker is simply replaced by this one
-    #setMarker(x, y) {
+    #setMarker(x, y, save = true) {
         // when hidden, clicking marks nothing
         if (!this.#showReadingMarker) return
         const columns = this.#columns
@@ -454,11 +505,13 @@ class Reader {
         this.#marker = marker
         readingMarker.style.display = 'block'
         // it is meant to outlive this session, so have it saved at once
-        emit({ type: 'reading-marker-set', marker })
+        this.#narrationMarkerDirty = !save
+        if (save) emit({ type: 'reading-marker-set', marker })
     }
     #clearMarker() {
         if (!this.#marker) return
         this.#marker = null
+        this.#narrationMarkerDirty = false
         readingMarker.style.display = 'none'
         emit({ type: 'reading-marker-clear' })
     }

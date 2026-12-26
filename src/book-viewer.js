@@ -486,7 +486,9 @@ GObject.registerClass({
     ttsPrev(x) { return this.#exec('reader.view.tts.prev', x) }
     ttsNext(x) { return this.#exec('reader.view.tts.next', x) }
     ttsResume() { return this.#exec('reader.view.tts.resume') }
-    ttsSetMark(x) { return this.#exec('reader.view.tts.setMark', x) }
+    ttsSetMark(x) { return this.#exec('reader.setNarrationMark', x) }
+    ttsUtteranceBegin() { return this.#exec('reader.followNarrationStart') }
+    ttsInactive() { return this.#exec('reader.stopNarrationTracking') }
     mediaOverlayStart() { return this.#exec('reader.view.startMediaOverlay') }
     mediaOverlayPause() { return this.#exec('reader.view.mediaOverlay.pause') }
     mediaOverlayResume() { return this.#exec('reader.view.mediaOverlay.resume') }
@@ -806,6 +808,8 @@ export const BookViewer = GObject.registerClass({
             'backward-paused': () => this._view.ttsPrev(true),
             'forward-paused': () => this._view.ttsNext(true),
             'highlight': (_, mark) => this._view.ttsSetMark(mark),
+            'utterance-begin': () => this._view.ttsUtteranceBegin(),
+            'narration-inactive': () => this._view.ttsInactive().catch(console.error),
             'next-section': () => this._view.ttsNextSection(),
         })
         utils.connect(this._navbar.media_overlay_box, {
