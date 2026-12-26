@@ -149,6 +149,8 @@ GObject.registerClass({
             closed()
         })
         this._tts_popover.connect('closed', closed)
+        this.tts_box.connect('voice-changed', () => this._tts_popover.popdown())
+        this.tts_box.playButton.connect('clicked', () => this._tts_popover.popdown())
         this._loc_entry.connect('activate', entry => {
             this.emit('go-to-fraction', parseInt(entry.text) / this.#locationTotal)
             this._location_popover.popdown()

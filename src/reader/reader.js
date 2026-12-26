@@ -262,6 +262,20 @@ class Reader {
         hyphenate: true,
         invert: false,
     }
+    startNarration() {
+        const tts = this.view.tts
+        const range = this.view.lastLocation?.range
+        return range?.startContainer?.ownerDocument === tts?.doc
+            ? tts.from(range) : tts.start()
+    }
+    async advanceNarrationSection() {
+        const renderer = this.view.renderer
+        const before = renderer.getContents()[0]?.index
+        if (before == null || typeof renderer.nextSection !== 'function') return false
+        await renderer.nextSection()
+        const after = renderer.getContents()[0]?.index
+        return after != null && before !== after
+    }
     constructor(book) {
         this.book = book
         if (book.metadata?.description)

@@ -1,5 +1,6 @@
 import Gtk from 'gi://Gtk'
 import GObject from 'gi://GObject'
+import GLib from 'gi://GLib'
 import { gettext as _ } from 'gettext'
 
 import * as utils from './utils.js'
@@ -21,6 +22,7 @@ GObject.registerClass({
             return_type: GObject.TYPE_JSOBJECT,
         },
         'next-section': { return_type: GObject.TYPE_JSOBJECT },
+        'voice-changed': {},
     },
     InternalChildren: [
         'tts-rate-scale', 'tts-pitch-scale', 'tts-voice-dropdown', 'tts-module-dropdown',
@@ -56,7 +58,8 @@ GObject.registerClass({
             const voice = this.#voices[dropdown.selected]
             if (!voice) return
             dropdown.sensitive = false
-            this.#changeSetting(() => this.#ssip.setVoice(voice.name))
+            this.#changeSetting(() => this.#ssip.setVoice(voice.name), false)
+                .then(() => this.emit('voice-changed'))
                 .finally(() => dropdown.sensitive = true)
         })
         this._tts_module_dropdown.connect('notify::selected', dropdown => {
@@ -68,7 +71,7 @@ GObject.registerClass({
             this.#changeSetting(async () => {
                 await this.#ssip.setOutputModule(module)
                 await this.#refreshVoices()
-            }).finally(() => {
+            }, false).finally(() => {
                 dropdown.sensitive = true
                 this._tts_voice_dropdown.sensitive = true
             })
@@ -105,14 +108,14 @@ GObject.registerClass({
             this._tts_voice_dropdown.selected = Gtk.INVALID_LIST_POSITION
         } finally { this.#suppressVoiceNotify = false }
     }
-    #changeSetting(change) {
+    #changeSetting(change, autoResume = true) {
         const generation = ++this.#generation
         const resume = this.state === 'playing'
         if (resume) this.state = 'paused'
         return (resume ? this.#ssip.stop() : Promise.resolve())
             .then(() => change())
             .then(() => {
-                if (resume && this.#current(generation)) this.start()
+                if (resume && autoResume && this.#current(generation)) this.start()
             })
             .catch(e => { if (this.#current(generation)) this.error(e) })
     }
@@ -145,28 +148,46 @@ GObject.registerClass({
         await this.emit('init')
         return this.#current(generation)
     }
-    async #speak(ssml, generation) {
+    async #speak(ssml, generation, allowSectionAdvance = false) {
         ssml = await ssml
         if (!this.#current(generation) || this.state !== 'playing') return
         if (!ssml) {
-            if (await this.emit('next-section') && this.#current(generation)) this.forward()
+            // Do not turn pages in search of speech on start/resume or
+            // when switching voices. Only a completed utterance may
+            // advance to a genuinely different section, at most once.
+            if (allowSectionAdvance && await this.emit('next-section') && this.#current(generation))
+                this.#begin(() => this.emit('start'))
             else if (this.#current(generation)) this.stop()
             return
         }
+        const submitted = GLib.get_monotonic_time()
         const iter = await this.#ssip.speak(ssml)
-        let state
+        let state, began = false, marked = false
         for await (const { mark, code } of iter) {
             if (!this.#current(generation) || this.state !== 'playing') break
-            if (mark) await this.emit('highlight', mark)
-            else state = code
+            if (code === '701') began = true
+            if (mark) {
+                marked = true
+                await this.emit('highlight', mark)
+            } else state = code
         }
-        if (this.#current(generation) && this.state === 'playing' && state === '702')
-            this.forward()
+        if (!this.#current(generation) || this.state !== 'playing') return
+        if (state === '702') {
+            // Some output engines acknowledge unsupported language or an
+            // empty synthesis with an immediate END. Fail closed rather
+            // than silently chewing through the entire book.
+            const elapsed = GLib.get_monotonic_time() - submitted
+            if (!marked && (!began || elapsed < 100000)) {
+                this.stop()
+                return
+            }
+            this.#begin(() => this.emit('forward'), true)
+        } else this.stop()
     }
-    #begin(source) {
+    #begin(source, allowSectionAdvance = false) {
         const generation = ++this.#generation
         this.state = 'playing'
-        this.#init(generation).then(ready => ready && this.#speak(source(), generation))
+        this.#init(generation).then(ready => ready && this.#speak(source(), generation, allowSectionAdvance))
             .catch(e => { if (this.#current(generation)) this.error(e) })
     }
     speak(ssml) { this.#begin(() => ssml) }

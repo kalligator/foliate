@@ -194,6 +194,7 @@ GObject.registerClass({
     GTypeName: 'FoliateBookView',
     Signals: {
         'book-ready': { param_types: [GObject.TYPE_JSOBJECT] },
+        'manual-navigation': {},
         'book-error': { param_types: [GObject.TYPE_JSOBJECT] },
         'dialog-open': { param_types: [GObject.TYPE_JSOBJECT] },
         'dialog-close': { param_types: [GObject.TYPE_JSOBJECT] },
@@ -294,6 +295,7 @@ GObject.registerClass({
         }), {
             'scroll-begin': () => isDiscrete = false,
             'scroll': (_, dx, dy) => {
+                if (dx || dy) this.emit('manual-navigation')
                 if (this.#pinchFactor > 1
                     || this.viewSettings.scrolled
                     || this.#dialogOpened) return false
@@ -446,27 +448,31 @@ GObject.registerClass({
         return this.#webView.run(`document.querySelector('#ribbon').style.visibility =
             '${x ? 'visible' : 'hidden'}'`).catch(e => console.error(e))
     }
-    goTo(x) { return this.#exec('reader.view.goTo', x) }
-    goToFraction(x) { return this.#exec('reader.view.goToFraction', x) }
-    select(x) { return this.#exec('reader.view.select', x) }
+    #manualExec(...args) {
+        this.emit('manual-navigation')
+        return this.#exec(...args)
+    }
+    goTo(x) { return this.#manualExec('reader.view.goTo', x) }
+    goToFraction(x) { return this.#manualExec('reader.view.goToFraction', x) }
+    select(x) { return this.#manualExec('reader.view.select', x) }
     deselect() { return this.#exec('reader.view.deselect') }
     getTOCItemOf(x) { return this.#exec('reader.view.getTOCItemOf', x) }
-    prev() { return this.#exec('reader.view.prev') }
-    next() { return this.#exec('reader.view.next') }
-    goLeft() { return this.#exec('reader.view.goLeft') }
-    goRight() { return this.#exec('reader.view.goRight') }
+    prev() { return this.#manualExec('reader.view.prev') }
+    next() { return this.#manualExec('reader.view.next') }
+    goLeft() { return this.#manualExec('reader.view.goLeft') }
+    goRight() { return this.#manualExec('reader.view.goRight') }
     get #scrollDistance() {
         return this.fontSettings.default_size * this.viewSettings.line_height * 3
     }
-    scrollUp() { return this.#exec('reader.view.prev', this.#scrollDistance) }
-    scrollDown() { return this.#exec('reader.view.next', this.#scrollDistance) }
+    scrollUp() { return this.#manualExec('reader.view.prev', this.#scrollDistance) }
+    scrollDown() { return this.#manualExec('reader.view.next', this.#scrollDistance) }
     // TODO: these should push history
-    prevSection() { return this.#exec('reader.view.renderer.prevSection') }
-    nextSection() { return this.#exec('reader.view.renderer.nextSection') }
-    firstSection() { return this.#exec('reader.view.renderer.firstSection') }
-    lastSection() { return this.#exec('reader.view.renderer.lastSection') }
-    back() { return this.#exec('reader.view.history.back') }
-    forward() { return this.#exec('reader.view.history.forward') }
+    prevSection() { return this.#manualExec('reader.view.renderer.prevSection') }
+    nextSection() { return this.#manualExec('reader.view.renderer.nextSection') }
+    firstSection() { return this.#manualExec('reader.view.renderer.firstSection') }
+    lastSection() { return this.#manualExec('reader.view.renderer.lastSection') }
+    back() { return this.#manualExec('reader.view.history.back') }
+    forward() { return this.#manualExec('reader.view.history.forward') }
     search(x) { return this.#webView.iter('reader.view.search', x) }
     clearSearch() { return this.#webView.iter('reader.view.clearSearch') }
     showAnnotation(x) { return this.#exec('reader.view.showAnnotation', x) }
@@ -475,7 +481,8 @@ GObject.registerClass({
     print() { return this.#exec('reader.print') }
     showReadingMarker(x) { return this.#exec('reader.restoreMarker', x) }
     initTTS(x) { return this.#exec('reader.view.initTTS', x) }
-    ttsStart() { return this.#exec('reader.view.tts.start') }
+    ttsStart() { return this.#exec('reader.startNarration') }
+    ttsNextSection() { return this.#exec('reader.advanceNarrationSection') }
     ttsPrev(x) { return this.#exec('reader.view.tts.prev', x) }
     ttsNext(x) { return this.#exec('reader.view.tts.next', x) }
     ttsResume() { return this.#exec('reader.view.tts.resume') }
@@ -787,6 +794,9 @@ export const BookViewer = GObject.registerClass({
             this._annotation_view.filter(entry.text))
 
         // TTS
+        this._view.connect('manual-navigation', () => {
+            if (this._navbar.tts_box.state !== 'stopped') this._navbar.tts_box.stop()
+        })
         utils.connect(this._navbar.tts_box, {
             'init': () => this._view.initTTS(),
             'start': () => this._view.ttsStart(),
@@ -796,8 +806,7 @@ export const BookViewer = GObject.registerClass({
             'backward-paused': () => this._view.ttsPrev(true),
             'forward-paused': () => this._view.ttsNext(true),
             'highlight': (_, mark) => this._view.ttsSetMark(mark),
-            // FIXME: check if at end
-            'next-section': () => this._view.next().then(() => true),
+            'next-section': () => this._view.ttsNextSection(),
         })
         utils.connect(this._navbar.media_overlay_box, {
             'start': () => this._view.mediaOverlayStart(),
