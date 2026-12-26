@@ -1,3 +1,10 @@
+foliate (4.~really3.3.0-1+kpm1~ubuntu24.04) noble; urgency=medium
+
+  * Backport the reader spinner and sidebar switcher to libadwaita 1.5.
+  * Enforce the tested runtime dependency floor for Noble.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sat, 26 Dec 2026 17:14:46 +0000
+
 foliate (3.3.0) bionic; urgency=medium
 
   * New version

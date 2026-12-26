@@ -7,7 +7,10 @@ Build-Depends: debhelper-compat(=13),
 	meson (>= 0.59),
 	pkg-config,
 	libglib2.0-dev (>= 2.54),
-	libgjs-dev,
+	libgjs-dev (>= 1.76),
+	libgtk-4-dev (>= 4.12),
+	libadwaita-1-dev (>= 1.5),
+	libwebkitgtk-6.0-dev (>= 2.40.1),
 	desktop-file-utils,
 	appstream
 Standards-Version: 4.5.0
@@ -19,10 +22,10 @@ Vcs-Git: https://github.com/johnfactotum/foliate.git
 Package: foliate
 Architecture: all
 Depends: ${misc:Depends},
-	gjs (>= 1.72),
-	gir1.2-gtk-4.0 (>= 4.10),
-	gir1.2-adw-1 (>= 1.7),
-	gir1.2-webkit-6.0
+	gjs (>= 1.76),
+	gir1.2-gtk-4.0 (>= 4.12),
+	gir1.2-adw-1 (>= 1.5),
+	gir1.2-webkit-6.0 (>= 2.40.1)
 Suggests: gir1.2-tracker-3.0
 Description: Read e-books in style
  Supported formats:
