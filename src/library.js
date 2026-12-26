@@ -566,6 +566,7 @@ GObject.registerClass({
     GTypeName: 'FoliateOPDSView',
     Signals: {
         'state-changed': { param_types: [GObject.TYPE_JSOBJECT] },
+        'catalog-result': { param_types: [GObject.TYPE_JSOBJECT] },
     },
 }, class extends Adw.Bin {
     #downloads = new Map()
@@ -642,6 +643,7 @@ GObject.registerClass({
                 case 'cancel':
                     this.#downloads.get(payload.token)?.deref()?.cancel()
                     break
+                case 'catalog-result': this.emit('catalog-result', payload); break
                 case 'state':
                     this.#state = payload.state
                     this.actionGroup.lookup_action('search').enabled =
@@ -657,7 +659,7 @@ GObject.registerClass({
         webView.set_background_color(new Gdk.RGBA())
         this.child = webView
     }
-    load(url, isSearch) {
+    load(url, isSearch, addToken) {
         this.actionGroup.lookup_action('search').enabled = false
         if (!this.child) this.init()
         const view = this.child
@@ -670,7 +672,9 @@ GObject.registerClass({
         }
         url = url.replace(/^opds:\/\//, 'http://')
         if (!url.includes(':')) url = 'http://' + url
-        view.loadURI(`foliate-opds:///opds/main.html?url=${encodeURIComponent(url)}`)
+        const query = `url=${encodeURIComponent(url)}`
+            + (addToken ? `&add=${encodeURIComponent(addToken)}` : '')
+        view.loadURI(`foliate-opds:///opds/main.html?${query}`)
             .then(focus)
             .catch(e => { if (!view.isDisposed) console.error(e) })
     }
@@ -685,6 +689,16 @@ GObject.registerClass({
     }
     download({ href, token }) {
         const webView = this.child
+        let scheme
+        try { scheme = GLib.Uri.parse(href, GLib.UriFlags.NONE).get_scheme()?.toLowerCase() }
+        catch { }
+        // A catalog is untrusted. Do not send arbitrary local or custom URI
+        // schemes to the native download bridge.
+        if (scheme !== 'http' && scheme !== 'https') {
+            webView?.exec('finishDownload', { token }).catch(e => console.debug(e))
+            this.root?.error(_('Download Failed'), _('An error occurred'))
+            return
+        }
         new Promise((resolve, reject) => {
             let file
             const download = utils.connect(webView.download_uri(href), {
@@ -1003,14 +1017,29 @@ export const Library = GObject.registerClass({
         this.insert_action_group('style',
             utils.addPropertyActions(Adw.StyleManager.get_default(), ['color-scheme']))
     }
+    #pendingCatalog
+    #cancelPendingCatalog() {
+        if (this.#pendingCatalog == null) return
+        this._opds_view.disconnect(this.#pendingCatalog)
+        this.#pendingCatalog = null
+    }
     #addCatalog(url) {
+        this.#cancelPendingCatalog()
         this._sidebar_list_box.select_row(null)
-        const handler = this._opds_view.connect('state-changed', (_, state) => {
-            this._opds_view.disconnect(handler)
+        const token = GLib.uuid_string_random()
+        this.#pendingCatalog = this._opds_view.connect('catalog-result', (_, result) => {
+            if (result.token !== token) return
+            this.#cancelPendingCatalog()
+            const { state } = result
             if (state) {
+                const uri = [state.start, state.self].find(candidate => {
+                    try { return ['http', 'https'].includes(GLib.Uri.parse(candidate, GLib.UriFlags.NONE).get_scheme()?.toLowerCase()) }
+                    catch { return false }
+                })
+                if (!uri) return
                 const catalog = {
                     title: state.title || '',
-                    uri: state.start || state.self,
+                    uri,
                 }
                 addCatalog(catalog)
 
@@ -1023,7 +1052,7 @@ export const Library = GObject.registerClass({
                 }
             }
         })
-        this.showCatalog(url)
+        this.showCatalog(url, token)
     }
     async addCatalog() {
         let text = ''
@@ -1060,11 +1089,13 @@ export const Library = GObject.registerClass({
     }
     vfunc_unroot() {
         // Release the native ListBox header callback before GJS shutdown.
+        this.#cancelPendingCatalog()
         this._sidebar_list_box.set_header_func(null)
         super.vfunc_unroot()
     }
-    showCatalog(url) {
+    showCatalog(url, addToken) {
+        if (!addToken) this.#cancelPendingCatalog()
         this._main_stack.visible_child = this._catalog_toolbar_view
-        this._opds_view.load(url)
+        this._opds_view.load(url, false, addToken)
     }
 })

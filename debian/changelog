@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm30~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Correlate OPDS catalog addition results, handle malformed feeds and restrict catalog/download URLs to HTTP and HTTPS.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 01:01:47 +0200
+
 foliate (4.~really3.3.0-1+kpm29~rc1~ubuntu24.04) noble; urgency=medium
 
   * Release detached reader callbacks and WebView handlers; cancel pending loads on close and preserve GTK lifecycle chaining.

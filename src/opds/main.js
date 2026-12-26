@@ -631,22 +631,39 @@ document.querySelector('#error button').onclick = () => location.reload()
 document.querySelector('#feed a[href="#nav"]').title = globalThis.uiText.filter
 document.querySelector('#search button').textContent = globalThis.uiText.search
 
+const params = new URLSearchParams(location.search)
+const addToken = params.get('add')
+const catalogResult = state => {
+    if (addToken) emit({ type: 'catalog-result', token: addToken, state: state ?? null })
+}
 try {
-    const params = new URLSearchParams(location.search)
-    const res = await fetch(params.get('url'))
+    let redirected = false
+    const requested = new URL(params.get('url'))
+    // Catalogs use HTTP(S), including local Calibre servers. Never let an
+    // untrusted link turn this cross-origin catalog reader into a file/data URL reader.
+    if (!['http:', 'https:'].includes(requested.protocol))
+        throw new Error('Catalog URL must use HTTP or HTTPS')
+    const res = await fetch(requested)
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`)
     const url = res.url
-    const text = await res.text()
+    if (!['http:', 'https:'].includes(new URL(url).protocol))
+        throw new Error('Catalog URL must use HTTP or HTTPS')
+    const text = (await res.text()).trimStart()
     if (text.startsWith('<')) {
         const doc = new DOMParser().parseFromString(text, MIME.XML)
         const { documentElement: { localName } } = doc
+        const contentType = res.headers.get('Content-Type') ?? MIME.HTML
+        const type = parseMediaType(contentType)?.mediaType ?? MIME.HTML
+        const isHTML = type === MIME.HTML || /^<!doctype\s+html|^<html[\s>]/i.test(text)
+        if ((localName === 'parsererror' || doc.querySelector('parsererror')) && !isHTML)
+            throw new Error('Invalid XML catalog')
         if (localName === 'feed') await renderFeed(getFeed(doc), url)
         else if (localName === 'entry') await renderEntry(getPublication(doc.documentElement), url)
         else if (localName === 'OpenSearchDescription') renderSearch(getOpenSearch(doc), url)
         else {
-            const contentType = res.headers.get('Content-Type') ?? MIME.HTML
-            const type = parseMediaType(contentType)?.mediaType ?? MIME.HTML
-            const doc = new DOMParser().parseFromString(text, type)
+            // DOMParser only accepts standard HTML/XML MIME types, not the
+            // vendor-specific Atom/XML media types supplied by servers.
+            const doc = new DOMParser().parseFromString(text, MIME.HTML)
             if (!doc.head) throw new Error('document has no head')
             const base = doc.head.querySelector('base')
             if (base) base.href = resolveURL(base.getAttribute('href'), url)
@@ -658,16 +675,21 @@ try {
             const link = Array.from(doc.head.querySelectorAll('link'))
                 .find(link => isOPDSCatalog(link.type))
             if (!link) throw new Error('document has no link to OPDS feeds')
-            location.replace('?url=' + encodeURIComponent(link.href))
+            const next = new URLSearchParams({ url: link.href })
+            if (addToken) next.set('add', addToken)
+            redirected = true
+            location.replace('?' + next)
         }
     }
     else {
         const feed = JSON.parse(text)
         await renderFeed(feed, url)
     }
+    if (!redirected) catalogResult(globalThis.state)
 } catch (e) {
     console.error(e)
     document.querySelector('#error p').innerText = e.message + '\n' + e.stack
     document.querySelector('#stack').showChild(document.querySelector('#error'))
     globalThis.updateState()
+    catalogResult(null)
 }
