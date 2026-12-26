@@ -188,9 +188,6 @@ GObject.registerClass({
     #bookReady = false
     #pinchFactor = 1
     #dialogOpened = false
-    #sectionIndex = null
-    #zoomFix = 0
-    #zoomPulse = null
     #zoomSettings = utils.settings('viewer.view')
     fontSettings = new FontSettings({
         'serif': 'Serif 12',
@@ -225,11 +222,6 @@ GObject.registerClass({
             else if (payload.type === 'history-index-change') {
                 this.actionGroup.lookup_action('back').enabled = payload.canGoBack
                 this.actionGroup.lookup_action('forward').enabled = payload.canGoForward
-            }
-            else if (payload.type === 'relocate') {
-                this.#fixWebKitSectionZoom(payload.section?.current)
-                    .catch(e => console.error(e))
-                this.emit(payload.type, payload)
             }
             else this.emit(payload.type, payload)
         })
@@ -290,19 +282,11 @@ GObject.registerClass({
         this.connect('book-ready', applyStyle)
         const styleManager = Adw.StyleManager.get_default()
         const darkHandler = styleManager.connect('notify::dark', applyStyle)
-        this.connect('destroy', () => {
-            styleManager.disconnect(darkHandler)
-            ++this.#zoomFix
-            this.#zoomPulse = null
-        })
+        this.connect('destroy', () => styleManager.disconnect(darkHandler))
 
         this.#webView.connect('notify::zoom-level', webView => {
             const z = webView.zoom_level
-            if (this.#zoomPulse && Math.abs(z - this.#zoomPulse.temporary) >= 0.0001) {
-                this.#zoomPulse = null
-                ++this.#zoomFix
-            }
-            if (!this.#zoomPulse && this.#zoomSettings
+            if (this.#zoomSettings
                 && this.#zoomSettings.get_double('zoom-level') !== z)
                 this.#zoomSettings.set_double('zoom-level', z)
             this.actionGroup.lookup_action('zoom-out').enabled = z > 0.2
@@ -322,7 +306,7 @@ GObject.registerClass({
 
         this.actionGroup.lookup_action('back').enabled = false
         this.actionGroup.lookup_action('forward').enabled = false
-        // Persist the user's zoom, not transient WebKit relayout nudges.
+        // Persist the user's zoom; the renderer preserves chapter-frame scaling.
         if (this.#zoomSettings)
             this.#webView.zoom_level = Math.max(0.2, Math.min(4,
                 this.#zoomSettings.get_double('zoom-level')))
@@ -374,9 +358,7 @@ GObject.registerClass({
         return true
     }
     open(file) {
-        this.#restoreZoomPulse()
         this.#bookReady = false
-        this.#sectionIndex = null
         if (file) this.#path = file.get_path()
         this.#webView.loadURI('foliate:///reader/reader.html')
             .catch(e => console.error(e))
@@ -384,44 +366,14 @@ GObject.registerClass({
     reload() {
         this.open()
     }
-    #restoreZoomPulse() {
-        const pulse = this.#zoomPulse
-        if (!pulse) return
-        this.#zoomPulse = null
-        ++this.#zoomFix
-        if (Math.abs(this.#webView.zoom_level - pulse.temporary) < 0.0001)
-            this.#webView.zoom_level = pulse.original
-    }
     zoomIn() {
-        this.#restoreZoomPulse()
         this.#webView.zoom_level = Math.min(4, this.#webView.zoom_level + 0.1)
     }
     zoomOut() {
-        this.#restoreZoomPulse()
         this.#webView.zoom_level = Math.max(0.2, this.#webView.zoom_level - 0.1)
     }
     zoomRestore() {
-        this.#restoreZoomPulse()
         this.#webView.zoom_level = 1
-    }
-    // WebKitGTK sizes a newly opened chapter as if the zoom were 100%. The
-    // text shrinks into the top-left and leaves empty space along the bottom
-    // and right. Any zoom change forces a second layout, which is correct.
-    // https://bugs.webkit.org/show_bug.cgi?id=313899
-    async #fixWebKitSectionZoom(sectionIndex) {
-        if (sectionIndex == null || sectionIndex === this.#sectionIndex) return
-        this.#sectionIndex = sectionIndex
-        this.#restoreZoomPulse()
-        const z = this.#webView.zoom_level
-        if (Math.abs(z - 1) < 0.0005) return
-        const token = ++this.#zoomFix
-        const delta = z <= 4 - 0.001 ? 0.001 : -0.001
-        this.#zoomPulse = { original: z, temporary: z + delta }
-        this.#webView.zoom_level = z + delta
-        // 80ms is long enough for WebKit to lay the chapter out again.
-        await utils.wait(80)
-        if (token !== this.#zoomFix) return
-        this.#restoreZoomPulse()
     }
     inspector() {
         this.#webView.get_inspector().show()
