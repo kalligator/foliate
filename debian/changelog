@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm20~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Add verified opt-in comic smart spreads and dynamic spread settings.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sat, 26 Dec 2026 21:23:16 -0000
+
 foliate (4.~really3.3.0-1+kpm19~rc1~ubuntu24.04) noble; urgency=medium
 
   * Add verified optional CFI, book format identification, boundary events and a null-readiness guard.

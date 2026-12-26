@@ -155,3 +155,9 @@ Original renderer PRs #116, #71, #65 and #97 imported with authors. Native WebKi
 ## Development dependency PR #120
 
 Original Dependabot commit imported. Isolated npm ci with lifecycle scripts disabled and Node 26.15.1 installed @rollup/plugin-terser 1.0.0 and serialize-javascript 7.0.5. Project Rollup build passed, with nonfatal input resolution warnings. Recursive comparison of every prebuilt vendor file was byte-identical to kpm19. This updates development dependencies only; no new native install or system dependencies required.
+
+## Comic smart-spread renderer review (kpm20)
+
+Original #69 contributor commits retained. Adapted the final proposal to retain synchronous non-opt-in comic API, inspect opted-in pages sequentially with declared size/count thresholds, handle truncated header/failed image lookup, case-insensitive extensions, and preserve the current transactional spread and annotation behavior. 272 native renderer assertions plus five separate reliability checks passed, including generated landscape and portrait image metadata, dynamic attributes, and all prior regression checks. Native smart scan remains opt-in at API level; no forced slower startup. All locale, pagination (57 spreads), native TTS and marker checks pass.
+
+Archive PR #56 reviewed separately. Original commit includes 1,002,547-byte opaque WASM and 61,634-byte worker with no pinned package/source build or full bundled licensing in the PR, maps only entry file names, has an incorrect size getter, starts extraction without limits and never closes the archive. Not promoted as supplied; safe support requires an independent versioned dependency, proper filenames, bounded extraction and genuine format fixtures.
