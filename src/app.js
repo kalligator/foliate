@@ -81,6 +81,7 @@ const ApplicationWindow = GObject.registerClass({
     #stack = new Gtk.Stack()
     #inhibitCookie = null
     #closing = false
+    #closeApproved = false
     constructor(params) {
         super(params)
         Object.assign(this, {
@@ -141,11 +142,12 @@ const ApplicationWindow = GObject.registerClass({
         })
 
         this.connect('close-request', () => {
-            if (this.#closing || !this.#bookViewer) return false
+            if (this.#closeApproved || !this.#bookViewer) return false
+            if (this.#closing) return true
             this.#closing = true
             // Give the per-reader cancellation transaction time to complete.
             Promise.race([this.#bookViewer.stopNarration(), utils.wait(1800)])
-                .finally(() => this.close())
+                .finally(() => { this.#closeApproved = true; this.close() })
             return true
         })
 

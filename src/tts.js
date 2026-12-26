@@ -23,7 +23,7 @@ GObject.registerClass({
         'next-section': { return_type: GObject.TYPE_JSOBJECT },
     },
     InternalChildren: [
-        'tts-rate-scale', 'tts-pitch-scale', 'tts-voice-dropdown',
+        'tts-rate-scale', 'tts-pitch-scale', 'tts-voice-dropdown', 'tts-module-dropdown',
         'media-buttons', 'play-button', 'stop-button',
     ],
 }, class extends Gtk.Box {
@@ -32,6 +32,8 @@ GObject.registerClass({
     #closed = false
     #state = 'stopped'
     #voices = []
+    #modules = []
+    #suppressModuleNotify = false
     #suppressVoiceNotify = false
     #loadingVoices = false
     defaultWidget = this._play_button
@@ -57,26 +59,51 @@ GObject.registerClass({
             this.#changeSetting(() => this.#ssip.setVoice(voice.name))
                 .finally(() => dropdown.sensitive = true)
         })
+        this._tts_module_dropdown.connect('notify::selected', dropdown => {
+            if (this.#suppressModuleNotify) return
+            const module = this.#modules[dropdown.selected]
+            if (!module) return
+            dropdown.sensitive = false
+            this._tts_voice_dropdown.sensitive = false
+            this.#changeSetting(async () => {
+                await this.#ssip.setOutputModule(module)
+                await this.#refreshVoices()
+            }).finally(() => {
+                dropdown.sensitive = true
+                this._tts_voice_dropdown.sensitive = true
+            })
+        })
     }
     // Populate the voice dropdown from the synthesis voices registered in
     // Speech Dispatcher. Idempotent and safe to call multiple times.
     async loadVoices() {
-        if (this.#voices.length || this.#loadingVoices) return
+        if (this.#modules.length || this.#loadingVoices) return
         this.#loadingVoices = true
         try {
-            const voices = await this.#ssip.listSynthesisVoices()
-            if (!voices?.length) return
-            this.#voices = voices
-            const list = new Gtk.StringList()
-            for (const { name, lang } of voices)
-                list.append(lang ? name + ' (' + lang + ')' : name)
-            this.#suppressVoiceNotify = true
-            this._tts_voice_dropdown.model = list
-            this._tts_voice_dropdown.selected = Gtk.INVALID_LIST_POSITION
+            const modules = await this.#ssip.listOutputModules()
+            const current = await this.#ssip.getOutputModule()
+            this.#modules = modules
+            this.#suppressModuleNotify = true
+            this._tts_module_dropdown.model = Gtk.StringList.new(modules)
+            const index = modules.indexOf(current)
+            this._tts_module_dropdown.selected = index < 0 ? Gtk.INVALID_LIST_POSITION : index
+            await this.#refreshVoices()
         } finally {
-            this.#suppressVoiceNotify = false
+            this.#suppressModuleNotify = false
             this.#loadingVoices = false
         }
+    }
+    async #refreshVoices() {
+        const voices = await this.#ssip.listSynthesisVoices()
+        this.#voices = voices
+        const list = new Gtk.StringList()
+        for (const { name, lang } of voices)
+            list.append(lang ? name + ' (' + lang + ')' : name)
+        this.#suppressVoiceNotify = true
+        try {
+            this._tts_voice_dropdown.model = list
+            this._tts_voice_dropdown.selected = Gtk.INVALID_LIST_POSITION
+        } finally { this.#suppressVoiceNotify = false }
     }
     #changeSetting(change) {
         const generation = ++this.#generation
@@ -128,12 +155,12 @@ GObject.registerClass({
         }
         const iter = await this.#ssip.speak(ssml)
         let state
-        for await (const { mark, message } of iter) {
+        for await (const { mark, code } of iter) {
             if (!this.#current(generation) || this.state !== 'playing') break
             if (mark) await this.emit('highlight', mark)
-            else state = message
+            else state = code
         }
-        if (this.#current(generation) && this.state === 'playing' && state === 'END')
+        if (this.#current(generation) && this.state === 'playing' && state === '702')
             this.forward()
     }
     #begin(source) {

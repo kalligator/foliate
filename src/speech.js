@@ -34,10 +34,13 @@ class SSIPConnection {
     }
     #receive() {
         this.#inputStream.read_line_async(0, null, (stream, res) => {
-            const [line/*, length*/] = stream.read_line_finish_utf8(res)
+            let line
+            try { [line] = stream.read_line_finish_utf8(res) }
+            catch (e) { console.debug(e); return }
+            if (line == null) return
             const code = line.slice(0, 3)
             const end = line.slice(3, 4) === ' '
-            const text = line.slice(4, -1)
+            const text = line.slice(4).replace(/\r$/, '')
             if (code.startsWith('7')) this.#onEvent(code, end, text)
             else this.#onResponse(code, end, text)
             this.#receive()
@@ -53,7 +56,7 @@ class SSIPConnection {
     }
     send(command) {
         return new Promise((resolve, reject) => {
-            if (!this.#connection.is_connected()) reject()
+            if (!this.#connection?.is_connected()) return reject(new Error('Speech Dispatcher disconnected'))
             this.#outputStream.put_string(command + '\r\n', null)
             const data = []
             this.#onResponse = (code, end, message) => {
@@ -165,7 +168,7 @@ export class SSIPClient {
             if (!this.#initialized) return
             try {
                 await this.#connection.send('STOP self')
-            } finally {
+            } catch (e) { console.debug(e) } finally {
                 try { await this.#connection.send('CANCEL self') }
                 finally {
                     for (const { resolve } of this.#promises.values())
@@ -185,6 +188,17 @@ export class SSIPClient {
         if (typeof name !== 'string' || !name || /[\r\n]/.test(name))
             return Promise.reject(new Error('Invalid synthesis voice'))
         return this.send(`SET self SYNTHESIS_VOICE ${name}`)
+    }
+    async listOutputModules() {
+        return Array.from(await this.send('LIST OUTPUT_MODULES'))
+    }
+    async getOutputModule() {
+        return (await this.send('GET OUTPUT_MODULE'))[0]
+    }
+    setOutputModule(name) {
+        if (typeof name !== 'string' || !name || /[\r\n\s]/.test(name))
+            return Promise.reject(new Error('Invalid speech output module'))
+        return this.send(`SET SELF OUTPUT_MODULE ${name}`)
     }
     async listSynthesisVoices() {
         const data = await this.send('LIST SYNTHESIS_VOICES')
