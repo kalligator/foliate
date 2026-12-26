@@ -83,25 +83,52 @@ const uiText = {
     },
 }
 
+const trackerBusName = 'org.freedesktop.Tracker3.Miner.Files'
+
+const fileFromURI = uri => !uri ? null : uri.startsWith('~')
+    ? Gio.File.new_for_path(uri.replace('~', GLib.get_home_dir()))
+    : Gio.File.new_for_uri(uri)
+
+const isLiveLocalURI = uri => {
+    try {
+        const file = fileFromURI(uri)
+        return file?.is_native() && file.query_exists(null)
+    } catch { return false }
+}
+
 const getURIFromTracker = identifier => {
+    // Tracker is optional. Do not start it (or wait for D-Bus activation)
+    // just to resolve an absent or moved file from the library.
+    const [running] = Gio.DBus.session.call_sync(
+        'org.freedesktop.DBus', '/org/freedesktop/DBus',
+        'org.freedesktop.DBus', 'NameHasOwner',
+        new GLib.Variant('(s)', [trackerBusName]), null,
+        Gio.DBusCallFlags.NONE, 250, null).deepUnpack()
+    if (!running) return null
     const connection = imports.gi.Tracker.SparqlConnection.bus_new(
-        'org.freedesktop.Tracker3.Miner.Files', null, null)
-    const statement = connection.query_statement(`
-        SELECT ?uri
-        WHERE {
-            GRAPH tracker:Documents {
-                ?u rdf:type nfo:EBook .
-                ?u nie:isStoredAs ?uri .
-                ?u nie:identifier ~identifier .
-            }
-        }`, null)
-    statement.bind_string('identifier', identifier)
-    const cursor = statement.execute(null)
-    cursor.next(null)
-    const uri = cursor.get_string(0)[0]
-    cursor.close()
-    connection.close()
-    return uri
+        trackerBusName, null, null)
+    let cursor
+    try {
+        const statement = connection.query_statement(`
+            SELECT ?uri
+            WHERE {
+                GRAPH tracker:Documents {
+                    ?u rdf:type nfo:EBook .
+                    ?u nie:isStoredAs ?uri .
+                    ?u nie:identifier ~identifier .
+                }
+            }`, null)
+        statement.bind_string('identifier', identifier)
+        cursor = statement.execute(null)
+        while (cursor.next(null)) {
+            const uri = cursor.get_string(0)[0]
+            if (isLiveLocalURI(uri)) return uri
+        }
+        return null
+    } finally {
+        cursor?.close()
+        connection.close()
+    }
 }
 
 const showCovers = utils.settings('library')?.get_boolean('show-covers') ?? true
@@ -121,13 +148,17 @@ class URIStore {
     #storage = new utils.JSONStorage(pkg.datapath('library'), 'uri-store')
     #map = new Map(this.#storage.get('uris'))
     get(id) {
+        const cached = this.#map.get(id)
+        // The last successfully opened local file is authoritative while
+        // it exists, and avoids an expensive synchronous Tracker request.
+        if (isLiveLocalURI(cached)) return cached
         try {
             const uri = getURIFromTracker(id)
             if (uri) return uri
         } catch (e) {
             console.warn(e)
         }
-        return this.#map.get(id)
+        return cached
     }
     set(id, uri) {
         this.#map.set(id, uri)
@@ -184,10 +215,7 @@ const BookList = GObject.registerClass({
         return this.getBookFromIdentifier(identifier)
     }
     getBookFromIdentifier(identifier) {
-        const uri = this.#uriStore.get(identifier)
-        return !uri ? null : uri.startsWith('~')
-            ? Gio.File.new_for_path(uri.replace('~', GLib.get_home_dir()))
-            : Gio.File.new_for_uri(uri)
+        return fileFromURI(this.#uriStore.get(identifier))
     }
     delete(file) {
         const name = file.get_basename()
