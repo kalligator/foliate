@@ -30,7 +30,7 @@ pr	title	contributor	draft	upstream_url	status
 134	Compare extensions on a lowercased copy of the path in .cbz	svera	False	https://github.com/johnfactotum/foliate-js/pull/134	Imported; uppercase/archive path checks passed
 130	fix: single column mode not working for pdfs	Skazitron	False	https://github.com/johnfactotum/foliate-js/pull/130	Imported; actual one-page/two-page behavior and same-spread navigation verified
 127	Fix PDF text-to-speech crashes	4rdii	False	https://github.com/johnfactotum/foliate-js/pull/127	Imported; no language / invalid locale and fixed-page word mark verified; runtime default locale
-120	Bump serialize-javascript and @rollup/plugin-terser	app/dependabot	False	https://github.com/johnfactotum/foliate-js/pull/120	Pending individual verification
+120	Bump serialize-javascript and @rollup/plugin-terser	app/dependabot	False	https://github.com/johnfactotum/foliate-js/pull/120	Imported; isolated pinned npm ci with scripts disabled and Rollup build passed; all vendor outputs byte-identical, Node >=20 required for development
 116	Enable cfi filter usage for epubs	wrCisco	False	https://github.com/johnfactotum/foliate-js/pull/116	Imported; native actual EPUB custom CFI and default tested
 105	Update pdf.js import path to resolve build errors	Pasithea0	False	https://github.com/johnfactotum/foliate-js/pull/105	Not imported: original JS patch contains TypeScript annotation, native PDF URL and module already work; no bundler reproducer
 97	Fix null error related to the behavior of ResizeObserver on Firefox & Safari	InfiniteRain	False	https://github.com/johnfactotum/foliate-js/pull/97	Imported defensive null guard with existing readiness guard; native regression passed, Firefox/Safari unverified

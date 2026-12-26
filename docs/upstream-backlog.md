@@ -151,3 +151,7 @@ Original renderer PRs #144, #138, #62 imported preserving authorship, with confl
 ## Embedder API review (kpm19)
 
 Original renderer PRs #116, #71, #65 and #97 imported with authors. Native WebKit: 261 assertions plus five separate reliability checks, including actual EPUB CFI injection and default behavior, EPUB/CBZ/FB2/FBZ/PDF format dispatch, paginated/scrolled/fixed book boundary events and failure rejection. MOBI dispatch is source-reviewed only, and Firefox/Safari-specific #97 behavior is unverified. #105 changes a plain JavaScript file to a TypeScript parameter annotation; the existing PDF URL/module loads in native WebKit and the bundler case is not reproduced, so do not import it. Full package localization, 57 pagination spreads, native TTS and marker checks pass.
+
+## Development dependency PR #120
+
+Original Dependabot commit imported. Isolated npm ci with lifecycle scripts disabled and Node 26.15.1 installed @rollup/plugin-terser 1.0.0 and serialize-javascript 7.0.5. Project Rollup build passed, with nonfatal input resolution warnings. Recursive comparison of every prebuilt vendor file was byte-identical to kpm19. This updates development dependencies only; no new native install or system dependencies required.
