@@ -108,7 +108,7 @@ issue	title	labels	upstream_url	status
 1537	CTRL+selecting starts translation	enhancement	https://github.com/johnfactotum/foliate/issues/1537	Pending individual verification
 1533	Foliate dies with SIGABRT when plugging in or removing external monitor	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1533	Pending individual verification
 1531	Foliate can't load epubs on Archlinux 6.12.30-1-lts	bug	https://github.com/johnfactotum/foliate/issues/1531	Pending individual verification
-1526	Bitter Pro Semi-Bold font crashes foliate	bug	https://github.com/johnfactotum/foliate/issues/1526	Pending individual verification
+1526	Bitter Pro Semi-Bold font crashes foliate	bug	https://github.com/johnfactotum/foliate/issues/1526	Related GTK font chooser crash; fork replaces chooser; exact original font fixture not tested
 1525	Gjs-CRITICAL **: Attempting to run a JS callback during shutdown	bug	https://github.com/johnfactotum/foliate/issues/1525	Pending individual verification
 1524	Color scheme only follows system theme if GTK_THEME=sometheme:dark -- org.gnome.desktop.interface color-scheme is insufficient	bug	https://github.com/johnfactotum/foliate/issues/1524	Pending individual verification
 1523	Using speech-dispatcher on Linux, does Foliate set the book’s language? Or can we select a voice?	question	https://github.com/johnfactotum/foliate/issues/1523	Pending individual verification
@@ -141,7 +141,7 @@ issue	title	labels	upstream_url	status
 1454	"The public domain guttenberg book ""Simple Sabotage"" is crashing foliate, possibly this is in 'gjs' component."	bug, works for me	https://github.com/johnfactotum/foliate/issues/1454	Pending individual verification
 1453	Crash on fn key press	bug	https://github.com/johnfactotum/foliate/issues/1453	Pending individual verification
 1451	Wish to understand hyphenation support a bit better, appears partially present.	question	https://github.com/johnfactotum/foliate/issues/1451	Pending individual verification
-1450	Some specific fonts crash in the font picker	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1450	Pending individual verification
+1450	Some specific fonts crash in the font picker	bug, not our bug	https://github.com/johnfactotum/foliate/issues/1450	Related GTK font chooser crash; fork replaces chooser; exact original font fixture not tested
 1449	Need to click on a font twice before it gets set on a fresh launch	bug	https://github.com/johnfactotum/foliate/issues/1449	Pending individual verification
 1448	Indicate that the font size is in px	enhancement	https://github.com/johnfactotum/foliate/issues/1448	Pending individual verification
 1447	How to open Kindel books? 	question	https://github.com/johnfactotum/foliate/issues/1447	Pending individual verification
@@ -313,3 +313,4 @@ issue	title	labels	upstream_url	status
 140	[feature request] send book to device	enhancement, integration	https://github.com/johnfactotum/foliate/issues/140	Pending individual verification
 139	[Feature request] Add pdf and djvu support	enhancement	https://github.com/johnfactotum/foliate/issues/139	Pending individual verification
 115	Windows build	help wanted	https://github.com/johnfactotum/foliate/issues/115	Pending individual verification
+local-font-search-2026-12-26	GTK crash on first f when searching Sans font selector	bug,local reproduction		Reproduced exact GTK assertion; searchable family list verified at f/fira and Fira Sans selection
