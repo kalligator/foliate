@@ -102,6 +102,12 @@ const ViewPreferencesWindow = GObject.registerClass({
         // family, so a searchable plain-family list avoids face enumeration
         // and font-preview shaping in the GTK chooser.
         const fontSettings = this.font_settings
+        const releases = []
+        const release = () => {
+            for (const fn of releases.splice(0)) fn()
+        }
+        this.connect('closed', release)
+        this.connect('destroy', release)
         const names = new Set(['Serif', 'Sans', 'Monospace',
             ...this.get_pango_context().list_families().map(family => family.get_name())])
         const bindings = [['serif', this._serif_font],
@@ -138,7 +144,7 @@ const ViewPreferencesWindow = GObject.registerClass({
                 fontSettings[property] = description.to_string()
             })
             const handler = fontSettings.connect('notify::' + key, sync)
-            this.connect('destroy', () => fontSettings.disconnect(handler))
+            releases.push(() => fontSettings.disconnect(handler))
         }
         this.font_settings.bindProperties({
             'default': [this._default_font, 'selected'],
@@ -187,7 +193,7 @@ const ViewPreferencesWindow = GObject.registerClass({
             if (dark) this.add_css_class('is-dark')
             else this.remove_css_class('is-dark')
         })
-        this.connect('destroy', () => styleManager.disconnect(handler))
+        releases.push(() => styleManager.disconnect(handler))
     }
 })
 
@@ -238,6 +244,8 @@ GObject.registerClass({
     #bookReady = false
     #pinchFactor = 1
     #dialogOpened = false
+    #closed = false
+    #styleHandlers = []
     #zoomSettings = utils.settings('viewer.view')
     fontSettings = new FontSettings({
         'serif': 'Serif 12',
@@ -285,7 +293,7 @@ GObject.registerClass({
         // handle scroll events
         let isDiscrete = true, dxLast, dyLast
         const scrollPageAsync = utils.debounce((dx, dy) => {
-            if (this.#dialogOpened) return
+            if (this.#closed || this.#dialogOpened) return
             if (Math.abs(dx) > Math.abs(dy)) {
                 if (dx > 0) return this.goRight()
                 else if (dx < 0) return this.goLeft()
@@ -334,12 +342,13 @@ GObject.registerClass({
         }))
 
         const applyStyle = () => this.#applyStyle().catch(e => console.error(e))
-        this.viewSettings.connectAll(applyStyle)
-        this.fontSettings.connectAll(applyStyle)
-        this.connect('book-ready', applyStyle)
         const styleManager = Adw.StyleManager.get_default()
-        const darkHandler = styleManager.connect('notify::dark', applyStyle)
-        this.connect('destroy', () => styleManager.disconnect(darkHandler))
+        this.#styleHandlers = [
+            ...this.viewSettings.connectAll(applyStyle).map(id => [this.viewSettings, id]),
+            ...this.fontSettings.connectAll(applyStyle).map(id => [this.fontSettings, id]),
+            [this, this.connect('book-ready', applyStyle)],
+            [styleManager, styleManager.connect('notify::dark', applyStyle)],
+        ]
 
         this.#webView.connect('notify::zoom-level', webView => {
             const z = webView.zoom_level
@@ -368,10 +377,21 @@ GObject.registerClass({
             this.#webView.zoom_level = Math.max(0.2, Math.min(4,
                 this.#zoomSettings.get_double('zoom-level')))
     }
+    closeReader() {
+        if (this.#closed) return
+        this.#closed = true
+        for (const [object, id] of this.#styleHandlers) object.disconnect(id)
+        this.#styleHandlers = []
+        // Clear the Adw.Bin's child property, not merely the child's GTK parent.
+        this.child = null
+        this.#webView.disposeView()
+    }
     #exec(...args) {
-        return this.#webView.exec(...args).catch(e => console.error(e))
+        if (this.#closed) return Promise.resolve()
+        return this.#webView.exec(...args).catch(e => { if (!this.#closed) console.error(e) })
     }
     async #applyStyle() {
+        if (this.#closed) return
         const font = this.fontSettings
         Object.assign(this.#webView.get_settings(), {
             serif_font_family: getFamily(font.serif),
@@ -419,7 +439,7 @@ GObject.registerClass({
         this.#bookReady = false
         if (file) this.#path = file.get_path()
         this.#webView.loadURI('foliate:///reader/reader.html')
-            .catch(e => console.error(e))
+            .catch(e => { if (!this.#closed) console.error(e) })
     }
     reload() {
         this.open()
@@ -455,6 +475,7 @@ GObject.registerClass({
             '${x ? 'visible' : 'hidden'}'`).catch(e => console.error(e))
     }
     #manualExec(action, ...args) {
+        if (this.#closed) return Promise.resolve()
         // Both GTK shortcut controllers and mouse navigation actions call
         // these methods. A modal footnote must own them before the underlying
         // book or its narration state sees any manual navigation event.
@@ -596,7 +617,7 @@ export const importFiles = files => {
         })
         webView.loadURI('foliate:///reader/reader.html').catch(reject)
     }).finally(() => {
-        webView.run_dispose()
+        webView.disposeView()
     })
 }
 
@@ -629,11 +650,13 @@ export const BookViewer = GObject.registerClass({
     #book
     #cover
     #data
+    #closing = false
+    #loadingTimer
     constructor(params) {
         super(params)
         utils.connect(this._view, {
             'book-error': (_, x) => this.#onError(x),
-            'book-ready': (_, x) => this.#onBookReady(x).catch(e => console.error(e)),
+            'book-ready': (_, x) => this.#onBookReady(x).catch(e => { if (!this.#closing) console.error(e) }),
             'relocate': (_, x) => this.#onRelocate(x),
             'external-link': (_, x) => new Gtk.UriLauncher({ uri: x.href }).launch(this.root, null, null),
             'selection': (_, x) => this.#onSelection(x),
@@ -918,6 +941,8 @@ export const BookViewer = GObject.registerClass({
         this._top_overlay_stack.visible_child_name = 'error'
     }
     async #onBookReady({ book, reader }) {
+        if (this.#closing) return
+        clearTimeout(this.#loadingTimer)
         const file = this.#file
         this._top_overlay_box.hide()
         this.#book = book
@@ -946,7 +971,9 @@ export const BookViewer = GObject.registerClass({
         this._navbar.loadLandmarks(book.landmarks)
         this._navbar.setTTSType(book.media?.duration ? 'media-overlay' : 'tts')
 
-        const cover = await this._view.getCover()
+        const view = this._view
+        const cover = await view.getCover()
+        if (this.#closing || this.#file !== file || !this.root) return
         this.#cover = cover
         if (cover) {
             this._book_cover.set_from_pixbuf(cover)
@@ -955,15 +982,15 @@ export const BookViewer = GObject.registerClass({
             this._book_cover.hide()
         }
 
-        if (this.#file !== file || !this.root) return
+        if (this.#closing || this.#file !== file || !this.root) return
         book.metadata.identifier ||= makeIdentifier(file)
         const { identifier } = book.metadata
         if (identifier) {
             const { key, fingerprint } = await resolveBookIdentity(identifier, file)
-            if (this.#file !== file || !this.root) return
-            const data = await dataStore.get(key, this._view, fingerprint)
-            if (this.#file !== file || !this.root) {
-                dataStore.delete(this._view, key)
+            if (this.#closing || this.#file !== file || !this.root) return
+            const data = await dataStore.get(key, view, fingerprint)
+            if (this.#closing || this.#file !== file || !this.root) {
+                dataStore.delete(view, key)
                 return
             }
             this.#data = data
@@ -1149,8 +1176,9 @@ export const BookViewer = GObject.registerClass({
         // consider only showing the spinner after a period of time has elapsed."
         // -- https://developer.gnome.org/hig/patterns/feedback/spinners.html
         this._top_overlay_stack.visible_child_name = 'nothing'
-        setTimeout(() => {
-            if (this._top_overlay_stack.visible_child_name === 'nothing')
+        clearTimeout(this.#loadingTimer)
+        this.#loadingTimer = setTimeout(() => {
+            if (!this.#closing && this._top_overlay_stack.visible_child_name === 'nothing')
                 this._top_overlay_stack.visible_child_name = 'loading'
         }, 1000)
         this.#file = file
@@ -1217,6 +1245,8 @@ export const BookViewer = GObject.registerClass({
         return this._navbar.tts_box.kill()
     }
     vfunc_unroot() {
+        this.#closing = true
+        clearTimeout(this.#loadingTimer)
         this.stopNarration()
         this._view.viewSettings.unbindSettings()
         this._view.fontSettings.unbindSettings()
@@ -1225,9 +1255,11 @@ export const BookViewer = GObject.registerClass({
             utils.disconnectWith(this, this.#data.bookmarks)
         }
         dataStore.delete(this._view)
-
-        // it seems that it's necessary to explicitly destroy web view
-        this._view.webView.unparent()
-        this._view.webView.run_dispose()
+        this.#data = null
+        for (const key of ['fold-sidebar', 'highlight-color', 'selection-popup'])
+            Gio.Settings.unbind(this, key)
+        this._view.closeReader()
+        // Chain up so GTK unroots the remaining template children normally.
+        super.vfunc_unroot()
     }
 })

@@ -255,8 +255,10 @@ const ApplicationWindow = GObject.registerClass({
         this.#stack.transition_type = Gtk.StackTransitionType.SLIDE_RIGHT
         this.#stack.visible_child = this.#library
         if (this.#bookViewer) {
-            this.#stack.remove(this.#bookViewer)
+            const viewer = this.#bookViewer
             this.#bookViewer = null
+            this.#stack.remove(viewer)
+            viewer.run_dispose()
         }
     }
     showMenu() {

@@ -660,17 +660,19 @@ GObject.registerClass({
     load(url, isSearch) {
         this.actionGroup.lookup_action('search').enabled = false
         if (!this.child) this.init()
+        const view = this.child
+        const focus = () => { if (!view.isDisposed) view.grab_focus() }
         if (isSearch && url === '#search') {
-            this.child.run("location = location.href.split('#')[0] + '#search'")
-                .then(() => this.child.grab_focus())
-                .catch(e => console.debug(e))
+            view.run("location = location.href.split('#')[0] + '#search'")
+                .then(focus)
+                .catch(e => { if (!view.isDisposed) console.debug(e) })
             return
         }
         url = url.replace(/^opds:\/\//, 'http://')
         if (!url.includes(':')) url = 'http://' + url
-        this.child.loadURI(`foliate-opds:///opds/main.html?url=${encodeURIComponent(url)}`)
-            .then(() => this.child.grab_focus())
-            .catch(e => console.error(e))
+        view.loadURI(`foliate-opds:///opds/main.html?url=${encodeURIComponent(url)}`)
+            .then(focus)
+            .catch(e => { if (!view.isDisposed) console.error(e) })
     }
     back() {
         this.child.go_back()
@@ -725,8 +727,10 @@ GObject.registerClass({
             })
     }
     vfunc_unroot() {
-        this.child?.unparent()
-        this.child?.run_dispose()
+        const view = this.child
+        this.child = null
+        view?.disposeView()
+        super.vfunc_unroot()
     }
 })
 
@@ -1053,6 +1057,11 @@ export const Library = GObject.registerClass({
         window.content.content.child = group
         window.show()
         entry.grab_focus()
+    }
+    vfunc_unroot() {
+        // Release the native ListBox header callback before GJS shutdown.
+        this._sidebar_list_box.set_header_func(null)
+        super.vfunc_unroot()
     }
     showCatalog(url) {
         this._main_stack.visible_child = this._catalog_toolbar_view

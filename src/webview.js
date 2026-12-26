@@ -52,8 +52,12 @@ class PromiseStore {
     }
     resolve(token, ok, value) {
         const promise = this.#promises.get(token)
+        if (!promise) return
         if (ok) promise.resolve(value)
         else promise.reject(value)
+    }
+    cancelAll() {
+        for (const promise of this.#promises.values()) promise.reject(new Error('WebView closed'))
     }
 }
 
@@ -66,6 +70,9 @@ export const WebView = GObject.registerClass({
     GTypeName: 'FoliateWebView',
 }, class extends WebKit.WebView {
     #promises = new PromiseStore()
+    #closed = false
+    #handlers = new Map()
+    #loads = new Set()
     #handlerName = pkg.name + '.' + makeToken()
     #handler = makeHandlerStr(this.#handlerName)
     constructor(params) {
@@ -89,15 +96,32 @@ export const WebView = GObject.registerClass({
             }
         })
     }
+    get isDisposed() { return this.#closed }
+    disposeView() {
+        if (this.#closed) return
+        this.#closed = true
+        const manager = this.get_user_content_manager()
+        for (const [name, id] of this.#handlers) {
+            manager.disconnect(id)
+            manager.unregister_script_message_handler(name, null)
+        }
+        this.#handlers.clear()
+        for (const cancel of this.#loads) cancel()
+        this.#promises.cancelAll()
+        this.run_dispose()
+    }
     // execute arbitrary js without returning anything
     run(script) {
+        if (this.#closed) return Promise.resolve()
         return new Promise(resolve =>
             this.evaluate_javascript(script, -1, null, null, null, () => resolve()))
     }
     eval(exp) {
+        if (this.#closed) return Promise.reject(new Error('WebView closed'))
         return new Promise((resolve, reject) =>
             this.evaluate_javascript(`JSON.stringify(${exp})`, -1, null, null, null, (_, result) => {
                 try {
+                    if (this.#closed) throw new Error('WebView closed')
                     const jscValue = this.evaluate_javascript_finish(result)
                     const str = jscValue.to_string()
                     const value = str != null ? JSON.parse(str) : null
@@ -109,6 +133,7 @@ export const WebView = GObject.registerClass({
     }
     // call async function with a parameter object
     exec(func, params) {
+        if (this.#closed) return Promise.reject(new Error('WebView closed'))
         const token = makeToken()
         const script = `(async () => await ${func}(${pass(params)}))()
             .then(payload => ${this.#handler}.postMessage(
@@ -173,7 +198,8 @@ export const WebView = GObject.registerClass({
     }
     registerHandler(name, callback) {
         const manager = this.get_user_content_manager()
-        manager.connect(`script-message-received::${name}`, (_, result) => {
+        const id = manager.connect(`script-message-received::${name}`, (_, result) => {
+            if (this.#closed) return
             try {
                 callback(JSON.parse(result.to_string()))
             } catch (e) {
@@ -181,21 +207,33 @@ export const WebView = GObject.registerClass({
             }
         })
         const success = manager.register_script_message_handler(name, null)
-        if (!success) throw new Error('Failed to register script message handler')
+        if (!success) {
+            manager.disconnect(id)
+            throw new Error('Failed to register script message handler')
+        }
+        this.#handlers.set(name, id)
     }
     #load(func, ...args) {
+        if (this.#closed) return Promise.reject(new Error('WebView closed'))
         return new Promise((resolve, reject) => {
-            const changed = this.connect('load-changed', (_, event) => {
-                if (event === WebKit.LoadEvent.FINISHED) {
-                    this.disconnect(changed)
-                    resolve()
-                }
-            })
-            const failed = this.connect('load-failed', () => {
+            let changed, failed
+            const finish = error => {
+                if (!this.#loads.delete(cancel)) return
+                this.disconnect(changed)
                 this.disconnect(failed)
-                reject()
+                if (error) reject(error)
+                else resolve()
+            }
+            const cancel = () => finish(new Error('WebView closed'))
+            changed = this.connect('load-changed', (_, event) => {
+                if (event === WebKit.LoadEvent.FINISHED) finish()
             })
-            func(...args)
+            failed = this.connect('load-failed', () => {
+                finish(new Error('WebView load failed'))
+                return false
+            })
+            this.#loads.add(cancel)
+            try { func(...args) } catch (e) { finish(e) }
         })
     }
     loadURI(uri) {

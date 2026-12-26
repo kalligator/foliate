@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm29~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Release detached reader callbacks and WebView handlers; cancel pending loads on close and preserve GTK lifecycle chaining.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 00:50:37 +0200
+
 foliate (4.~really3.3.0-1+kpm28~rc1~ubuntu24.04) noble; urgency=medium
 
   * Keep keyboard and wheel navigation within the open footnote popup; preserve underlying reading location.

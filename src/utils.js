@@ -197,7 +197,12 @@ export const connectWith = (a, b, obj) => {
 }
 
 export const disconnectWith = (a, b) => {
-    for (const id of connections.get(a).get(b)) b.disconnect(id)
+    const byObject = connections.get(a)
+    const ids = byObject?.get(b)
+    if (!ids) return
+    for (const id of ids) b.disconnect(id)
+    byObject.delete(b)
+    if (!byObject.size) connections.delete(a)
 }
 
 export const settings = name => {
