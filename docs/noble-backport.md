@@ -35,3 +35,16 @@ An isolated Xvfb/D-Bus test at 120 DPI opened a synthetic four-chapter EPUB at 1
 The code blocks patch is imported, but an exhaustive preformatted-block test, fixed-layout/PDF, TTS, touch, high-DPI, and live light/dark/invert matrix are still pending. Do not equate imported fixes with fully verified upstream issue resolution.
 
 See [upstream backlog](upstream-backlog.md) for all original contributors and status. Original author metadata is retained on every imported commit; the backport's own corrections follow separately.
+
+
+## Experimental development branch
+
+The branch `review/noble-next` is separate from the installed stable backport. It adds several original contributor PRs and pins the MIT-licensed Foliate-JS compatibility fork. Build with the same dependencies after cloning this branch and initializing its submodule; the package version is `4.~really3.3.0-1+kpm2~rc1~ubuntu24.04`. Do not install it over the stable package before release-gate review.
+
+Run the reproducible pagination smoke test from the matching source checkout after building:
+
+```bash
+tests/noble-pagination/run.sh ../foliate_4.~really3.3.0-1+kpm2~rc1~ubuntu24.04_all.deb
+```
+
+It requires Python 3, Xvfb, xdotool, ImageMagick, GJS, D-Bus, and the same resource/schema tools as the build. It extracts the supplied package and instruments only a temporary resource copy; never touches real settings, books or running windows. Set `KEEP_WORK=1` to retain local synthetic screenshots and metrics. The test checks complete settled spreads with original long text at three zoom levels, page and chapter navigation, 3→2 columns, viewport resizing, frame geometry and clipped text rectangles. It is not a substitute for reproducing rare live WebKit or input-device failures on actual hardware.
