@@ -285,6 +285,7 @@ GObject.registerClass({
         // handle scroll events
         let isDiscrete = true, dxLast, dyLast
         const scrollPageAsync = utils.debounce((dx, dy) => {
+            if (this.#dialogOpened) return
             if (Math.abs(dx) > Math.abs(dy)) {
                 if (dx > 0) return this.goRight()
                 else if (dx < 0) return this.goLeft()
@@ -298,10 +299,12 @@ GObject.registerClass({
         }), {
             'scroll-begin': () => isDiscrete = false,
             'scroll': (_, dx, dy) => {
+                // The modal note owns its native scrollbar and wheel; do not
+                // mark movement inside it as background-book navigation.
+                if (this.#dialogOpened) return false
                 if (dx || dy) this.emit('manual-navigation')
                 if (this.#pinchFactor > 1
-                    || this.viewSettings.scrolled
-                    || this.#dialogOpened) return false
+                    || this.viewSettings.scrolled) return false
                 if (isDiscrete) scrollPageAsync(dx, dy)
                 else {
                     dxLast = dx
@@ -311,7 +314,7 @@ GObject.registerClass({
                 return true
             },
             'scroll-end': () => {
-                if (dxLast != null) this.#exec('reader.snap', [dxLast, dyLast])
+                if (dxLast != null && !this.#dialogOpened) this.#exec('reader.snap', [dxLast, dyLast])
                 isDiscrete = false
                 dxLast = null
                 dyLast = null
@@ -451,9 +454,14 @@ GObject.registerClass({
         return this.#webView.run(`document.querySelector('#ribbon').style.visibility =
             '${x ? 'visible' : 'hidden'}'`).catch(e => console.error(e))
     }
-    #manualExec(...args) {
+    #manualExec(action, ...args) {
+        // Both GTK shortcut controllers and mouse navigation actions call
+        // these methods. A modal footnote must own them before the underlying
+        // book or its narration state sees any manual navigation event.
+        if (this.#dialogOpened) return this.#exec('reader.navigateFootnote',
+            [action, args[0] ?? null])
         this.emit('manual-navigation')
-        return this.#exec(...args)
+        return this.#exec(action, ...args)
     }
     goTo(x) { return this.#manualExec('reader.view.goTo', x) }
     goToFraction(x) { return this.#manualExec('reader.view.goToFraction', x) }

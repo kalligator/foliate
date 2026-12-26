@@ -947,6 +947,27 @@ class Reader {
         }
     }
 
+    navigateFootnote([action, distance]) {
+        if (!footnoteDialog.open) return
+        const view = footnoteDialog.querySelector('foliate-view')
+        const renderer = view?.renderer
+        if (!renderer?.scrolled || !renderer.getContents().length) return
+        const rtl = this.book.dir === 'rtl'
+        const direction = action === 'reader.view.prev' ? -1
+            : action === 'reader.view.next' ? 1
+            : action === 'reader.view.goLeft' ? (rtl ? 1 : -1)
+            : action === 'reader.view.goRight' ? (rtl ? -1 : 1) : 0
+        // History, chapter jumps, and other background actions remain blocked
+        // while the modal is open. At either end, never let a paginator turn
+        // into the neighboring book section instead of the extracted note.
+        if (!direction) return
+        const available = direction > 0 ? renderer.viewSize - renderer.end : renderer.start
+        if (available <= (direction > 0 ? 2 : 0)) return
+        const amount = Math.min(available, Number.isFinite(distance) && distance > 0
+            ? distance : renderer.size * 0.9)
+        return direction > 0 ? renderer.next(amount) : renderer.prev(amount)
+    }
+
     // wrap these renderer methods
     // because `FoliateWebView.exec()` can only pass one argument
     scrollBy([x, y]) {
