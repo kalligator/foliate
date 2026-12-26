@@ -90,72 +90,70 @@ msgstr "Brzo pretraživanje rječnika"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Ažurirano za GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Dodana podrška za tipke naprijed i natrag na mišu"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
 msgid "Improved text wrapping in headings"
-msgstr ""
+msgstr "Poboljšan prijelom teksta u naslovima"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Poboljšan zadani stil poveznica"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Ispravljen prikaz tablica u FB2 knjigama"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "Nije moguće pronaći prijevod"
+msgstr "Ažurirani prijevodi"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Razna poboljšanja i ispravci, uključujući obnovljeni alat za prevođenje, bolje upravljanje fokusom te brži i oštriji prikaz PDF-a."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
-msgstr ""
+msgstr "Ispravljeno odsijecanje kraja poglavlja kada ono počinje prijelomom stranice"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:83
 msgid "Fixed incorrect text wrapping in tables"
-msgstr ""
+msgstr "Ispravljen nepravilan prijelom teksta u tablicama"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:84
 msgid "Fixed a performance issue with OPDS catalogs"
-msgstr ""
+msgstr "Ispravljen problem s performansama OPDS kataloga"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:92
 msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
-msgstr ""
+msgstr "Dodana podrška za OPDS kataloge, uključujući OPDS 2.0"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:93
-#, fuzzy
 msgid "Added option to override publisher font"
-msgstr "Zamijeni font izdavača"
+msgstr "Dodana mogućnost zamjene fonta izdavača"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:94
 msgid "Added option to reduce animation"
-msgstr ""
+msgstr "Dodana mogućnost smanjivanja animacija"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:95
 msgid "Added support for JPEG XL in CBZ"
-msgstr ""
+msgstr "Dodana podrška za JPEG XL u CBZ datotekama"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:96
 msgid "Fixed getting file from Tracker in Flatpak"
-msgstr ""
+msgstr "Ispravljeno dohvaćanje datoteka iz Trackera u Flatpaku"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:97
 msgid "Fixed parsing of non-year-only first-century and BCE dates"
-msgstr ""
+msgstr "Ispravljena obrada datuma iz prvog stoljeća i prije nove ere koji ne sadrže samo godinu"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:107
 msgid ""
@@ -275,24 +273,24 @@ msgid "Cancel"
 msgstr "Odustani"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Neuspjelo učitavanje"
-msgstr[1] "Neuspjelo učitavanje"
-msgstr[2] "Neuspjelo učitavanje"
+msgstr[0] "Uvoz %d knjige nije uspio"
+msgstr[1] "Uvoz %d knjige nije uspio"
+msgstr[2] "Uvoz %d knjiga nije uspio"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Uvezena je %d knjiga"
+msgstr[1] "Uvezene su %d knjige"
+msgstr[2] "Uvezeno je %d knjiga"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Nije moguće uvesti knjige"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -599,13 +597,12 @@ msgid "Remove"
 msgstr "Ukloni"
 
 #: src/library.js:494
-#, fuzzy
 msgid "Failed to Open"
-msgstr "Neuspjelo učitavanje"
+msgstr "Otvaranje nije uspjelo"
 
 #: src/library.js:495
 msgid "Could not open the file with the selected application"
-msgstr ""
+msgstr "Datoteku nije moguće otvoriti odabranom aplikacijom"
 
 #: src/library.js:666
 msgid "Download Failed"
@@ -716,9 +713,8 @@ msgid "Cannot retrieve translation"
 msgstr "Nije moguće pronaći prijevod"
 
 #: src/selection-tools.js:67
-#, fuzzy
 msgid "Search…"
-msgstr "Pretraži"
+msgstr "Pretraži…"
 
 #: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
@@ -758,7 +754,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Potpuno crna"
 
 #: src/themes.js:58
 msgid "Rosepine"
@@ -972,7 +968,7 @@ msgstr "Otvori u novom prozoru"
 
 #: src/ui/book-item.ui:9 src/ui/book-row.ui:9
 msgid "Open with External App"
-msgstr ""
+msgstr "Otvori vanjskom aplikacijom"
 
 #: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:26
 msgid "Export Annotations…"

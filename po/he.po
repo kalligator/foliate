@@ -89,72 +89,70 @@ msgstr "שליפה מהירה מהמילון"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "עודכן עבור GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "נוספה תמיכה בכפתורי קדימה ואחורה בעכבר"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
 msgid "Improved text wrapping in headings"
-msgstr ""
+msgstr "שופרה גלישת הטקסט בכותרות"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "שופר סגנון ברירת המחדל של קישורים"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "תוקנה הצגת טבלאות בספרי FB2"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "לא ניתן לקבל תרגום"
+msgstr "התרגומים עודכנו"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "שיפורים ותיקונים שונים, ובהם כלי תרגום מחודש, טיפול משופר במיקוד ותצוגת PDF מהירה וחדה יותר."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
-msgstr ""
+msgstr "תוקנה קטיעת סוף פרק כאשר הפרק מתחיל במעבר עמוד"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:83
 msgid "Fixed incorrect text wrapping in tables"
-msgstr ""
+msgstr "תוקנה גלישת טקסט שגויה בטבלאות"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:84
 msgid "Fixed a performance issue with OPDS catalogs"
-msgstr ""
+msgstr "תוקנה בעיית ביצועים בקטלוגים של OPDS"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:92
 msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
-msgstr ""
+msgstr "נוספה תמיכה בקטלוגים של OPDS, לרבות OPDS 2.0"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:93
-#, fuzzy
 msgid "Added option to override publisher font"
-msgstr "דריסת גופן ההוצאה לאור"
+msgstr "נוספה אפשרות להחליף את הגופן של ההוצאה לאור"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:94
 msgid "Added option to reduce animation"
-msgstr ""
+msgstr "נוספה אפשרות לצמצום ההנפשות"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:95
 msgid "Added support for JPEG XL in CBZ"
-msgstr ""
+msgstr "נוספה תמיכה ב־JPEG XL בקובצי CBZ"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:96
 msgid "Fixed getting file from Tracker in Flatpak"
-msgstr ""
+msgstr "תוקנה קבלת קבצים מ־Tracker ב־Flatpak"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:97
 msgid "Fixed parsing of non-year-only first-century and BCE dates"
-msgstr ""
+msgstr "תוקן פענוח תאריכים מהמאה הראשונה ולפני הספירה הכוללים יותר משנה בלבד"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:107
 msgid ""
@@ -274,26 +272,26 @@ msgid "Cancel"
 msgstr "ביטול"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "ארע כשל בטעינה"
-msgstr[1] "ארע כשל בטעינה"
-msgstr[2] "ארע כשל בטעינה"
-msgstr[3] "ארע כשל בטעינה"
+msgstr[0] "ייבוא של ספר אחד נכשל (%d)"
+msgstr[1] "ייבוא של %d ספרים נכשל"
+msgstr[2] "ייבוא של %d ספרים נכשל"
+msgstr[3] "ייבוא של %d ספרים נכשל"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "ספר אחד יובא (%d)"
+msgstr[1] "%d ספרים יובאו"
+msgstr[2] "%d ספרים יובאו"
+msgstr[3] "%d ספרים יובאו"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "לא ניתן לייבא ספרים"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -447,38 +445,38 @@ msgstr "נמחק הסבר"
 msgid ""
 "‘%s’\n"
 "—%s, “%s”, p. %s"
-msgstr ""
+msgstr "„%s”\n—%s, „%s”, עמ׳ %s"
 
 #: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”, p. %s"
-msgstr ""
+msgstr "„%s”\n—„%s”, עמ׳ %s"
 
 #: src/book-viewer.js:1041
 #, javascript-format
 msgid "‘%s’ (p. %s)"
-msgstr ""
+msgstr "„%s” (עמ׳ %s)"
 
 #: src/book-viewer.js:1044
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”"
-msgstr ""
+msgstr "„%s”\n—%s, „%s”"
 
 #: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”"
-msgstr ""
+msgstr "„%s”\n—„%s”"
 
 #: src/book-viewer.js:1047
 #, javascript-format
 msgid "‘%s’"
-msgstr ""
+msgstr "„%s”"
 
 #: src/book-viewer.js:1065
 #, javascript-format
@@ -594,13 +592,12 @@ msgid "Remove"
 msgstr "הסרה"
 
 #: src/library.js:494
-#, fuzzy
 msgid "Failed to Open"
-msgstr "ארע כשל בטעינה"
+msgstr "הפתיחה נכשלה"
 
 #: src/library.js:495
 msgid "Could not open the file with the selected application"
-msgstr ""
+msgstr "לא ניתן לפתוח את הקובץ ביישום שנבחר"
 
 #: src/library.js:666
 msgid "Download Failed"
@@ -710,9 +707,8 @@ msgid "Cannot retrieve translation"
 msgstr "לא ניתן לקבל תרגום"
 
 #: src/selection-tools.js:67
-#, fuzzy
 msgid "Search…"
-msgstr "חיפוש"
+msgstr "חיפוש…"
 
 #: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
@@ -752,7 +748,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "שחור מוחלט"
 
 #: src/themes.js:58
 msgid "Rosepine"
@@ -964,7 +960,7 @@ msgstr "פתיחה בחלון חדש"
 
 #: src/ui/book-item.ui:9 src/ui/book-row.ui:9
 msgid "Open with External App"
-msgstr ""
+msgstr "פתיחה ביישום חיצוני"
 
 #: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:26
 msgid "Export Annotations…"

@@ -88,36 +88,34 @@ msgstr "Rychlé vyhledávání ve slovníku"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Aktualizováno pro GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Přidána podpora tlačítek myši vpřed a zpět"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "Opraveno nesprávné obtékání textu v tabulkách"
+msgstr "Vylepšeno zalamování textu v nadpisech"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Vylepšen výchozí styl odkazů"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Opraveno zobrazování tabulek v knihách FB2"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "Nelze získat překlad"
+msgstr "Aktualizovány překlady"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Různá vylepšení a opravy včetně přepracovaného překladače, lepší práce se zaměřením a rychlejšího a ostřejšího vykreslování PDF."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -276,24 +274,24 @@ msgid "Cancel"
 msgstr "Zrušit"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Nepodařilo se nahrát"
-msgstr[1] "Nepodařilo se nahrát"
-msgstr[2] "Nepodařilo se nahrát"
+msgstr[0] "Nepodařilo se importovat %d knihu"
+msgstr[1] "Nepodařilo se importovat %d knihy"
+msgstr[2] "Nepodařilo se importovat %d knih"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Importována %d kniha"
+msgstr[1] "Importovány %d knihy"
+msgstr[2] "Importováno %d knih"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Knihy se nepodařilo importovat"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -757,7 +755,7 @@ msgstr "Sever"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Dokonalá černá"
 
 #: src/themes.js:58
 msgid "Rosepine"

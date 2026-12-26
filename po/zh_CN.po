@@ -90,36 +90,34 @@ msgstr "快速的词典查询"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "适配 GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "新增对鼠标前进和后退按钮的支持"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "修复了表格中文本未正确折行的问题"
+msgstr "改进标题文字换行"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "改进默认链接样式"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "修复 FB2 书籍中的表格无法显示的问题"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "无法获取翻译"
+msgstr "更新翻译"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "多项改进和修复，包括重新设计的翻译工具、改进焦点处理以及更快、更清晰的 PDF 渲染。"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -272,20 +270,20 @@ msgid "Cancel"
 msgstr "取消"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "加载失败"
+msgstr[0] "导入 %d 本书失败"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
+msgstr[0] "已导入 %d 本书"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "无法导入书籍"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -750,7 +748,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "纯黑"
 
 #: src/themes.js:58
 msgid "Rosepine"

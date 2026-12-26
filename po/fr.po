@@ -90,72 +90,70 @@ msgstr "Vérification dans le dictionnaire"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Mise à jour pour GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Prise en charge des boutons précédent et suivant de la souris"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
 msgid "Improved text wrapping in headings"
-msgstr ""
+msgstr "Amélioration du retour à la ligne dans les titres"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Amélioration du style par défaut des liens"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Correction de l’affichage des tableaux dans les livres FB2"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "Impossible de récupérer la traduction"
+msgstr "Traductions mises à jour"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Diverses améliorations et corrections, dont un outil de traduction repensé, une meilleure gestion du focus et un rendu PDF plus rapide et plus net."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
-msgstr ""
+msgstr "Correction de la fin de chapitre tronquée lorsque le chapitre commence par un saut de page"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:83
 msgid "Fixed incorrect text wrapping in tables"
-msgstr ""
+msgstr "Correction du retour à la ligne incorrect dans les tableaux"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:84
 msgid "Fixed a performance issue with OPDS catalogs"
-msgstr ""
+msgstr "Correction d’un problème de performances avec les catalogues OPDS"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:92
 msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
-msgstr ""
+msgstr "Prise en charge des catalogues OPDS, y compris OPDS 2.0"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:93
-#, fuzzy
 msgid "Added option to override publisher font"
-msgstr "Outrepasser la police de l’éditeur"
+msgstr "Ajout d’une option pour remplacer la police de l’éditeur"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:94
 msgid "Added option to reduce animation"
-msgstr ""
+msgstr "Ajout d’une option pour réduire les animations"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:95
 msgid "Added support for JPEG XL in CBZ"
-msgstr ""
+msgstr "Prise en charge de JPEG XL dans les fichiers CBZ"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:96
 msgid "Fixed getting file from Tracker in Flatpak"
-msgstr ""
+msgstr "Correction de la récupération de fichiers depuis Tracker dans Flatpak"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:97
 msgid "Fixed parsing of non-year-only first-century and BCE dates"
-msgstr ""
+msgstr "Correction de l’analyse des dates du premier siècle et d’avant notre ère ne contenant pas uniquement l’année"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:107
 msgid ""
@@ -274,22 +272,22 @@ msgid "Cancel"
 msgstr "Annuler"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Chargement échoué"
-msgstr[1] "Chargement échoué"
+msgstr[0] "Échec de l’importation de %d livre"
+msgstr[1] "Échec de l’importation de %d livres"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d livre importé"
+msgstr[1] "%d livres importés"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Impossible d’importer les livres"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -601,13 +599,12 @@ msgid "Remove"
 msgstr "Supprimer"
 
 #: src/library.js:494
-#, fuzzy
 msgid "Failed to Open"
-msgstr "Chargement échoué"
+msgstr "Échec de l’ouverture"
 
 #: src/library.js:495
 msgid "Could not open the file with the selected application"
-msgstr ""
+msgstr "Impossible d’ouvrir le fichier avec l’application sélectionnée"
 
 #: src/library.js:666
 msgid "Download Failed"
@@ -718,9 +715,8 @@ msgid "Cannot retrieve translation"
 msgstr "Impossible de récupérer la traduction"
 
 #: src/selection-tools.js:67
-#, fuzzy
 msgid "Search…"
-msgstr "Rechercher"
+msgstr "Rechercher…"
 
 #: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
@@ -760,7 +756,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Noir absolu"
 
 #: src/themes.js:58
 msgid "Rosepine"
@@ -973,7 +969,7 @@ msgstr "Ouvrir dans une nouvelle fenêtre"
 
 #: src/ui/book-item.ui:9 src/ui/book-row.ui:9
 msgid "Open with External App"
-msgstr ""
+msgstr "Ouvrir avec une application externe"
 
 #: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:26
 msgid "Export Annotations…"

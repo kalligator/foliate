@@ -95,36 +95,34 @@ msgstr "Швидкий пошук у словнику"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Оновлено для GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Додано підтримку кнопок миші «Уперед» і «Назад»"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "Виправлена не коректний перенос тексту у таблицях"
+msgstr "Покращено перенесення тексту в заголовках"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Покращено типовий стиль посилань"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Виправлено відображення таблиць у книгах FB2"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "Не вдалося отримати переклад"
+msgstr "Оновлено переклади"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Різні покращення та виправлення, зокрема оновлений засіб перекладу, краще опрацювання фокусу й швидше та чіткіше відображення PDF."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -282,24 +280,24 @@ msgid "Cancel"
 msgstr "Скасувати"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Не вдалося завантажити"
-msgstr[1] "Не вдалося завантажити"
-msgstr[2] "Не вдалося завантажити"
+msgstr[0] "Не вдалося імпортувати %d книгу"
+msgstr[1] "Не вдалося імпортувати %d книги"
+msgstr[2] "Не вдалося імпортувати %d книг"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Імпортовано %d книгу"
+msgstr[1] "Імпортовано %d книги"
+msgstr[2] "Імпортовано %d книг"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Не вдалося імпортувати книги"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -770,7 +768,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Абсолютний чорний"
 
 #: src/themes.js:58
 msgid "Rosepine"

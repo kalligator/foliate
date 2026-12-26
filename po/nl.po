@@ -30,7 +30,7 @@ msgstr "E-boeklezer"
 #: data/com.github.johnfactotum.Foliate.desktop.in:6
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:493
 msgid "Read e-books in style"
-msgstr ""
+msgstr "Lees e-boeken in stijl"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/com.github.johnfactotum.Foliate.desktop.in:14
@@ -88,36 +88,34 @@ msgstr "Zoek woorden op in het woordenboek"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Bijgewerkt voor GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Ondersteuning voor de vooruit- en terugknoppen van de muis toegevoegd"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "Opgelost: onjuiste tekstafbreking in tabellen"
+msgstr "Tekstafbreking in koppen verbeterd"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Standaardstijl van koppelingen verbeterd"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Weergave van tabellen in FB2-boeken hersteld"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "De vertaling kan niet worden opgehaald"
+msgstr "Vertalingen bijgewerkt"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Diverse verbeteringen en correcties, waaronder een vernieuwd vertaalhulpmiddel, betere focusafhandeling en snellere en scherpere PDF-weergave."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -167,33 +165,31 @@ msgstr ""
 "opgepoetst en zijn de prestaties verbeterd."
 
 #: src/annotations.js:137 src/annotations.js:172
-#, fuzzy
 msgid "Bookmark deleted"
-msgstr "Bladwijzers"
+msgstr "Bladwijzer verwijderd"
 
 #: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:966
 #: src/library.js:887
 msgid "Undo"
-msgstr ""
+msgstr "Ongedaan maken"
 
 #: src/annotations.js:437
 msgid "Underline"
-msgstr ""
+msgstr "Onderstrepen"
 
 #: src/annotations.js:438
 msgid "Squiggly"
-msgstr ""
+msgstr "Golvende onderstreping"
 
 #: src/annotations.js:439
 msgid "Strikethrough"
-msgstr ""
+msgstr "Doorhalen"
 
 #: src/annotations.js:440
 msgid "Yellow"
 msgstr "Geel"
 
 #: src/annotations.js:441
-#, fuzzy
 msgid "Orange"
 msgstr "Oranje"
 
@@ -214,67 +210,60 @@ msgid "Lime"
 msgstr "Limoen"
 
 #: src/annotations.js:446
-#, fuzzy
 msgid "Custom Color…"
-msgstr "Eigen kleur kiezen"
+msgstr "Eigen kleur…"
 
 #: src/annotations.js:498
-#, fuzzy
 msgid "Custom"
-msgstr "Eigen thema"
+msgstr "Aangepast"
 
 #: src/annotations.js:592
-#, fuzzy
 msgid "JSON Files"
-msgstr "Alle bestanden"
+msgstr "JSON-bestanden"
 
 #: src/annotations.js:597 src/app.js:65
 msgid "All Files"
 msgstr "Alle bestanden"
 
 #: src/annotations.js:606 src/annotations.js:634 src/ui/book-viewer.ui:400
-#, fuzzy
 msgid "No Annotations"
-msgstr "Aantekeningen"
+msgstr "Geen aantekeningen"
 
 #: src/annotations.js:607
 msgid "The imported file has no annotations"
-msgstr ""
+msgstr "Het geïmporteerde bestand bevat geen aantekeningen"
 
 #: src/annotations.js:625
-#, fuzzy
 msgid "Cannot Import Annotations"
-msgstr "Aantekeningen importeren…"
+msgstr "Aantekeningen kunnen niet worden geïmporteerd"
 
 #: src/annotations.js:626 src/book-viewer.js:874 src/library.js:666
-#, fuzzy
 msgid "An error occurred"
-msgstr "Er is een fout opgetreden."
+msgstr "Er is een fout opgetreden"
 
 #: src/annotations.js:635
 msgid "You don’t have any annotations for this book"
-msgstr ""
+msgstr "U hebt geen aantekeningen bij dit boek"
 
 #: src/annotations.js:648
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Annotations for “%s”"
-msgstr "Aantekeningen"
+msgstr "Aantekeningen voor ‘%s’"
 
 #: src/annotations.js:649
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "%d Annotation"
 msgid_plural "%d Annotations"
-msgstr[0] "Aantekeningen"
-msgstr[1] "Aantekeningen"
+msgstr[0] "%d aantekening"
+msgstr[1] "%d aantekeningen"
 
 #: src/app.js:52
-#, fuzzy
 msgid "E-Book Files"
 msgstr "E-boekbestanden"
 
 #: src/app.js:164 src/book-viewer.js:30
 msgid "Close"
-msgstr ""
+msgstr "Sluiten"
 
 #: src/app.js:181 src/library.js:54 src/library.js:463
 #: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
@@ -282,22 +271,22 @@ msgid "Cancel"
 msgstr "Annuleren"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Het laden is mislukt"
-msgstr[1] "Het laden is mislukt"
+msgstr[0] "Importeren van %d boek mislukt"
+msgstr[1] "Importeren van %d boeken mislukt"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d boek geïmporteerd"
+msgstr[1] "%d boeken geïmporteerd"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Boeken konden niet worden geïmporteerd"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -762,7 +751,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Volledig zwart"
 
 #: src/themes.js:58
 msgid "Rosepine"

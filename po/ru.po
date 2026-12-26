@@ -94,36 +94,34 @@ msgstr "Быстрая проверка по словарю"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Обновлено для GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Добавлена поддержка кнопок мыши «Вперёд» и «Назад»"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "Исправлен неправильный перенос текста в таблицах"
+msgstr "Улучшен перенос текста в заголовках"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Улучшен стиль ссылок по умолчанию"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Исправлено отображение таблиц в книгах FB2"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "Не удалось получить перевод"
+msgstr "Обновлены переводы"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Различные улучшения и исправления, включая обновлённый инструмент перевода, улучшенную обработку фокуса и более быстрое и чёткое отображение PDF."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -282,24 +280,24 @@ msgid "Cancel"
 msgstr "Отменить"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Не удалось загрузить"
-msgstr[1] "Не удалось загрузить"
-msgstr[2] "Не удалось загрузить"
+msgstr[0] "Не удалось импортировать %d книгу"
+msgstr[1] "Не удалось импортировать %d книги"
+msgstr[2] "Не удалось импортировать %d книг"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Импортирована %d книга"
+msgstr[1] "Импортированы %d книги"
+msgstr[2] "Импортировано %d книг"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Не удалось импортировать книги"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -769,7 +767,7 @@ msgstr "Север"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Абсолютно чёрный"
 
 #: src/themes.js:58
 msgid "Rosepine"

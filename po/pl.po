@@ -36,7 +36,7 @@ msgstr "Czytaj e-booki ze stylem"
 msgid ""
 "books;ebooks;comics;catalogs;reader;ereader;reading;viewer;library;epub;mobi;"
 "kindle;fb2;cbz;pdf;opds;"
-msgstr ""
+msgstr "książki;ebooki;komiksy;katalogi;czytnik;czytnik ebooków;czytanie;przeglądarka;biblioteka;epub;mobi;kindle;fb2;cbz;pdf;opds;"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:10
 msgid ""
@@ -109,19 +109,11 @@ msgid "Updated translations"
 msgstr "Zaktualizowano tłumaczenia"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
-#, fuzzy
-#| msgid ""
-#| "Various improvments and fixes, including a revamped translation tool, "
-#| "better focus handling, and better PDF rendering, now faster and no longer "
-#| "blurry."
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
-"Różne ulepszenia i poprawki, w tym przebudowane narzędzie tłumaczenia, "
-"lepsza obsługa fokusu oraz lepsze wyświetlanie plików PDF — teraz szybsze i "
-"już nie rozmyte."
+msgstr "Różne ulepszenia i poprawki, w tym przebudowane narzędzie tłumaczenia, lepsza obsługa fokusu oraz lepsze wyświetlanie plików PDF — teraz szybsze i już nie rozmyte."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -658,16 +650,11 @@ msgid "Add"
 msgstr "Dodaj"
 
 #: src/library.js:982
-#, fuzzy, javascript-format
-#| msgid ""
-#| "You can browse and download books from OPDS catalogs. <a href=\"https://"
-#| "opds.io\">Learn More…</a>"
+#, javascript-format
 msgid ""
 "You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
 "More…</a>"
-msgstr ""
-"Można przeglądać i pobierać książki z katalogów OPDS. <a href=\"https://opds."
-"io\">Więcej informacji…</a>"
+msgstr "Można przeglądać i pobierać książki z katalogów OPDS. <a href=\"%s\">Więcej informacji…</a>"
 
 #: src/library.js:986
 msgid "URL"
@@ -678,16 +665,11 @@ msgid "Dictionary"
 msgstr "Słownik"
 
 #: src/selection-tools.js:37
-#, fuzzy, javascript-format
-#| msgid ""
-#| "From <a id=\"link\">Wiktionary</a>, released under the <a href=\"https://"
-#| "creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA License</a>."
+#, javascript-format
 msgid ""
 "From <a id=\"link\">Wiktionary</a>, released under the <a href=\"%s\">CC BY-"
 "SA License</a>."
-msgstr ""
-"Z <a id=\"link\">Wikisłownika</a>, udostępnione na <a href=\"https://"
-"creativecommons.org/licenses/by-sa/4.0/\">licencji CC BY-SA</a>."
+msgstr "Z <a id=\"link\">Wikisłownika</a>, udostępnione na <a href=\"%s\">licencji CC BY-SA</a>."
 
 #: src/selection-tools.js:38 src/selection-tools.js:51
 msgid "No Definitions Found"
@@ -702,16 +684,11 @@ msgid "Wikipedia"
 msgstr "Wikipedia"
 
 #: src/selection-tools.js:50
-#, fuzzy, javascript-format
-#| msgid ""
-#| "From <a id=\"link\">Wiktionary</a>, released under the <a href=\"https://"
-#| "creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA License</a>."
+#, javascript-format
 msgid ""
 "From <a id=\"link\">Wikipedia</a>, released under the <a href=\"%s\">CC BY-"
 "SA License</a>."
-msgstr ""
-"Z <a id=\"link\">Wikisłownika</a>, udostępnione na <a href=\"https://"
-"creativecommons.org/licenses/by-sa/4.0/\">licencji CC BY-SA</a>."
+msgstr "Z <a id=\"link\">Wikipedii</a>, udostępnione na <a href=\"%s\">licencji CC BY-SA</a>."
 
 #: src/selection-tools.js:52
 msgid "Search on Wikipedia"
@@ -771,7 +748,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Czysta czerń"
 
 #: src/themes.js:58
 msgid "Rosepine"

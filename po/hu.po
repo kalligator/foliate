@@ -87,36 +87,34 @@ msgstr "Gyors keresés a szótárban"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Frissítve a GNOME 48-hoz"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Az egér előre- és visszagombjainak támogatása hozzáadva"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "Javított szövegelrendezés a táblázatokon belül"
+msgstr "Javult a címsorok szövegtördelése"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Javult a hivatkozások alapértelmezett stílusa"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Javítva az FB2-könyvek táblázatainak megjelenítése"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "A fordítás sikertelen"
+msgstr "Fordítások frissítve"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Különféle fejlesztések és javítások, köztük megújult fordítóeszköz, jobb fókuszkezelés valamint gyorsabb és élesebb PDF-megjelenítés."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -137,9 +135,8 @@ msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
 msgstr "OPDS katalógusok támogatása (mostantól az OPDS 2.0 is támogatott)"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:93
-#, fuzzy
 msgid "Added option to override publisher font"
-msgstr "A beépített betűtípus felülírása"
+msgstr "Hozzáadva a kiadó betűtípusának felülírási lehetősége"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:94
 msgid "Added option to reduce animation"
@@ -276,22 +273,22 @@ msgid "Cancel"
 msgstr "Mégse"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "A betöltés sikertelen"
-msgstr[1] "A betöltés sikertelen"
+msgstr[0] "Nem sikerült %d könyvet importálni"
+msgstr[1] "Nem sikerült %d könyvet importálni"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d könyv importálva"
+msgstr[1] "%d könyv importálva"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "A könyveket nem sikerült importálni"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -443,14 +440,14 @@ msgstr "Feljegyzés törölve"
 msgid ""
 "‘%s’\n"
 "—%s, “%s”, p. %s"
-msgstr ""
+msgstr "„%s”\n—%s, „%s”, o. %s"
 
 #: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”, p. %s"
-msgstr ""
+msgstr "„%s”\n—„%s”, o. %s"
 
 #: src/book-viewer.js:1041
 #, javascript-format
@@ -462,14 +459,14 @@ msgstr "‘%s’ (p. %s)"
 msgid ""
 "‘%s’\n"
 "—%s, “%s”"
-msgstr ""
+msgstr "„%s”\n—%s, „%s”"
 
 #: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”"
-msgstr ""
+msgstr "„%s”\n—„%s”"
 
 #: src/book-viewer.js:1047
 #, javascript-format
@@ -592,9 +589,8 @@ msgid "Remove"
 msgstr "Eltávolítás"
 
 #: src/library.js:494
-#, fuzzy
 msgid "Failed to Open"
-msgstr "A betöltés sikertelen"
+msgstr "Nem sikerült megnyitni"
 
 #: src/library.js:495
 msgid "Could not open the file with the selected application"
@@ -646,13 +642,11 @@ msgid "Add"
 msgstr "Hozzáad"
 
 #: src/library.js:982
-#, fuzzy, javascript-format
+#, javascript-format
 msgid ""
 "You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
 "More…</a>"
-msgstr ""
-"Böngészhet és letölthet könyveket nyilvános (OPDS) katalógusokból. <a "
-"href=\"https://opds. io\">További információ...</a>"
+msgstr "Böngészhet és letölthet könyveket az OPDS-katalógusokból. <a href=\"%s\">További információ…</a>"
 
 #: src/library.js:986
 msgid "URL"
@@ -667,7 +661,7 @@ msgstr "Szótár"
 msgid ""
 "From <a id=\"link\">Wiktionary</a>, released under the <a href=\"%s\">CC BY-"
 "SA License</a>."
-msgstr ""
+msgstr "A <a id=\"link\">Wikiszótárból</a>, a <a href=\"%s\">CC BY-SA licenc</a> feltételei szerint."
 
 #: src/selection-tools.js:38 src/selection-tools.js:51
 msgid "No Definitions Found"
@@ -686,7 +680,7 @@ msgstr "Wikipédia"
 msgid ""
 "From <a id=\"link\">Wikipedia</a>, released under the <a href=\"%s\">CC BY-"
 "SA License</a>."
-msgstr ""
+msgstr "A <a id=\"link\">Wikipédiából</a>, a <a href=\"%s\">CC BY-SA licenc</a> feltételei szerint."
 
 #: src/selection-tools.js:52
 msgid "Search on Wikipedia"
@@ -705,9 +699,8 @@ msgid "Cannot retrieve translation"
 msgstr "A fordítás sikertelen"
 
 #: src/selection-tools.js:67
-#, fuzzy
 msgid "Search…"
-msgstr "Keresés"
+msgstr "Keresés…"
 
 #: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
@@ -747,7 +740,7 @@ msgstr "Észak"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Tiszta fekete"
 
 #: src/themes.js:58
 msgid "Rosepine"

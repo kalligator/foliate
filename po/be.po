@@ -38,7 +38,7 @@ msgstr "Чытаць эл-кніжку ў стылі"
 msgid ""
 "books;ebooks;comics;catalogs;reader;ereader;reading;viewer;library;epub;mobi;"
 "kindle;fb2;cbz;pdf;opds;"
-msgstr ""
+msgstr "кнігі;электронныя кнігі;коміксы;каталогі;чыталка;электронная чыталка;чытанне;прагляд;бібліятэка;epub;mobi;kindle;fb2;cbz;pdf;opds;"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:10
 msgid ""
@@ -88,36 +88,34 @@ msgstr "Хуткі пошук у слоўніку"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Абноўлена для GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Дададзена падтрымка кнопак мышы «наперад» і «назад»"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "Выпраўлены неправільны перанос тэксту ў аркушах"
+msgstr "Палепшаны перанос тэксту ў загалоўках"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Палепшаны прадвызначаны стыль спасылак"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Выпраўлена адлюстраванне табліц у кнігах FB2"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "Не атрымліваецца перакласці"
+msgstr "Абноўлены пераклады"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Розныя паляпшэнні і выпраўленні, у тым ліку абноўлены інструмент перакладу, палепшаная праца з фокусам і больш хуткае і выразнае адлюстраванне PDF."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -275,24 +273,24 @@ msgid "Cancel"
 msgstr "Скасаваць"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Не ўдалося загрузіць"
-msgstr[1] "Не ўдалося загрузіць"
-msgstr[2] "Не ўдалося загрузіць"
+msgstr[0] "Не ўдалося імпартаваць %d кнігу"
+msgstr[1] "Не ўдалося імпартаваць %d кнігі"
+msgstr[2] "Не ўдалося імпартаваць %d кніг"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Імпартавана %d кніга"
+msgstr[1] "Імпартавана %d кнігі"
+msgstr[2] "Імпартавана %d кніг"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Не ўдалося імпартаваць кнігі"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -756,7 +754,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Ідэальны чорны"
 
 #: src/themes.js:58
 msgid "Rosepine"

@@ -88,72 +88,70 @@ msgstr "Претрага речника"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Ажурирано за Гном 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Додата подршка за дугмад миша за напред и назад"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
 msgid "Improved text wrapping in headings"
-msgstr ""
+msgstr "Побољшано преламање текста у насловима"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Побољшан подразумевани стил веза"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Исправљен приказ табела у FB2 књигама"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "Није могуће прибавити превод"
+msgstr "Ажурирани преводи"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Разна побољшања и исправке, укључујући обновљен алат за превођење, боље управљање фокусом и бржи и оштрији приказ PDF-а."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
-msgstr ""
+msgstr "Исправљено одсецање краја поглавља када оно почиње преломом странице"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:83
 msgid "Fixed incorrect text wrapping in tables"
-msgstr ""
+msgstr "Исправљено неправилно преламање текста у табелама"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:84
 msgid "Fixed a performance issue with OPDS catalogs"
-msgstr ""
+msgstr "Исправљен проблем са перформансама OPDS каталога"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:92
 msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
-msgstr ""
+msgstr "Додата подршка за OPDS каталоге, укључујући OPDS 2.0"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:93
-#, fuzzy
 msgid "Added option to override publisher font"
-msgstr "Занемари фонт издавача"
+msgstr "Додата могућност замене фонта издавача"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:94
 msgid "Added option to reduce animation"
-msgstr ""
+msgstr "Додата могућност смањења анимација"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:95
 msgid "Added support for JPEG XL in CBZ"
-msgstr ""
+msgstr "Додата подршка за JPEG XL у CBZ датотекама"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:96
 msgid "Fixed getting file from Tracker in Flatpak"
-msgstr ""
+msgstr "Исправљено добављање датотека из Tracker-а у Flatpak-у"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:97
 msgid "Fixed parsing of non-year-only first-century and BCE dates"
-msgstr ""
+msgstr "Исправљена обрада датума из првог века и пре нове ере који не садрже само годину"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:107
 msgid ""
@@ -273,24 +271,24 @@ msgid "Cancel"
 msgstr "Откажи"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Учитавање није успело"
-msgstr[1] "Учитавање није успело"
-msgstr[2] "Учитавање није успело"
+msgstr[0] "Увоз %d књиге није успео"
+msgstr[1] "Увоз %d књиге није успео"
+msgstr[2] "Увоз %d књига није успео"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Увезена је %d књига"
+msgstr[1] "Увезене су %d књиге"
+msgstr[2] "Увезено је %d књига"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Није могуће увести књиге"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -597,13 +595,12 @@ msgid "Remove"
 msgstr "Уклони"
 
 #: src/library.js:494
-#, fuzzy
 msgid "Failed to Open"
-msgstr "Учитавање није успело"
+msgstr "Отварање није успело"
 
 #: src/library.js:495
 msgid "Could not open the file with the selected application"
-msgstr ""
+msgstr "Није могуће отворити датотеку изабраним програмом"
 
 #: src/library.js:666
 msgid "Download Failed"
@@ -714,9 +711,8 @@ msgid "Cannot retrieve translation"
 msgstr "Није могуће прибавити превод"
 
 #: src/selection-tools.js:67
-#, fuzzy
 msgid "Search…"
-msgstr "Тражи"
+msgstr "Тражи…"
 
 #: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
@@ -756,7 +752,7 @@ msgstr "Север"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Потпуно црна"
 
 #: src/themes.js:58
 msgid "Rosepine"
@@ -968,7 +964,7 @@ msgstr "Отвори у новом прозору"
 
 #: src/ui/book-item.ui:9 src/ui/book-row.ui:9
 msgid "Open with External App"
-msgstr ""
+msgstr "Отвори спољним програмом"
 
 #: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:26
 msgid "Export Annotations…"

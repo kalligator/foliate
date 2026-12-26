@@ -88,36 +88,34 @@ msgstr "Tra từ điển nhanh"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Cập nhật cho GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Thêm hỗ trợ nút tiến và lùi của chuột"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "Sửa lỗi xuống dòng văn bản sai trong bảng"
+msgstr "Cải thiện cách ngắt dòng văn bản trong tiêu đề"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Cải thiện kiểu liên kết mặc định"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Sửa lỗi không hiển thị bảng trong sách FB2"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "Không thể lấy bản dịch"
+msgstr "Cập nhật bản dịch"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Nhiều cải tiến và sửa lỗi, bao gồm công cụ dịch được làm mới, xử lý tiêu điểm tốt hơn và hiển thị PDF nhanh hơn, rõ nét hơn."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -272,20 +270,20 @@ msgid "Cancel"
 msgstr "Hủy"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Tải Thất Bại"
+msgstr[0] "Không thể nhập %d sách"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
+msgstr[0] "Đã nhập %d sách"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Không thể nhập sách"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -749,7 +747,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Đen tuyệt đối"
 
 #: src/themes.js:58
 msgid "Rosepine"

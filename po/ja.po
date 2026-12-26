@@ -87,36 +87,34 @@ msgstr "素早い辞書検索"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "GNOME 48 に対応"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "マウスの進む・戻るボタンに対応"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "表内のテキストの折り返しが正しく行われなかった問題を修正"
+msgstr "見出しのテキストの折り返しを改善"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "既定のリンクスタイルを改善"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "FB2 書籍の表が表示されない問題を修正"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "翻訳を取得できません"
+msgstr "翻訳を更新"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "翻訳ツールの刷新、フォーカス処理の改善、PDF のより高速で鮮明な描画など、各種の改善と修正。"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -270,20 +268,20 @@ msgid "Cancel"
 msgstr "キャンセル"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "読み込みに失敗しました"
+msgstr[0] "%d 冊の書籍のインポートに失敗しました"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
+msgstr[0] "%d 冊の書籍をインポートしました"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "書籍をインポートできませんでした"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -747,7 +745,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "完全な黒"
 
 #: src/themes.js:58
 msgid "Rosepine"

@@ -89,36 +89,34 @@ msgstr "빠른 사전 검색"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "GNOME 48에 맞게 업데이트"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "마우스 앞/뒤 이동 버튼 지원 추가"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "테이블에서 잘못된 텍스트 줄 바꿈 수정됨"
+msgstr "제목의 텍스트 줄 바꿈 개선"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "기본 링크 스타일 개선"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "FB2 책에서 표가 표시되지 않는 문제 수정"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "번역을 가져올 수 없습니다"
+msgstr "번역 업데이트"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "새롭게 개편한 번역 도구, 개선된 포커스 처리, 더욱 빠르고 선명한 PDF 렌더링 등 다양한 개선 및 수정."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -274,22 +272,22 @@ msgid "Cancel"
 msgstr "취소"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "불러올 수 없습니다"
-msgstr[1] "불러올 수 없습니다"
+msgstr[0] "책 %d권을 가져오지 못했습니다"
+msgstr[1] "책 %d권을 가져오지 못했습니다"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "책 %d권을 가져왔습니다"
+msgstr[1] "책 %d권을 가져왔습니다"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "책을 가져올 수 없습니다"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -753,7 +751,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "완전한 검정"
 
 #: src/themes.js:58
 msgid "Rosepine"

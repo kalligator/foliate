@@ -37,7 +37,7 @@ msgstr "Ler libros-e con estilo"
 msgid ""
 "books;ebooks;comics;catalogs;reader;ereader;reading;viewer;library;epub;mobi;"
 "kindle;fb2;cbz;pdf;opds;"
-msgstr ""
+msgstr "libros;libros electrónicos;banda deseñada;catálogos;lector;lector electrónico;lectura;visor;biblioteca;epub;mobi;kindle;fb2;cbz;pdf;opds;"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:10
 msgid ""
@@ -88,36 +88,34 @@ msgstr "Ollada rápida ao dicionario"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Actualizado para GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Engadiuse compatibilidade cos botóns de avance e retroceso do rato"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
-#, fuzzy
 msgid "Improved text wrapping in headings"
-msgstr "Arranxo do problema cos textos nas táboas"
+msgstr "Mellorouse o axuste do texto nas cabeceiras"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Mellorouse o estilo predeterminado das ligazóns"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Corrixiuse a visualización de táboas nos libros FB2"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
-#, fuzzy
 msgid "Updated translations"
-msgstr "Non se obtivo unha tradución"
+msgstr "Traducións actualizadas"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Diversas melloras e correccións, incluíndo unha ferramenta de tradución renovada, unha mellor xestión do foco e unha visualización de PDF máis rápida e nítida."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
@@ -274,22 +272,22 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Fallou a Carga"
-msgstr[1] "Fallou a Carga"
+msgstr[0] "Non foi posíbel importar %d libro"
+msgstr[1] "Non foi posíbel importar %d libros"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Importouse %d libro"
+msgstr[1] "Importáronse %d libros"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Non foi posíbel importar os libros"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -753,7 +751,7 @@ msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Negro puro"
 
 #: src/themes.js:58
 msgid "Rosepine"
