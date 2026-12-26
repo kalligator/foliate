@@ -152,6 +152,8 @@ export class SSIPClient {
         return this.send(`SET self PITCH ${rate}`)
     }
     setVoice(name) {
+        if (typeof name !== 'string' || !name || /[\r\n]/.test(name))
+            return Promise.reject(new Error('Invalid synthesis voice'))
         return this.send(`SET self SYNTHESIS_VOICE ${name}`)
     }
     async listSynthesisVoices() {

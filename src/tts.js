@@ -32,6 +32,7 @@ GObject.registerClass({
     #state = 'stopped'
     #voices = []
     #suppressVoiceNotify = false
+    #loadingVoices = false
     defaultWidget = this._play_button
     constructor(params) {
         super(params)
@@ -51,26 +52,34 @@ GObject.registerClass({
             const voice = this.#voices[dropdown.selected]
             if (!voice) return
             const shouldResume = this.state === 'playing'
-            this.state = 'paused'
-            ssip.stop()
-                .then(() => ssip.setVoice(voice.name))
+            if (shouldResume) this.state = 'paused'
+            dropdown.sensitive = false
+            const pause = shouldResume ? ssip.stop() : Promise.resolve()
+            pause.then(() => ssip.setVoice(voice.name))
                 .then(() => shouldResume ? this.start() : null)
                 .catch(e => this.error(e))
+                .finally(() => dropdown.sensitive = true)
         })
     }
     // Populate the voice dropdown from the synthesis voices registered in
     // Speech Dispatcher. Idempotent and safe to call multiple times.
     async loadVoices() {
-        if (this.#voices.length) return
-        const voices = await ssip.listSynthesisVoices()
-        if (!voices?.length) return
-        this.#voices = voices
-        const list = new Gtk.StringList()
-        for (const { name, lang } of voices)
-            list.append(lang ? `${name} (${lang})` : name)
-        this.#suppressVoiceNotify = true
-        this._tts_voice_dropdown.model = list
-        this.#suppressVoiceNotify = false
+        if (this.#voices.length || this.#loadingVoices) return
+        this.#loadingVoices = true
+        try {
+            const voices = await ssip.listSynthesisVoices()
+            if (!voices?.length) return
+            this.#voices = voices
+            const list = new Gtk.StringList()
+            for (const { name, lang } of voices)
+                list.append(lang ? name + ' (' + lang + ')' : name)
+            this.#suppressVoiceNotify = true
+            this._tts_voice_dropdown.model = list
+            this._tts_voice_dropdown.selected = Gtk.INVALID_LIST_POSITION
+        } finally {
+            this.#suppressVoiceNotify = false
+            this.#loadingVoices = false
+        }
     }
     #connectScale(scale, f) {
         scale.connect('value-changed', scale => {

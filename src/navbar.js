@@ -179,8 +179,10 @@ GObject.registerClass({
         // popover is shown. This keeps SSIP and speech-dispatcher from
         // being initialized at application startup for users who never
         // use TTS.
-        this._tts_popover.connect('show', () =>
-            this.tts_box.loadVoices?.().catch(e => console.error(e)))
+        this._tts_popover.connect('show', () => {
+            if (this._tts_stack.visible_child_name === 'tts')
+                this.tts_box.loadVoices?.().catch(e => console.error(e))
+        })
 
         // Quick play/pause button: lets the user pause or resume TTS
         // without having to re-open the Narration popover. Clicking
@@ -253,6 +255,7 @@ GObject.registerClass({
     }
     setTTSType(name) {
         this._tts_stack.visible_child_name = name
+        this._tts_quick_play.visible = name === 'tts'
         this._tts_popover.default_widget = this._tts_stack.visible_child.defaultWidget
     }
 })
