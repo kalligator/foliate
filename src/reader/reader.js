@@ -174,7 +174,20 @@ const getCSS = ({
         text-align: ${justify ? 'justify' : 'start'};
         hyphens: ${hyphenate ? 'auto' : 'none'};
     }
-    ${overrideFont ? '* { font-family: revert !important }' : ''}
+    /* Explicit reader alignment applies to prose, not headings, captions,
+       tables, code or intentionally aligned HTML blocks. */
+    body :is(p, li, blockquote, dd):not(:is(header, hgroup, figure, table, pre) *, [align="left" i], [align="right" i], [align="center" i]) {
+        text-align: ${justify ? 'justify' : 'start'} !important;
+    }
+    ${overrideFont ? `
+        * { font-family: revert !important }
+        body :is(p, li, blockquote, dd):not(:is(header, hgroup, figure, table, pre) *) {
+            line-height: ${lineHeight} !important;
+        }
+        body :is(p, li, blockquote, dd):not(:is(header, hgroup, figure, table, pre) *) :is(span, a, em, strong, b, i, small, mark):not(:is(ruby, sub, sup, code) *) {
+            line-height: inherit !important;
+        }
+    ` : ''}
     ${fontWeight ? `html, body { font-weight: ${fontWeight} !important }` : ''}
     ${fontWeight && overrideFont ? 'body * { font-weight: revert !important }' : ''}
 ` + userStylesheet]
