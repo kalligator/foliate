@@ -458,6 +458,7 @@ GObject.registerClass({
     goToFraction(x) { return this.#manualExec('reader.view.goToFraction', x) }
     select(x) { return this.#manualExec('reader.view.select', x) }
     deselect() { return this.#exec('reader.view.deselect') }
+    copySelection() { return this.#exec('reader.copySelection') }
     getTOCItemOf(x) { return this.#exec('reader.view.getTOCItemOf', x) }
     prev() { return this.#manualExec('reader.view.prev') }
     next() { return this.#manualExec('reader.view.next') }
@@ -880,7 +881,15 @@ export const BookViewer = GObject.registerClass({
         }
         this.add_controller(utils.addShortcuts(shortcuts))
         // TODO: disable these when pinch zoomed
-        this._view.webView.add_controller(utils.addShortcuts(shortcuts))
+        const webShortcuts = { ...shortcuts }
+        delete webShortcuts['<ctrl>c']
+        this._view.webView.add_controller(utils.addShortcuts(webShortcuts))
+        // WebKit's default copy may not export a selection in a nested book iframe.
+        // Scope this to the reading WebView; GTK entries and popovers retain their own actions.
+        this._view.webView.add_controller(utils.addShortcuts({ '<ctrl>c': () => {
+            this._view.copySelection().catch(console.error)
+            return true
+        } }, new Gtk.ShortcutController({ propagation_phase: Gtk.PropagationPhase.CAPTURE })))
     }
     #onError({ id, message, stack }) {
         const desc = id === 'not-found' ? _('File not found')

@@ -739,6 +739,27 @@ class Reader {
             }
         })
     }
+    async copySelection() {
+        const docs = this.view.renderer.getContents().map(({ doc }) => doc)
+        const focused = docs.find(doc => doc.hasFocus())
+        const candidates = focused ? [focused, ...docs.filter(doc => doc !== focused)] : docs
+        for (const doc of candidates) {
+            const sel = doc.getSelection()
+            const range = getSelectionRange(sel)?.cloneRange()
+            if (!range) continue
+            const text = sel.toString()
+            if (!text) continue
+            let html
+            try { html = await getHTML(range) }
+            catch { html = new XMLSerializer().serializeToString(range.cloneContents()) }
+            emit({ type: 'selection', action: 'copy', text, html })
+            return true
+        }
+        // Editable inputs in a book do not expose their text via DOM Selection.
+        if (focused && /^(INPUT|TEXTAREA)$/.test(focused.activeElement?.tagName))
+            return focused.execCommand('copy')
+        return false
+    }
     #showAnnotation({ index, range, value, pos }) {
         globalThis.showSelection({ type: 'annotation', value, pos })
             .then(action => {
