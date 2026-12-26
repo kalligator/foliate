@@ -24,14 +24,13 @@ msgid "Foliate"
 msgstr "Foliate"
 
 #: data/com.github.johnfactotum.Foliate.desktop.in:5
-#, fuzzy
 msgid "E-Book Viewer"
-msgstr "Pemirsa eBook"
+msgstr "Penampil buku elektronik"
 
 #: data/com.github.johnfactotum.Foliate.desktop.in:6
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:7 src/app.js:493
 msgid "Read e-books in style"
-msgstr ""
+msgstr "Baca buku elektronik dengan gaya"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/com.github.johnfactotum.Foliate.desktop.in:14
@@ -45,150 +44,146 @@ msgid ""
 "Discover a new chapter in reading with Foliate, the modern e-book reader "
 "tailored for GNOME. Immerse yourself in a distraction-free interface, with "
 "customization features designed to match your unique preferences."
-msgstr ""
+msgstr "Temukan bab baru dalam membaca bersama Foliate, pembaca buku elektronik modern untuk GNOME. Nikmati antarmuka tanpa gangguan dengan berbagai opsi penyesuaian sesuai preferensi Anda."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:11
 msgid "Features include:"
-msgstr ""
+msgstr "Fitur yang tersedia:"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:13
 msgid "Open EPUB, Mobipocket, Kindle, FB2, CBZ, and PDF files"
-msgstr ""
+msgstr "Buka berkas EPUB, Mobipocket, Kindle, FB2, CBZ, dan PDF"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:14
 msgid "Paginated mode and scrolled mode"
-msgstr ""
+msgstr "Mode halaman dan mode gulir"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:15
 msgid "Customize font and line-spacing"
-msgstr ""
+msgstr "Sesuaikan fon dan jarak baris"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:16
 msgid "Light, sepia, dark, and invert mode"
-msgstr ""
+msgstr "Mode terang, sepia, gelap, dan warna terbalik"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:17
 msgid "Reading progress slider with chapter marks"
-msgstr ""
+msgstr "Penggeser kemajuan membaca dengan penanda bab"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:18
-#, fuzzy
 msgid "Bookmarks and annotations"
-msgstr "Anotasi"
+msgstr "Markah dan anotasi"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:19
-#, fuzzy
 msgid "Find in book"
-msgstr "Temukan dalam buku"
+msgstr "Cari dalam buku"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:20
 msgid "Quick dictionary lookup"
-msgstr ""
+msgstr "Pencarian kamus cepat"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:56
 msgid "Updated for GNOME 48"
-msgstr ""
+msgstr "Diperbarui untuk GNOME 48"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:57
 msgid "Added support for mouse forward/backward buttons"
-msgstr ""
+msgstr "Menambahkan dukungan tombol maju dan mundur tetikus"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:58
 msgid "Improved text wrapping in headings"
-msgstr ""
+msgstr "Memperbaiki pembungkusan teks pada judul"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:59
 msgid "Improved default link style"
-msgstr ""
+msgstr "Memperbaiki gaya tautan bawaan"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:67
 msgid "Fixed tables not displayed in FB2 books"
-msgstr ""
+msgstr "Memperbaiki tabel yang tidak tampil dalam buku FB2"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:68
 msgid "Updated translations"
-msgstr ""
+msgstr "Memperbarui terjemahan"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:75
 msgid ""
 "Various improvements and fixes, including a revamped translation tool, "
 "better focus handling, and better PDF rendering, now faster and no longer "
 "blurry."
-msgstr ""
+msgstr "Berbagai penyempurnaan dan perbaikan, termasuk alat penerjemah yang diperbarui, penanganan fokus yang lebih baik, serta penayangan PDF yang lebih cepat dan tajam."
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:82
 msgid "Fixed end of chapter cut off when chapter starts with page break"
-msgstr ""
+msgstr "Memperbaiki bagian akhir bab yang terpotong ketika bab diawali pemisah halaman"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:83
 msgid "Fixed incorrect text wrapping in tables"
-msgstr ""
+msgstr "Memperbaiki pembungkusan teks yang salah dalam tabel"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:84
 msgid "Fixed a performance issue with OPDS catalogs"
-msgstr ""
+msgstr "Memperbaiki masalah kinerja pada katalog OPDS"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:92
 msgid "Added support for OPDS catalogs, now with support for OPDS 2.0"
-msgstr ""
+msgstr "Menambahkan dukungan katalog OPDS, termasuk OPDS 2.0"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:93
 msgid "Added option to override publisher font"
-msgstr ""
+msgstr "Menambahkan opsi untuk mengganti fon penerbit"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:94
 msgid "Added option to reduce animation"
-msgstr ""
+msgstr "Menambahkan opsi untuk mengurangi animasi"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:95
 msgid "Added support for JPEG XL in CBZ"
-msgstr ""
+msgstr "Menambahkan dukungan JPEG XL dalam CBZ"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:96
 msgid "Fixed getting file from Tracker in Flatpak"
-msgstr ""
+msgstr "Memperbaiki pengambilan berkas dari Tracker di Flatpak"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:97
 msgid "Fixed parsing of non-year-only first-century and BCE dates"
-msgstr ""
+msgstr "Memperbaiki penguraian tanggal abad pertama dan sebelum Masehi yang tidak hanya memuat tahun"
 
 #: data/com.github.johnfactotum.Foliate.metainfo.xml.in:107
 msgid ""
 "Foliate has been rewritten from scratch with a new e-book rendering library "
 "and the latest platform libraries, GTK 4 and Libadwaita, with refreshed UI "
 "and improved performance."
-msgstr ""
+msgstr "Foliate ditulis ulang dari awal menggunakan pustaka penampil buku elektronik baru dan pustaka platform terbaru, GTK 4 dan Libadwaita, dengan antarmuka yang diperbarui serta kinerja yang lebih baik."
 
 #: src/annotations.js:137 src/annotations.js:172
-#, fuzzy
 msgid "Bookmark deleted"
-msgstr "Penanda buku"
+msgstr "Markah dihapus"
 
 #: src/annotations.js:138 src/annotations.js:173 src/book-viewer.js:966
 #: src/library.js:887
 msgid "Undo"
-msgstr ""
+msgstr "Urungkan"
 
 #: src/annotations.js:437
 msgid "Underline"
-msgstr ""
+msgstr "Garis bawah"
 
 #: src/annotations.js:438
 msgid "Squiggly"
-msgstr ""
+msgstr "Garis bawah bergelombang"
 
 #: src/annotations.js:439
 msgid "Strikethrough"
-msgstr ""
+msgstr "Coret"
 
 #: src/annotations.js:440
 msgid "Yellow"
 msgstr "Kuning"
 
 #: src/annotations.js:441
-#, fuzzy
 msgid "Orange"
-msgstr "Oranye"
+msgstr "Jingga"
 
 #: src/annotations.js:442
 msgid "Red"
@@ -208,63 +203,58 @@ msgstr "Limau"
 
 #: src/annotations.js:446
 msgid "Custom Color…"
-msgstr ""
+msgstr "Warna Khusus…"
 
 #: src/annotations.js:498
 msgid "Custom"
-msgstr ""
+msgstr "Khusus"
 
 #: src/annotations.js:592
-#, fuzzy
 msgid "JSON Files"
-msgstr "Semua berkas"
+msgstr "Berkas JSON"
 
 #: src/annotations.js:597 src/app.js:65
-#, fuzzy
 msgid "All Files"
-msgstr "Semua berkas"
+msgstr "Semua Berkas"
 
 #: src/annotations.js:606 src/annotations.js:634 src/ui/book-viewer.ui:400
-#, fuzzy
 msgid "No Annotations"
-msgstr "Anotasi"
+msgstr "Tidak Ada Anotasi"
 
 #: src/annotations.js:607
 msgid "The imported file has no annotations"
-msgstr ""
+msgstr "Berkas yang diimpor tidak berisi anotasi"
 
 #: src/annotations.js:625
-#, fuzzy
 msgid "Cannot Import Annotations"
-msgstr "Ekspor Anotasi…"
+msgstr "Tidak Dapat Mengimpor Anotasi"
 
 #: src/annotations.js:626 src/book-viewer.js:874 src/library.js:666
 msgid "An error occurred"
-msgstr ""
+msgstr "Terjadi kesalahan"
 
 #: src/annotations.js:635
 msgid "You don’t have any annotations for this book"
-msgstr ""
+msgstr "Anda tidak memiliki anotasi untuk buku ini"
 
 #: src/annotations.js:648
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Annotations for “%s”"
-msgstr "Anotasi"
+msgstr "Anotasi untuk “%s”"
 
 #: src/annotations.js:649
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "%d Annotation"
 msgid_plural "%d Annotations"
-msgstr[0] "Anotasi"
+msgstr[0] "%d Anotasi"
 
 #: src/app.js:52
-#, fuzzy
 msgid "E-Book Files"
-msgstr "Berkas E-book"
+msgstr "Berkas Buku Elektronik"
 
 #: src/app.js:164 src/book-viewer.js:30
 msgid "Close"
-msgstr ""
+msgstr "Tutup"
 
 #: src/app.js:181 src/library.js:54 src/library.js:463
 #: src/ui/export-dialog.ui:11 src/ui/import-dialog.ui:15
@@ -272,20 +262,20 @@ msgid "Cancel"
 msgstr "Batal"
 
 #: src/app.js:225
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Failed to import %d book"
 msgid_plural "Failed to import %d books"
-msgstr[0] "Salin ke clipboard"
+msgstr[0] "Gagal mengimpor %d buku"
 
 #: src/app.js:232
 #, javascript-format
 msgid "Imported %d book"
 msgid_plural "Imported %d books"
-msgstr[0] ""
+msgstr[0] "Berhasil mengimpor %d buku"
 
 #: src/app.js:238
 msgid "Could not import books"
-msgstr ""
+msgstr "Tidak dapat mengimpor buku"
 
 #. Translators: To be credited in the "About" dialog, put your
 #. name(s) here, optionally followed by an <email> or a URL.
@@ -296,7 +286,7 @@ msgstr "Muktazam Hasbi Ashidiqi <hasbeeazam@gmail.com>"
 
 #: src/app.js:507
 msgid "Source Code"
-msgstr ""
+msgstr "Kode Sumber"
 
 #: src/book-info.js:133 src/library.js:79
 msgid "Publisher"
@@ -304,52 +294,49 @@ msgstr "Penerbit"
 
 #. Translators: This is the heading for the publication date.
 #: src/book-info.js:135 src/library.js:80
-#, fuzzy
 msgid "Published"
-msgstr "Penerbit"
+msgstr "Diterbitkan"
 
 #. Translators: This is the heading for the modified date.
 #: src/book-info.js:137
 msgid "Updated"
-msgstr ""
+msgstr "Diperbarui"
 
 #: src/book-info.js:138 src/library.js:81
 msgid "Language"
 msgstr "Bahasa"
 
 #: src/book-info.js:139
-#, fuzzy
 msgid "Translated by"
-msgstr "Terjemahkan"
+msgstr "Diterjemahkan oleh"
 
 #: src/book-info.js:140
 msgid "Edited by"
-msgstr ""
+msgstr "Disunting oleh"
 
 #: src/book-info.js:141
 msgid "Narrated by"
-msgstr ""
+msgstr "Dinarasikan oleh"
 
 #: src/book-info.js:142
 msgid "Illustrated by"
-msgstr ""
+msgstr "Diilustrasikan oleh"
 
 #: src/book-info.js:143
 msgid "Produced by"
-msgstr ""
+msgstr "Diproduksi oleh"
 
 #: src/book-info.js:144
 msgid "Artwork by"
-msgstr ""
+msgstr "Karya seni oleh"
 
 #: src/book-info.js:145
 msgid "Color by"
-msgstr ""
+msgstr "Pewarnaan oleh"
 
 #: src/book-info.js:146
-#, fuzzy
 msgid "Contributors"
-msgstr "Tampilkan daftar isi"
+msgstr "Kontributor"
 
 #: src/book-info.js:147 src/library.js:82 src/ui/navbar.ui:299
 msgid "Identifier"
@@ -363,134 +350,124 @@ msgstr "Tentang Buku Ini"
 #: src/book-viewer.js:27
 #, javascript-format
 msgid "Loc. %s of %s"
-msgstr ""
+msgstr "Lok. %s dari %s"
 
 #: src/book-viewer.js:28
 #, javascript-format
 msgid "Page %s of %s"
-msgstr ""
+msgstr "Halaman %s dari %s"
 
 #: src/book-viewer.js:29
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Page %s"
-msgstr "Halaman berikutnya"
+msgstr "Halaman %s"
 
 #: src/book-viewer.js:32
-#, fuzzy
 msgid "Footnote"
-msgstr "Pergi ke halaman berikutnya"
+msgstr "Catatan Kaki"
 
 #: src/book-viewer.js:33
-#, fuzzy
 msgid "Go to Footnote"
-msgstr "Pergi ke halaman berikutnya"
+msgstr "Buka Catatan Kaki"
 
 #: src/book-viewer.js:34
 msgid "Endnote"
-msgstr ""
+msgstr "Catatan Akhir"
 
 #: src/book-viewer.js:35
-#, fuzzy
 msgid "Go to Endnote"
-msgstr "Pergi ke halaman berikutnya"
+msgstr "Buka Catatan Akhir"
 
 #: src/book-viewer.js:36
 msgid "Note"
-msgstr ""
+msgstr "Catatan"
 
 #: src/book-viewer.js:37
-#, fuzzy
 msgid "Go to Note"
-msgstr "Pergi ke halaman berikutnya"
+msgstr "Buka Catatan"
 
 #: src/book-viewer.js:38
-#, fuzzy
 msgid "Definition"
-msgstr "Tidak ada hasil"
+msgstr "Definisi"
 
 #: src/book-viewer.js:39
-#, fuzzy
 msgid "Go to Definition"
-msgstr "Kembali ke lokasi sebelumnya"
+msgstr "Buka Definisi"
 
 #: src/book-viewer.js:40
 msgid "Bibliography"
-msgstr ""
+msgstr "Bibliografi"
 
 #: src/book-viewer.js:41
 msgid "Go to Bibliography"
-msgstr ""
+msgstr "Buka Bibliografi"
 
 #: src/book-viewer.js:776
-#, fuzzy
 msgid "Remove bookmark"
-msgstr "Hapus"
+msgstr "Hapus markah"
 
 #: src/book-viewer.js:777
-#, fuzzy
 msgid "Add bookmark"
-msgstr "Tidak ada penanda buku"
+msgstr "Tambah markah"
 
 #: src/book-viewer.js:872
-#, fuzzy
 msgid "File not found"
-msgstr "Entri tidak ditemukan."
+msgstr "Berkas tidak ditemukan"
 
 #: src/book-viewer.js:873
 msgid "File type not supported"
-msgstr ""
+msgstr "Jenis berkas tidak didukung"
 
 #: src/book-viewer.js:965
-#, fuzzy
 msgid "Annotation deleted"
-msgstr "Anotasi"
+msgstr "Anotasi dihapus"
 
 #: src/book-viewer.js:1038
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”, p. %s"
-msgstr ""
+msgstr "‘%s’\n—%s, “%s”, hlm. %s"
 
 #: src/book-viewer.js:1040
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”, p. %s"
-msgstr ""
+msgstr "‘%s’\n—“%s”, hlm. %s"
 
 #: src/book-viewer.js:1041
 #, javascript-format
 msgid "‘%s’ (p. %s)"
-msgstr ""
+msgstr "‘%s’ (hlm. %s)"
 
 #: src/book-viewer.js:1044
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—%s, “%s”"
-msgstr ""
+msgstr "‘%s’\n—%s, “%s”"
 
 #: src/book-viewer.js:1046
 #, javascript-format
 msgid ""
 "‘%s’\n"
 "—“%s”"
-msgstr ""
+msgstr "‘%s’\n—“%s”"
 
 #: src/book-viewer.js:1047
 #, javascript-format
 msgid "‘%s’"
-msgstr ""
+msgstr "‘%s’"
 
 #: src/book-viewer.js:1065
 #, javascript-format
 msgid "Image from “%s”"
-msgstr ""
+msgstr "Gambar dari “%s”"
 
 #: src/book-viewer.js:1065
 msgid "Image"
-msgstr ""
+msgstr "Gambar"
 
 #: src/format.js:127
 #, javascript-format
@@ -499,20 +476,19 @@ msgstr "dari %d"
 
 #: src/library.js:51
 msgid "Loading"
-msgstr ""
+msgstr "Memuat"
 
 #: src/library.js:52
-#, fuzzy
 msgid "Failed to Load"
-msgstr "Salin ke clipboard"
+msgstr "Gagal Memuat"
 
 #: src/library.js:53 src/ui/book-help-overlay.ui:102 src/ui/book-viewer.ui:16
 msgid "Reload"
-msgstr ""
+msgstr "Muat Ulang"
 
 #: src/library.js:55
 msgid "See All"
-msgstr ""
+msgstr "Lihat Semua"
 
 #: src/library.js:56 src/ui/library.ui:174 src/ui/library.ui:232
 msgid "Search"
@@ -520,39 +496,39 @@ msgstr "Cari"
 
 #: src/library.js:57
 msgid "Filter"
-msgstr ""
+msgstr "Saring"
 
 #: src/library.js:59 src/library.js:61
 msgid "Download"
-msgstr ""
+msgstr "Unduh"
 
 #: src/library.js:60
 msgid "Buy"
-msgstr ""
+msgstr "Beli"
 
 #: src/library.js:62
 msgid "Preview"
-msgstr ""
+msgstr "Pratinjau"
 
 #: src/library.js:63
 msgid "Sample"
-msgstr ""
+msgstr "Contoh"
 
 #: src/library.js:64
 msgid "Borrow"
-msgstr ""
+msgstr "Pinjam"
 
 #: src/library.js:65
 msgid "Subscribe"
-msgstr ""
+msgstr "Berlangganan"
 
 #: src/library.js:67
 msgid "Free"
-msgstr ""
+msgstr "Gratis"
 
 #: src/library.js:69
 msgid "First"
-msgstr ""
+msgstr "Pertama"
 
 #: src/library.js:70 src/ui/book-help-overlay.ui:155 src/ui/navbar.ui:8
 #: src/ui/tts-box.ui:136
@@ -562,38 +538,35 @@ msgstr "Sebelumnya"
 #: src/library.js:71 src/ui/book-help-overlay.ui:161 src/ui/navbar.ui:140
 #: src/ui/tts-box.ui:153
 msgid "Next"
-msgstr ""
+msgstr "Berikutnya"
 
 #: src/library.js:72
 msgid "Last"
-msgstr ""
+msgstr "Terakhir"
 
 #: src/library.js:74
-#, fuzzy
 msgid "Search Terms"
-msgstr "Mencari…"
+msgstr "Kata Pencarian"
 
 #: src/library.js:76
 msgid "Title"
-msgstr ""
+msgstr "Judul"
 
 #: src/library.js:77
 msgid "Author"
-msgstr ""
+msgstr "Penulis"
 
 #: src/library.js:78
-#, fuzzy
 msgid "Contributor"
-msgstr "Tampilkan daftar isi"
+msgstr "Kontributor"
 
 #: src/library.js:460
-#, fuzzy
 msgid "Remove Book?"
-msgstr "Hapus"
+msgstr "Hapus Buku?"
 
 #: src/library.js:461
 msgid "Reading progress, annotations, and bookmarks will be permanently lost"
-msgstr ""
+msgstr "Kemajuan membaca, anotasi, dan markah akan hilang secara permanen"
 
 #: src/library.js:464 src/library.js:721 src/ui/book-item.ui:25
 #: src/ui/book-row.ui:25
@@ -601,39 +574,36 @@ msgid "Remove"
 msgstr "Hapus"
 
 #: src/library.js:494
-#, fuzzy
 msgid "Failed to Open"
-msgstr "Salin ke clipboard"
+msgstr "Gagal Membuka"
 
 #: src/library.js:495
 msgid "Could not open the file with the selected application"
-msgstr ""
+msgstr "Tidak dapat membuka berkas dengan aplikasi yang dipilih"
 
 #: src/library.js:666
 msgid "Download Failed"
-msgstr ""
+msgstr "Gagal Mengunduh"
 
 #: src/library.js:720
 msgid "Rename…"
-msgstr ""
+msgstr "Ubah Nama…"
 
 #: src/library.js:741 src/library.js:742
 msgid "Rename"
-msgstr ""
+msgstr "Ubah Nama"
 
 #: src/library.js:747
 msgid "Name"
-msgstr ""
+msgstr "Nama"
 
 #: src/library.js:762
-#, fuzzy
 msgid "All Books"
-msgstr "Penanda buku"
+msgstr "Semua Buku"
 
 #: src/library.js:768
-#, fuzzy
 msgid "Add Catalog…"
-msgstr "Buka Berkas…"
+msgstr "Tambah Katalog…"
 
 #: src/library.js:835 src/ui/book-viewer.ui:133 src/ui/book-viewer.ui:242
 #: src/ui/library.ui:102
@@ -642,51 +612,49 @@ msgstr "Album"
 
 #: src/library.js:843
 msgid "Catalogs"
-msgstr ""
+msgstr "Katalog"
 
 #: src/library.js:886
 msgid "Catalog removed"
-msgstr ""
+msgstr "Katalog dihapus"
 
 #: src/library.js:976 src/library.js:981
 msgid "Add Catalog"
-msgstr ""
+msgstr "Tambah Katalog"
 
 #: src/library.js:977
 msgid "Add"
-msgstr ""
+msgstr "Tambah"
 
 #: src/library.js:982
 #, javascript-format
 msgid ""
 "You can browse and download books from OPDS catalogs. <a href=\"%s\">Learn "
 "More…</a>"
-msgstr ""
+msgstr "Anda dapat menelusuri dan mengunduh buku dari katalog OPDS. <a href=\"%s\">Pelajari Lebih Lanjut…</a>"
 
 #: src/library.js:986
 msgid "URL"
 msgstr "URL"
 
 #: src/selection-tools.js:33
-#, fuzzy
 msgid "Dictionary"
-msgstr "Izinkan Kamus"
+msgstr "Kamus"
 
 #: src/selection-tools.js:37
 #, javascript-format
 msgid ""
 "From <a id=\"link\">Wiktionary</a>, released under the <a href=\"%s\">CC BY-"
 "SA License</a>."
-msgstr ""
+msgstr "Dari <a id=\"link\">Wiktionary</a>, dirilis dengan <a href=\"%s\">Lisensi CC BY-SA</a>."
 
 #: src/selection-tools.js:38 src/selection-tools.js:51
-#, fuzzy
 msgid "No Definitions Found"
-msgstr "Tidak ada hasil"
+msgstr "Tidak Ada Definisi yang Ditemukan"
 
 #: src/selection-tools.js:39
 msgid "Search on Wiktionary"
-msgstr ""
+msgstr "Cari di Wiktionary"
 
 #: src/selection-tools.js:46
 msgid "Wikipedia"
@@ -697,12 +665,11 @@ msgstr "Wikipedia"
 msgid ""
 "From <a id=\"link\">Wikipedia</a>, released under the <a href=\"%s\">CC BY-"
 "SA License</a>."
-msgstr ""
+msgstr "Dari <a id=\"link\">Wikipedia</a>, dirilis dengan <a href=\"%s\">Lisensi CC BY-SA</a>."
 
 #: src/selection-tools.js:52
-#, fuzzy
 msgid "Search on Wikipedia"
-msgstr "Wikipedia"
+msgstr "Cari di Wikipedia"
 
 #: src/selection-tools.js:59
 msgid "Translate"
@@ -710,44 +677,43 @@ msgstr "Terjemahkan"
 
 #: src/selection-tools.js:65
 msgid "Translation by Google Translate"
-msgstr ""
+msgstr "Terjemahan oleh Google Terjemahan"
 
 #: src/selection-tools.js:66
 msgid "Cannot retrieve translation"
-msgstr ""
+msgstr "Tidak dapat mengambil terjemahan"
 
 #: src/selection-tools.js:67
-#, fuzzy
 msgid "Search…"
-msgstr "Mencari…"
+msgstr "Cari…"
 
 #: src/themes.js:8 src/ui/view-preferences-window.ui:60
 msgid "Default"
-msgstr ""
+msgstr "Bawaan"
 
 #: src/themes.js:13
 msgid "Gray"
-msgstr ""
+msgstr "Abu-abu"
 
 #: src/themes.js:18
 msgid "Sepia"
-msgstr ""
+msgstr "Sepia"
 
 #: src/themes.js:23
 msgid "Grass"
-msgstr ""
+msgstr "Rumput"
 
 #: src/themes.js:28
 msgid "Cherry"
-msgstr ""
+msgstr "Ceri"
 
 #: src/themes.js:33
 msgid "Sky"
-msgstr ""
+msgstr "Langit"
 
 #: src/themes.js:38
 msgid "Solarized"
-msgstr ""
+msgstr "Solarized"
 
 #: src/themes.js:43
 msgid "Gruvbox"
@@ -755,29 +721,27 @@ msgstr "Gruvbox"
 
 #: src/themes.js:48
 msgid "Nord"
-msgstr ""
+msgstr "Nord"
 
 #: src/themes.js:53
 msgid "Perfect Black"
-msgstr ""
+msgstr "Hitam Pekat"
 
 #: src/themes.js:58
 msgid "Rosepine"
 msgstr "Rosepine"
 
 #: src/tts.js:235
-#, fuzzy
 msgid "Text-to-Speech Error"
-msgstr "Text-to-speech"
+msgstr "Kesalahan Teks ke Ucapan"
 
 #: src/tts.js:236
 msgid "Make sure Speech Dispatcher is installed and working on your system"
-msgstr ""
+msgstr "Pastikan Speech Dispatcher terpasang dan berfungsi pada sistem Anda"
 
 #: src/ui/annotation-popover.ui:13
-#, fuzzy
 msgid "Highlight Style"
-msgstr "Sorot"
+msgstr "Gaya Sorotan"
 
 #: src/ui/annotation-popover.ui:20 src/ui/annotation-row.ui:63
 #: src/ui/bookmark-row.ui:33
@@ -787,12 +751,11 @@ msgstr "Hapus"
 #: src/ui/annotation-popover.ui:28 src/ui/book-item.ui:65 src/ui/book-row.ui:79
 #: src/ui/image-viewer.ui:62
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
 #: src/ui/annotation-popover.ui:47
-#, fuzzy
 msgid "Add Note…"
-msgstr "Buka Berkas…"
+msgstr "Tambah Catatan…"
 
 #: src/ui/app-help-overlay.ui:10 src/ui/book-help-overlay.ui:185
 msgid "Window"
@@ -809,7 +772,7 @@ msgstr "Impor Berkas"
 #: src/ui/app-help-overlay.ui:26 src/ui/book-help-overlay.ui:201
 #: src/ui/book-viewer.ui:12
 msgid "Open a Copy"
-msgstr ""
+msgstr "Buka Salinan"
 
 #: src/ui/app-help-overlay.ui:32 src/ui/book-help-overlay.ui:126
 msgid "Toggle Fullscreen"
@@ -918,7 +881,7 @@ msgstr "Perkecil"
 #: src/ui/book-help-overlay.ui:120 src/ui/book-viewer.ui:574
 #: src/ui/image-viewer.ui:48
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Atur Ulang Zum"
 
 #: src/ui/book-help-overlay.ui:132
 msgid "Toggle Scrolled Mode"
@@ -966,7 +929,7 @@ msgstr "Cetak…"
 
 #: src/ui/book-help-overlay.ui:266 src/ui/book-viewer.ui:110
 msgid "Inspector"
-msgstr ""
+msgstr "Inspektur"
 
 #: src/ui/book-item.ui:5 src/ui/book-row.ui:5
 msgid "Open in New Window"
@@ -974,10 +937,9 @@ msgstr "Buka di Jendela Baru"
 
 #: src/ui/book-item.ui:9 src/ui/book-row.ui:9
 msgid "Open with External App"
-msgstr ""
+msgstr "Buka dengan Aplikasi Eksternal"
 
 #: src/ui/book-item.ui:19 src/ui/book-row.ui:19 src/ui/book-viewer.ui:26
-#, fuzzy
 msgid "Export Annotations…"
 msgstr "Ekspor Anotasi…"
 
@@ -986,48 +948,44 @@ msgid "New Window"
 msgstr "Jendela Baru"
 
 #: src/ui/book-viewer.ui:22
-#, fuzzy
 msgid "Import Annotations…"
-msgstr "Ekspor Anotasi…"
+msgstr "Impor Anotasi…"
 
 #: src/ui/book-viewer.ui:36 src/ui/library.ui:51
 msgid "About Foliate"
 msgstr "Tentang Foliate"
 
 #: src/ui/book-viewer.ui:44
-#, fuzzy
 msgid "All Sections"
-msgstr "Seluruh bagian"
+msgstr "Semua Bagian"
 
 #: src/ui/book-viewer.ui:49
-#, fuzzy
 msgid "Current Section"
-msgstr "Bagian saat ini"
+msgstr "Bagian Saat Ini"
 
 #: src/ui/book-viewer.ui:56
 msgid "Match Whole Words Only"
-msgstr ""
+msgstr "Cocokkan Kata Utuh Saja"
 
 #: src/ui/book-viewer.ui:60
 msgid "Match Case"
-msgstr ""
+msgstr "Cocokkan Huruf Besar/Kecil"
 
 #: src/ui/book-viewer.ui:64
 msgid "Match Diacritics"
-msgstr ""
+msgstr "Cocokkan Diakritik"
 
 #: src/ui/book-viewer.ui:88
-#, fuzzy
 msgid "Scrolled Mode"
-msgstr "Gulir"
+msgstr "Mode Gulir"
 
 #: src/ui/book-viewer.ui:92
 msgid "Invert Colors in Dark Mode"
-msgstr ""
+msgstr "Balikkan Warna dalam Mode Gelap"
 
 #: src/ui/book-viewer.ui:96
 msgid "Autohide Cursor"
-msgstr ""
+msgstr "Sembunyikan Kursor Secara Otomatis"
 
 #: src/ui/book-viewer.ui:100
 msgid "Show Selection Popup"
@@ -1039,34 +997,31 @@ msgstr "Cetak…"
 
 #: src/ui/book-viewer.ui:170
 msgid "Book Cannot Be Opened"
-msgstr ""
+msgstr "Buku Tidak Dapat Dibuka"
 
 #: src/ui/book-viewer.ui:180
 msgid "Details"
 msgstr "Rincian"
 
 #: src/ui/book-viewer.ui:196
-#, fuzzy
 msgid "Open Another File…"
-msgstr "Buka berkas"
+msgstr "Buka Berkas Lain…"
 
 #: src/ui/book-viewer.ui:248
-#, fuzzy
 msgid "Pin Sidebar"
-msgstr "Tampilkan penanda buku"
+msgstr "Sematkan Bilah Sisi"
 
 #: src/ui/book-viewer.ui:256
 msgid "Book Menu"
-msgstr ""
+msgstr "Menu Buku"
 
 #: src/ui/book-viewer.ui:263 src/ui/selection-popover.ui:17
 msgid "Find"
 msgstr "Cari"
 
 #: src/ui/book-viewer.ui:279
-#, fuzzy
 msgid "Find in book…"
-msgstr "Temukan dalam buku"
+msgstr "Cari dalam buku…"
 
 #: src/ui/book-viewer.ui:316
 msgid "Contents"
@@ -1077,64 +1032,56 @@ msgid "Annotations"
 msgstr "Anotasi"
 
 #: src/ui/book-viewer.ui:401
-#, fuzzy
 msgid "Select some text to add annotations"
-msgstr "Tidak ada anotasi"
+msgstr "Pilih teks untuk menambahkan anotasi"
 
 #: src/ui/book-viewer.ui:431
-#, fuzzy
 msgid "Filter annotations…"
-msgstr "Tampilkan anotasi"
+msgstr "Saring anotasi…"
 
 #: src/ui/book-viewer.ui:445
 msgid "Bookmarks"
 msgstr "Penanda buku"
 
 #: src/ui/book-viewer.ui:456
-#, fuzzy
 msgid "No Bookmarks"
-msgstr "Penanda buku"
+msgstr "Tidak Ada Markah"
 
 #: src/ui/book-viewer.ui:457
 msgid "Add some bookmarks to see them here"
-msgstr ""
+msgstr "Tambahkan markah agar muncul di sini"
 
 #: src/ui/book-viewer.ui:496 src/ui/library-view.ui:42
-#, fuzzy
 msgid "No Results Found"
-msgstr "Tidak ada hasil"
+msgstr "Tidak Ada Hasil yang Ditemukan"
 
 #: src/ui/book-viewer.ui:497 src/ui/library-view.ui:43
 msgid "Try a different search"
-msgstr ""
+msgstr "Coba pencarian lain"
 
 #: src/ui/book-viewer.ui:554
-#, fuzzy
 msgid "View Menu"
-msgstr "Lihat"
+msgstr "Menu Tampilan"
 
 #: src/ui/book-viewer.ui:599 src/ui/library.ui:140
 msgid "Follow System Style"
-msgstr ""
+msgstr "Ikuti Gaya Sistem"
 
 #: src/ui/book-viewer.ui:609 src/ui/library.ui:150
-#, fuzzy
 msgid "Light Style"
-msgstr "Terang"
+msgstr "Gaya Terang"
 
 #: src/ui/book-viewer.ui:619 src/ui/library.ui:160
-#, fuzzy
 msgid "Dark Style"
-msgstr "Gunakan Mode Gelap"
+msgstr "Gaya Gelap"
 
 #: src/ui/book-viewer.ui:634 src/ui/library.ui:35
 msgid "Fullscreen"
 msgstr "Layar Penuh"
 
 #: src/ui/export-dialog.ui:5
-#, fuzzy
 msgid "Export Annotations"
-msgstr "Ekspor Anotasi…"
+msgstr "Ekspor Anotasi"
 
 #: src/ui/export-dialog.ui:16
 msgid "Export"
@@ -1142,11 +1089,11 @@ msgstr "Ekspor"
 
 #: src/ui/export-dialog.ui:28
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 #: src/ui/export-dialog.ui:29
 msgid "Choose “JSON” if you plan on importing annotations back to Foliate"
-msgstr ""
+msgstr "Pilih “JSON” jika Anda berencana mengimpor kembali anotasi ke Foliate"
 
 #: src/ui/export-dialog.ui:33
 msgid "JSON"
@@ -1174,16 +1121,15 @@ msgstr "Simpan Sebagai…"
 
 #: src/ui/image-viewer.ui:25
 msgid "Rotate 90° Counter-Clockwise"
-msgstr ""
+msgstr "Putar 90° Berlawanan Arah Jarum Jam"
 
 #: src/ui/image-viewer.ui:32
 msgid "Rotate 90° Clockwise"
-msgstr ""
+msgstr "Putar 90° Searah Jarum Jam"
 
 #: src/ui/import-dialog.ui:7
-#, fuzzy
 msgid "Import Annotations"
-msgstr "Ekspor Anotasi…"
+msgstr "Impor Anotasi"
 
 #: src/ui/import-dialog.ui:21
 msgid "Import"
@@ -1192,16 +1138,15 @@ msgstr "Impor"
 #: src/ui/import-dialog.ui:33
 msgid ""
 "The identifier doesn’t match. These annotations may not be for this book."
-msgstr ""
+msgstr "Pengenal tidak cocok. Anotasi ini mungkin bukan untuk buku ini."
 
 #: src/ui/import-dialog.ui:34
 msgid "Import Anyway"
-msgstr ""
+msgstr "Tetap Impor"
 
 #: src/ui/library.ui:11
-#, fuzzy
 msgid "List View"
-msgstr "Lihat"
+msgstr "Tampilan Daftar"
 
 #: src/ui/library.ui:16
 msgid "Grid View"
@@ -1225,30 +1170,27 @@ msgstr "Buka"
 
 #: src/ui/library.ui:126
 msgid "Library Menu"
-msgstr ""
+msgstr "Menu Perpustakaan"
 
 #: src/ui/library.ui:184
-#, fuzzy
 msgid "Search library…"
-msgstr "Mencari…"
+msgstr "Cari di perpustakaan…"
 
 #: src/ui/library.ui:218 src/ui/navbar.ui:22
 msgid "Back"
-msgstr ""
+msgstr "Kembali"
 
 #: src/ui/library.ui:225 src/ui/navbar.ui:36
 msgid "Forward"
 msgstr "Maju"
 
 #: src/ui/library-view.ui:21
-#, fuzzy
 msgid "No Books Yet"
-msgstr "Tidak ada penanda buku"
+msgstr "Belum Ada Buku"
 
 #: src/ui/library-view.ui:22
-#, fuzzy
 msgid "Open a book to start reading"
-msgstr "Buka buku untuk memulai membaca"
+msgstr "Buka buku untuk mulai membaca"
 
 #: src/ui/navbar.ui:62 src/ui/navbar.ui:269
 msgid "Location"
@@ -1264,55 +1206,47 @@ msgstr "Hentikan narasi"
 
 #: src/ui/navbar.ui:107
 msgid "Narration"
-msgstr ""
+msgstr "Narasi"
 
 #: src/ui/navbar.ui:178
-#, fuzzy
 msgid "Time Left in Section"
-msgstr "%d menit lagi pada buku"
+msgstr "Sisa Waktu dalam Bagian"
 
 #: src/ui/navbar.ui:208
-#, fuzzy
 msgid "Time Left in Book"
-msgstr "%d menit lagi pada buku"
+msgstr "Sisa Waktu dalam Buku"
 
 #: src/ui/navbar.ui:242 src/ui/view-preferences-window.ui:180
-#, fuzzy
 msgid "Page"
-msgstr "Halaman berikutnya"
+msgstr "Halaman"
 
 #: src/ui/navbar.ui:325
 msgid "Paste and Go"
-msgstr ""
+msgstr "Tempel dan Buka"
 
 #: src/ui/navbar.ui:338
-#, fuzzy
 msgid "Section"
-msgstr "Seleksi"
+msgstr "Bagian"
 
 #: src/ui/navbar.ui:404
-#, fuzzy
 msgid "First Section"
-msgstr "Bagian saat ini"
+msgstr "Bagian Pertama"
 
 #: src/ui/navbar.ui:413
-#, fuzzy
 msgid "Previous Section"
-msgstr "Kembali ke lokasi sebelumnya"
+msgstr "Bagian Sebelumnya"
 
 #: src/ui/navbar.ui:421
 msgid "Jump To…"
-msgstr ""
+msgstr "Lompat ke…"
 
 #: src/ui/navbar.ui:430
-#, fuzzy
 msgid "Next Section"
-msgstr "Bagian saat ini"
+msgstr "Bagian Berikutnya"
 
 #: src/ui/navbar.ui:439
-#, fuzzy
 msgid "Last Section"
-msgstr "Seleksi"
+msgstr "Bagian Terakhir"
 
 #: src/ui/selection-popover.ui:12
 msgid "Highlight"
@@ -1320,21 +1254,19 @@ msgstr "Sorot"
 
 #: src/ui/selection-popover.ui:30
 msgid "Speak from Here"
-msgstr ""
+msgstr "Bacakan dari Sini"
 
 #: src/ui/selection-popover.ui:36
 msgid "Copy with Citation"
-msgstr ""
+msgstr "Salin dengan Kutipan"
 
 #: src/ui/selection-popover.ui:40
-#, fuzzy
 msgid "Copy Identifier"
-msgstr "Pengidentifikasi"
+msgstr "Salin Pengenal"
 
 #: src/ui/selection-popover.ui:44
-#, fuzzy
 msgid "Print Selection…"
-msgstr "Bagian saat ini"
+msgstr "Cetak Pilihan…"
 
 #: src/ui/tts-box.ui:13
 msgid "Speech engine"
@@ -1354,11 +1286,11 @@ msgstr "Klik kanan untuk mengatur ulang"
 
 #: src/ui/tts-box.ui:87
 msgid "Pitch"
-msgstr ""
+msgstr "Tinggi Nada"
 
 #: src/ui/tts-box.ui:144
 msgid "Play/Pause"
-msgstr ""
+msgstr "Putar/Jeda"
 
 #: src/ui/tts-box.ui:162
 msgid "Stop"
@@ -1369,18 +1301,16 @@ msgid "Font"
 msgstr "Fonta"
 
 #: src/ui/view-preferences-window.ui:9
-#, fuzzy
 msgid "Font Size"
-msgstr "Perkecil ukuran fonta"
+msgstr "Ukuran Fon"
 
 #: src/ui/view-preferences-window.ui:12
-#, fuzzy
 msgid "Default Font Size"
-msgstr "Perkecil ukuran fonta"
+msgstr "Ukuran Fon Bawaan"
 
 #: src/ui/view-preferences-window.ui:25
 msgid "Minimum Font Size"
-msgstr ""
+msgstr "Ukuran Fon Minimum"
 
 #: src/ui/view-preferences-window.ui:40
 msgid "Font Family"
@@ -1388,15 +1318,15 @@ msgstr "Keluarga Fonta"
 
 #: src/ui/view-preferences-window.ui:43
 msgid "Default Font"
-msgstr ""
+msgstr "Fon Bawaan"
 
 #: src/ui/view-preferences-window.ui:47
 msgid "Serif"
-msgstr ""
+msgstr "Serif"
 
 #: src/ui/view-preferences-window.ui:48
 msgid "Sans-serif"
-msgstr ""
+msgstr "Sans-serif"
 
 #: src/ui/view-preferences-window.ui:56
 msgid "Font Weight"
@@ -1440,15 +1370,15 @@ msgstr "Sangat Tebal"
 
 #: src/ui/view-preferences-window.ui:77
 msgid "Override Publisher Font"
-msgstr ""
+msgstr "Ganti Fon Penerbit"
 
 #: src/ui/view-preferences-window.ui:92
 msgid "Serif Font"
-msgstr ""
+msgstr "Fon Serif"
 
 #: src/ui/view-preferences-window.ui:105
 msgid "Sans-Serif Font"
-msgstr ""
+msgstr "Fon Sans-serif"
 
 #: src/ui/view-preferences-window.ui:118
 msgid "Monospace Font"
@@ -1456,25 +1386,23 @@ msgstr "Font Monospace"
 
 #: src/ui/view-preferences-window.ui:135
 msgid "Layout"
-msgstr ""
+msgstr "Tata Letak"
 
 #: src/ui/view-preferences-window.ui:139
 msgid "Paragraph"
-msgstr ""
+msgstr "Paragraf"
 
 #: src/ui/view-preferences-window.ui:142
-#, fuzzy
 msgid "Line Height"
-msgstr "Terang"
+msgstr "Tinggi Baris"
 
 #: src/ui/view-preferences-window.ui:156
 msgid "Full Justification"
 msgstr "Rata Kanan-Kiri"
 
 #: src/ui/view-preferences-window.ui:167
-#, fuzzy
 msgid "Hyphenation"
-msgstr "Tanda hubung otomatis"
+msgstr "Pemenggalan Kata"
 
 #: src/ui/view-preferences-window.ui:183
 msgid "Margins"
@@ -1482,23 +1410,23 @@ msgstr "Margin"
 
 #: src/ui/view-preferences-window.ui:197
 msgid "Maximum Number of Columns"
-msgstr ""
+msgstr "Jumlah Kolom Maksimum"
 
 #: src/ui/view-preferences-window.ui:210
 msgid "Maximum Inline Size"
-msgstr ""
+msgstr "Ukuran Maksimum Searah Teks"
 
 #: src/ui/view-preferences-window.ui:211
 msgid "Maximum column width (horizontal writing) or height (vertical writing)"
-msgstr ""
+msgstr "Lebar kolom maksimum (tulisan horizontal) atau tinggi (tulisan vertikal)"
 
 #: src/ui/view-preferences-window.ui:224
 msgid "Maximum Block Size"
-msgstr ""
+msgstr "Ukuran Blok Maksimum"
 
 #: src/ui/view-preferences-window.ui:225
 msgid "Maximum height (horizontal writing) or width (vertical writing)"
-msgstr ""
+msgstr "Tinggi maksimum (tulisan horizontal) atau lebar (tulisan vertikal)"
 
 #: src/ui/view-preferences-window.ui:242
 msgid "Color"
@@ -1509,9 +1437,8 @@ msgid "Behavior"
 msgstr "Perilaku"
 
 #: src/ui/view-preferences-window.ui:267
-#, fuzzy
 msgid "Reduce Animation"
-msgstr "Anotasi"
+msgstr "Kurangi Animasi"
 
 #: src/ui/view-preferences-window.ui:278
 msgid "Keep Screen Awake When Maximized"
@@ -1530,9 +1457,8 @@ msgid "Show the marker in the margin marking the column being read"
 msgstr "Tampilkan penanda pada margin kolom yang sedang dibaca"
 
 #: src/utils.js:167
-#, fuzzy
 msgid "Copied to clipboard"
-msgstr "Salin ke clipboard"
+msgstr "Disalin ke papan klip"
 
 #, fuzzy
 #~ msgid "Book"
