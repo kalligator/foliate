@@ -22,6 +22,18 @@
         </child>
         <child>
           <object class="GtkShortcutsShortcut">
+            <property name="accelerator">Home &lt;ctrl&gt;Home</property>
+            <property name="title" translatable="yes">First</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkShortcutsShortcut">
+            <property name="accelerator">End &lt;ctrl&gt;End</property>
+            <property name="title" translatable="yes">Last</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkShortcutsShortcut">
             <property name="accelerator">h Left</property>
             <property name="title" translatable="yes">Go Left</property>
           </object>

@@ -374,6 +374,7 @@ GObject.registerClass({
                 'reload', 'inspector', 'prev', 'next', 'go-left', 'go-right',
                 'scroll-up', 'scroll-down',
                 'prev-section', 'next-section', 'first-section', 'last-section',
+                'book-start', 'book-end',
                 'back', 'forward', 'zoom-in', 'zoom-restore', 'zoom-out', 'print',
             ],
         })
@@ -521,6 +522,8 @@ GObject.registerClass({
     nextSection() { return this.#manualExec('reader.view.renderer.nextSection') }
     firstSection() { return this.#manualExec('reader.view.renderer.firstSection') }
     lastSection() { return this.#manualExec('reader.view.renderer.lastSection') }
+    bookStart() { return this.#manualExec('reader.view.goToBookBoundary', false) }
+    bookEnd() { return this.#manualExec('reader.view.goToBookBoundary', true) }
     back() { return this.#manualExec('reader.view.history.back') }
     forward() { return this.#manualExec('reader.view.history.forward') }
     search(x) { return this.#webView.iter('reader.view.search', x) }
@@ -945,7 +948,12 @@ export const BookViewer = GObject.registerClass({
         }
         this.add_controller(utils.addShortcuts(shortcuts))
         // TODO: disable these when pinch zoomed
-        const webShortcuts = { ...shortcuts }
+        // Book endpoints belong to the reading surface. GTK search and note
+        // entries retain ordinary Home/End cursor movement.
+        const webShortcuts = { ...shortcuts,
+            'Home|KP_Home|<ctrl>Home|<ctrl>KP_Home': 'view.book-start',
+            'End|KP_End|<ctrl>End|<ctrl>KP_End': 'view.book-end',
+        }
         delete webShortcuts['<ctrl>c']
         this._view.webView.add_controller(utils.addShortcuts(webShortcuts))
         // WebKit's default copy may not export a selection in a nested book iframe.
