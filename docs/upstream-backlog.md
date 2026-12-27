@@ -296,3 +296,12 @@ The linked upstream PDF.js issue #21259 was closed by [PR #21321](https://github
 Original synthetic Helvetica-text PDF in native WebKit: applying 5px inherited letter/word spacing to iframe makes the selection rectangle grow from 338.83 to 513.81 CSS px at 1x; host measurement canvas also reports inherited spacing when host CSS sets it, although host-only geometry did not change on this runtime. Focused baseline 9/27 versus candidate 27/27, real span and canvas computed spacing neutral, actual DOM selection rectangles and text match unspaced control at 0.8x, 1x and 1.3x. Full 298/298 assertions and prior targeted tests pass. No theme changes.
 
 Renderer 9b5ba17668e0ab5118974125164fa002fd0d7838. Package SHA256 a8c226ed43242bdddae17bc38cada1e42b97ce8ebaab0a520c2985684fde38fc.
+
+
+## EPUB HTML section-level script policy (renderer #64, kpm40)
+
+Upstream #64 proposes document-level script CSP in addition to the required parent CSP. Original synthetic EPUB fixtures in a permissive isolated WebKit host demonstrated local benign marker scripts firing, while the strict host modeled on Foliate already blocked them. Candidate adds a script-src none policy to EPUB XHTML/HTML head before other content, including fallback HTML and wrapped reflowable SVG. Headless/invalid structure normalized equally for content and detached source/search DOM; valid books retain body and text paths. Existing CFIs of structurally invalid books may be affected by normalization, so do not claim universal backwards compatibility. Packed CSS/images, inline CSS, anchor navigation, text and source/search CFI remain intact. Permissive host baseline 17/28 vs candidate 28/28; strict baseline and candidate 28/28. Full 298/298 assertions and prior targeted tests pass.
+
+This is defense in depth, not a standalone content sandbox and not evidence of a native Foliate vulnerability. Native host and iframe sandbox unchanged; parent CSP remains mandatory and README warning retained. Raw SVG fixed-layout, nested documents, other formats and external resource requests are not comprehensively contained by this policy. No real user book or remote network canary; no theme changes.
+
+Renderer 514b834c444f5fc5a7f2f766124737eba2e1a52c. Package SHA256 d0b3170cc8d42c407f5b739b39a35c51a0f24b9ecd1d7c63b7ff98503144bdb6.

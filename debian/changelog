@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm40~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Add defense-in-depth script policy to EPUB HTML documents.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 02:53:58 +0200
+
 foliate (4.~really3.3.0-1+kpm39~rc1~ubuntu24.04) noble; urgency=medium
 
   * Backport upstream PDF.js text layer spacing correction.
