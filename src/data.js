@@ -213,7 +213,12 @@ class BookDataStore {
         this.#keys.delete(view)
         views.delete(view)
         if (!views.size) {
-            this.#map.get(key)?.flushNarrationPosition()
+            const data = this.#map.get(key)
+            data?.flushNarrationPosition()
+            // The one-second ordinary reading-position debounce must not
+            // discard the final relocation when the app exits immediately.
+            try { data?.storage.flushPending() }
+            catch (e) { console.error(e) }
             this.#map.delete(key)
             this.#views.delete(key)
         }

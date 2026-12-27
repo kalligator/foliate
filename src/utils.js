@@ -75,6 +75,7 @@ export const JSONStorage = GObject.registerClass({
     #file
     #indent
     #data
+    #saveTimeout = null
     constructor(path, name, indent) {
         super()
         this.#indent = indent
@@ -89,7 +90,14 @@ export const JSONStorage = GObject.registerClass({
                 this.emit('externally-modified')
             }
         })
-        this.save = debounce(this.saveNow.bind(this), 1000)
+        // A pending write must be flushable before the last reader closes.
+        this.save = () => {
+            this.#cancelPending()
+            this.#saveTimeout = setTimeout(() => {
+                this.#saveTimeout = null
+                this.saveNow()
+            }, 1000)
+        }
     }
     #getModified() {
         try {
@@ -107,6 +115,13 @@ export const JSONStorage = GObject.registerClass({
         this.#modified = this.#getModified()
         return readJSONFile(this.#file)
     }
+    #cancelPending() {
+        if (this.#saveTimeout !== null) clearTimeout(this.#saveTimeout)
+        this.#saveTimeout = null
+    }
+    flushPending() {
+        if (this.#saveTimeout !== null) return this.saveNow()
+    }
     saveNow() {
         console.debug('Writing to ' + this.#file.get_path())
         const parent = this.#file.get_parent().get_path()
@@ -116,6 +131,7 @@ export const JSONStorage = GObject.registerClass({
             const [success/*, tag*/] = this.#file.replace_contents(contents,
                 null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null)
             if (success) {
+                this.#cancelPending()
                 this.#modified = this.#getModified()
                 this.emit('modified')
                 return true
