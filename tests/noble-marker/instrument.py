@@ -2,8 +2,7 @@ from pathlib import Path
 import sys
 root=Path(sys.argv[1]);p=root/'book-viewer.js';s=p.read_text();n='        else await this._view.next()\n    }\n    #onRelocate';assert s.count(n)==1;p.write_text(s.replace(n,'        else await this._view.next()\n'+Path(sys.argv[2]).read_text()+'    }\n    #onRelocate'))
 p=root/'reader/reader.js';s=p.read_text();changes=[
-('        if (!this.#showReadingMarker) return','        if (!this.#showReadingMarker) { console.log("MOCK_DISABLED_BEGIN "+readingMarker.style.display); return }'),
-('        this.#markNarrationRange(range, epoch)\n    }\n    async setNarrationMark', '        this.#markNarrationRange(range, epoch)\n        console.log("MOCK_BEGIN_MARKER "+readingMarker.style.display)\n    }\n    async setNarrationMark'),
+('        this.#markNarrationRange(range, epoch)\n    }\n    async setNarrationMark', '        this.#markNarrationRange(range, epoch)\n        console.log((this.#showReadingMarker ? "MOCK_BEGIN_MARKER " : "MOCK_DISABLED_BEGIN ")+readingMarker.style.display)\n    }\n    async setNarrationMark'),
 ('        this.#markNarrationRange(range, epoch)\n    }\n    stopNarrationTracking()', '''        this.#markNarrationRange(range, epoch)
         const doc=range.startContainer.ownerDocument, rect=range.getClientRects()[0], frame=doc.defaultView.frameElement, bounds=frame.getBoundingClientRect(), mr=readingMarker.getBoundingClientRect()
         const sy=frame.offsetHeight ? bounds.height/frame.offsetHeight : 1

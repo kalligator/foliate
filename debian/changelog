@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm74~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Follow actual spoken paragraph starts even with the optional reading marker hidden.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 19:32:31 +0200
+
 foliate (4.~really3.3.0-1+kpm73~rc1~ubuntu24.04) noble; urgency=medium
 
   * Include supported PDF documents in the native e-book file chooser.

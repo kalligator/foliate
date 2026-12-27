@@ -642,7 +642,7 @@ class Reader {
         // The engine has actually started this unit. Even without word marks,
         // its start is meaningful, unlike an estimated speaking position.
         this.#rememberNarration(range, 'utterance')
-        if (!this.#showReadingMarker) return
+        // Page following is independent of the optional visual margin mark.
         const epoch = ++this.#narrationEpoch
         // BEGIN corresponds to a real utterance. Engines without word marks
         // can still follow its source block, rather than estimating words.
