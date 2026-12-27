@@ -350,42 +350,49 @@ const renderGroups = async (groups, baseURL) => (await Promise.all(groups.map(as
         ? document.createElement('nav') : null
     if (pagination) pagination.append(...paginationItems)
 
-    const container = document.createElement('div')
-    container.classList.add('container')
-    container.replaceChildren(...await Promise.all((publications ?? navigation).map(async (item, itemIndex) => {
-        const isPub = 'metadata' in item
-        const el = document.createElement(isPub ? 'opds-pub' : 'opds-nav')
-        if (isPub) {
-            const linksByRel = groupByArray(item.links, link => link.rel)
-            el.setAttribute('heading', await renderLanguageMap(item.metadata.title))
-            el.setAttribute('author', await renderContributorText(item.metadata.author))
-            el.setAttribute('price', (await globalThis.formatPrice(
-                item.links?.find(link => link.properties?.price)?.properties?.price))
-                || (linksByRel.has(REL.ACQ + '/open-access')
-                    ? globalThis.uiText.openAccess : ''))
-            const img = renderImages(item.images, true, baseURL)
-            img.slot = 'image'
-            el.append(img)
-            const alternate = linksByRel.get('alternate')?.find(link => {
-                const parsed = parseMediaType(link.type)
-                if (!parsed) return
-                return parsed.mediaType === MIME.ATOM
-                    && parsed.parameters.profile === 'opds-catalog'
-                    && parsed.parameters.type === 'entry'
-            })
-            el.setAttribute('href', alternate?.href
-                ? '?url=' + encodeURIComponent(resolveURL(alternate.href, baseURL))
-                : '#' + groupIndex + ',' + itemIndex)
-        } else {
-            el.setAttribute('heading', item.title ?? '')
-            el.setAttribute('count', await globalThis.formatNumber(item.properties?.numberOfItems))
-            el.setAttribute('description', item[SYMBOL.SUMMARY] ?? '')
-            const href = resolveURL(item.href, baseURL)
-            el.setAttribute('href', '?url=' + encodeURIComponent(href))
-        }
-        return el
-    })))
-    if (!metadata) return pagination ? [container, pagination] : container
+    // Keep navigation and publication grids separate even in a mixed OPDS group.
+    const collections = [navigation, publications].filter(Boolean)
+    const containers = await Promise.all(collections.map(async (items, collectionIndex) => {
+        const container = document.createElement('div')
+        container.classList.add('container')
+        const offset = collectionIndex ? navigation?.length ?? 0 : 0
+        container.replaceChildren(...await Promise.all(items.map(async (item, index) => {
+            const itemIndex = offset + index
+            const isPub = 'metadata' in item
+            const el = document.createElement(isPub ? 'opds-pub' : 'opds-nav')
+            if (isPub) {
+                const linksByRel = groupByArray(item.links, link => link.rel)
+                el.setAttribute('heading', await renderLanguageMap(item.metadata.title))
+                el.setAttribute('author', await renderContributorText(item.metadata.author))
+                el.setAttribute('price', (await globalThis.formatPrice(
+                    item.links?.find(link => link.properties?.price)?.properties?.price))
+                    || (linksByRel.has(REL.ACQ + '/open-access')
+                        ? globalThis.uiText.openAccess : ''))
+                const img = renderImages(item.images, true, baseURL)
+                img.slot = 'image'
+                el.append(img)
+                const alternate = linksByRel.get('alternate')?.find(link => {
+                    const parsed = parseMediaType(link.type)
+                    if (!parsed) return
+                    return parsed.mediaType === MIME.ATOM
+                        && parsed.parameters.profile === 'opds-catalog'
+                        && parsed.parameters.type === 'entry'
+                })
+                el.setAttribute('href', alternate?.href
+                    ? '?url=' + encodeURIComponent(resolveURL(alternate.href, baseURL))
+                    : '#' + groupIndex + ',' + itemIndex)
+            } else {
+                el.setAttribute('heading', item.title ?? '')
+                el.setAttribute('count', await globalThis.formatNumber(item.properties?.numberOfItems))
+                el.setAttribute('description', item[SYMBOL.SUMMARY] ?? '')
+                const href = resolveURL(item.href, baseURL)
+                el.setAttribute('href', '?url=' + encodeURIComponent(href))
+            }
+            return el
+        })))
+        return container
+    }))
+    if (!metadata) return pagination ? [...containers, pagination] : containers
 
     const div = document.createElement('div')
     const h = document.createElement('h2')
@@ -400,8 +407,8 @@ const renderGroups = async (groups, baseURL) => (await Promise.all(groups.map(as
         div.append(a)
     }
     div.classList.add('carousel-header')
-    container.classList.add('carousel')
-    return [document.createElement('hr'), div, container]
+    for (const container of containers) container.classList.add('carousel')
+    return [document.createElement('hr'), div, ...containers]
 }))).flat()
 
 const entryMap = new Map()
@@ -573,7 +580,7 @@ const renderFeed = async (feed, baseURL) => {
         else {
             const [groupIndex, itemIndex] = hash.split(',').map(x => parseInt(x))
             const group = feed.groups[groupIndex]
-            const items = group.publications ?? group.navigation
+            const items = [...(group.navigation ?? []), ...(group.publications ?? [])]
             renderEntry(items[itemIndex], baseURL)
                 .catch(e => console.error(e))
         }
