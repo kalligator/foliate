@@ -1,3 +1,10 @@
+foliate (4.~really3.3.0-1+kpm72~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Overlap local Kokoro sentence synthesis with playback and prepare the next paragraph safely.
+  * Allow a validated optional provider CPU thread budget without changing the default.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 17:15:53 +0200
+
 foliate (4.~really3.3.0-1+kpm71~rc1~ubuntu24.04) noble; urgency=medium
 
   * Add reading-surface Home/End book navigation and complete fixed-layout section controls.

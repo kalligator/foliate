@@ -9,4 +9,8 @@ for i in {1..30}; do [[ -S "$XDG_RUNTIME_DIR/pipewire-0" ]] && break; sleep .1; 
 pipewire-pulse > "$XDG_RUNTIME_DIR/pulse.log" 2>&1 & q=$!; wireplumber -c policy.conf > "$XDG_RUNTIME_DIR/wireplumber.log" 2>&1 & w=$!
 for i in {1..40}; do [[ -S "$XDG_RUNTIME_DIR/pulse/native" ]] && break; sleep .1; done; test -S "$XDG_RUNTIME_DIR/pulse/native"
 pactl info | grep -E '^Server String:|^Server Name:'; pactl load-module module-null-sink sink_name=foliate_test sink_properties=device.description=FoliatePrivateTest; sleep .5; pactl list short sinks; pactl list short sources
-/usr/bin/python3 "$here/audio-test.py"
+case "${FOLIATE_NEURAL_AUDIO_TEST:-controls}" in
+ controls) /usr/bin/python3 "$here/audio-test.py";;
+ lookahead) /usr/bin/python3 "$here/lookahead-test.py";;
+ *) echo 'Unknown private audio test' >&2; exit 2;;
+esac

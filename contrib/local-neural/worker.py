@@ -3,7 +3,7 @@
 One bounded warm provider, explicit Pulse server/sink, cancelable playback.
 Not yet Foliate-integrated or enabled on the user's actual audio server.
 """
-import argparse, contextlib, json, os, re, subprocess, sys, threading
+import argparse, contextlib, json, os, queue, re, subprocess, sys, threading
 from pathlib import Path
 from dataclasses import dataclass, field
 
@@ -50,6 +50,8 @@ class Job:
     text: str
     rate: int
     pitch: int
+    lookahead: str = ""
+    cached: object = None
     cancel: threading.Event=field(default_factory=threading.Event)
     lock: threading.Lock=field(default_factory=threading.Lock)
     sink: object=None
@@ -74,7 +76,7 @@ class Job:
 class Controller:
     def __init__(self, provider, registry, server, sink, threads):
         self.provider=provider;self.registry=registry;self.server=server;self.device=sink;self.threads=threads
-        self.cv=threading.Condition();self.pending=None;self.active=None;self.closed=False
+        self.cv=threading.Condition();self.pending=None;self.active=None;self.closed=False;self.cache=None
     def load(self):
         # Silence dependency warnings and all provider output. Never log spoken text.
         with contextlib.redirect_stdout(null), contextlib.redirect_stderr(null):
@@ -106,10 +108,15 @@ class Controller:
         with self.cv:
             if self.closed:return
             if self.pending:self.pending.stop()
-            if self.active:self.active.stop()
+            if self.cache is not None:
+                text,rate,pcm=self.cache
+                if text==job.text and rate==job.rate:job.cached=pcm
+                self.cache=None
+            if self.active and not self.active.terminal:self.active.stop()
             self.pending=job;self.cv.notify()
     def stop(self):
         with self.cv:
+            self.cache=None
             if self.pending:self.pending.stop();self.pending=None
             if self.active:self.active.stop()
     def shutdown(self):
@@ -127,36 +134,95 @@ class Controller:
             finally:
                 with self.cv:
                     if self.active is job:self.active=None
+    def pcm_chunks(self,job):
+        for i,unit in enumerate(sentences(job.text)):
+            if job.cancel.is_set():return
+            if i==0 and job.cached is not None:
+                yield from job.cached;job.cached=None;continue
+            for arr in self.generate(unit,job):
+                if job.cancel.is_set():return
+                arr=self.np.asarray(arr).reshape(-1)
+                pcm=(self.np.clip(arr,-1,1)*32767).astype('<i2').tobytes()
+                if pcm:yield pcm
+    def overlap(self,job):
+        # Exactly one queued PCM chunk and a single synthesis thread; the
+        # consumer can block on Pulse while inference proceeds independently.
+        chunks=queue.Queue(maxsize=1); done=object(); failed=object()
+        def put(value):
+            while not job.cancel.is_set():
+                try:chunks.put(value,timeout=.05);return True
+                except queue.Full:pass
+            return False
+        def produce():
+            sent_done=False
+            try:
+                for pcm in self.pcm_chunks(job):
+                    if not put(pcm):return
+                if not put(done):return
+                sent_done=True
+                if job.lookahead and not job.cancel.is_set():
+                    first=next(sentences(job.lookahead),None)
+                    if first:
+                        # One sentence of the following paragraph only; cache
+                        # is exact text+rate, never a playback request or mark.
+                        upcoming=Job(job.id,first,job.rate,job.pitch,cancel=job.cancel)
+                        pcm=tuple(self.pcm_chunks(upcoming))
+                        with self.cv:
+                            if pcm and not job.cancel.is_set() and self.active is job and self.pending is None:
+                                self.cache=(job.lookahead,job.rate,pcm)
+            except Exception:
+                # A lookahead failure must not fail the current utterance.
+                if not job.cancel.is_set() and not sent_done:put(failed)
+        producer=threading.Thread(target=produce,daemon=True);producer.start()
+        def consume():
+            while not job.cancel.is_set():
+                try:pcm=chunks.get(timeout=.05)
+                except queue.Empty:continue
+                if pcm is done:return
+                if pcm is failed:raise RuntimeError('synthesis failed')
+                yield pcm
+        return consume(),producer
     def speak(self,job):
         if job.cancel.is_set():return
         proc=subprocess.Popen(['/usr/bin/pacat','--raw','--playback',f'--server={self.server}',f'--device={self.device}',f'--rate={self.sample_rate}','--format=s16le','--channels=1','--latency-msec=40','--process-time-msec=10','--client-name=FoliateNeuralTrial'],stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,bufsize=0)
         with job.lock:
             job.sink=proc
             if job.cancel.is_set():proc.kill()
+        producer=None;completed=False
         try:
             count=0
             with contextlib.redirect_stdout(null), contextlib.redirect_stderr(null):
-                for unit in sentences(job.text):
+                if self.provider['engine']=='kokoro':chunks,producer=self.overlap(job)
+                else:chunks=self.pcm_chunks(job)
+                for pcm in chunks:
                     if job.cancel.is_set():break
-                    for arr in self.generate(unit,job):
-                        if job.cancel.is_set():continue
-                        arr=self.np.asarray(arr).reshape(-1);pcm=(self.np.clip(arr,-1,1)*32767).astype('<i2').tobytes()
-                        if not pcm:continue
-                        # Small writes; cancel() kills the playback process without waiting for inference.
-                        for pos in range(0,len(pcm),960):
-                            if job.cancel.is_set():break
-                            remaining=memoryview(pcm)[pos:pos+960]
-                            while remaining and not job.cancel.is_set():
-                                n=proc.stdin.write(remaining)
-                                if not n:raise RuntimeError('audio write failed')
-                                count+=n;remaining=remaining[n:];job.begin()
+                    # Small writes; cancel() kills the playback process without waiting for inference.
+                    for pos in range(0,len(pcm),960):
+                        if job.cancel.is_set():break
+                        remaining=memoryview(pcm)[pos:pos+960]
+                        while remaining and not job.cancel.is_set():
+                            n=proc.stdin.write(remaining)
+                            if not n:raise RuntimeError('audio write failed')
+                            count+=n;remaining=remaining[n:];job.begin()
+                if job.cancel.is_set():return
+                proc.stdin.close();r=proc.wait(timeout=max(5,len(job.text)/2))
+                if producer:producer.join()
             if job.cancel.is_set():return
-            proc.stdin.close();r=proc.wait(timeout=max(5,len(job.text)/2))
-            if r==0 and count>=self.sample_rate//10 and job.began:job.terminal_event('END')
+            if r==0 and count>=self.sample_rate//10 and job.began:
+                completed=True;job.terminal_event('END')
             else:job.terminal_event('ERROR')
+        except Exception:
+            # Report a current synthesis/sink failure before canceling the
+            # producer for cleanup, otherwise the UI could wait forever.
+            if not job.cancel.is_set():job.terminal_event('ERROR')
+            raise
         finally:
+            if not completed:
+                job.cancel.set()
+                with self.cv:self.cache=None
             if proc.poll() is None:proc.kill()
             proc.wait(timeout=2)
+            if producer:producer.join()
             with job.lock:job.sink=None
 
 def main():
@@ -183,7 +249,13 @@ def main():
                 if op!='speak':raise ValueError()
                 id=request['id'];text=plain_ssml(request['ssml'],p['language']) if 'ssml' in request else request['text'];rate=request.get('rate',0);pitch=request.get('pitch',0)
                 if not isinstance(id,str) or not re.fullmatch(r'[A-Za-z0-9._-]{1,80}',id) or not isinstance(text,str) or not 1<=len(text)<=32768 or not text.strip() or type(rate) is not int or type(pitch) is not int or not -100<=rate<=100 or pitch!=0 or (rate!=0 and not p['rate']):raise ValueError()
-                controller.submit(Job(id,text,rate,pitch))
+                lookahead=''
+                if p['engine']=='kokoro' and 'lookaheadSSML' in request:
+                    try:
+                        lookahead=plain_ssml(request['lookaheadSSML'],p['language'])
+                        if len(lookahead)>32768:lookahead=''
+                    except Exception:pass
+                controller.submit(Job(id,text,rate,pitch,lookahead=lookahead))
             except Exception:emit('INVALID_REQUEST')
     finally:controller.shutdown();thread.join(timeout=10)
     emit('CLOSED');return 0

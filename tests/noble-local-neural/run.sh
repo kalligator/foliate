@@ -11,8 +11,10 @@ pipewire > "$r/pipewire.log" 2>&1 & p=$!; for i in {1..30}; do [[ -S "$r/pipewir
 pipewire-pulse > "$r/pulse.log" 2>&1 & q=$!; wireplumber -c policy.conf > "$r/wireplumber.log" 2>&1 & w=$!; for i in {1..40}; do [[ -S "$r/pulse/native" ]] && break; sleep .1; done; test -S "$r/pulse/native"
 pactl load-module module-null-sink sink_name=foliate_test sink_properties=device.description=FoliatePrivateTest >/dev/null; sleep .5; [[ $(pactl list short sinks | wc -l) = 1 ]]; pactl list short sinks | grep foliate_test; /usr/bin/parec --raw --device=foliate_test.monitor --rate=24000 --format=s16le --channels=1 --latency-msec=20 --process-time-msec=10 > "$d/monitor.raw" 2> "$d/monitor.log" & cap=$!
 cp -a "$repo/src" "$d/src"; dpkg-deb -x "$pkg" "$d/root"; id=com.github.johnfactotum.Foliate; glib-compile-schemas "$d/root/usr/share/glib-2.0/schemas"; sed "s@'/usr/share'@'$d/root/usr/share'@g" "$d/root/usr/bin/foliate" > "$d/launch.js"
-/usr/bin/python3 "$here/fixture.py" "$d/book.epub" "$lang"
-/usr/bin/python3 - "$d/src/book-viewer.js" "$here/probe.js" <<'PY'
+mode=${NEURAL_TEST_MODE:-controls}; probe=probe.js
+if [[ $mode == lookahead ]]; then [[ $provider == kokoro-heart ]]; probe=probe-lookahead.js; fi
+/usr/bin/python3 "$here/fixture.py" "$d/book.epub" "$lang" "$mode"
+/usr/bin/python3 - "$d/src/book-viewer.js" "$here/$probe" <<'PY'
 from pathlib import Path
 import sys
 p=Path(sys.argv[1]);s=p.read_text();n='        else await this._view.next()\n    }\n    #onRelocate';assert s.count(n)==1;p.write_text(s.replace(n,'        else await this._view.next()\n'+Path(sys.argv[2]).read_text()+'    }\n    #onRelocate'))

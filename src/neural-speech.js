@@ -27,6 +27,7 @@ const loadRegistry = () => {
                 || !safeString(p.label) || !safeString(p.language) || p.exactWordMarks !== false
                 || typeof p.rate !== 'boolean' || typeof p.pitch !== 'boolean') continue
             const name = 'local-neural:' + p.id
+            if (p.threads != null && (!Number.isInteger(p.threads) || p.threads < 1 || p.threads > 4)) continue
             if (providers.has(name)) continue
             providers.set(name, { ...p, config })
         }
@@ -144,7 +145,7 @@ class LocalVoice {
         const launcher = new Gio.SubprocessLauncher({ flags: Gio.SubprocessFlags.STDIN_PIPE
             | Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE })
         const proc = launcher.spawnv([config.python, config.worker, '--registry', config.registry,
-            '--provider', id, '--server', config.server, '--sink', config.sink, '--threads', '2',
+            '--provider', id, '--server', config.server, '--sink', config.sink, '--threads', String(this.provider.threads ?? 2),
             ...(config.allowUserAudio === true ? ['--allow-user-audio'] : [])])
         this.#proc = proc; this.#alive = true
         this.#ready = timeout(new Promise((resolve, reject) => {
@@ -171,7 +172,7 @@ class LocalVoice {
         this.#writes = operation.catch(() => {})
         return operation
     }
-    async speak(ssml) {
+    async speak(ssml, lookahead) {
         const epoch = this.#epoch
         const id = 'utterance-' + ++this.#serial
         this.#clearIdle()
@@ -181,25 +182,31 @@ class LocalVoice {
         await this.#ensure()
         if (epoch !== this.#epoch) { iter.push('703', true); return iter }
         this.#events.set(id, iter)
-        try { await this.#send({ op: 'speak', id, ssml, rate: this.#rate, pitch: 0 }) }
+        try { await this.#send({ op: 'speak', id, ssml, rate: this.#rate, pitch: 0,
+            ...(typeof lookahead === 'string' && lookahead.length <= 262144 ? { lookaheadSSML: lookahead } : {}) }) }
         catch (e) { this.#events.delete(id); iter.push('703', true); throw e }
         return iter
     }
-    stop() {
+    stop(preserveLookahead = false) {
         ++this.#epoch; this.#clearIdle()
+        // A completed automatic boundary retains exactly the prepared next
+        // sentence. Do not coalesce it with a concurrent explicit Stop.
+        if (preserveLookahead && !this.#events.size && !this.#readyResolve && !this.#stopping) {
+            this.#idleEviction(); return Promise.resolve()
+        }
         if (this.#stopping) return this.#stopping
-        const stopping = this.#stopWorker().finally(() => { if (this.#stopping === stopping) this.#stopping = null })
+        const stopping = this.#stopWorker(preserveLookahead).finally(() => { if (this.#stopping === stopping) this.#stopping = null })
         this.#stopping = stopping
         return stopping
     }
-    async #stopWorker() {
+    async #stopWorker(preserveLookahead) {
         const proc = this.#proc
         if (!proc) return
         if (this.#readyResolve) {
             // Cancel during model loading without letting an old utterance enter playback.
             proc.force_exit(); this.#fail(proc); return
         }
-        if (!this.#events.size) { this.#idleEviction(); return }
+        if (!this.#events.size && preserveLookahead) { this.#idleEviction(); return }
         try {
             const ack = new Promise(resolve => this.#stopResolve = resolve)
             await this.#send({ op: 'stop' })
@@ -243,6 +250,7 @@ export class SpeechClient {
     }
     moduleLabel(name) { const p = this.#providers.get(name); return p ? `${p.engine} · ${p.label}` : name }
     get isLocal() { return !!this.#local }
+    get supportsLookahead() { return this.#local?.provider.engine === 'kokoro' }
     capabilities() { return this.#local ? { rate: this.#local.provider.rate, pitch: false } : { rate: true, pitch: true } }
     async setOutputModule(name) {
         const p = this.#providers.get(name)
@@ -271,7 +279,7 @@ export class SpeechClient {
         if (!this.#local) return this.#system.setVoice(name)
         return name === this.#local.provider.label ? Promise.resolve() : Promise.reject(Error('Unknown local voice'))
     }
-    speak(ssml) { return this.#local ? this.#local.speak(ssml) : this.#system.speak(ssml) }
-    stop() { return this.#local ? this.#local.stop() : this.#system.stop() }
+    speak(ssml, lookahead) { return this.#local ? this.#local.speak(ssml, lookahead) : this.#system.speak(ssml) }
+    stop(preserveLookahead = false) { return this.#local ? this.#local.stop(preserveLookahead) : this.#system.stop() }
     close() { return this.#local ? this.#local.close() : this.#system.stop() }
 }

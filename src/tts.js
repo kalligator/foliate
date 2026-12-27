@@ -19,6 +19,7 @@ GObject.registerClass({
         },
         'backward': { return_type: GObject.TYPE_JSOBJECT },
         'forward': { return_type: GObject.TYPE_JSOBJECT },
+        'peek-next': { return_type: GObject.TYPE_JSOBJECT },
         'backward-paused': {},
         'forward-paused': {},
         'highlight': {
@@ -226,12 +227,12 @@ GObject.registerClass({
             : 'media-playback-start-symbolic'
         this._stop_button.sensitive = state !== 'stopped'
     }
-    async #init(generation) {
+    async #init(generation, preserveLookahead = false) {
         await this.#settingQueue
         if (!this.#current(generation)) return false
         await this.loadVoices()
         if (!this.#current(generation)) return false
-        await this.#ssip.stop()
+        await this.#ssip.stop(preserveLookahead)
         if (!this.#current(generation)) return false
         await this.emit('init')
         return this.#current(generation)
@@ -248,7 +249,13 @@ GObject.registerClass({
             else if (this.#current(generation)) this.stop()
             return
         }
-        const iter = await this.#ssip.speak(ssml)
+        let lookahead
+        if (this.#ssip.supportsLookahead) {
+            try { lookahead = await this.emit('peek-next') }
+            catch { /* Speculative text must never block ordinary speech. */ }
+            if (!this.#current(generation) || this.state !== 'playing') return
+        }
+        const iter = await this.#ssip.speak(ssml, lookahead)
         let state, beginAt = 0, marked = false
         for await (const { mark, code } of iter) {
             if (!this.#current(generation) || this.state !== 'playing') break
@@ -279,7 +286,7 @@ GObject.registerClass({
     #begin(source, allowSectionAdvance = false) {
         const generation = ++this.#generation
         this.state = 'playing'
-        this.#seekQueue.then(() => this.#init(generation)).then(ready => ready && this.#speak(source(), generation, allowSectionAdvance))
+        this.#seekQueue.then(() => this.#init(generation, allowSectionAdvance)).then(ready => ready && this.#speak(source(), generation, allowSectionAdvance))
             .catch(e => { if (this.#current(generation)) this.error(e) })
     }
     speak(ssml) { this.#begin(() => ssml) }
