@@ -64,6 +64,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Ubuntu Noble's GitHub-hosted runner restricts unprivileged user
+          # namespaces. Allow bubblewrap to create its own sandbox on this
+          # disposable VM only; do not disable the WebKit process sandbox.
+          # The previous kernel setting is restored even on test failure.
+          unset WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS
+          original=$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)
+          trap 'sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns="$original" >/dev/null' EXIT
+          {
+            echo "Runner AppArmor unprivileged userns before: $original"
+            if [[ "$original" != 0 ]]; then
+              sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+            fi
+            bwrap --unshare-user --ro-bind / / -- /usr/bin/true
+            echo "PASS: bubblewrap isolated user namespace; WebKit sandbox not disabled"
+          } 2>&1 | tee evidence/sandbox.log
           bash tests/noble-evidence/run.sh evidence/*.deb evidence
 
       - name: Evidence summary
