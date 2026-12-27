@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm66~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Validate malformed PDF outline destinations without aborting a readable document.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 11:28:43 +0200
+
 foliate (4.~really3.3.0-1+kpm65~rc1~ubuntu24.04) noble; urgency=medium
 
   * Optional local neural providers with safe cancellation and fallback position persistence.
