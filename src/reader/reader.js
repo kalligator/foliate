@@ -764,7 +764,12 @@ class Reader {
         document.body.append(this.view)
         this.sectionFractions = this.view.getSectionFractions()
     }
-    setAppearance({ style, layout, autohideCursor, showReadingMarker }) {
+    setFixedZoom(ratio) {
+        if (!this.view?.isFixedLayout || !Number.isFinite(ratio)) return
+        const renderer = this.view.renderer, value = String(ratio)
+        if (renderer.getAttribute('fit-zoom') !== value) renderer.setAttribute('fit-zoom', value)
+    }
+    setAppearance({ style, layout, autohideCursor, showReadingMarker, fixedZoom }) {
         Object.assign(this.style, style)
         const { theme } = style
         const $style = document.documentElement.style
@@ -790,6 +795,7 @@ class Reader {
             renderer.setAttribute('max-inline-size', layout.maxInlineSize + 'px')
             renderer.setAttribute('max-block-size', layout.maxBlockSize + 'px')
             renderer.setAttribute('max-column-count', layout.maxColumnCount)
+            this.setFixedZoom(fixedZoom)
             if (layout.animated) renderer.setAttribute('animated', '')
             else renderer.removeAttribute('animated')
             renderer.setStyles?.(getCSS(this.style))

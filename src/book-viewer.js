@@ -366,6 +366,7 @@ GObject.registerClass({
                 this.#zoomSettings.set_double('zoom-level', z)
             this.actionGroup.lookup_action('zoom-out').enabled = z > 0.2
             this.actionGroup.lookup_action('zoom-in').enabled = z < 4
+            if (this.#bookReady && !this.#closed) this.#exec('reader.setFixedZoom', z)
         })
 
         this.actionGroup = utils.addMethods(this, {
@@ -440,6 +441,7 @@ GObject.registerClass({
             },
             autohideCursor: view.autohide_cursor,
             showReadingMarker: view.show_reading_marker,
+            fixedZoom: this.#webView.zoom_level,
         })
     }
     #contextMenu() {
@@ -1159,13 +1161,15 @@ export const BookViewer = GObject.registerClass({
     }
     #showImage({ base64, mimetype }) {
         const pixbuf = utils.base64ToPixbuf(base64)
+        if (!pixbuf) return
         const bytes = GLib.base64_decode(base64)
         const title = this.#book.metadata?.title
         const win = new Adw.Window({
             content: new Adw.ToastOverlay(),
             title: title ? format.vprintf(_('Image from “%s”'), [title]) : _('Image'),
         })
-        win.content.child = utils.connect(new ImageViewer({ pixbuf }), {
+        win.content.child = utils.connect(new ImageViewer({ pixbuf,
+            svgBytes: mimetype?.split(';', 1)[0].trim().toLowerCase() === 'image/svg+xml' ? bytes : null }), {
             'copy': () => {
                 utils.getClipboard().set_content(Gdk.ContentProvider
                     .new_for_bytes(mimetype, bytes))
