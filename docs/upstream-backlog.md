@@ -287,3 +287,12 @@ Unequal byte counts previously gave non-uniform marks, duplicate marks for non-l
 For #104, original reporter supplied no reproduction book. Two synthetic chapters with conflicting publisher heading/body font and color, reader custom font and line height, and repeated paginated/scrolled changes pass 15/15 on baseline and candidate. No stylesheet reapplication patch; regression retained, reporter-specific case unverified.
 
 Renderer d40a7e439cc7e4a0692eafeb918ef1eeba427126. Package SHA256 8b09c23c9f89019e88d92ae0b50ec86e4decb0e6a0d8acacc04432d4ca97e90f. Full 298/298 assertions; all prior targeted suites pass. No theme changes.
+
+
+## PDF text layer spacing (renderer #140, kpm39)
+
+The linked upstream PDF.js issue #21259 was closed by [PR #21321](https://github.com/mozilla/pdf.js/pull/21321), Danyal Ahmed, commit 4ee9c39fc89fc9607ce188521a236cd4a2b8dbf3. The native Foliate renderer's vendored 5.5.207 was missing both resets. The minimal adaptation to the generated bundle and text-layer CSS preserves the original contributor author, separately from locally authored test code. It resets letter/word spacing on the hidden measurement canvas before insertion/getContext and on the text layer itself. No library version upgrade or other vendor changes. The original upstream source map was not regenerated; source-map line offsets after the inserted statements may differ in debugging tools.
+
+Original synthetic Helvetica-text PDF in native WebKit: applying 5px inherited letter/word spacing to iframe makes the selection rectangle grow from 338.83 to 513.81 CSS px at 1x; host measurement canvas also reports inherited spacing when host CSS sets it, although host-only geometry did not change on this runtime. Focused baseline 9/27 versus candidate 27/27, real span and canvas computed spacing neutral, actual DOM selection rectangles and text match unspaced control at 0.8x, 1x and 1.3x. Full 298/298 assertions and prior targeted tests pass. No theme changes.
+
+Renderer 9b5ba17668e0ab5118974125164fa002fd0d7838. Package SHA256 a8c226ed43242bdddae17bc38cada1e42b97ce8ebaab0a520c2985684fde38fc.
