@@ -4,7 +4,7 @@ import GLib from 'gi://GLib'
 import { gettext as _ } from 'gettext'
 
 import * as utils from './utils.js'
-import { SSIPClient } from './speech.js'
+import { SpeechClient } from './neural-speech.js'
 
 GObject.registerClass({
     GTypeName: 'FoliateTTSBox',
@@ -35,7 +35,7 @@ GObject.registerClass({
         'media-buttons', 'play-button', 'stop-button',
     ],
 }, class extends Gtk.Box {
-    #ssip = new SSIPClient()
+    #ssip = new SpeechClient()
     #generation = 0
     #closed = false
     #state = 'stopped'
@@ -91,6 +91,7 @@ GObject.registerClass({
                 this.#settings?.set_string('voice-name', '')
                 this.#settings?.set_string('voice-language', '')
                 await this.#refreshVoices()
+                this.#applyCapabilities()
             }, false).finally(() => {
                 dropdown.sensitive = true
                 this._tts_voice_dropdown.sensitive = true
@@ -124,7 +125,7 @@ GObject.registerClass({
                 } catch (e) { console.debug(e) }
             }
             this.#modules = modules
-            this._tts_module_dropdown.model = Gtk.StringList.new(modules)
+            this._tts_module_dropdown.model = Gtk.StringList.new(modules.map(name => this.#ssip.moduleLabel(name)))
             const index = modules.indexOf(current)
             this._tts_module_dropdown.selected = index < 0 ? Gtk.INVALID_LIST_POSITION : index
             // A saved voice is meaningful only in its original engine.
@@ -134,7 +135,13 @@ GObject.registerClass({
         } finally {
             this.#suppressModuleNotify = false
             for (const widget of widgets) widget.sensitive = true
+            this.#applyCapabilities()
         }
+    }
+    #applyCapabilities() {
+        const { rate, pitch } = this.#ssip.capabilities()
+        this._tts_rate_scale.sensitive = rate
+        this._tts_pitch_scale.sensitive = pitch
     }
     async #selectVoice(voice) {
         if (voice.lang) await this.#ssip.setLanguage(voice.lang)
@@ -327,8 +334,9 @@ GObject.registerClass({
     error(e) {
         this.state = 'stopped'
         console.error(e)
-        this.root.error(_('Text-to-Speech Error'),
-            _('Make sure Speech Dispatcher is installed and working on your system'))
+        this.root.error(_('Text-to-Speech Error'), this.#ssip.isLocal
+            ? String(e?.message ?? e)
+            : _('Make sure Speech Dispatcher is installed and working on your system'))
     }
     kill() {
         if (this.#closed) return Promise.resolve()
@@ -337,7 +345,7 @@ GObject.registerClass({
         ++this.#generation
         this.state = 'stopped'
         this.emit = () => {}
-        return this.#ssip.stop().catch(e => console.error(e))
+        return this.#ssip.close().catch(e => console.error(e))
     }
 })
 

@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Optional offline voice trial. JSON lines; no source text logging or disk audio.
+One bounded warm provider, explicit Pulse server/sink, cancelable playback.
+Not yet Foliate-integrated or enabled on the user's actual audio server.
+"""
+import argparse, contextlib, json, os, re, subprocess, sys, threading
+from pathlib import Path
+from dataclasses import dataclass, field
+
+protocol=sys.stdout
+out_lock=threading.Lock()
+null=open(os.devnull,'w')
+def emit(event, **fields):
+    with out_lock:
+        print(json.dumps({'event':event,**fields},ensure_ascii=False),file=protocol,flush=True)
+
+def sentences(text, max_chars=240):
+    # Greek ';' and U+037E are question marks. Do not lose punctuation or words.
+    for unit in re.split(r'(?<=[.!?;…\u037e])\s+',text.strip()):
+        while len(unit)>max_chars:
+            cut=unit.rfind(' ',0,max_chars+1)
+            if cut<=0: cut=max_chars
+            yield unit[:cut].strip()
+            unit=unit[cut:].lstrip()
+        if unit.strip(): yield unit.strip()
+
+def plain_ssml(source, language):
+    """Decode only Foliate-generated SSML, never synthesize markup or fake marks."""
+    import xml.etree.ElementTree as ET
+    if not isinstance(source,str) or len(source)>262144 or re.search(r'<!\s*(?:DOCTYPE|ENTITY)',source,re.I):raise ValueError('invalid SSML')
+    root=ET.fromstring(source)
+    if root.tag.rsplit('}',1)[-1]!='speak':raise ValueError('expected SSML speak')
+    langkey='{http://www.w3.org/XML/1998/namespace}lang'
+    expected=language.lower().replace('_','-').split('-')[0]
+    def walk(node):
+        tag=node.tag.rsplit('}',1)[-1]
+        if tag=='mark':return ''  # Never manufacture a timing/index marker.
+        if tag=='break':return ' '
+        lang=node.get(langkey,'').lower().replace('_','-').split('-')[0]
+        if lang and lang!=expected:raise ValueError('selected voice does not support SSML language')
+        parts=[node.text or '']
+        for child in node:
+            parts.append(walk(child));parts.append(child.tail or '')
+        return ''.join(parts)
+    return re.sub(r'\s+',' ',walk(root)).strip()
+
+@dataclass
+class Job:
+    id: str
+    text: str
+    rate: int
+    pitch: int
+    cancel: threading.Event=field(default_factory=threading.Event)
+    lock: threading.Lock=field(default_factory=threading.Lock)
+    sink: object=None
+    terminal: bool=False
+    began: bool=False
+    def terminal_event(self,event):
+        with self.lock:
+            if self.terminal:return
+            self.terminal=True
+            emit(event,id=self.id)
+    def stop(self):
+        self.cancel.set()
+        with self.lock:
+            if self.sink is not None and self.sink.poll() is None:
+                self.sink.kill()
+        self.terminal_event('CANCEL')
+    def begin(self):
+        with self.lock:
+            if not self.terminal and not self.cancel.is_set() and not self.began:
+                self.began=True;emit('BEGIN',id=self.id)
+
+class Controller:
+    def __init__(self, provider, registry, server, sink, threads):
+        self.provider=provider;self.registry=registry;self.server=server;self.device=sink;self.threads=threads
+        self.cv=threading.Condition();self.pending=None;self.active=None;self.closed=False
+    def load(self):
+        # Silence dependency warnings and all provider output. Never log spoken text.
+        with contextlib.redirect_stdout(null), contextlib.redirect_stderr(null):
+            import numpy as np
+            import torch
+            torch.set_num_threads(self.threads);torch.set_num_interop_threads(1)
+            self.np=np
+            p=self.provider
+            if p['engine']=='kokoro':
+                from kokoro import KPipeline
+                model=KPipeline(lang_code=p['languageCode'],device='cpu',repo_id=p['model'],trf=False)
+                model.load_voice(p['voice']);self.sample_rate=p['sampleRate']
+                def generate(unit,job):
+                    for item in model(unit,voice=p['voice'],speed=2**(job.rate/100),split_pattern=r'\n+'):
+                        if job.cancel.is_set():return
+                        if item.audio is not None:yield item.audio.detach().cpu().numpy()
+            elif p['engine']=='pocket':
+                from pocket_tts import TTSModel
+                from pathlib import Path
+                model=TTSModel.load_model(config=str((self.registry.parent/p['config']).resolve()))
+                voice=model.get_state_for_audio_prompt(str((self.registry.parent/p['voiceFile']).resolve()));self.sample_rate=model.sample_rate
+                def generate(unit,job):
+                    # Even after cancellation drain the native decoder so it cannot retain threads.
+                    for chunk in model.generate_audio_stream(voice,unit,stop=job.cancel):
+                        if not job.cancel.is_set():yield chunk.detach().cpu().numpy()
+            else:raise ValueError('unsupported engine')
+            self.generate=generate
+    def submit(self,job):
+        with self.cv:
+            if self.closed:return
+            if self.pending:self.pending.stop()
+            if self.active:self.active.stop()
+            self.pending=job;self.cv.notify()
+    def stop(self):
+        with self.cv:
+            if self.pending:self.pending.stop();self.pending=None
+            if self.active:self.active.stop()
+    def shutdown(self):
+        self.stop()
+        with self.cv:self.closed=True;self.cv.notify_all()
+    def loop(self):
+        while True:
+            with self.cv:
+                self.cv.wait_for(lambda:self.closed or self.pending is not None)
+                if self.closed:return
+                job=self.active=self.pending;self.pending=None
+            try:self.speak(job)
+            except Exception:
+                if not job.cancel.is_set():job.terminal_event('ERROR')
+            finally:
+                with self.cv:
+                    if self.active is job:self.active=None
+    def speak(self,job):
+        if job.cancel.is_set():return
+        proc=subprocess.Popen(['/usr/bin/pacat','--raw','--playback',f'--server={self.server}',f'--device={self.device}',f'--rate={self.sample_rate}','--format=s16le','--channels=1','--latency-msec=40','--process-time-msec=10','--client-name=FoliateNeuralTrial'],stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,bufsize=0)
+        with job.lock:
+            job.sink=proc
+            if job.cancel.is_set():proc.kill()
+        try:
+            count=0
+            with contextlib.redirect_stdout(null), contextlib.redirect_stderr(null):
+                for unit in sentences(job.text):
+                    if job.cancel.is_set():break
+                    for arr in self.generate(unit,job):
+                        if job.cancel.is_set():continue
+                        arr=self.np.asarray(arr).reshape(-1);pcm=(self.np.clip(arr,-1,1)*32767).astype('<i2').tobytes()
+                        if not pcm:continue
+                        # Small writes; cancel() kills the playback process without waiting for inference.
+                        for pos in range(0,len(pcm),960):
+                            if job.cancel.is_set():break
+                            remaining=memoryview(pcm)[pos:pos+960]
+                            while remaining and not job.cancel.is_set():
+                                n=proc.stdin.write(remaining)
+                                if not n:raise RuntimeError('audio write failed')
+                                count+=n;remaining=remaining[n:];job.begin()
+            if job.cancel.is_set():return
+            proc.stdin.close();r=proc.wait(timeout=max(5,len(job.text)/2))
+            if r==0 and count>=self.sample_rate//10 and job.began:job.terminal_event('END')
+            else:job.terminal_event('ERROR')
+        finally:
+            if proc.poll() is None:proc.kill()
+            proc.wait(timeout=2)
+            with job.lock:job.sink=None
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--registry',type=Path,required=True);ap.add_argument('--provider',required=True);ap.add_argument('--server',required=True);ap.add_argument('--sink',required=True);ap.add_argument('--threads',type=int,default=2);ap.add_argument('--allow-user-audio',action='store_true');args=ap.parse_args()
+    if not (1<=args.threads<=4):raise SystemExit('invalid core budget')
+    os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false',OMP_NUM_THREADS=str(args.threads),MKL_NUM_THREADS=str(args.threads),OPENBLAS_NUM_THREADS=str(args.threads))
+    # Private test sink by default. A future user-local opt-in manifest can
+    # explicitly allow the owner's own Pulse socket, never a network server.
+    private=args.server.startswith('unix:/tmp/foliate-neural-audio.') and args.sink=='foliate_test'
+    user_audio=args.allow_user_audio and args.server==f'unix:/run/user/{os.getuid()}/pulse/native' and args.sink=='@DEFAULT_SINK@'
+    if not (private or user_audio):raise SystemExit('private monitor or explicit local user audio required')
+    path=args.registry.resolve(); registry=json.loads(path.read_text()); providers=registry['providers'];p=next(x for x in providers if x['id']==args.provider)
+    if registry.get('hfHome'):os.environ['HF_HOME']=str(Path(registry['hfHome']).expanduser().resolve())
+    controller=Controller(p,path,args.server,args.sink,args.threads)
+    try:controller.load()
+    except Exception:emit('LOAD_ERROR');return 2
+    thread=threading.Thread(target=controller.loop,daemon=True);thread.start();emit('READY',provider=p['id'],rate=p['rate'],pitch=p['pitch'],sampleRate=controller.sample_rate)
+    try:
+        for line in sys.stdin:
+            try:
+                request=json.loads(line);op=request['op']
+                if op=='stop':controller.stop();emit('STOPPED');continue
+                if op=='shutdown':break
+                if op!='speak':raise ValueError()
+                id=request['id'];text=plain_ssml(request['ssml'],p['language']) if 'ssml' in request else request['text'];rate=request.get('rate',0);pitch=request.get('pitch',0)
+                if not isinstance(id,str) or not re.fullmatch(r'[A-Za-z0-9._-]{1,80}',id) or not isinstance(text,str) or not 1<=len(text)<=32768 or not text.strip() or type(rate) is not int or type(pitch) is not int or not -100<=rate<=100 or pitch!=0 or (rate!=0 and not p['rate']):raise ValueError()
+                controller.submit(Job(id,text,rate,pitch))
+            except Exception:emit('INVALID_REQUEST')
+    finally:controller.shutdown();thread.join(timeout=10)
+    emit('CLOSED');return 0
+
+if __name__=='__main__':raise SystemExit(main())

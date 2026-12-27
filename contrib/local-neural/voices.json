@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "providers": [
+    {
+      "id": "kokoro-heart",
+      "engine": "kokoro",
+      "label": "Heart",
+      "language": "en-US",
+      "voice": "af_heart",
+      "model": "hexgrad/Kokoro-82M",
+      "languageCode": "a",
+      "sampleRate": 24000,
+      "rate": true,
+      "pitch": false,
+      "exactWordMarks": false
+    },
+    {
+      "id": "pocket-eleni",
+      "engine": "pocket",
+      "label": "Eleni",
+      "language": "el-GR",
+      "voiceFile": "../pocket-greek/eleni.wav",
+      "config": "../pocket-greek/greek-local.yaml",
+      "rate": false,
+      "pitch": false,
+      "exactWordMarks": false
+    }
+  ],
+  "hfHome": "~/.cache/huggingface"
+}
