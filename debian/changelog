@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm79~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Select recorded narration controls based on actual SMIL overlay resources instead of duration metadata.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 22:45:33 +0200
+
 foliate (4.~really3.3.0-1+kpm78~rc1~ubuntu24.04) noble; urgency=medium
 
   * Synchronize recorded narration controls with terminal, error and boundary states.

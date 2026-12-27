@@ -879,7 +879,7 @@ export const BookViewer = GObject.registerClass({
         // TTS
         this._view.connect('manual-navigation', () => {
             if (this._navbar.tts_box.state !== 'stopped') this._navbar.tts_box.stop()
-            if (this.#book?.media?.duration) {
+            if (this.#book?.sections?.some(section => section.mediaOverlay)) {
                 this._view.cancelMediaOverlaySelection()
             }
             this.#data?.clearNarrationPosition()
@@ -1018,7 +1018,8 @@ export const BookViewer = GObject.registerClass({
         this._navbar.loadSectionFractions(reader.sectionFractions)
         this._navbar.loadPageList(book.pageList, reader.pageTotal)
         this._navbar.loadLandmarks(book.landmarks)
-        this._navbar.setTTSType(book.media?.duration ? 'media-overlay' : 'tts')
+        // Match View's actual media-overlay creation, not optional or malformed duration metadata.
+        this._navbar.setTTSType(book.sections?.some(section => section.mediaOverlay) ? 'media-overlay' : 'tts')
 
         const view = this._view
         const cover = await view.getCover()

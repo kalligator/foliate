@@ -60,6 +60,9 @@ for zoom in 0.8 1.0 1.3;do
 done
 bash tests/noble-media-overlay/run.sh "$pkg" candidate | tee "$out/media-lifecycle.log"
 bash tests/noble-media-terminal/run.sh "$pkg" candidate | tee "$out/media-terminal.log"
+for variant in missing ghost;do
+ bash tests/noble-overlay-detection/run.sh "$pkg" candidate "$variant" | tee "$out/media-detection-$variant.log"
+done
 terminal_dir=$(sed -n 's/^Evidence: //p' "$out/media-terminal.log")
 cp "$terminal_dir/selection.png" "$out/media-terminal.png"
 bash tests/noble-media-selection/run.sh "$pkg" candidate | tee "$out/media-selection.log"

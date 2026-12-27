@@ -1187,7 +1187,7 @@ class Reader {
         const cfi = view.getCFI(index, range)
         // Use the same embedded-audio mode as the native narration toolbar.
         // Do not start the hidden synthesizer in a recorded-narration book.
-        if (view.mediaOverlay && this.book.media?.duration) {
+        if (view.mediaOverlay) {
             emit({ type: 'selection', action: 'media-overlay-from-here', cfi })
             return
         }
