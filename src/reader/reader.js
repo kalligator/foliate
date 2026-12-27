@@ -116,6 +116,96 @@ const markImageComposites = doc => {
     }
 }
 
+// Do not invent opaque paint boxes behind originally transparent text runs.
+// A following inline box can cover the lower glyphs on a compact prior line.
+const transparentInlineAttribute = 'data-foliate-transparent-inline'
+const transparentInlineSelector = `[${transparentInlineAttribute}]`
+const transparentInlines = new WeakMap()
+const transparentColor = color => color === 'transparent'
+    || /^rgba\(.*,[ ]*0(?:\.0+)?\)$/.test(color)
+const hasDynamicInlineStyles = doc => {
+    // If author media/container/state rules can change backgrounds later, keep
+    // the existing conservative palette override rather than a stale mark.
+    const check = (rules, conditional = false) => {
+        for (const rule of rules) {
+            if (rule.type === 3) return true // @import is not inspected here.
+            const dynamic = conditional || Boolean(rule.conditionText)
+                || rule.type === 7 || rule.constructor?.name === 'CSSStartingStyleRule'
+                || /:(?:hover|focus|active|target|checked|visited)\b/.test(rule.selectorText ?? '')
+            if (dynamic && rule.style) for (const name of Array.from(rule.style))
+                if (name.startsWith('background') || name.startsWith('--')
+                    || ['display', 'opacity', 'mix-blend-mode', 'all'].includes(name)) return true
+            if (rule.cssRules && check(rule.cssRules, dynamic)) return true
+        }
+        return false
+    }
+    try {
+        return Array.from(doc.styleSheets).some(sheet => check(sheet.cssRules, Boolean(sheet.media?.mediaText && sheet.media.mediaText !== 'all')))
+    } catch { return true }
+}
+const markTransparentInlines = doc => {
+    if (!doc.body || !doc.defaultView) return
+    transparentInlines.delete(doc)
+    for (const el of doc.querySelectorAll(transparentInlineSelector))
+        el.removeAttribute(transparentInlineAttribute)
+    if (hasDynamicInlineStyles(doc)) return
+    const elements = doc.body.querySelectorAll('span, em, strong, i, b, small, sup, sub, q, cite, abbr, s, u, time')
+    if (elements.length > 20000) return
+    const entries = []
+    const win = doc.defaultView
+    for (const el of elements) {
+        if (!el.textContent.trim() || el.closest(`${imageCompositeSelector}, pre, code, a, [contenteditable], [role="button"]`)
+            || el.querySelector('img, svg, math, video, audio, object, iframe, canvas, input, button')) continue
+        const css = win.getComputedStyle(el)
+        if (css.display !== 'inline' || !transparentColor(css.backgroundColor)
+            || css.backgroundImage !== 'none' || css.visibility !== 'visible'
+            || Number(css.opacity) !== 1 || css.mixBlendMode !== 'normal') continue
+        entries.push(el)
+    }
+    transparentInlines.set(doc, { entries, key: null })
+}
+const applyTransparentInlines = (doc, style) => {
+    const state = transparentInlines.get(doc)
+    if (!state || !doc.defaultView) return
+    const scheme = (style.dark ?? doc.defaultView.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'
+    const palette = style.theme?.[scheme]
+    const forced = palette && (scheme === 'dark' ? !style.invert : palette.bg !== '#ffffff')
+    const key = [scheme, forced, palette?.bg, style.userStylesheet]
+    if (state.key?.every((value, i) => value === key[i])) return
+    state.key = key
+    const rgb = parseRGB(palette?.bg)
+    const styles = new Map()
+    const css = el => {
+        if (!styles.has(el)) styles.set(el, doc.defaultView.getComputedStyle(el))
+        return styles.get(el)
+    }
+    const matchesPaper = value => Boolean(rgb && parseRGB(value)?.every((v, i) => v === rgb[i]))
+    const safeBackdrop = el => {
+        for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+            const s = css(parent)
+            if (s.backgroundImage !== 'none' || Number(s.opacity) !== 1 || s.mixBlendMode !== 'normal') return false
+            if (transparentColor(s.backgroundColor)) continue
+            return matchesPaper(s.backgroundColor)
+        }
+        return false
+    }
+    // Be conservative in the presence of a user stylesheet; it can introduce
+    // different background rules and should retain its prior cascade behavior.
+    const updates = state.entries.map(el => {
+        if (!forced || !rgb || style.userStylesheet?.trim()) return [el, false]
+        const s = css(el)
+        return [el, s.display === 'inline' && s.backgroundImage === 'none'
+            && (matchesPaper(s.backgroundColor) || transparentColor(s.backgroundColor)) && safeBackdrop(el)]
+    })
+    // Batch style reads before writes; a private marker avoids inherited CSS
+    // custom properties making an unsafe child transparent.
+    for (const [el, safe] of updates) el.toggleAttribute(transparentInlineAttribute, safe)
+}
+const inlinePaper = media => `
+    body ${transparentInlineSelector}${outsideImageComposite}:not(.${CSS.escape(media)}, .${CSS.escape(media)} *) {
+        background-color: transparent !important;
+    }`
+
 // Preserve syntax emphasis only in explicit preformatted code, adapting
 // authored opaque token colors to the active reader paper contrast.
 const syntaxAttribute = 'data-foliate-syntax-token'
@@ -302,6 +392,7 @@ const getCSS = ({
         a:any-link${outsideImageComposite} {
             color: ${theme.light.link} !important;
         }
+        ${inlinePaper(mediaActiveClass)}
         ${syntaxInk(mediaActiveClass)}
         svg${outsideImageComposite}, img${outsideImageComposite} {
             background-color: transparent !important;
@@ -327,6 +418,7 @@ const getCSS = ({
         a:any-link${outsideImageComposite} {
             color: ${theme.dark.link} !important;
         }
+        ${inlinePaper(mediaActiveClass)}
         ${syntaxInk(mediaActiveClass)}
         .${CSS.escape(mediaActiveClass)}, .${CSS.escape(mediaActiveClass)} * {
             color: ${theme.dark.fg} !important;
@@ -663,7 +755,11 @@ class Reader {
         this.view.renderer.addEventListener('before-style', e => {
             markImageComposites(e.detail.doc)
             markSyntaxTokens(e.detail.doc)
-            queueMicrotask(() => applySyntaxPalette(e.detail.doc, this.style))
+            markTransparentInlines(e.detail.doc)
+            queueMicrotask(() => {
+                applySyntaxPalette(e.detail.doc, this.style)
+                applyTransparentInlines(e.detail.doc, this.style)
+            })
         })
         document.body.append(this.view)
         this.sectionFractions = this.view.getSectionFractions()
@@ -697,7 +793,10 @@ class Reader {
             if (layout.animated) renderer.setAttribute('animated', '')
             else renderer.removeAttribute('animated')
             renderer.setStyles?.(getCSS(this.style))
-            for (const { doc } of renderer.getContents()) applySyntaxPalette(doc, this.style)
+            for (const { doc } of renderer.getContents()) {
+                applySyntaxPalette(doc, this.style)
+                applyTransparentInlines(doc, this.style)
+            }
         }
         document.body.classList.toggle('invert', this.style.invert)
         if (autohideCursor) this.view?.setAttribute('autohide-cursor', '')
