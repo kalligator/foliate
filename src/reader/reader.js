@@ -757,6 +757,8 @@ class Reader {
         this.view = document.createElement('foliate-view')
         this.#handleEvents()
         await this.view.open(this.book)
+        this.view.mediaOverlay?.addEventListener('state-change', e =>
+            emit({ type: 'media-overlay-state', state: e.detail }))
         this.view.renderer.addEventListener('before-style', e => {
             markImageComposites(e.detail.doc)
             markSyntaxTokens(e.detail.doc)

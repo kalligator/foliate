@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm78~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Synchronize recorded narration controls with terminal, error and boundary states.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 22:36:58 +0200
+
 foliate (4.~really3.3.0-1+kpm77~rc1~ubuntu24.04) noble; urgency=medium
 
   * Apply automatic hyphenation to prose containers while retaining publisher overrides and heading/code defaults.

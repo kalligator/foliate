@@ -203,6 +203,7 @@ GObject.registerClass({
         'book-ready': { param_types: [GObject.TYPE_JSOBJECT] },
         'manual-navigation': {},
         'narration-position': { param_types: [GObject.TYPE_JSOBJECT] },
+        'media-overlay-state': { param_types: [GObject.TYPE_JSOBJECT] },
         'book-error': { param_types: [GObject.TYPE_JSOBJECT] },
         'dialog-open': { param_types: [GObject.TYPE_JSOBJECT] },
         'dialog-close': { param_types: [GObject.TYPE_JSOBJECT] },
@@ -684,7 +685,6 @@ export const BookViewer = GObject.registerClass({
     #cover
     #data
     #closing = false
-    #mediaSelectionGeneration = 0
     #loadingTimer
     constructor(params) {
         super(params)
@@ -694,6 +694,10 @@ export const BookViewer = GObject.registerClass({
             'relocate': (_, x) => this.#onRelocate(x),
             'external-link': (_, x) => new Gtk.UriLauncher({ uri: x.href }).launch(this.root, null, null),
             'selection': (_, x) => this.#onSelection(x),
+            'media-overlay-state': (_, { state }) => {
+                if (!this.#closing && ['playing', 'paused', 'stopped'].includes(state))
+                    this._navbar.media_overlay_box.state = state
+            },
             'create-overlay': (_, x) => this.#createOverlay(x),
             'show-image': (_, x) => this.#showImage(x),
             'reading-marker-set': (_, { marker }) => this.#data?.saveReadingMarker(marker),
@@ -876,7 +880,6 @@ export const BookViewer = GObject.registerClass({
         this._view.connect('manual-navigation', () => {
             if (this._navbar.tts_box.state !== 'stopped') this._navbar.tts_box.stop()
             if (this.#book?.media?.duration) {
-                ++this.#mediaSelectionGeneration
                 this._view.cancelMediaOverlaySelection()
             }
             this.#data?.clearNarrationPosition()
@@ -899,10 +902,7 @@ export const BookViewer = GObject.registerClass({
             },
             'next-section': () => this._view.ttsNextSection(),
         })
-        const mediaControl = method => () => {
-            ++this.#mediaSelectionGeneration
-            return this._view[method]()
-        }
+        const mediaControl = method => () => this._view[method]()
         utils.connect(this._navbar.media_overlay_box, {
             'start': mediaControl('mediaOverlayStart'),
             'pause': mediaControl('mediaOverlayPause'),
@@ -1170,11 +1170,7 @@ export const BookViewer = GObject.registerClass({
             utils.setClipboardText(result, this.root)
         }
         else if (action === 'media-overlay-from-here') {
-            const generation = ++this.#mediaSelectionGeneration
-            this._view.mediaOverlayFromCFI(payload.cfi).then(match => {
-                if (match && !this.#closing && generation === this.#mediaSelectionGeneration)
-                    this._navbar.media_overlay_box.state = 'playing'
-            })
+            this._view.mediaOverlayFromCFI(payload.cfi)
         }
         else if (action === 'speak-from-here') {
             this.#data?.clearNarrationPosition()
