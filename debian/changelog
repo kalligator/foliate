@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm49~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Match translation text to selection size and keep long words within the popup.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 04:13:59 +0200
+
 foliate (4.~really3.3.0-1+kpm48~rc1~ubuntu24.04) noble; urgency=medium
 
   * Preserve damaged book records and reopen the book using a safe new key.

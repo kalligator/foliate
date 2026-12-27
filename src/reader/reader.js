@@ -998,7 +998,10 @@ class Reader {
             text = sel.toString()
         }
         const content = range.toString()
-        globalThis.showSelection({ type: 'selection', text, content, lang, value, pos }).then(action => {
+        const node = range.startContainer
+        const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement
+        const fontSize = element ? parseFloat(element.ownerDocument.defaultView?.getComputedStyle(element).fontSize) : null
+        globalThis.showSelection({ type: 'selection', text, content, lang, value, pos, fontSize }).then(action => {
             switch (action) {
                 case 'copy': getHTML(range).then(html =>
                     emit({ type: 'selection', action, text, html }))

@@ -20,7 +20,19 @@ select {
 }
 main {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
+}
+#output {
+    font-size: max(16px, var(--translation-font-size, 16px));
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+header button span {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 button {
     display: flex;
@@ -182,7 +194,8 @@ const translate = (text, lang) => googleTranslate(text, lang)
         document.querySelector('#output').innerText = msgError
     })
 
-globalThis.init = ({ msg, text, lang }) => {
+globalThis.init = ({ msg, text, lang, fontSize }) => {
+    if (Number.isFinite(fontSize)) document.documentElement.style.setProperty('--translation-font-size', `${fontSize}px`)
     msgError = msg.error
     document.querySelector('footer').textContent = msg.footer
     document.querySelector('input').placeholder = msg.search

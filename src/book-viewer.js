@@ -1041,7 +1041,7 @@ export const BookViewer = GObject.registerClass({
             button_label: _('Undo'),
         }), { 'button-clicked': () => this.#data.addAnnotation(annotation) }))
     }
-    #showSelection({ type, value, text, content, lang, pos: { point, dir } }) {
+    #showSelection({ type, value, text, content, lang, fontSize, pos: { point, dir } }) {
         if (type !== 'annotation' && !this.selection_popup) return Promise.resolve()
         if (type === 'annotation') return new Promise(resolve => {
             this._annotation_view.scrollToCFI(value)
@@ -1087,7 +1087,7 @@ export const BookViewer = GObject.registerClass({
             utils.connect(popover, {
                 'show-popover': (_, popover) =>
                     this._view.showPopover(popover, point, dir),
-                'run-tool': () => ({ text, lang }),
+                'run-tool': () => ({ text, lang, fontSize: (Number.isFinite(fontSize) ? fontSize : this._view.fontSettings.default_size) * this._view.webView.zoom_level }),
                 // it seems `closed` is emitted before the actions are run
                 // so it needs the timeout
                 'closed': () => setTimeout(() => resolved ? null : resolve(), 0),

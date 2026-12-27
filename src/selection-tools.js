@@ -59,7 +59,7 @@ const tools = {
     'translate': {
         label: _('Translate'),
         uri: 'foliate-selection-tool:///selection-tools/translate.html',
-        run: (popover, { text }) => {
+        run: (popover, { text, fontSize }) => {
             const [langs, defaultLang] = getGoogleTranslateLanguages()
             return {
                 msg: {
@@ -70,6 +70,7 @@ const tools = {
                 },
                 text,
                 lang: popover.translate_target_language || defaultLang,
+                fontSize: Number.isFinite(fontSize) ? Math.min(96, Math.max(16, fontSize)) : 16,
             }
         },
     },
