@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm55~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Refresh missing or damaged cover cache after explicit book import/open.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 05:12:18 +0200
+
 foliate (4.~really3.3.0-1+kpm54~rc1~ubuntu24.04) noble; urgency=medium
 
   * Preserve contrast-safe syntax colors within preformatted code on forced palettes.

@@ -182,6 +182,8 @@ const BookList = GObject.registerClass({
     GTypeName: 'FoliateBookList',
 }, class extends Gio.ListStore {
     #uriStore = getURIStore()
+    #covers = new Map()
+    invalidateCover(identifier) { this.#covers.delete(identifier) }
     #files = Array.from(listBooks(pkg.datadir) ?? [])
         .sort((a, b) => b.modified - a.modified)
         .map(x => x.file)
@@ -189,11 +191,26 @@ const BookList = GObject.registerClass({
     constructor(params) {
         super(params)
         this.readFile = utils.memoize(utils.readJSONFile)
-        this.readCover = utils.memoize(identifier => {
+        this.readCover = identifier => {
             const path = pkg.cachepath(`${encodeURIComponent(identifier)}.png`)
-            try { return GdkPixbuf.Pixbuf.new_from_file(path) }
-            catch { return null }
-        })
+            const file = Gio.File.new_for_path(path)
+            try {
+                const info = file.query_info('standard::type,standard::size,time::modified,time::modified-usec,unix::inode',
+                    Gio.FileQueryInfoFlags.NONE, null)
+                if (info.get_file_type() !== Gio.FileType.REGULAR) { this.#covers.delete(identifier); return null }
+                const key = [info.get_size(), info.get_attribute_uint64('time::modified'),
+                    info.get_attribute_uint32('time::modified-usec'), info.get_attribute_uint64('unix::inode')].join(':')
+                const cached = this.#covers.get(identifier)
+                if (cached?.key === key) return cached.pixbuf
+                let pixbuf = null
+                try { pixbuf = GdkPixbuf.Pixbuf.new_from_file(path) } catch { }
+                this.#covers.set(identifier, { key, pixbuf })
+                return pixbuf
+            } catch {
+                this.#covers.delete(identifier)
+                return null
+            }
+        }
     }
     #isBook(file) {
         try {
@@ -247,6 +264,7 @@ const BookList = GObject.registerClass({
         const cover = Gio.File.new_for_path(pkg.cachepath(name.replace('.json', '.png')))
         const id = decodeURIComponent(name.replace('.json', ''))
         this.#uriStore.delete(id)
+        this.invalidateCover(id)
         for (const f of [file, cover]) try { f.delete(null) } catch { }
         for (const [i, el] of utils.gliter(this)) if (el === file) this.remove(i)
     }

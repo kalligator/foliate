@@ -163,13 +163,36 @@ export class BookData {
         const settings = utils.settings('library')
         if (!(settings?.get_boolean('show-covers') ?? true)) return
         const path = pkg.cachepath(`${encodeURIComponent(this.key)}.png`)
-        if (Gio.File.new_for_path(path).query_exists(null)) return
+        const file = Gio.File.new_for_path(path)
+        let info
+        try {
+            info = file.query_info('standard::type', Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS, null)
+        } catch (e) {
+            if (!e.matches?.(Gio.io_error_quark(), Gio.IOErrorEnum.NOT_FOUND)) {
+                console.warn(e)
+                return
+            }
+        }
+        if (info) {
+            // Never replace a symlink, directory or another non-regular file.
+            if (info.get_file_type() !== Gio.FileType.REGULAR) return
+            try {
+                GdkPixbuf.Pixbuf.new_from_file(path)
+                return // Retain a valid existing cache.
+            } catch { /* A corrupt regular cache can be repaired from the opened book. */ }
+        }
         const width = settings?.get_int('cover-size') ?? 256
         const ratio = width / cover.get_width()
         const scaled = ratio >= 1 ? cover
             : cover.scale_simple(width, Math.round(cover.get_height() * ratio),
                 GdkPixbuf.InterpType.BILINEAR)
-        scaled.savev(path, 'png', [], [])
+        try {
+            const [encoded, buffer] = scaled.save_to_bufferv('png', [], [])
+            if (!encoded) return
+            const [saved] = file.replace_contents(buffer, null, false,
+                Gio.FileCreateFlags.PRIVATE | Gio.FileCreateFlags.REPLACE_DESTINATION, null)
+            if (saved) getBookList()?.invalidateCover(this.key)
+        } catch (e) { console.warn(e) } // Cover cache failure must not block opening/importing a book.
     }
     saveURI(file) {
         const path = file.get_path()
