@@ -233,11 +233,11 @@ export const settings = name => {
     try { return new Gio.Settings({ schema }) } catch {}
 }
 
-export const bindSettings = (name, target, arr) => {
+export const bindSettings = (name, target, arr, flags = Gio.SettingsBindFlags.DEFAULT) => {
     const s = settings(name)
     if (!s) return
     for (const prop of arr)
-        s.bind(prop, target, prop, Gio.SettingsBindFlags.DEFAULT)
+        s.bind(prop, target, prop, flags)
     return s
 }
 

@@ -108,8 +108,11 @@ const ApplicationWindow = GObject.registerClass({
             props: ['fullscreened'],
         })
 
+        // Load the last saved geometry once, then persist this window's changes.
+        // A live read binding would also resize every other open book window.
         utils.bindSettings('window', this,
-            ['default-width', 'default-height', 'maximized', 'fullscreened'])
+            ['default-width', 'default-height', 'maximized', 'fullscreened'],
+            Gio.SettingsBindFlags.GET | Gio.SettingsBindFlags.SET | Gio.SettingsBindFlags.GET_NO_CHANGES)
 
 
         const app = Gio.Application.get_default()
