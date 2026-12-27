@@ -1568,3 +1568,7 @@ msgstr "다음 문단"
 #: src/book-info.js
 msgid "Series"
 msgstr "시리즈"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "검색 옵션"

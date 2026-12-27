@@ -273,6 +273,7 @@
                       <style><class name="linked"/></style>
                       <child>
                         <object class="GtkEntry" id="search-entry">
+                          <accessibility><property name="label" translatable="yes">Find in book…</property></accessibility>
                           <property name="hexpand">True</property>
                           <property name="primary-icon-name">edit-find-symbolic</property>
                           <property name="secondary-icon-name"/>
@@ -281,8 +282,10 @@
                         </object>
                       </child>
                       <child>
-                        <object class="GtkMenuButton">
+                        <object class="GtkMenuButton" id="search-options-button">
                           <property name="icon-name">pan-down-symbolic</property>
+                          <property name="tooltip-text" translatable="yes">Search Options</property>
+                          <accessibility><property name="label" translatable="yes">Search Options</property></accessibility>
                           <property name="menu-model">search-menu</property>
                         </object>
                       </child>
@@ -424,6 +427,7 @@
                                               </child>
                                               <child>
                                                 <object class="GtkSearchEntry" id="annotation-search-entry">
+                                                  <accessibility><property name="label" translatable="yes">Filter annotations…</property></accessibility>
                                                   <property name="margin-top">6</property>
                                                   <property name="margin-bottom">6</property>
                                                   <property name="margin-start">6</property>

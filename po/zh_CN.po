@@ -1576,3 +1576,7 @@ msgstr "下一段"
 #: src/book-info.js
 msgid "Series"
 msgstr "系列"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "搜索选项"

@@ -1555,3 +1555,7 @@ msgstr "Paragraf seguent"
 #: src/book-info.js
 msgid "Series"
 msgstr "Seria"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Opcions de recèrca"

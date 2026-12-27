@@ -1549,3 +1549,7 @@ msgstr "Następny akapit"
 #: src/book-info.js
 msgid "Series"
 msgstr "Seria"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Opcje wyszukiwania"

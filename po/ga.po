@@ -1551,3 +1551,7 @@ msgstr "An chéad alt eile"
 #: src/book-info.js
 msgid "Series"
 msgstr "Sraith"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Roghanna cuardaigh"

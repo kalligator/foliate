@@ -121,6 +121,7 @@
       <property name="direction">up</property>
       <property name="icon-name">audio-headphones-symbolic</property>
       <property name="tooltip-text" translatable="yes">Narration</property>
+      <accessibility><property name="label" translatable="yes">Narration</property><property name="description"></property></accessibility>
       <property name="popover">
         <object class="GtkPopover" id="tts-popover">
           <child>

@@ -1565,3 +1565,7 @@ msgstr "Nächster Absatz"
 #: src/book-info.js
 msgid "Series"
 msgstr "Reihe"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Suchoptionen"

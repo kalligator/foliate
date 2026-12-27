@@ -1564,3 +1564,7 @@ msgstr "Επόμενη παράγραφος"
 #: src/book-info.js
 msgid "Series"
 msgstr "Σειρά"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Επιλογές αναζήτησης"

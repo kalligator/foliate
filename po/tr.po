@@ -1533,3 +1533,7 @@ msgstr "Sonraki paragraf"
 #: src/book-info.js
 msgid "Series"
 msgstr "Seri"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Arama seçenekleri"

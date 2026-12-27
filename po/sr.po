@@ -1542,3 +1542,7 @@ msgstr "Следећи пасус"
 #: src/book-info.js
 msgid "Series"
 msgstr "Серија"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Опције претраге"

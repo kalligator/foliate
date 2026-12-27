@@ -1544,3 +1544,7 @@ msgstr "الفقرة التالية"
 #: src/book-info.js
 msgid "Series"
 msgstr "السلسلة"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "خيارات البحث"

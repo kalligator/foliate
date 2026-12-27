@@ -1580,3 +1580,7 @@ msgstr "Hurrengo paragrafoa"
 #: src/book-info.js
 msgid "Series"
 msgstr "Bilduma"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Bilaketa-aukerak"

@@ -1586,3 +1586,7 @@ msgstr "Další odstavec"
 #: src/book-info.js
 msgid "Series"
 msgstr "Edice"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Možnosti hledání"

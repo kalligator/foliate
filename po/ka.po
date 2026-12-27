@@ -1533,3 +1533,7 @@ msgstr "შემდეგი აბზაცი"
 #: src/book-info.js
 msgid "Series"
 msgstr "სერია"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "ძიების პარამეტრები"

@@ -181,6 +181,7 @@
                     <object class="GtkSearchBar" id="search-bar">
                       <child>
                         <object class="GtkSearchEntry" id="search-entry">
+                          <accessibility><property name="label" translatable="yes">Search library…</property></accessibility>
                           <property name="placeholder-text" translatable="yes">Search library…</property>
                         </object>
                       </child>

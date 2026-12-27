@@ -1546,3 +1546,7 @@ msgstr "Sljedeći odlomak"
 #: src/book-info.js
 msgid "Series"
 msgstr "Serija"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Mogućnosti pretraživanja"

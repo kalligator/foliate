@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm56~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Label reading progress and narration settings for assistive technology.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 05:22:23 +0200
+
 foliate (4.~really3.3.0-1+kpm55~rc1~ubuntu24.04) noble; urgency=medium
 
   * Refresh missing or damaged cover cache after explicit book import/open.

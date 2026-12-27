@@ -1,6 +1,7 @@
 import Gtk from 'gi://Gtk'
 import GObject from 'gi://GObject'
 import Pango from 'gi://Pango'
+import { gettext as _ } from 'gettext'
 import * as utils from './utils.js'
 import * as format from './format.js'
 import './tts.js'
@@ -159,6 +160,7 @@ GObject.registerClass({
             entry => this.emit('go-to-cfi', entry.text))
         this._section_entry.connect('activate',
             entry => this.emit('go-to-section', parseInt(entry.text) - 1))
+        this._progress_scale.update_property([Gtk.AccessibleProperty.LABEL], [_('Reading progress slider with chapter marks')])
         this._progress_scale.connect('go-to-fraction',
             (_, value) => this.emit('go-to-fraction', value))
         this._page_drop_down.connect('go-to-href',

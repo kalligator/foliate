@@ -1525,3 +1525,7 @@ msgstr "次の段落"
 #: src/book-info.js
 msgid "Series"
 msgstr "シリーズ"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "検索オプション"

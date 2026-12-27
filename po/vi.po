@@ -1527,3 +1527,7 @@ msgstr "Đoạn tiếp theo"
 #: src/book-info.js
 msgid "Series"
 msgstr "Bộ sách"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Tùy chọn tìm kiếm"

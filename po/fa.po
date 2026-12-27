@@ -1545,3 +1545,7 @@ msgstr "پاراگراف بعدی"
 #: src/book-info.js
 msgid "Series"
 msgstr "مجموعه"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "گزینه‌های جستجو"

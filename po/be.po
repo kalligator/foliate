@@ -1535,3 +1535,7 @@ msgstr "Наступны абзац"
 #: src/book-info.js
 msgid "Series"
 msgstr "Серыя"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Параметры пошуку"

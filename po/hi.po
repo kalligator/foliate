@@ -1578,3 +1578,7 @@ msgstr "अगला अनुच्छेद"
 #: src/book-info.js
 msgid "Series"
 msgstr "शृंखला"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "खोज विकल्प"

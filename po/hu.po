@@ -1538,3 +1538,7 @@ msgstr "Következő bekezdés"
 #: src/book-info.js
 msgid "Series"
 msgstr "Sorozat"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "Keresési beállítások"

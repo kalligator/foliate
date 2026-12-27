@@ -1576,3 +1576,7 @@ msgstr "הפסקה הבאה"
 #: src/book-info.js
 msgid "Series"
 msgstr "סדרה"
+
+#: src/ui/book-viewer.ui:287
+msgid "Search Options"
+msgstr "אפשרויות חיפוש"

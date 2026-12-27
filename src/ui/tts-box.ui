@@ -11,6 +11,7 @@
       <child>
         <object class="GtkLabel">
           <property name="label" translatable="yes">Speech engine</property>
+          <property name="mnemonic-widget">tts-module-dropdown</property>
           <property name="xalign">0</property>
           <layout>
             <property name="row">0</property>
@@ -20,6 +21,7 @@
       </child>
       <child>
         <object class="GtkDropDown" id="tts-module-dropdown">
+          <accessibility><property name="label" translatable="yes">Speech engine</property></accessibility>
           <property name="hexpand">True</property>
           <property name="width-request">200</property>
           <layout>
@@ -31,6 +33,7 @@
       <child>
         <object class="GtkLabel">
           <property name="label" translatable="yes">Voice</property>
+          <property name="mnemonic-widget">tts-voice-dropdown</property>
           <property name="xalign">0</property>
           <layout>
             <property name="row">1</property>
@@ -40,6 +43,7 @@
       </child>
       <child>
         <object class="GtkDropDown" id="tts-voice-dropdown">
+          <accessibility><property name="label" translatable="yes">Voice</property></accessibility>
           <property name="hexpand">True</property>
           <property name="width-request">200</property>
           <layout>
@@ -60,6 +64,7 @@
       </child>
       <child>
         <object class="GtkScale" id="tts-rate-scale">
+          <accessibility><property name="label" translatable="yes">Speed</property></accessibility>
           <property name="tooltip-text" translatable="yes">Right-click to reset</property>
           <property name="draw-value">False</property>
           <property name="width-request">200</property>
@@ -94,6 +99,7 @@
       </child>
       <child>
         <object class="GtkScale" id="tts-pitch-scale">
+          <accessibility><property name="label" translatable="yes">Pitch</property></accessibility>
           <property name="tooltip-text" translatable="yes">Right-click to reset</property>
           <property name="draw-value">False</property>
           <property name="width-request">200</property>
