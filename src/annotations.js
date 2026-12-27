@@ -1,4 +1,5 @@
 import Gtk from 'gi://Gtk'
+import Gdk from 'gi://Gdk'
 import Adw from 'gi://Adw'
 import Gio from 'gi://Gio'
 import GObject from 'gi://GObject'
@@ -672,8 +673,26 @@ export const exportAnnotations = (window, data) => {
     dialog.add_controller(utils.addShortcuts({ 'Escape|<ctrl>w': () => dialog.close() }))
 }
 
-const htmlEscape = str => str.replace(/[<>&]/g, x =>
-    x === '<' ? '&lt;' : x === '>' ? '&gt;' : '&amp;')
+const htmlEscape = value => {
+    // Unresolved records can retain raw JSON values; never interpret those as markup.
+    const text = typeof value === 'string' ? value : value == null ? '' : JSON.stringify(value) ?? ''
+    return text.replace(/[<>&"']/g, x => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' })[x])
+}
+const htmlAnnotation = item => {
+    const { value, text, color, note } = item ?? {}
+    const lineStyle = typeof color === 'string' && Object.hasOwn(colorImageIcons, color) ? color : ''
+    const rgba = new Gdk.RGBA()
+    const border = !lineStyle && typeof color === 'string' && rgba.parse(color)
+        ? ` style="border-color: ${rgba.to_string()}"` : ''
+    const spanClass = lineStyle ? ` class="${lineStyle}"` : ''
+    return `<section>
+    <p class="cfi">${htmlEscape(value)}</p>
+    <blockquote${border}>
+        <span${spanClass}>${htmlEscape(text)}</span>
+    </blockquote>
+    ${note != null && note !== '' ? `<p class="note">${htmlEscape(note)}</p>` : ''}
+</section>`
+}
 
 const mdEscape = str => str.replace(/[<>&]/g, x => '\\' + x)
 
@@ -681,8 +700,9 @@ const exportFunctions = {
     json: data => JSON.stringify(data, null, 2),
     html: ({ annotations }, title, total) => `<!DOCTYPE html>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
+<title>${htmlEscape(title)}</title>
 <style>
     body { max-width: 36em; padding: 1em; margin: auto; }
     header { text-align: center; }
@@ -696,14 +716,8 @@ const exportFunctions = {
     .underline, .squiggly, .strikethrough { border: none; }
     .note { white-space: pre-wrap; }
 </style>
-<header><h1>${title}</h1><p>${total}</p></header>${
-    annotations.map(({ value, text, color, note }) => `<section>
-    <p class="cfi">${htmlEscape(value)}</p>
-    <blockquote style="border-color: ${color}">
-        <span class="${color}">${htmlEscape(text)}</span>
-    </blockquote>
-    ${note ? `<p class="note">${htmlEscape(note)}</p>` : ''}
-</section>`).join('')}`,
+<header><h1>${htmlEscape(title)}</h1><p>${htmlEscape(total)}</p></header>${
+    annotations.map(htmlAnnotation).join('')}`,
     md: ({ annotations }, title, total) => `# ${title}\n\n${total}${
         annotations.map(({ value, text, color, note }) => `
 

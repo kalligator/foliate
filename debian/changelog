@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm61~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Escape annotation HTML export metadata and validate highlight colors.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 06:17:32 +0200
+
 foliate (4.~really3.3.0-1+kpm60~rc1~ubuntu24.04) noble; urgency=medium
 
   * Avoid clipping originally transparent text runs under forced reader palettes.
