@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm57~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Keep precise Wiktionary language selection and safe dictionary definitions.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 05:37:41 +0200
+
 foliate (4.~really3.3.0-1+kpm56~rc1~ubuntu24.04) noble; urgency=medium
 
   * Label reading progress and narration settings for assistive technology.

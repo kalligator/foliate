@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' foliate-selection-tool: 'unsafe-inline'; connect-src https://en.wiktionary.org; img-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri https://en.wiktionary.org;">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="common.css" rel="stylesheet">
 <base href="https://en.wiktionary.org/wiki/Wiktionary:Main_Page">
@@ -27,58 +28,116 @@ hgroup p {
 let msgError, msgErrorAction
 const main = document.querySelector('main')
 const footer = document.querySelector('footer')
-const wiktionary = (word, language, languageName) => {
+let requestGeneration = 0
+const base = 'https://en.wiktionary.org'
+const allowedTags = new Set(['A', 'SPAN', 'B', 'I', 'EM', 'STRONG', 'SMALL', 'SUB', 'SUP', 'RUBY', 'RT', 'RP', 'BR', 'Q', 'OL', 'UL', 'LI', 'DL', 'DT', 'DD', 'P', 'ABBR', 'MARK', 'CODE'])
+const blockedTags = new Set(['SCRIPT', 'STYLE', 'IMG', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH', 'VIDEO', 'AUDIO', 'LINK', 'FORM', 'INPUT', 'BUTTON', 'META', 'BASE'])
+const safeFragment = html => {
+    const template = document.createElement('template')
+    template.innerHTML = typeof html === 'string' ? html : ''
+    const fragment = document.createDocumentFragment()
+    const copy = (source, target) => {
+        if (source.nodeType === Node.TEXT_NODE) target.append(document.createTextNode(source.nodeValue))
+        else if (source.nodeType === Node.ELEMENT_NODE && source.namespaceURI === 'http://www.w3.org/1999/xhtml'
+            && !blockedTags.has(source.tagName)) {
+            let dest = target
+            if (allowedTags.has(source.tagName)) {
+                dest = document.createElement(source.tagName.toLowerCase())
+                for (const attr of ['lang', 'dir', 'title']) {
+                    const value = source.getAttribute(attr)
+                    if (value != null) dest.setAttribute(attr, value)
+                }
+                if (source.tagName === 'A') try {
+                    const url = new URL(source.getAttribute('href') ?? '', base)
+                    if (url.origin === base && url.pathname.startsWith('/wiki/'))
+                        dest.setAttribute('href', url.pathname + url.hash)
+                } catch { /* Leave invalid links inert. */ }
+                target.append(dest)
+            }
+            for (const child of source.childNodes) copy(child, dest)
+        }
+    }
+    for (const child of template.content.childNodes) copy(child, fragment)
+    return fragment
+}
+const normalizeLanguageName = name => name?.replaceAll('_', ' ').trim().toLocaleLowerCase('en')
+const languageDisplayName = code => {
+    try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code) }
+    catch { return null }
+}
+const selectResults = (json, language, languageName) => {
+    if (!json || typeof json !== 'object') return []
+    const valid = x => x && typeof x.language === 'string' && Array.isArray(x.definitions) && x.definitions.length
+    const group = key => Array.isArray(json[key]) ? json[key].filter(valid) : []
+    const all = () => Object.values(json).filter(Array.isArray).flat().filter(valid)
+    if (languageName) {
+        const name = normalizeLanguageName(languageName)
+        return all().filter(x => normalizeLanguageName(x.language) === name)
+    }
+    const code = language || 'en'
+    const direct = group(code)
+    if (direct.length && code !== 'other') return direct
+    const name = normalizeLanguageName(languageDisplayName(code))
+    // Wiktionary groups certain languages under 'other'; filter each
+    // definition by its exact English language name, never whole groups.
+    return name ? all().filter(x => normalizeLanguageName(x.language) === name) : []
+}
+const wiktionary = async (word, language, languageName, triedLower = false) => {
+    const generation = ++requestGeneration
+    main.replaceChildren()
     document.body.dataset.state = 'loading'
-    return fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${word}`)
-        .then(res => res.ok ? res.json() : Promise.reject(new Error()))
-        .then(json => {
-            const results = language ? json[language]
-                : languageName ? Object.values(json)
-                    .find(x => x.some(x => x.language === languageName))
-                : json['en']
-            const hgroup = document.createElement('hgroup')
-            const h1 = document.createElement('h1')
-            h1.innerText = word
-            const p = document.createElement('p')
-            p.innerText = results[0].language
-            hgroup.append(h1, p)
-            main.append(hgroup)
-            for (const { partOfSpeech, definitions } of results) {
-                const h2 = document.createElement('h2')
-                h2.innerText = partOfSpeech
-                const ol = document.createElement('ol')
-                main.append(h2, ol)
-                for (const { definition, examples } of definitions) {
-                    const li = document.createElement('li')
-                    li.innerHTML = definition
-                    ol.append(li)
-                    const ul = document.createElement('ul')
-                    li.append(ul)
-                    if (examples) for (const example of examples) {
-                        const li = document.createElement('li')
-                        li.innerHTML = example
-                        ul.append(li)
-                    }
+    try {
+        const res = await fetch(`${base}/api/rest_v1/page/definition/${encodeURIComponent(word)}`)
+        if (!res.ok) throw new Error('No definition response')
+        const results = selectResults(await res.json(), language, languageName)
+        if (generation !== requestGeneration) return
+        if (!results.length) throw new Error('No matching language definitions')
+        const hgroup = document.createElement('hgroup')
+        const h1 = document.createElement('h1')
+        h1.innerText = word
+        const p = document.createElement('p')
+        p.innerText = results[0].language
+        hgroup.append(h1, p)
+        main.append(hgroup)
+        for (const { partOfSpeech, definitions } of results) {
+            const h2 = document.createElement('h2')
+            h2.innerText = partOfSpeech ?? ''
+            const ol = document.createElement('ol')
+            main.append(h2, ol)
+            for (const { definition, examples } of definitions.filter(x => x && typeof x === 'object')) {
+                const li = document.createElement('li')
+                li.append(safeFragment(definition))
+                ol.append(li)
+                const ul = document.createElement('ul')
+                li.append(ul)
+                if (Array.isArray(examples)) for (const example of examples) {
+                    const item = document.createElement('li')
+                    item.append(safeFragment(example))
+                    ul.append(item)
                 }
             }
-            document.querySelector('#link').href = '/wiki/' + word
-            document.body.dataset.state = 'loaded'
-        })
-        .catch(e => {
-            console.error(e)
-            const lower = word.toLocaleLowerCase(language)
-            if (lower !== word) return wiktionary(lower, language)
-            else {
-                const div = document.createElement('div')
-                const h1 = document.createElement('h1')
-                h1.innerText = msgError
-                const p = document.createElement('p')
-                p.innerHTML = `<a href="https://en.wiktionary.org/w/index.php?search=${encodeURIComponent(word)}">${msgErrorAction}</a>`
-                div.append(h1, p)
-                main.append(div)
-                document.body.dataset.state = 'error'
-            }
-        })
+        }
+        document.querySelector('#link').href = '/wiki/' + encodeURIComponent(word)
+        document.body.dataset.state = 'loaded'
+    } catch (e) {
+        if (generation !== requestGeneration) return
+        console.error(e)
+        let lower
+        try { lower = word.toLocaleLowerCase(language ?? undefined) }
+        catch { lower = word.toLowerCase() }
+        if (!triedLower && lower !== word) return wiktionary(lower, language, languageName, true)
+        const div = document.createElement('div')
+        const h1 = document.createElement('h1')
+        h1.innerText = msgError
+        const p = document.createElement('p')
+        const a = document.createElement('a')
+        a.href = `${base}/w/index.php?search=${encodeURIComponent(word)}`
+        a.innerText = msgErrorAction
+        p.append(a)
+        div.append(h1, p)
+        main.replaceChildren(div)
+        document.body.dataset.state = 'error'
+    }
 }
 
 // see https://en.wiktionary.org/wiki/Wiktionary:Namespace
@@ -90,19 +149,18 @@ const wikiNamespaces = [
 ]
 
 main.addEventListener('click', e => {
-    const { target } = e
-    if (target.tagName === 'A') {
-        const href = target.getAttribute('href')
-        if (href.startsWith('/wiki/')) {
-            const [word, languageName] = href.replace('/wiki/', '').split('#')
-            if (wikiNamespaces.every(namespace => !word.startsWith(namespace + ':')
+    const target = e.target.closest?.('a[href]')
+    const href = target?.getAttribute('href')
+    if (href?.startsWith('/wiki/')) try {
+        const [encodedWord, encodedLanguage] = href.slice(6).split('#')
+        const word = decodeURIComponent(encodedWord).replaceAll('_', ' ')
+        const languageName = encodedLanguage ? decodeURIComponent(encodedLanguage) : null
+        if (word && wikiNamespaces.every(namespace => !word.startsWith(namespace + ':')
             && !word.startsWith(namespace + '_talk:'))) {
-                e.preventDefault()
-                main.replaceChildren()
-                wiktionary(word.replaceAll('_', ' '), null, languageName)
-            }
+            e.preventDefault()
+            wiktionary(word, null, languageName)
         }
-    }
+    } catch { /* Invalid percent-encoded links remain normal links. */ }
 })
 
 globalThis.init = ({ msg, text, lang }) => {
