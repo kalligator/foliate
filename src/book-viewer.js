@@ -306,10 +306,19 @@ GObject.registerClass({
             flags: Gtk.EventControllerScrollFlags.BOTH_AXES,
         }), {
             'scroll-begin': () => isDiscrete = false,
-            'scroll': (_, dx, dy) => {
+            'scroll': (controller, dx, dy) => {
                 // The modal note owns its native scrollbar and wheel; do not
                 // mark movement inside it as background-book navigation.
                 if (this.#dialogOpened) return false
+                // A physical Control+wheel detent is a zoom command, not a
+                // page turn. Leave smooth surface scrolling and pinch alone.
+                if (controller.get_unit() === Gdk.ScrollUnit.WHEEL
+                    && (controller.get_current_event_state() & Gdk.ModifierType.CONTROL_MASK)
+                    && Math.abs(dy) > Math.abs(dx)) {
+                    if (dy < 0) this.zoomIn()
+                    else if (dy > 0) this.zoomOut()
+                    return true
+                }
                 if (dx || dy) this.emit('manual-navigation')
                 if (this.#pinchFactor > 1
                     || this.viewSettings.scrolled) return false

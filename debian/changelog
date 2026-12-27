@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm52~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Zoom the reader with Control plus a physical vertical mouse wheel detent.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 04:50:13 +0200
+
 foliate (4.~really3.3.0-1+kpm51~rc1~ubuntu24.04) noble; urgency=medium
 
   * Keep existing book windows independent while retaining last-used geometry.
