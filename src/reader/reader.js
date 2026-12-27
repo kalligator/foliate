@@ -302,6 +302,7 @@ class Reader {
     #showReadingMarker = false
     // the marker currently shown, as `{ column, ratio, section }`, or `null`
     #marker = null
+    #selectionNarrationGeneration = 0
     #narrationEpoch = 0
     #narrationMoveDepth = 0
     #narrationMarkerDirty = false
@@ -682,8 +683,10 @@ class Reader {
             // Handle renderer-native page/touch turns and scrolling, not the
             // selection-anchor relocations issued by speech itself.
             if (!this.#narrationMoveDepth && this.#lastCFI !== null && cfi !== this.#lastCFI
-                && ['page', 'snap', 'scroll'].includes(reason))
+                && ['page', 'snap', 'scroll'].includes(reason)) {
+                ++this.#selectionNarrationGeneration
                 emit({ type: 'manual-navigation' })
+            }
             // the reader also relocates without going anywhere, e.g. when re-rendering
             // after a resize, so only a change of position — turning pages —
             // is what makes the marker point at the wrong place
@@ -745,6 +748,7 @@ class Reader {
             emit({ type: 'external-link', ...e.detail })
         })
         this.view.addEventListener('link', e => {
+            ++this.#selectionNarrationGeneration
             emit({ type: 'manual-navigation' })
             this.#footnoteHandler.handle(this.book, e)?.catch(err => {
                 console.warn(err)
@@ -927,6 +931,33 @@ class Reader {
                     this.#showSelection({ index, range, value, pos })
             })
     }
+    async #speakFromSelection(index, range) {
+        const generation = ++this.#selectionNarrationGeneration
+        const view = this.view
+        const renderer = view.renderer
+        const owner = range?.startContainer?.ownerDocument
+        const selected = renderer.getContents().find(item => item.doc === owner && item.index === index)
+        if (!selected || range.endContainer?.ownerDocument !== owner) return
+        const cfi = view.getCFI(index, range)
+        // The native speech box initializes TTS again before playback and
+        // resume. Select the actual page in a spread first so that following
+        // initialization cannot silently switch to the other visible page.
+        if (view.isFixedLayout && renderer.index !== index)
+            await this.#duringNarrationMove(() => view.goTo(index))
+        if (generation !== this.#selectionNarrationGeneration
+            || view !== this.view || renderer !== view.renderer
+            || (view.isFixedLayout && renderer.index !== index)) return
+        const doc = renderer.getContents().find(item => item.index === index)?.doc
+        if (!doc) return
+        const target = doc === owner ? range : view.resolveCFI(cfi)?.anchor?.(doc)
+        if (!target || !await view.initTTS('word', undefined, target)
+            || generation !== this.#selectionNarrationGeneration
+            || view.tts?.doc !== doc
+            || (view.isFixedLayout && renderer.index !== index)
+            || !renderer.getContents().some(item => item.doc === doc)) return
+        const ssml = view.tts.from(target)
+        if (ssml) emit({ type: 'selection', action: 'speak-from-here', ssml })
+    }
     #showSelection({ index, range, lang, value, pos, text }) {
         if (!text) {
             const sel = range.startContainer.ownerDocument.getSelection()
@@ -951,10 +982,7 @@ class Reader {
                     this.printRange(range.startContainer.ownerDocument, range)
                     break
                 case 'speak-from-here':
-                    this.view.initTTS().then(() => emit({
-                        type: 'selection', action,
-                        ssml: this.view.tts.from(range),
-                    }))
+                    this.#speakFromSelection(index, range).catch(console.error)
                     break
             }
         })
