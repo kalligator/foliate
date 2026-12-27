@@ -554,11 +554,13 @@ GObject.registerClass({
     ttsUtteranceBegin() { return this.#exec('reader.followNarrationStart') }
     ttsInactive() { return this.#exec('reader.stopNarrationTracking') }
     mediaOverlayStart() { return this.#exec('reader.view.startMediaOverlay') }
-    mediaOverlayPause() { return this.#exec('reader.view.mediaOverlay.pause') }
-    mediaOverlayResume() { return this.#exec('reader.view.mediaOverlay.resume') }
+    mediaOverlayFromCFI(cfi) { return this.#exec('reader.view.startMediaOverlayFromCFI', cfi) }
+    cancelMediaOverlaySelection() { return this.#exec('reader.view.cancelMediaOverlaySelection') }
+    mediaOverlayPause() { return this.#exec('reader.view.pauseMediaOverlay') }
+    mediaOverlayResume() { return this.#exec('reader.view.resumeMediaOverlay') }
     mediaOverlayStop() { return this.#exec('reader.view.stopMediaOverlay') }
-    mediaOverlayPrev() { return this.#exec('reader.view.mediaOverlay.prev') }
-    mediaOverlayNext() { return this.#exec('reader.view.mediaOverlay.next') }
+    mediaOverlayPrev() { return this.#exec('reader.view.previousMediaOverlay') }
+    mediaOverlayNext() { return this.#exec('reader.view.nextMediaOverlay') }
     mediaOverlaySetVolume(x) { return this.#exec('reader.view.mediaOverlay.setVolume', x) }
     mediaOverlaySetRate(x) { return this.#exec('reader.view.mediaOverlay.setRate', x) }
     getCover() { return this.#exec('reader.getCover').then(utils.base64ToPixbuf) }
@@ -682,6 +684,7 @@ export const BookViewer = GObject.registerClass({
     #cover
     #data
     #closing = false
+    #mediaSelectionGeneration = 0
     #loadingTimer
     constructor(params) {
         super(params)
@@ -872,6 +875,10 @@ export const BookViewer = GObject.registerClass({
         // TTS
         this._view.connect('manual-navigation', () => {
             if (this._navbar.tts_box.state !== 'stopped') this._navbar.tts_box.stop()
+            if (this.#book?.media?.duration) {
+                ++this.#mediaSelectionGeneration
+                this._view.cancelMediaOverlaySelection()
+            }
             this.#data?.clearNarrationPosition()
         })
         utils.connect(this._navbar.tts_box, {
@@ -892,13 +899,17 @@ export const BookViewer = GObject.registerClass({
             },
             'next-section': () => this._view.ttsNextSection(),
         })
+        const mediaControl = method => () => {
+            ++this.#mediaSelectionGeneration
+            return this._view[method]()
+        }
         utils.connect(this._navbar.media_overlay_box, {
-            'start': () => this._view.mediaOverlayStart(),
-            'pause': () => this._view.mediaOverlayPause(),
-            'resume': () => this._view.mediaOverlayResume(),
-            'stop': () => this._view.mediaOverlayStop(),
-            'backward': () => this._view.mediaOverlayPrev(),
-            'forward': () => this._view.mediaOverlayNext(),
+            'start': mediaControl('mediaOverlayStart'),
+            'pause': mediaControl('mediaOverlayPause'),
+            'resume': mediaControl('mediaOverlayResume'),
+            'stop': mediaControl('mediaOverlayStop'),
+            'backward': mediaControl('mediaOverlayPrev'),
+            'forward': mediaControl('mediaOverlayNext'),
             'notify::volume': box => this._view.mediaOverlaySetVolume(box.volume),
             'notify::rate': box => this._view.mediaOverlaySetRate(box.rate),
         })
@@ -1157,6 +1168,13 @@ export const BookViewer = GObject.registerClass({
                         ? format.vprintf(_('‘%s’\n—“%s”'), [text, title])
                         : format.vprintf(_('‘%s’'), [text])
             utils.setClipboardText(result, this.root)
+        }
+        else if (action === 'media-overlay-from-here') {
+            const generation = ++this.#mediaSelectionGeneration
+            this._view.mediaOverlayFromCFI(payload.cfi).then(match => {
+                if (match && !this.#closing && generation === this.#mediaSelectionGeneration)
+                    this._navbar.media_overlay_box.state = 'playing'
+            })
         }
         else if (action === 'speak-from-here') {
             this.#data?.clearNarrationPosition()

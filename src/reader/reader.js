@@ -1178,6 +1178,12 @@ class Reader {
         const selected = renderer.getContents().find(item => item.doc === owner && item.index === index)
         if (!selected || range.endContainer?.ownerDocument !== owner) return
         const cfi = view.getCFI(index, range)
+        // Use the same embedded-audio mode as the native narration toolbar.
+        // Do not start the hidden synthesizer in a recorded-narration book.
+        if (view.mediaOverlay && this.book.media?.duration) {
+            emit({ type: 'selection', action: 'media-overlay-from-here', cfi })
+            return
+        }
         // The native speech box initializes TTS again before playback and
         // resume. Select the actual page in a spread first so that following
         // initialization cannot silently switch to the other visible page.
