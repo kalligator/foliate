@@ -116,6 +116,97 @@ const markImageComposites = doc => {
     }
 }
 
+// Preserve syntax emphasis only in explicit preformatted code, adapting
+// authored opaque token colors to the active reader paper contrast.
+const syntaxAttribute = 'data-foliate-syntax-token'
+const syntaxSelector = `[${syntaxAttribute}]`
+const syntaxTokens = new WeakMap()
+const parseRGB = color => {
+    if (typeof color !== 'string') return null
+    const hex = /^#([0-9a-f]{6})$/i.exec(color)
+    if (hex) return hex[1].match(/../g).map(value => parseInt(value, 16))
+    const rgb = /^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/.exec(color)
+    return rgb ? rgb.slice(1).map(Number) : null
+}
+const luminance = rgb => rgb.map(x => x / 255).map(x => x <= .04045
+    ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)
+    .reduce((sum, x, i) => sum + x * [.2126, .7152, .0722][i], 0)
+const colorContrast = (a, b) => {
+    const x = luminance(a), y = luminance(b)
+    return (Math.max(x, y) + .05) / (Math.min(x, y) + .05)
+}
+const adaptSyntaxColor = (rgb, palette) => {
+    const bg = parseRGB(palette?.bg)
+    if (!bg) return null
+    const target = 4.5
+    // Keep an already-readable authored color. If it needs adaptation, mix
+    // toward black or white (not the theme ink, which can wash out hue).
+    const black = [0, 0, 0], white = [255, 255, 255]
+    const pole = colorContrast(black, bg) >= colorContrast(white, bg) ? black : white
+    for (let i = 0; i <= 100; i++) {
+        const mixed = rgb.map((value, j) => Math.round(value + (pole[j] - value) * i / 100))
+        if (colorContrast(mixed, bg) >= target) return `rgb(${mixed.join(', ')})`
+    }
+    return null
+}
+const applySyntaxPalette = (doc, style) => {
+    const state = syntaxTokens.get(doc)
+    if (!state || !doc.defaultView) return
+    const scheme = (style.dark ?? doc.defaultView.matchMedia('(prefers-color-scheme: dark)').matches)
+        ? 'dark' : 'light'
+    const palette = style.theme?.[scheme]
+    const forced = palette && (scheme === 'dark' ? !style.invert : palette.bg !== '#ffffff')
+    const key = [scheme, forced, palette?.bg, style.userStylesheet]
+    if (state.key?.every((value, i) => value === key[i])) return
+    state.key = key
+    const bg = parseRGB(palette?.bg)
+    const cache = new Map()
+    // Check the actual post-override background; a more specific authored
+    // important background must not be paired with an assumed theme paper.
+    const updates = state.entries.map(([el, rgb]) => {
+        if (!forced || !bg) return [el, null]
+        const css = doc.defaultView.getComputedStyle(el)
+        const actual = parseRGB(css.backgroundColor)
+        if (!actual?.every((value, i) => value === bg[i]) || css.backgroundImage !== 'none'
+            || css.visibility !== 'visible' || Number(css.opacity) !== 1) return [el, null]
+        const token = rgb.join(',')
+        if (!cache.has(token)) cache.set(token, adaptSyntaxColor(rgb, palette))
+        return [el, cache.get(token)]
+    })
+    for (const [el, color] of updates) {
+        if (color) el.style.setProperty('--foliate-syntax-ink', color, 'important')
+        else el.style.removeProperty('--foliate-syntax-ink')
+    }
+}
+const markSyntaxTokens = doc => {
+    if (!doc.body || !doc.defaultView) return
+    syntaxTokens.delete(doc)
+    for (const el of doc.querySelectorAll(syntaxSelector)) {
+        el.removeAttribute(syntaxAttribute)
+        el.style.removeProperty('--foliate-syntax-ink')
+    }
+    const elements = doc.querySelectorAll('pre code span, pre > span, pre > span span')
+    // Extremely large generated chapters retain the existing safe uniform ink.
+    if (elements.length > 20000) return
+    const entries = []
+    const win = doc.defaultView
+    for (const el of elements) {
+        if (!el.textContent.trim() || el.closest(`${imageCompositeSelector}, a, [contenteditable="true"]`)) continue
+        const css = win.getComputedStyle(el)
+        const rgb = parseRGB(css.color)
+        if (!rgb || css.color === win.getComputedStyle(el.parentElement).color
+            || css.visibility !== 'visible' || Number(css.opacity) !== 1) continue
+        entries.push([el, rgb])
+    }
+    // All style reads precede writes, avoiding a forced layout per token.
+    for (const [el] of entries) el.setAttribute(syntaxAttribute, '')
+    syntaxTokens.set(doc, { entries })
+}
+const syntaxInk = media => `
+    body pre span${syntaxSelector}${outsideImageComposite}:not(.${CSS.escape(media)}, .${CSS.escape(media)} *) {
+        color: var(--foliate-syntax-ink, inherit) !important;
+    }`
+
 const getCSS = ({
     lineHeight, justify, hyphenate, invert, theme, overrideFont, fontWeight, userStylesheet,
     mediaActiveClass, dark, defaultMonospace,
@@ -211,6 +302,7 @@ const getCSS = ({
         a:any-link${outsideImageComposite} {
             color: ${theme.light.link} !important;
         }
+        ${syntaxInk(mediaActiveClass)}
         svg${outsideImageComposite}, img${outsideImageComposite} {
             background-color: transparent !important;
             mix-blend-mode: multiply;
@@ -235,6 +327,7 @@ const getCSS = ({
         a:any-link${outsideImageComposite} {
             color: ${theme.dark.link} !important;
         }
+        ${syntaxInk(mediaActiveClass)}
         .${CSS.escape(mediaActiveClass)}, .${CSS.escape(mediaActiveClass)} * {
             color: ${theme.dark.fg} !important;
             background: color-mix(in hsl, ${theme.dark.fg}, #000 50%) !important;
@@ -567,7 +660,11 @@ class Reader {
         this.view = document.createElement('foliate-view')
         this.#handleEvents()
         await this.view.open(this.book)
-        this.view.renderer.addEventListener('before-style', e => markImageComposites(e.detail.doc))
+        this.view.renderer.addEventListener('before-style', e => {
+            markImageComposites(e.detail.doc)
+            markSyntaxTokens(e.detail.doc)
+            queueMicrotask(() => applySyntaxPalette(e.detail.doc, this.style))
+        })
         document.body.append(this.view)
         this.sectionFractions = this.view.getSectionFractions()
     }
@@ -600,6 +697,7 @@ class Reader {
             if (layout.animated) renderer.setAttribute('animated', '')
             else renderer.removeAttribute('animated')
             renderer.setStyles?.(getCSS(this.style))
+            for (const { doc } of renderer.getContents()) applySyntaxPalette(doc, this.style)
         }
         document.body.classList.toggle('invert', this.style.invert)
         if (autohideCursor) this.view?.setAttribute('autohide-cursor', '')

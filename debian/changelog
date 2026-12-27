@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm54~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Preserve contrast-safe syntax colors within preformatted code on forced palettes.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 05:04:29 +0200
+
 foliate (4.~really3.3.0-1+kpm53~rc1~ubuntu24.04) noble; urgency=medium
 
   * Open and focus library search by Control+F, direct typing, and Escape.
