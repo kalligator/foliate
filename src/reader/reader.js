@@ -355,6 +355,8 @@ const getCSS = ({
     ${Number.isFinite(defaultMonospace) ? `:where(html) { font-family: monospace; font-size: ${defaultMonospace}px; }` : ''}
     html {
         line-height: ${lineHeight};
+        /* Inherited fallback also covers prose in divs and other containers. */
+        hyphens: ${hyphenate ? 'auto' : 'none'};
         hanging-punctuation: allow-end last;
         orphans: 2;
         widows: 2;
@@ -365,7 +367,10 @@ const getCSS = ({
     [align="justify"] { text-align: justify; }
     :is(hgroup, header) p {
         text-align: unset;
-        hyphens: unset;
+        hyphens: manual;
+    }
+    :where(h1, h2, h3, h4, h5, h6, hgroup, header, th, pre, code, kbd, samp, tt) {
+        hyphens: manual;
     }
     h1, h2, h3, h4, h5, h6, hgroup, th {
         text-wrap: balance;

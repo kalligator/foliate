@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm77~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Apply automatic hyphenation to prose containers while retaining publisher overrides and heading/code defaults.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 22:09:24 +0200
+
 foliate (4.~really3.3.0-1+kpm76~rc1~ubuntu24.04) noble; urgency=medium
 
   * Route Speak from Here in media-overlay books to the selected recorded cue.

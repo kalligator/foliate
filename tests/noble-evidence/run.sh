@@ -64,5 +64,6 @@ selection_dir=$(sed -n 's/^Evidence: //p' "$out/media-selection.log")
 cp "$selection_dir/selection.png" "$out/media-selection.png"
 bash tests/noble-tts/run.sh "$pkg" | tee "$out/ssip.log"
 bash tests/noble-fixed-speech/run.sh "$pkg" "$repo" | tee "$out/fixed-reflowed-speech.log"
+bash tests/noble-hyphenation/run.sh "$pkg" candidate | tee "$out/hyphenation.log"
 python3 tests/noble-localization/run.py "$pkg" | tee "$out/localization.log"
 echo 'PASS: Noble public synthetic regression suite' | tee "$out/RESULT.txt"

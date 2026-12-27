@@ -49,7 +49,7 @@ jobs:
             libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev appstream desktop-file-utils \
             gjs gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0 gsettings-desktop-schemas \
             xvfb xauth xdotool imagemagick dbus-x11 python3 fonts-dejavu-core fonts-liberation \
-            fonts-noto-core gstreamer1.0-plugins-base gstreamer1.0-plugins-good
+            fonts-noto-core gstreamer1.0-plugins-base gstreamer1.0-plugins-good hyphen-en-us hyphen-de hyphen-el
           dpkg-query -W gjs libgtk-4-1 libadwaita-1-0 libwebkitgtk-6.0-4 | tee -a evidence/SOURCE.txt
 
       - name: Build native Debian package without installing
@@ -57,8 +57,8 @@ jobs:
         run: |
           set -euo pipefail
           dpkg-buildpackage -us -uc -b 2>&1 | tee evidence/build.log
-          cp ../foliate_*_all.deb evidence/
-          (cd evidence; sha256sum ./*.deb > SHA256SUMS; dpkg-deb -f ./*.deb Package Version Architecture >> SOURCE.txt)
+          cp ../foliate_*_all.deb ../foliate_*.buildinfo ../foliate_*.changes evidence/
+          (cd evidence; sha256sum ./*.deb ./*.buildinfo ./*.changes > SHA256SUMS; dpkg-deb -f ./*.deb Package Version Architecture >> SOURCE.txt)
 
       - name: Verify native and renderer behavior
         shell: bash
