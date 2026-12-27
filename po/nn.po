@@ -1533,3 +1533,11 @@ msgstr "Rav"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Grafitt"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Førre avsnitt"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Neste avsnitt"

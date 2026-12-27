@@ -1534,3 +1534,11 @@ msgstr "Jantar"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Grafit"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Prethodni odlomak"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Sljedeći odlomak"

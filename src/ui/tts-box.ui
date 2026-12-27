@@ -133,8 +133,8 @@
         <object class="GtkButton">
           <property name="valign">center</property>
           <property name="action-name">tts.backward</property>
-          <property name="tooltip-text" translatable="yes">Previous</property>
-          <property name="icon-name">media-seek-backward-symbolic</property>
+          <property name="tooltip-text" translatable="yes">Previous paragraph</property>
+          <property name="icon-name">media-skip-backward-symbolic</property>
           <style><class name="circular"/><class name="flat"/></style>
         </object>
       </child>
@@ -150,8 +150,8 @@
         <object class="GtkButton">
           <property name="valign">center</property>
           <property name="action-name">tts.forward</property>
-          <property name="tooltip-text" translatable="yes">Next</property>
-          <property name="icon-name">media-seek-forward-symbolic</property>
+          <property name="tooltip-text" translatable="yes">Next paragraph</property>
+          <property name="icon-name">media-skip-forward-symbolic</property>
           <style><class name="circular"/><class name="flat"/></style>
         </object>
       </child>

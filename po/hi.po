@@ -1566,3 +1566,11 @@ msgstr "अंबर"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "ग्रेफाइट"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "पिछला अनुच्छेद"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "अगला अनुच्छेद"

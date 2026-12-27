@@ -1526,3 +1526,11 @@ msgstr "Borostyán"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Grafit"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Előző bekezdés"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Következő bekezdés"

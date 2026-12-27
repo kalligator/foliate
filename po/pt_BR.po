@@ -1634,3 +1634,11 @@ msgstr "Âmbar"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Grafite"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Parágrafo anterior"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Próximo parágrafo"

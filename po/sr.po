@@ -1530,3 +1530,11 @@ msgstr "Ћилибар"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Графит"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Претходни пасус"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Следећи пасус"

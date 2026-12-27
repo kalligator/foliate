@@ -1521,3 +1521,11 @@ msgstr "ქარვა"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "გრაფიტი"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "წინა აბზაცი"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "შემდეგი აბზაცი"

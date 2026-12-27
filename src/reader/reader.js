@@ -338,6 +338,63 @@ class Reader {
         return range?.startContainer?.ownerDocument === tts.doc
             ? tts.from(range) : tts.start()
     }
+    async seekNarrationParagraph([direction, fresh, saved, paused]) {
+        if (direction !== 'backward' && direction !== 'forward') return
+        const backwards = direction === 'backward'
+        const renderer = this.view.renderer
+        const indexOf = () => renderer.index ?? renderer.getContents()[0]?.index
+        await this.view.initTTS()
+        let tts = this.view.tts
+        if (!tts) return
+        if (fresh || !tts.getSpeechRange())
+            if (!this.startNarration(saved)) tts.start()
+        const originalIndex = indexOf()
+        const originalRange = tts.getSpeechRange()
+        const originalCFI = originalRange && originalIndex != null
+            ? this.view.getCFI(originalIndex, originalRange) : null
+        let ssml = backwards ? tts.prev() : tts.next()
+        // The current spoken block list is exhausted. Navigate by section,
+        // not an arbitrary number of pages, and select the adjacent spoken
+        // block. Skip a bounded run of empty sections without starting audio.
+        for (let i = 0; !ssml && i < 16; i++) {
+            const before = indexOf()
+            if (before == null) break
+            const adjacent = backwards ? renderer.prevSection : renderer.nextSection
+            await this.#duringNarrationMove(() => adjacent
+                ? adjacent.call(renderer)
+                : renderer.goTo({ index: before + (backwards ? -1 : 1) }))
+            const after = indexOf()
+            if (after == null || before === after) break
+            await this.view.initTTS()
+            tts = this.view.tts
+            ssml = backwards ? tts?.last() : tts?.start()
+        }
+        if (!ssml) {
+            // At a book boundary do not discard the current marked word.
+            // If empty sections were traversed, restore the actual old range.
+            if (originalCFI && indexOf() !== originalIndex) {
+                await this.#duringNarrationMove(() => this.view.goTo(originalCFI))
+                await this.view.initTTS()
+                tts = this.view.tts
+                return this.startNarration({
+                    cfi: originalCFI, index: originalIndex,
+                    viewport: this.view.lastLocation?.cfi,
+                })
+            }
+            return tts?.resume()
+        }
+        const range = tts?.getSpeechRange(null)
+        if (!range) return ssml
+        const epoch = ++this.#narrationEpoch
+        // A skip is an explicit choice, independent of a later SSIP BEGIN.
+        // Scroll first so the saved CFI and viewport describe the same place.
+        await this.#duringNarrationMove(() => renderer.scrollToAnchor?.(range, true))
+        if (epoch !== this.#narrationEpoch) return ssml
+        this.#rememberNarration(range, 'paragraph')
+        this.#markNarrationRange(range, epoch)
+        if (paused) this.stopNarrationTracking()
+        return ssml
+    }
     #rememberNarration(range, precision) {
         if (!range) return
         const doc = range.startContainer.ownerDocument

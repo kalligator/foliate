@@ -84,10 +84,26 @@
     </object>
   </child>
   <child>
+    <object class="GtkButton" id="tts-quick-prev">
+      <property name="valign">center</property>
+      <property name="tooltip-text" translatable="yes">Previous paragraph</property>
+      <property name="icon-name">media-skip-backward-symbolic</property>
+      <style><class name="image-button"/></style>
+    </object>
+  </child>
+  <child>
     <object class="GtkButton" id="tts-quick-play">
       <property name="valign">center</property>
       <property name="tooltip-text" translatable="yes">Play/Pause Narration</property>
       <property name="icon-name">media-playback-start-symbolic</property>
+      <style><class name="image-button"/></style>
+    </object>
+  </child>
+  <child>
+    <object class="GtkButton" id="tts-quick-next">
+      <property name="valign">center</property>
+      <property name="tooltip-text" translatable="yes">Next paragraph</property>
+      <property name="icon-name">media-skip-forward-symbolic</property>
       <style><class name="image-button"/></style>
     </object>
   </child>

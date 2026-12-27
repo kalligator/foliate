@@ -1564,3 +1564,11 @@ msgstr "ענבר"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "גרפיט"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "הפסקה הקודמת"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "הפסקה הבאה"

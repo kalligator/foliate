@@ -1513,3 +1513,11 @@ msgstr "琥珀"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "グラファイト"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "前の段落"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "次の段落"

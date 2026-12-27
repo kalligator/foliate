@@ -1556,3 +1556,11 @@ msgstr "호박"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "흑연"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "이전 문단"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "다음 문단"

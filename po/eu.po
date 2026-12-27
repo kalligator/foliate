@@ -1568,3 +1568,11 @@ msgstr "Anbarra"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Grafitoa"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Aurreko paragrafoa"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Hurrengo paragrafoa"

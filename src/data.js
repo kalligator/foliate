@@ -105,7 +105,7 @@ export class BookData {
         const position = this.storage.get('narrationPosition', null)
         if (!position || typeof position.cfi !== 'string'
             || !Number.isInteger(position.index) || position.index < 0
-            || !['mark', 'utterance'].includes(position.precision)) return null
+            || !['mark', 'utterance', 'paragraph'].includes(position.precision)) return null
         return position
     }
     rememberNarrationPosition(position) {
@@ -116,7 +116,7 @@ export class BookData {
         // The first actual utterance is recorded immediately; normal pause,
         // stop and close still flush the latest position synchronously.
         const elapsed = GLib.get_monotonic_time() - this.#lastNarrationWrite
-        if (!this.#lastNarrationWrite || elapsed >= 5_000_000) this.flushNarrationPosition()
+        if (position.precision === 'paragraph' || !this.#lastNarrationWrite || elapsed >= 5_000_000) this.flushNarrationPosition()
         else if (!this.#narrationCheckpoint) {
             this.#narrationCheckpoint = GLib.timeout_add(GLib.PRIORITY_DEFAULT_IDLE,
                 Math.ceil((5_000_000 - elapsed) / 1000), () => {

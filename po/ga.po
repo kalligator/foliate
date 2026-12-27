@@ -1539,3 +1539,11 @@ msgstr "Ómra"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Graifít"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "An t-alt roimhe seo"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "An chéad alt eile"

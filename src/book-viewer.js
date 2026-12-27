@@ -516,6 +516,7 @@ GObject.registerClass({
     initTTS(x) { return this.#exec('reader.view.initTTS', x) }
     ttsStart(position) { return this.#exec('reader.startNarration', position ?? null) }
     ttsNextSection() { return this.#exec('reader.advanceNarrationSection') }
+    ttsSeekParagraph(direction, fresh, saved, paused) { return this.#exec('reader.seekNarrationParagraph', [direction, fresh, saved ?? null, paused]) }
     ttsPrev(x) { return this.#exec('reader.view.tts.prev', x) }
     ttsNext(x) { return this.#exec('reader.view.tts.next', x) }
     ttsResume() { return this.#exec('reader.view.tts.resume') }
@@ -665,7 +666,7 @@ export const BookViewer = GObject.registerClass({
             'reading-marker-set': (_, { marker }) => this.#data?.saveReadingMarker(marker),
             'reading-marker-clear': () => this.#data?.clearReadingMarker(),
             'narration-position': (_, { position }) => {
-                if (this._navbar.tts_box.state === 'playing')
+                if (position.precision === 'paragraph' || this._navbar.tts_box.state === 'playing')
                     this.#data?.rememberNarrationPosition(position)
             },
             'show-selection': (_, x) => this.#showSelection(x),
@@ -847,6 +848,7 @@ export const BookViewer = GObject.registerClass({
             'init': () => this._view.initTTS(),
             'start': () => this._view.ttsStart(this.#data?.narrationPosition),
             'resume': () => this._view.ttsResume(),
+            'seek-paragraph': (_, direction, fresh, paused) => this._view.ttsSeekParagraph(direction, fresh, this.#data?.narrationPosition, paused),
             'backward': () => this._view.ttsPrev(),
             'forward': () => this._view.ttsNext(),
             'backward-paused': () => this._view.ttsPrev(true),

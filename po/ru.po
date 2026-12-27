@@ -1551,3 +1551,11 @@ msgstr "Янтарь"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Графит"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Предыдущий абзац"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Следующий абзац"

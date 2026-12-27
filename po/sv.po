@@ -1624,3 +1624,11 @@ msgstr "Bärnsten"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Grafit"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Föregående stycke"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Nästa stycke"

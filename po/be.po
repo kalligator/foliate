@@ -1523,3 +1523,11 @@ msgstr "Бурштын"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Графіт"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Папярэдні абзац"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Наступны абзац"

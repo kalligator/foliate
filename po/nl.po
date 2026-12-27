@@ -1564,3 +1564,11 @@ msgstr "Barnsteen"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Grafiet"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Vorige alinea"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Volgende alinea"

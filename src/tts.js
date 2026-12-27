@@ -13,6 +13,10 @@ GObject.registerClass({
         'init': { return_type: GObject.TYPE_JSOBJECT },
         'start': { return_type: GObject.TYPE_JSOBJECT },
         'resume': { return_type: GObject.TYPE_JSOBJECT },
+        'seek-paragraph': {
+            param_types: [GObject.TYPE_STRING, GObject.TYPE_BOOLEAN, GObject.TYPE_BOOLEAN],
+            return_type: GObject.TYPE_JSOBJECT,
+        },
         'backward': { return_type: GObject.TYPE_JSOBJECT },
         'forward': { return_type: GObject.TYPE_JSOBJECT },
         'backward-paused': {},
@@ -43,6 +47,8 @@ GObject.registerClass({
     #ready = false
     #settings = utils.settings('narration')
     #settingQueue = Promise.resolve()
+    #seekQueue = Promise.resolve()
+    #seekEpoch = 0
     defaultWidget = this._play_button
     constructor(params) {
         super(params)
@@ -266,7 +272,7 @@ GObject.registerClass({
     #begin(source, allowSectionAdvance = false) {
         const generation = ++this.#generation
         this.state = 'playing'
-        this.#init(generation).then(ready => ready && this.#speak(source(), generation, allowSectionAdvance))
+        this.#seekQueue.then(() => this.#init(generation)).then(ready => ready && this.#speak(source(), generation, allowSectionAdvance))
             .catch(e => { if (this.#current(generation)) this.error(e) })
     }
     speak(ssml) { this.#begin(() => ssml) }
@@ -285,20 +291,39 @@ GObject.registerClass({
     }
     stop() {
         const generation = ++this.#generation
+        ++this.#seekEpoch
         this.state = 'stopped'
         return this.#ssip.stop().catch(e => { if (this.#current(generation)) this.error(e) })
     }
     #seek(direction) {
-        if (this.state === 'playing') this.#begin(() => this.emit(direction))
-        else {
-            const generation = ++this.#generation
-            this.state = 'paused'
-            this.#init(generation).then(ready => ready && this.emit(direction + '-paused'))
-                .catch(e => { if (this.#current(generation)) this.error(e) })
-        }
+        const playing = this.state === 'playing'
+        const fresh = this.state === 'stopped'
+        const generation = ++this.#generation
+        const epoch = this.#seekEpoch
+        if (!playing) this.state = 'paused'
+        const valid = () => !this.#closed && epoch === this.#seekEpoch
+        const operation = this.#seekQueue.then(async () => {
+            if (!valid()) return
+            await this.#settingQueue
+            if (!valid()) return
+            if (playing) await this.loadVoices()
+            await this.#ssip.stop()
+            if (!valid()) return
+            // Serialize position changes, so rapid alternating skips each
+            // advance the logical iterator once. Only the latest can speak.
+            const ssml = await this.emit('seek-paragraph', direction, fresh, !playing)
+            if (playing && this.#current(generation))
+                this.#speak(ssml, generation).catch(e => {
+                    if (this.#current(generation)) this.error(e)
+                })
+        })
+        this.#seekQueue = operation.catch(e => {
+            if (this.#current(generation)) this.error(e)
+        })
+        return this.#seekQueue
     }
-    backward() { this.#seek('backward') }
-    forward() { this.#seek('forward') }
+    backward() { return this.#seek('backward') }
+    forward() { return this.#seek('forward') }
     error(e) {
         this.state = 'stopped'
         console.error(e)
@@ -308,6 +333,7 @@ GObject.registerClass({
     kill() {
         if (this.#closed) return Promise.resolve()
         this.#closed = true
+        ++this.#seekEpoch
         ++this.#generation
         this.state = 'stopped'
         this.emit = () => {}

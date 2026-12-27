@@ -1539,3 +1539,11 @@ msgstr "Ambre"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Graphite"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Paragraphe précédent"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Paragraphe suivant"

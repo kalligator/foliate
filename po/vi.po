@@ -1515,3 +1515,11 @@ msgstr "Hổ phách"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Graphit"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Đoạn trước"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Đoạn tiếp theo"

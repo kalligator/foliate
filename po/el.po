@@ -1552,3 +1552,11 @@ msgstr "Κεχριμπάρι"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "Γραφίτης"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "Προηγούμενη παράγραφος"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "Επόμενη παράγραφος"

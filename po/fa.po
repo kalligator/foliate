@@ -1533,3 +1533,11 @@ msgstr "کهربا"
 #: src/themes.js:95
 msgid "Graphite"
 msgstr "گرافیت"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Previous paragraph"
+msgstr "پاراگراف قبلی"
+
+#: src/ui/navbar.ui src/ui/tts-box.ui
+msgid "Next paragraph"
+msgstr "پاراگراف بعدی"
