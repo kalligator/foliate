@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm81~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Keep the first recorded cue playing or paused when Previous has no earlier cue.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Mon, 28 Dec 2026 00:38:58 +0200
+
 foliate (4.~really3.3.0-1+kpm80~rc1~ubuntu24.04) noble; urgency=medium
 
   * Skip empty or unrelated chapter media overlays during sequential narration, preserving strict selection.

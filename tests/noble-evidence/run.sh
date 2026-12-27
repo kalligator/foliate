@@ -63,6 +63,9 @@ bash tests/noble-media-terminal/run.sh "$pkg" candidate | tee "$out/media-termin
 bash tests/noble-media-gaps/run.sh "$pkg" candidate | tee "$out/media-gaps.log"
 gaps_dir=$(sed -n 's/^Evidence: //p' "$out/media-gaps.log")
 cp "$gaps_dir/selection.png" "$out/media-gaps.png"
+bash tests/noble-media-gaps/run.sh "$pkg" candidate first-cue | tee "$out/media-first-cue.log"
+first_dir=$(sed -n 's/^Evidence: //p' "$out/media-first-cue.log")
+cp "$first_dir/selection.png" "$out/media-first-cue.png"
 for variant in missing ghost;do
  bash tests/noble-overlay-detection/run.sh "$pkg" candidate "$variant" | tee "$out/media-detection-$variant.log"
 done

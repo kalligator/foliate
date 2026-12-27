@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-[[ $# == 2 && -f $1 && $2 =~ ^(baseline|candidate)$ ]] || { echo "Usage: $0 package.deb baseline|candidate" >&2; exit 2; }
-pkg=$(realpath "$1");expect=$2;here=$(cd -- "$(dirname -- "$0")"&&pwd);repo=$(cd "$here/../.."&&pwd)
+[[ ( $# == 2 || $# == 3 ) && -f $1 && $2 =~ ^(baseline|candidate)$ ]] || { echo "Usage: $0 package.deb baseline|candidate [gaps|first-cue]" >&2; exit 2; }
+pkg=$(realpath "$1");expect=$2;suite=${3:-gaps};case "$suite" in gaps) probe=probe.js;marker=OVERLAY_GAPS;;first-cue) probe=first-cue.js;marker=OVERLAY_FIRST;;*) exit 2;;esac;here=$(cd -- "$(dirname -- "$0")"&&pwd);repo=$(cd "$here/../.."&&pwd)
 d=$(mktemp -d /tmp/foliate-gaps-package.XXXXXX);mock=''
 trap '[[ -z $mock ]]||kill "$mock" 2>/dev/null||true; echo "Evidence: $d"' EXIT
 mkdir -p "$d"/{src,data,config,cache,runtime};chmod 700 "$d/runtime"
@@ -16,13 +16,24 @@ ET.ElementTree(tree).write(p/'src/gresource.xml',encoding='utf-8',xml_declaratio
 PY2
 sed "s@'/usr/share'@'$d/root/usr/share'@g" "$d/root/usr/bin/foliate" >"$d/launch.js"
 python3 "$here/fixture.py" "$d/book.epub"
-python3 "$repo/tests/noble-media-terminal/instrument.py" "$d/src" "$here/probe.js"
+python3 "$repo/tests/noble-media-terminal/instrument.py" "$d/src" "$here/$probe"
 python3 - "$d/src/reader/reader.js" <<'PY2'
 from pathlib import Path
 import sys
 p=Path(sys.argv[1]);s=p.read_text();needle='    testOverlaySelection(token) {'
 assert s.count(needle)==1
-p.write_text(s.replace(needle,'    testOverlayGoTo(index) { return this.view.goTo(index) }\n    testOverlayStrict(index) { return this.view.mediaOverlay.start(index, () => false) }\n'+needle))
+p.write_text(s.replace(needle,'''    testOverlayGoTo(index) { return this.view.goTo(index) }
+    testOverlayStrict(index) { return this.view.mediaOverlay.start(index, () => false) }
+    testDelayPreviousSMIL(path) {
+        const book=this.book, original=book.loadText
+        const pending=new Promise(resolve=>{this.testReleasePreviousSMIL=resolve})
+        book.loadText=async name=>{
+            if(name===path){book.loadText=original;await pending}
+            return original.call(book,name)
+        }
+    }
+    testReleasePrevious() { this.testReleasePreviousSMIL?.() }
+'''+needle))
 PY2
 glib-compile-resources --sourcedir="$d/src" --target="$d/root/usr/share/com.github.johnfactotum.Foliate/com.github.johnfactotum.Foliate.gresource" "$d/src/gresource.xml"
 cat >"$d/bus.conf" <<END
@@ -35,8 +46,8 @@ export XDG_DATA_HOME="$d/data" XDG_CONFIG_HOME="$d/config" XDG_CACHE_HOME="$d/ca
 xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session --config-file="$d/bus.conf" -- timeout 25s gjs-console -m "$d/launch.js" "$d/book.epub" >"$d/app.log" 2>&1 || { tail -60 "$d/app.log";cat "$d/mock.log";exit 1; }
 grep 'OVERLAY_' "$d/app.log"
 if [[ $expect == baseline ]];then
- grep -q OVERLAY_GAPS_BASELINE "$d/app.log"; ! grep -q '^UTTERANCE' "$d/mock.log"
+ grep -q "${marker}_BASELINE" "$d/app.log"; ! grep -q '^UTTERANCE' "$d/mock.log"
 else
- grep -q OVERLAY_GAPS_COMPLETE "$d/app.log"
+ grep -q "${marker}_COMPLETE" "$d/app.log"
  ! grep -q '^UTTERANCE' "$d/mock.log"
 fi
