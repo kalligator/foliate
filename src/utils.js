@@ -64,6 +64,13 @@ export const readFile = (file, defaultValue = '') => {
 }
 export const readJSONFile = file => JSON.parse(readFile(file, '{}'))
 
+// BookData consumes annotations and bookmarks as lists. A malformed record
+// must remain recoverable on disk rather than being reused or overwritten.
+export const hasBookRecordShape = record => record != null
+    && typeof record === 'object' && !Array.isArray(record)
+    && ['annotations', 'bookmarks'].every(key => !(key in record) || Array.isArray(record[key]))
+
+
 export const JSONStorage = GObject.registerClass({
     GTypeName: 'FoliateStorage',
     Signals: {

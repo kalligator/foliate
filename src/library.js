@@ -197,10 +197,13 @@ const BookList = GObject.registerClass({
     }
     #isBook(file) {
         try {
-            const metadata = this.readFile(file)?.metadata
-            // Catalogs and unrelated JSON files are not book records. Retain
-            // them on disk; filtering must not remove reading data.
-            return typeof metadata?.identifier === 'string' && !!metadata.identifier
+            const record = this.readFile(file)
+            const metadata = record?.metadata
+            // Catalogs, malformed and unrelated JSON files are not usable
+            // book records. Retain their bytes on disk; filtering must not
+            // remove reading data.
+            return utils.hasBookRecordShape(record)
+                && typeof metadata?.identifier === 'string' && !!metadata.identifier
         } catch (e) {
             console.warn(e)
             return false
