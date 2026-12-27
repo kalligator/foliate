@@ -1,3 +1,10 @@
+foliate (4.~really3.3.0-1+kpm70~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Normalize typographic search while retaining exact source ranges.
+  * Prevent superseded native searches from appending stale results.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 14:54:30 +0200
+
 foliate (4.~really3.3.0-1+kpm69~rc1~ubuntu24.04) noble; urgency=medium
 
   * Import original renderer PR #191 for trusted embedder-provided EPUB resource URLs; native defaults unchanged.

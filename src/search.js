@@ -39,6 +39,8 @@ GObject.registerClass({
     },
 }, class extends Gtk.ListView {
     generator = null
+    #generation = 0
+    #searchTask = Promise.resolve()
     getGenerator
     doSearch = () => this.search().catch(e => console.error(e))
     constructor(params) {
@@ -92,45 +94,66 @@ GObject.registerClass({
             },
         })
     }
-    async reset() {
-        await this.generator?.return()
-        this.generator = null
+    #clearResults() {
         this.model.model = null
         this.entry.progress_fraction = null
         this.emit('clear-results')
     }
+    async reset() {
+        ++this.#generation
+        this.#clearResults()
+        await this.#searchTask.catch(() => {})
+    }
     async search() {
         const query = this.entry.text.trim()
         if (!query) return
-        await this.reset()
-        this.model.model = utils.tree([])
-        this.emit('show-results')
-
         const opts = this.settings.toCamel()
         const index = opts.scope === 'section' ? this.index : null
-        this.generator = await this.getGenerator({ ...opts, query, index })
-
-        for await (const result of this.generator) {
-            if (result === 'done') {
-                this.entry.progress_fraction = null
-                if (!this.model.model.get_n_items()) this.emit('no-results')
+        const generation = ++this.#generation
+        this.#clearResults()
+        // Settings changes and Enter can overlap an asynchronous WebView
+        // generator. Don't let an old query append into the newest model,
+        // or leave its highlights behind after a newer search begins.
+        const task = this.#searchTask.catch(() => {}).then(async () => {
+            if (generation !== this.#generation) return
+            this.model.model = utils.tree([])
+            this.emit('show-results')
+            const generator = await this.getGenerator({ ...opts, query, index })
+            this.generator = generator
+            try {
+                if (generation !== this.#generation) return
+                for await (const result of generator) {
+                    if (generation !== this.#generation) break
+                    if (result === 'done') {
+                        this.entry.progress_fraction = null
+                        if (!this.model.model.get_n_items()) this.emit('no-results')
+                    }
+                    else if ('progress' in result)
+                        this.entry.progress_fraction = result.progress
+                    else {
+                        const { label, cfi, excerpt, subitems } = result
+                        const { model } = this.model
+                        if (!model) return
+                        model.model.append(subitems ? new SearchResult({
+                            label: label ?? '',
+                            cfi: cfi ?? '',
+                            subitems: utils.list(subitems.map(item => ({
+                                label: formatExcerpt(item.excerpt),
+                                cfi: item.cfi,
+                            })), SearchResult),
+                        }) : new SearchResult({ label: formatExcerpt(excerpt), cfi }))
+                    }
+                }
+            } finally {
+                // The WebView iterator's async iterator exposes only next();
+                // explicitly release the original generator on cancellation.
+                await generator.return?.()
+                if (this.generator === generator) this.generator = null
+                if (generation !== this.#generation) this.emit('clear-results')
             }
-            else if ('progress' in result)
-                this.entry.progress_fraction = result.progress
-            else {
-                const { label, cfi, excerpt, subitems } = result
-                const { model } = this.model
-                if (!model) return
-                model.model.append(subitems ? new SearchResult({
-                    label: label ?? '',
-                    cfi: cfi ?? '',
-                    subitems: utils.list(subitems.map(item => ({
-                        label: formatExcerpt(item.excerpt),
-                        cfi: item.cfi,
-                    })), SearchResult),
-                }) : new SearchResult({ label: formatExcerpt(excerpt), cfi }))
-            }
-        }
+        })
+        this.#searchTask = task
+        await task
     }
     cycle(dir) {
         const { model } = this
