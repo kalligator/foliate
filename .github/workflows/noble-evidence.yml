@@ -1,0 +1,88 @@
+name: Noble review evidence
+
+on:
+  push:
+    branches:
+      - 'review/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noble-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.repository == 'kalligator/foliate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout pinned source and renderer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - name: Record source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          {
+            echo "App commit: $(git rev-parse HEAD)"
+            echo "Renderer commit: $(git -C src/foliate-js rev-parse HEAD)"
+            git submodule status
+            echo "Workflow run: $GITHUB_RUN_ID / attempt $GITHUB_RUN_ATTEMPT"
+            . /etc/os-release
+            echo "Operating system: $PRETTY_NAME"
+          } | tee evidence/SOURCE.txt
+
+      - name: Install Noble build and test dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential debhelper meson gettext pkg-config libglib2.0-dev libgjs-dev \
+            libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev appstream desktop-file-utils \
+            gjs gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-webkit-6.0 gsettings-desktop-schemas \
+            xvfb xauth xdotool imagemagick dbus-x11 python3 fonts-dejavu-core fonts-liberation \
+            fonts-noto-core gstreamer1.0-plugins-base gstreamer1.0-plugins-good
+          dpkg-query -W gjs libgtk-4-1 libadwaita-1-0 libwebkitgtk-6.0-4 | tee -a evidence/SOURCE.txt
+
+      - name: Build native Debian package without installing
+        shell: bash
+        run: |
+          set -euo pipefail
+          dpkg-buildpackage -us -uc -b 2>&1 | tee evidence/build.log
+          cp ../foliate_*_all.deb evidence/
+          (cd evidence; sha256sum ./*.deb > SHA256SUMS; dpkg-deb -f ./*.deb Package Version Architecture >> SOURCE.txt)
+
+      - name: Verify native and renderer behavior
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tests/noble-evidence/run.sh evidence/*.deb evidence
+
+      - name: Evidence summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Noble review evidence'
+            echo 'Synthetic fixtures only. No private books, profiles, voice models, or physical audio-device claims.'
+            echo
+            if [[ -f evidence/SOURCE.txt ]]; then echo '~~~'; cat evidence/SOURCE.txt; echo '~~~'; fi
+            if [[ -f evidence/RESULT.txt ]]; then cat evidence/RESULT.txt; else echo 'Verification did not complete successfully. See logs.'; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload evidence from this run
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: foliate-noble-evidence-${{ github.sha }}
+          path: evidence/
+          retention-days: 30
+          if-no-files-found: error
