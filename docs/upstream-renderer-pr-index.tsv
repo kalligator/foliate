@@ -1,4 +1,5 @@
 pr	title	contributor	draft	upstream_url	status
+191	epub.js: let a `data` listener give a resource its own URL	yufei-pan	False	https://github.com/johnfactotum/foliate-js/pull/191	Imported original contributor commit; trusted embedder URL hook verified, native default unchanged
 189	Fixed layout: keep the current place when a spread fails to load	fairnightzz	False	https://github.com/johnfactotum/foliate-js/pull/189	Imported; verified failed fixed-layout load and retry
 188	Paginator: keep the current place when a section fails to load	fairnightzz	False	https://github.com/johnfactotum/foliate-js/pull/188	Imported; verified failed paginated load and retry
 187	EPUB: speed up opening books with many files	fairnightzz	False	https://github.com/johnfactotum/foliate-js/pull/187	Imported; 10135 path equivalence checks passed, synthetic plain path faster

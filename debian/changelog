@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm69~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Import original renderer PR #191 for trusted embedder-provided EPUB resource URLs; native defaults unchanged.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 11:58:16 +0200
+
 foliate (4.~really3.3.0-1+kpm68~rc1~ubuntu24.04) noble; urgency=medium
 
   * Skip generic XML media tags without an inline CSS API to avoid a section-load freeze.
