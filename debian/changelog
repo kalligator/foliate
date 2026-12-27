@@ -1,3 +1,11 @@
+foliate (4.~really3.3.0-1+kpm73~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Include supported PDF documents in the native e-book file chooser.
+  * Generate PDF covers in hidden library import views without animation-frame stalls.
+  * Use the PDF filename when no meaningful title metadata is supplied.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 19:21:43 +0200
+
 foliate (4.~really3.3.0-1+kpm72~rc1~ubuntu24.04) noble; urgency=medium
 
   * Overlap local Kokoro sentence synthesis with playback and prepare the next paragraph safely.
