@@ -7,6 +7,8 @@ import { AnnotationModel, BookmarkModel } from './annotations.js'
 import { getURIStore, getBookList } from './library.js'
 
 export class BookData {
+    // Failed replays remain in storage, even if they cannot be displayed.
+    #unresolvedAnnotations = []
     annotations = utils.connect(new AnnotationModel(), {
         'update-annotation': async (_, annotation) => {
             for (const view of this.views) await view.addAnnotation(annotation)
@@ -23,6 +25,9 @@ export class BookData {
             },
             'modified': storage => getBookList()?.update(storage.path),
         })
+        // Protect existing records before asynchronous rendering or another view can save.
+        const saved = this.storage.get('annotations', [])
+        if (Array.isArray(saved)) this.#unresolvedAnnotations = saved.slice()
     }
     async initView(view, init) {
         const lastLocation = this.storage.get('lastLocation', null)
@@ -44,13 +49,15 @@ export class BookData {
         const annotations = init
             ? this.storage.get('annotations', [])
             : this.annotations.export()
-        await this.addAnnotations(annotations, false)
+        await this.addAnnotations(annotations, false, init)
         return this
     }
     async addAnnotation(annotation, save = true) {
         try {
             const [view, ...views] = this.views
-            const { index, label } = await view.addAnnotation(annotation)
+            const result = await view.addAnnotation(annotation)
+            if (!Number.isInteger(result?.index) || result.index < 0) return
+            const { index, label } = result
             this.annotations.add(annotation, index, label)
             for (const view of views) view.addAnnotation(annotation)
             if (save) this.#saveAnnotations()
@@ -59,8 +66,17 @@ export class BookData {
             console.error(e)
         }
     }
-    async addAnnotations(annotations, save = true) {
-        await Promise.all(annotations.map(x => this.addAnnotation(x, false)))
+    async addAnnotations(annotations, save = true, preserveUnresolved = true) {
+        if (preserveUnresolved) for (const annotation of annotations)
+            if (!this.#unresolvedAnnotations.includes(annotation))
+                this.#unresolvedAnnotations.push(annotation)
+        await Promise.all(annotations.map(async annotation => {
+            if (await this.addAnnotation(annotation, false) && preserveUnresolved) {
+                // Only discard the original record after this exact item was resolved.
+                const index = this.#unresolvedAnnotations.indexOf(annotation)
+                if (index >= 0) this.#unresolvedAnnotations.splice(index, 1)
+            }
+        }))
         if (save) this.#saveAnnotations()
     }
     async deleteAnnotation(annotation) {
@@ -75,7 +91,9 @@ export class BookData {
         }
     }
     #saveAnnotations() {
-        this.storage.set('annotations', this.annotations.export())
+        this.storage.set('annotations', [
+            ...this.annotations.export(), ...this.#unresolvedAnnotations,
+        ])
     }
     #saveBookmarks() {
         this.storage.set('bookmarks', this.bookmarks.export())

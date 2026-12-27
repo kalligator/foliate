@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm59~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Preserve unresolved annotation records across subsequent saves and reopen.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 05:55:07 +0200
+
 foliate (4.~really3.3.0-1+kpm58~rc1~ubuntu24.04) noble; urgency=medium
 
   * Import upstream PR #1694 to prevent repeated selection tool overlay removal.

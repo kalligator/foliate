@@ -524,7 +524,16 @@ GObject.registerClass({
     search(x) { return this.#webView.iter('reader.view.search', x) }
     clearSearch() { return this.#webView.iter('reader.view.clearSearch') }
     showAnnotation(x) { return this.#manualExec('reader.view.showAnnotation', x) }
-    addAnnotation(x) { return this.#exec('reader.view.addAnnotation', x) }
+    async addAnnotation(x) {
+        if (this.#closed) return
+        try {
+            return await this.#webView.exec('reader.view.addAnnotation', x)
+        } catch (e) {
+            // A stale locator must not become a fatal critical on replay.
+            // BookData keeps the unresolved raw record for future recovery.
+            if (!this.#closed) console.warn('Could not render annotation')
+        }
+    }
     deleteAnnotation(x) { return this.#exec('reader.view.deleteAnnotation', x) }
     print() { return this.#exec('reader.print') }
     showReadingMarker(x) { return this.#exec('reader.restoreMarker', x) }
