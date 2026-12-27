@@ -422,7 +422,8 @@ const renderPublication = async (pub, baseURL) => {
         }
         item.setAttribute('downloading', '')
         item.removeAttribute('progress')
-        emit({ type: 'download', href, token })
+        emit({ type: 'download', href, token, bookTitle: h1.textContent,
+            mediaType: parseMediaType(type)?.mediaType })
     }
 
     const cancelButton = document.createElement('button')

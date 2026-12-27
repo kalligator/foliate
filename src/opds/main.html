@@ -21,9 +21,28 @@
         --pressed: rgba(255, 255, 255, .25);
     }
 }
+/* Libadwaita high contrast is explicitly forwarded by the native view. */
+:root.high-contrast {
+    --catalog-secondary-ink: CanvasText;
+    --catalog-focus-width: 2px;
+    --catalog-focus-color: CanvasText;
+    --catalog-link-decoration: underline;
+}
+:root.high-contrast :is(opds-nav, opds-pub, button, input, foliate-menu),
+:root.high-contrast #feed main > nav {
+    outline: 1px solid currentColor;
+    outline-offset: -1px;
+}
+:root.high-contrast :is(button, input, a:any-link):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+:root.high-contrast a:any-link {
+    text-decoration: underline;
+}
 a:any-link {
     color: inherit;
-    text-decoration: none;
+    text-decoration: var(--catalog-link-decoration, none);
     text-underline-offset: .2em;
     padding-block-end: .2em;
     margin-block-end: -.2em;
@@ -204,7 +223,7 @@ button[role="menuitem"] {
     border-inline-start: 1px solid rgba(0, 0, 0, 0.07);
 }
 #feed main > nav a:not(:any-link) {
-    color: grayText;
+    color: var(--catalog-secondary-ink, grayText);
     cursor: default;
 }
 #nav:not(:empty) {
@@ -276,7 +295,7 @@ button[role="menuitem"] {
     font-size: smaller;
     margin: 0;
     margin-bottom: 6px;
-    color: graytext;
+    color: var(--catalog-secondary-ink, graytext);
 }
 #nav ul {
     margin: 0;
@@ -289,7 +308,7 @@ button[role="menuitem"] {
     flex: 1;
 }
 #nav span {
-    color: graytext;
+    color: var(--catalog-secondary-ink, graytext);
     font-size: .75em;
     font-weight: 700;
 }
@@ -465,7 +484,7 @@ opds-pub-full > [slot="actions"]:not(:has([data-rel$="sample"]:first-child)) > *
 }
 #search label > span {
     font-size: smaller;
-    color: graytext;
+    color: var(--catalog-secondary-ink, graytext);
 }
 #search input[type="search"] {
     display: block;
@@ -488,13 +507,17 @@ opds-pub-full > [slot="actions"]:not(:has([data-rel$="sample"]:first-child)) > *
     }
     a {
         color: inherit;
-        text-decoration: none;
+        text-decoration: var(--catalog-link-decoration, none);
     }
     h1 a:before {
         content: "";
         display: block;
         position: absolute;
         inset: 0;
+    }
+    h1 a:focus-visible:before {
+        outline: var(--catalog-focus-width, 0px) solid currentColor;
+        outline-offset: -2px;
     }
     h1 {
         font-size: inherit;
@@ -522,10 +545,10 @@ opds-pub-full > [slot="actions"]:not(:has([data-rel$="sample"]:first-child)) > *
     #count {
         font-variant-numeric: tabular-nums;
         font-size: smaller;
-        color: graytext;
+        color: var(--catalog-secondary-ink, graytext);
     }
     span {
-        color: graytext;
+        color: var(--catalog-secondary-ink, graytext);
     }
     </style>
     <h1><a></a></h1>
@@ -576,7 +599,7 @@ opds-pub-full > [slot="actions"]:not(:has([data-rel$="sample"]:first-child)) > *
     }
     a {
         color: inherit;
-        text-decoration: none;
+        text-decoration: var(--catalog-link-decoration, none);
         text-underline-offset: .2em;
     }
     a:hover {
@@ -590,7 +613,7 @@ opds-pub-full > [slot="actions"]:not(:has([data-rel$="sample"]:first-child)) > *
         border-radius: 4px;
     }
     h1 a:focus-visible:before {
-        outline: 2px solid highlight;
+        outline: 2px solid var(--catalog-focus-color, highlight);
     }
     </style>
     <slot name="image"></slot>

@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm62~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Forward native high contrast to catalogs and repair generic book download names.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 06:26:26 +0200
+
 foliate (4.~really3.3.0-1+kpm61~rc1~ubuntu24.04) noble; urgency=medium
 
   * Escape annotation HTML export metadata and validate highlight colors.

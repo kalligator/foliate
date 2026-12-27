@@ -583,6 +583,48 @@ GObject.registerClass({
     }
 })
 
+// Use a real book type to repair generic proxy suggestions, not arbitrary URLs
+// or an untrusted catalog's claim when the server actually returns HTML.
+const opdsBookExtensions = new Map([
+    ['application/epub+zip', 'epub'],
+    ['application/pdf', 'pdf'],
+    ['application/x-mobipocket-ebook', 'mobi'],
+    ['application/vnd.amazon.mobi8-ebook', 'azw3'],
+    ['application/x-mobi8-ebook', 'azw3'],
+    ['application/x-fictionbook+xml', 'fb2'],
+    ['application/x-zip-compressed-fb2', 'fb2.zip'],
+    ['application/vnd.comicbook+zip', 'cbz'],
+])
+const bookFilenameExtension = /\.(?:epub|pdf|mobi|azw3?|fb2(?:\.zip)?|cbz)$/i
+const mediaTypeName = value => typeof value === 'string'
+    ? value.split(';', 1)[0].trim().toLowerCase() : ''
+const safeBookTitle = value => {
+    if (typeof value !== 'string') return ''
+    const title = value.slice(0, 512).normalize('NFC')
+        .replace(/[\\/:*?"<>|\p{Cc}\u202a-\u202e\u2066-\u2069]/gu, ' ')
+        .replace(/\s+/g, ' ').replace(/^[. ]+|[. ]+$/g, '')
+        .replace(bookFilenameExtension, '')
+    // Bound UTF-8 bytes, not just characters, to leave space for the suffix.
+    let result = '', bytes = 0
+    const encoder = new TextEncoder()
+    for (const char of title) {
+        bytes += encoder.encode(char).length
+        if (bytes > 200) break
+        result += char
+    }
+    return result.replace(/[. ]+$/g, '')
+}
+const opdsDownloadFilename = (suggestedName, title, declaredType, responseType) => {
+    const name = suggestedName || 'download'
+    if (bookFilenameExtension.test(name)) return name
+    const type = mediaTypeName(responseType)
+    const extension = opdsBookExtensions.get(type)
+        ?? (type === 'application/octet-stream' || !type
+            ? opdsBookExtensions.get(mediaTypeName(declaredType)) : undefined)
+    if (!extension) return name
+    return `${safeBookTitle(title) || 'download'}.${extension}`
+}
+
 GObject.registerClass({
     GTypeName: 'FoliateOPDSView',
     Signals: {
@@ -592,6 +634,7 @@ GObject.registerClass({
 }, class extends Adw.Bin {
     #downloads = new Map()
     #state
+    #highContrastSignal = 0
     constructor(params) {
         super(params)
         this.actionGroup = utils.addMethods(this, {
@@ -616,6 +659,12 @@ GObject.registerClass({
                 user_agent: pkg.userAgent,
             }),
         })
+        const manager = Adw.StyleManager.get_default()
+        const syncContrast = () => {
+            if (!webView.isDisposed) webView.run(`document.documentElement?.classList.toggle('high-contrast', ${manager.high_contrast})`)
+                .catch(e => { if (!webView.isDisposed) console.debug(e) })
+        }
+        this.#highContrastSignal = manager.connect('notify::high-contrast', syncContrast)
         const initFuncs = [
             webView.provide('formatNumber', format.number),
             webView.provide('formatMime', format.mime),
@@ -630,6 +679,7 @@ GObject.registerClass({
             'context-menu': () => false,
             'load-changed': (webView, event) => {
                 if (event === WebKit.LoadEvent.FINISHED) {
+                    syncContrast()
                     const lang = format.locales[0].baseName
                     webView.run(`globalThis.uiText = ${JSON.stringify(uiText)}
                     document.documentElement.lang = "${lang}"
@@ -708,7 +758,7 @@ GObject.registerClass({
     search() {
         if (this.#state?.search) this.load(this.#state.search, true)
     }
-    download({ href, token }) {
+    download({ href, token, bookTitle, mediaType }) {
         const webView = this.child
         let scheme
         try { scheme = GLib.Uri.parse(href, GLib.UriFlags.NONE).get_scheme()?.toLowerCase() }
@@ -723,7 +773,9 @@ GObject.registerClass({
         new Promise((resolve, reject) => {
             let file
             const download = utils.connect(webView.download_uri(href), {
-                'decide-destination': (download, initial_name) => {
+                'decide-destination': (download, suggestedName) => {
+                    const initial_name = opdsDownloadFilename(suggestedName, bookTitle, mediaType,
+                        download.get_response()?.get_mime_type())
                     new Gtk.FileDialog({ initial_name })
                         .save(this.root, null, (dialog, res) => {
                             try {
@@ -762,6 +814,10 @@ GObject.registerClass({
             })
     }
     vfunc_unroot() {
+        if (this.#highContrastSignal) {
+            Adw.StyleManager.get_default().disconnect(this.#highContrastSignal)
+            this.#highContrastSignal = 0
+        }
         const view = this.child
         this.child = null
         view?.disposeView()
