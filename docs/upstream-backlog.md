@@ -305,3 +305,12 @@ Upstream #64 proposes document-level script CSP in addition to the required pare
 This is defense in depth, not a standalone content sandbox and not evidence of a native Foliate vulnerability. Native host and iframe sandbox unchanged; parent CSP remains mandatory and README warning retained. Raw SVG fixed-layout, nested documents, other formats and external resource requests are not comprehensively contained by this policy. No real user book or remote network canary; no theme changes.
 
 Renderer 514b834c444f5fc5a7f2f766124737eba2e1a52c. Package SHA256 d0b3170cc8d42c407f5b739b39a35c51a0f24b9ecd1d7c63b7ff98503144bdb6.
+
+
+## Unlisted raster images and responsive media queries (renderer #15 and #157, kpm41)
+
+Upstream #15 acknowledges other readers accept images omitted from the OPF manifest. Original synthetic ZIP EPUB and in-memory FileEntry directory fixtures reproduced missing images, native baseline 12/22 vs candidate 22/22. Only image-context references (img, poster, srcset and CSS URL) to known PNG/JPEG/GIF/WebP types may fall back, with exact unique file-presence capability from the archive/directory map, matching raster signatures, normalized in-book paths, and existing load-policy event. External paths, root escapes, encoded traversal, whitespace-prefix traversal, mismatched signatures, duplicates, unlisted SVG, missing entries and object references do not activate fallback. Ordinary listed-resource path remains unchanged; no implicit filesystem/network lookup or new script/document loading. Real raster rendering, CSS background, sibling directories, spaces, return to chapter and directory file map verified. Full 298/298 assertions and prior focused suites pass.
+
+For #157, original synthetic long chapter reproduces the responsive author CSS defect: 700px reading viewport but 28644px expanded iframe makes min-width 1000px true and applies 100px instead of 8px padding. At 600px after resize the iframe still reports 28458px. Continuous flow correctly responds to 600px/1100px reading viewports. No direct fix: paginated iframe expansion is essential to current layout, and blanket rewriting media queries could change arbitrary publisher CSS across layout, vertical/RTL, nested conditions and imports. Observational reproduction retained as tests/noble-responsive-media.html; original commercial source not accessed. No theme changes.
+
+Renderer 7c9ca70a4f633224621a523d7d134e61e76ee69a. Package SHA256 a886ff753def0c7dfd7aa841196d8cfd292e11e32ffaf0db2d309c6e1b59ef18.

@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm41~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Recover omitted raster image entries in EPUB archives and directories.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 03:03:51 +0200
+
 foliate (4.~really3.3.0-1+kpm40~rc1~ubuntu24.04) noble; urgency=medium
 
   * Add defense-in-depth script policy to EPUB HTML documents.
