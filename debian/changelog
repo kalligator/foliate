@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm68~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Skip generic XML media tags without an inline CSS API to avoid a section-load freeze.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 11:50:52 +0200
+
 foliate (4.~really3.3.0-1+kpm67~rc1~ubuntu24.04) noble; urgency=medium
 
   * Respect vertical left-to-right block progression in continuous reader mode.
