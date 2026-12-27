@@ -397,8 +397,8 @@ GObject.registerClass({
             serif_font_family: getFamily(font.serif),
             sans_serif_font_family: getFamily(font.sans_serif),
             monospace_font_family: getFamily(font.monospace),
-            default_font_family: getFamily(font.default === 1
-                ? font.sans_serif : font.serif),
+            default_font_family: getFamily([font.serif, font.sans_serif, font.monospace][font.default]
+                ?? font.serif),
             default_font_size: font.default_size,
             // TODO: disable this for fixed-layout
             minimum_font_size: font.minimum_size,
@@ -422,6 +422,7 @@ GObject.registerClass({
                 invert: view.invert,
                 theme: view.invert ? invertTheme(theme) : theme,
                 overrideFont: view.override_font,
+                defaultMonospace: font.default === 2 ? font.default_size : null,
                 // Pass the app's scheme. WebKit's prefers-color-scheme is reversed.
                 dark: Adw.StyleManager.get_default().dark,
                 // 0 means don't override; otherwise 1-9 maps to 100-900

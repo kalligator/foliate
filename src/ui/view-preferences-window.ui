@@ -46,6 +46,7 @@
                   <items>
                     <item translatable="yes">Serif</item>
                     <item translatable="yes">Sans-serif</item>
+                    <item translatable="yes">Monospace Font</item>
                   </items>
                 </object>
               </property>

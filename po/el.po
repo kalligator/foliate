@@ -1560,3 +1560,7 @@ msgstr "Προηγούμενη παράγραφος"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "Επόμενη παράγραφος"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "Σειρά"

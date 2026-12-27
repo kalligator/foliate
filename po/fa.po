@@ -1541,3 +1541,7 @@ msgstr "پاراگراف قبلی"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "پاراگراف بعدی"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "مجموعه"

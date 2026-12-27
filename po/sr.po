@@ -1538,3 +1538,7 @@ msgstr "Претходни пасус"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "Следећи пасус"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "Серија"

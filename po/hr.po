@@ -1542,3 +1542,7 @@ msgstr "Prethodni odlomak"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "Sljedeći odlomak"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "Serija"

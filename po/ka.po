@@ -1529,3 +1529,7 @@ msgstr "წინა აბზაცი"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "შემდეგი აბზაცი"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "სერია"

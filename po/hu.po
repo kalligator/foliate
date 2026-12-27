@@ -1534,3 +1534,7 @@ msgstr "Előző bekezdés"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "Következő bekezdés"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "Sorozat"

@@ -1523,3 +1523,7 @@ msgstr "Đoạn trước"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "Đoạn tiếp theo"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "Bộ sách"

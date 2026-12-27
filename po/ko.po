@@ -1564,3 +1564,7 @@ msgstr "이전 문단"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "다음 문단"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "시리즈"

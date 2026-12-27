@@ -1574,3 +1574,7 @@ msgstr "पिछला अनुच्छेद"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "अगला अनुच्छेद"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "शृंखला"

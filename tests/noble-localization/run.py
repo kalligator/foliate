@@ -2,7 +2,7 @@
 """Validate built message catalogs, including currently shipped menu labels."""
 import gettext, pathlib, subprocess, sys, tempfile
 pkg=pathlib.Path(sys.argv[1]).resolve(); repo=pathlib.Path(__file__).resolve().parents[2]
-labels=['Show Selection Popup','Play/Pause Narration','Stop Narration','Previous paragraph','Next paragraph','Speech engine','Right-click to reset','Show Reading Marker','Keep Screen Awake When Maximized']
+labels=['Show Selection Popup','Play/Pause Narration','Stop Narration','Previous paragraph','Next paragraph','Speech engine','Right-click to reset','Show Reading Marker','Keep Screen Awake When Maximized','Series']
 with tempfile.TemporaryDirectory() as d:
  subprocess.run(['dpkg-deb','-x',str(pkg),d],check=True)
  for p in sorted((repo/'po').glob('*.po')):

@@ -1572,3 +1572,7 @@ msgstr "上一段"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "下一段"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "系列"

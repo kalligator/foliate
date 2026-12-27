@@ -1572,3 +1572,7 @@ msgstr "הפסקה הקודמת"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "הפסקה הבאה"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "סדרה"

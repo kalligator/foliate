@@ -1582,3 +1582,7 @@ msgstr "Předchozí odstavec"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "Další odstavec"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "Edice"

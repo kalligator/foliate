@@ -1490,3 +1490,7 @@ msgstr ""
 #: src/themes.js:95
 msgid "Graphite"
 msgstr ""
+
+#: src/book-info.js
+msgid "Series"
+msgstr ""

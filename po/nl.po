@@ -1572,3 +1572,7 @@ msgstr "Vorige alinea"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "Volgende alinea"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "Reeks"

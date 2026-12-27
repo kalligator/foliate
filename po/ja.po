@@ -1521,3 +1521,7 @@ msgstr "前の段落"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "次の段落"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "シリーズ"

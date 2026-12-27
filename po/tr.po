@@ -1529,3 +1529,7 @@ msgstr "Önceki paragraf"
 #: src/ui/navbar.ui src/ui/tts-box.ui
 msgid "Next paragraph"
 msgstr "Sonraki paragraf"
+
+#: src/book-info.js
+msgid "Series"
+msgstr "Seri"

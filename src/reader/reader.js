@@ -118,7 +118,7 @@ const markImageComposites = doc => {
 
 const getCSS = ({
     lineHeight, justify, hyphenate, invert, theme, overrideFont, fontWeight, userStylesheet,
-    mediaActiveClass, dark,
+    mediaActiveClass, dark, defaultMonospace,
 }) => {
     const forced = dark === true ? 'dark' : dark === false ? 'light' : null
     return [`
@@ -169,6 +169,9 @@ const getCSS = ({
             display: none;
         }
     }
+    /* The standard-family WebKit setting does not reliably establish the
+       CSS monospace generic. Keep this default before publisher styles. */
+    ${Number.isFinite(defaultMonospace) ? `:where(html) { font-family: monospace; font-size: ${defaultMonospace}px; }` : ''}
     html {
         line-height: ${lineHeight};
         hanging-punctuation: allow-end last;
@@ -250,6 +253,7 @@ const getCSS = ({
     }
     ${overrideFont ? `
         * { font-family: revert !important }
+        ${Number.isFinite(defaultMonospace) ? `html, body { font-family: monospace !important }` : ''}
         body :is(p, li, blockquote, dd):not(:is(header, hgroup, figure, table, pre) *) {
             line-height: ${lineHeight} !important;
         }

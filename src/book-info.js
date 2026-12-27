@@ -19,6 +19,13 @@ const formatContributors = contributors => Array.isArray(contributors)
     : typeof contributors === 'string' ? contributors
     : formatLanguageMap(contributors?.name)
 
+const formatSeries = series => format.list([series ?? []].flat().map(item => {
+    const name = typeof item === 'string' ? item : formatLanguageMap(item?.name)
+    if (!name) return ''
+    const position = typeof item === 'object' ? item?.position : null
+    return position == null || position === '' ? name : `${name} (${position})`
+}).filter(Boolean))
+
 export const formatAuthors = metadata => metadata?.author
     ? formatContributors(metadata.author)
     : metadata?.creator // compat with previous versions
@@ -130,6 +137,7 @@ const makeBookInfoBox = (metadata, pixbuf) => {
     box.append(flowbox)
 
     for (const [title, value] of [
+        [_('Series'), formatSeries(metadata.belongsTo?.series)],
         [_('Publisher'), formatContributors(metadata.publisher)],
         // Translators: This is the heading for the publication date.
         [_('Published'), format.date(metadata.published)],
