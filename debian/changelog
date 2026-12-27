@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm53~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Open and focus library search by Control+F, direct typing, and Escape.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 04:55:29 +0200
+
 foliate (4.~really3.3.0-1+kpm52~rc1~ubuntu24.04) noble; urgency=medium
 
   * Zoom the reader with Control plus a physical vertical mouse wheel detent.

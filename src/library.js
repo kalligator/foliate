@@ -1012,6 +1012,16 @@ export const Library = GObject.registerClass({
         books.loadMore(10)
 
         this._search_bar.connect_entry(this._search_entry)
+        // Type-to-search is scoped to the library content, not remote catalogs.
+        this._search_bar.set_key_capture_widget(this._library_toolbar_view)
+        this.add_controller(utils.addShortcuts({
+            '<ctrl>f': () => {
+                if (this._main_stack.visible_child !== this._library_toolbar_view) return false
+                this._search_bar.search_mode_enabled = true
+                this._search_entry.grab_focus()
+                return true
+            },
+        }, new Gtk.ShortcutController({ scope: Gtk.ShortcutScope.MANAGED })))
         this._search_entry.connect('search-changed', entry =>
             this._books_view.search(entry.text))
 

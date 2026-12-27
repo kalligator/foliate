@@ -51,6 +51,12 @@
         <property name="title" translatable="yes">General</property>
         <child>
           <object class="GtkShortcutsShortcut">
+            <property name="accelerator">&lt;ctrl&gt;f</property>
+            <property name="title" translatable="yes">Search library…</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkShortcutsShortcut">
             <property name="accelerator">F1</property>
             <property name="title" translatable="yes">Show App Information</property>
           </object>
