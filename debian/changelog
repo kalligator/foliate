@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm67~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Respect vertical left-to-right block progression in continuous reader mode.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 11:43:48 +0200
+
 foliate (4.~really3.3.0-1+kpm66~rc1~ubuntu24.04) noble; urgency=medium
 
   * Validate malformed PDF outline destinations without aborting a readable document.
