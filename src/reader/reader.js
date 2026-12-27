@@ -85,6 +85,37 @@ const whenDark = (forced, body) => forced == null
     ? `@media (prefers-color-scheme: dark) {${body}}`
     : forced === 'dark' ? body : ''
 
+// Image-backed artwork sometimes carries a transparent, absolutely
+// positioned OCR layer. A universal paper/ink override would cover the image
+// and make its invisible text visible. Identify this composite before adding
+// our user stylesheet, while computed styles still come from the publisher.
+const imageCompositeAttribute = 'data-foliate-image-composite'
+const imageCompositeSelector = `[${imageCompositeAttribute}]`
+const outsideImageComposite = `:not(${imageCompositeSelector}, ${imageCompositeSelector} *)`
+const markImageComposites = doc => {
+    if (!doc.body || !doc.defaultView) return
+    // Do not trust an attribute that might have been supplied by the book.
+    for (const el of doc.querySelectorAll(imageCompositeSelector))
+        el.removeAttribute(imageCompositeAttribute)
+    const style = el => doc.defaultView.getComputedStyle(el)
+    const transparent = color => color === 'transparent'
+        || /^rgba\(.*,[ ]*0(?:\.0+)?\)$/.test(color)
+    for (const el of doc.body.querySelectorAll('div, section, figure, article')) {
+        const { position, backgroundImage } = style(el)
+        // EPUB image resources are resolved to in-book Blob URLs. Do not
+        // exempt unrelated external images, gradients, or plain prose.
+        if (!['relative', 'absolute'].includes(position)
+            || !backgroundImage.startsWith('url("blob:')) continue
+        for (const child of el.querySelectorAll('span, a, div')) {
+            if (!child.textContent.trim()) continue
+            const css = style(child)
+            if (css.position !== 'absolute' || !transparent(css.color)) continue
+            el.setAttribute(imageCompositeAttribute, '')
+            break
+        }
+    }
+}
+
 const getCSS = ({
     lineHeight, justify, hyphenate, invert, theme, overrideFont, fontWeight, userStylesheet,
     mediaActiveClass, dark,
@@ -169,15 +200,15 @@ const getCSS = ({
         html, body {
             color: ${theme.light.fg} !important;
         }
-        body * {
+        body *${outsideImageComposite} {
             color: inherit !important;
             border-color: currentColor !important;
             background-color: ${theme.light.bg} !important;
         }
-        a:any-link {
+        a:any-link${outsideImageComposite} {
             color: ${theme.light.link} !important;
         }
-        svg, img {
+        svg${outsideImageComposite}, img${outsideImageComposite} {
             background-color: transparent !important;
             mix-blend-mode: multiply;
         }
@@ -193,12 +224,12 @@ const getCSS = ({
             color: ${theme.dark.fg} !important;
             background-color: ${theme.dark.bg} !important;
         }
-        body * {
+        body *${outsideImageComposite} {
             color: inherit !important;
             border-color: currentColor !important;
             background-color: ${theme.dark.bg} !important;
         }
-        a:any-link {
+        a:any-link${outsideImageComposite} {
             color: ${theme.dark.link} !important;
         }
         .${CSS.escape(mediaActiveClass)}, .${CSS.escape(mediaActiveClass)} * {
@@ -532,6 +563,7 @@ class Reader {
         this.view = document.createElement('foliate-view')
         this.#handleEvents()
         await this.view.open(this.book)
+        this.view.renderer.addEventListener('before-style', e => markImageComposites(e.detail.doc))
         document.body.append(this.view)
         this.sectionFractions = this.view.getSectionFractions()
     }

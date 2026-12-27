@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm47~rc1~ubuntu24.04) noble; urgency=medium
+
+  * Preserve image-backed positioned OCR artwork under forced reader styles.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Sun, 27 Dec 2026 04:01:29 +0200
+
 foliate (4.~really3.3.0-1+kpm46~rc1~ubuntu24.04) noble; urgency=medium
 
   * Re-render PDF raster layers after a settled visual viewport pinch.
