@@ -4,6 +4,17 @@
 html, body {
     color-scheme: light dark;
     font: menu;
+    color: var(--popup-fg, CanvasText);
+    background-color: var(--popup-bg, Canvas);
+}
+:root[data-appearance="light"] {
+    color-scheme: light;
+}
+:root[data-appearance="dark"] {
+    color-scheme: dark;
+}
+body {
+    color-scheme: inherit;
 }
 h1 {
     font-size: larger;
@@ -12,14 +23,21 @@ h2 {
     font-size: smaller;
 }
 a:any-link {
-    color: highlight;
+    color: #1558ab;
+    color: light-dark(#1558ab, #a8cdff);
+}
+:root[data-appearance="dark"] a:any-link {
+    color: #a8cdff;
+}
+:root[data-appearance="light"] a:any-link {
+    color: #1558ab;
 }
 ul, ol {
     padding-inline-start: 2em;
 }
 footer {
     font-size: smaller;
-    opacity: .6;
+    color: color-mix(in srgb, currentColor 85%, var(--popup-bg, Canvas));
 }
 :is([data-state="loading"], [data-state="error"]) footer {
     display: none;
@@ -36,4 +54,9 @@ footer {
     text-align: center;
     justify-content: center;
     align-items: center;
+}
+
+dialog {
+    color: var(--popup-fg, CanvasText);
+    background-color: var(--popup-bg, Canvas);
 }

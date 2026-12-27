@@ -1,4 +1,5 @@
 import Gtk from 'gi://Gtk'
+import Adw from 'gi://Adw'
 import Gio from 'gi://Gio'
 import GObject from 'gi://GObject'
 import WebKit from 'gi://WebKit'
@@ -80,6 +81,7 @@ const SelectionToolPopover = GObject.registerClass({
         'translate-target-language': 'string',
     }),
 }, class extends Gtk.Popover {
+    #schemeSignal = 0
     #webView = utils.connect(new WebView({
         settings: new WebKit.Settings({
             enable_write_console_messages_to_stdout: true,
@@ -112,13 +114,59 @@ const SelectionToolPopover = GObject.registerClass({
         })
         this.child = this.#webView
         this.#webView.set_background_color(new Gdk.RGBA())
+        this.connect('map', () => {
+            const style = Adw.StyleManager.get_default()
+            if (!this.#schemeSignal) this.#schemeSignal = style.connect('notify::dark', () => {
+                // Adwaita colors may settle on the next frame after the signal.
+                utils.wait(32).then(() => {
+                    if (this.get_mapped()) return this.#syncAppearance()
+                }).catch(e => console.error(e))
+            })
+            this.#syncAppearance().catch(e => console.error(e))
+        })
+        this.connect('unmap', () => this.#disconnectAppearance())
         this.#webView.registerHandler('settings', payload => {
             if (payload.key === 'translate-target-language')
                 this.translate_target_language = payload.value
         })
     }
+    #syncAppearance() {
+        const appearance = Adw.StyleManager.get_default().dark ? 'dark' : 'light'
+        let colors = {}
+        for (const [name, property] of [
+            ['popover_bg_color', '--popup-bg'], ['popover_fg_color', '--popup-fg'],
+        ]) {
+            const [ok, color] = this.get_style_context().lookup_color(name)
+            if (ok && (property !== '--popup-bg' || color.alpha === 1)) colors[property] = color.to_string()
+        }
+        if (Object.keys(colors).length !== 2) colors = {}
+        // Use the real GTK popover colors when available. Canvas/CanvasText
+        // remain an explicit paired fallback when the native names are absent.
+        return this.#webView.run(`(() => {
+            const root = document.documentElement
+            if (!root) return
+            root.dataset.appearance = ${JSON.stringify(appearance)}
+            const colors = ${JSON.stringify(colors)}
+            for (const property of ['--popup-bg', '--popup-fg']) {
+                const value = colors[property]
+                if (value) root.style.setProperty(property, value)
+                else root.style.removeProperty(property)
+            }
+        })()`)
+    }
+    #disconnectAppearance() {
+        if (this.#schemeSignal) {
+            Adw.StyleManager.get_default().disconnect(this.#schemeSignal)
+            this.#schemeSignal = 0
+        }
+    }
+    vfunc_unroot() {
+        this.#disconnectAppearance()
+        super.vfunc_unroot()
+    }
     loadTool(tool, init) {
         this.#webView.loadURI(tool.uri)
+            .then(() => this.#syncAppearance())
             .then(() => this.#webView.opacity = 1)
             .then(() => this.#webView.exec('init', init))
             .catch(e => console.error(e))
