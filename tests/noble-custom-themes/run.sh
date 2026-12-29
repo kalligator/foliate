@@ -3,9 +3,12 @@ set -euo pipefail
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
 d=$(mktemp -d); trap 'rm -rf -- "$d"' EXIT
-export GTK_A11Y=none GSETTINGS_BACKEND=keyfile
+export GTK_A11Y=none NO_AT_BRIDGE=1 GSETTINGS_BACKEND=keyfile
 app=com.github.johnfactotum.Foliate
-run(){ XDG_CONFIG_HOME="$1" xvfb-run -a gjs-console -m "$here/probe.js" "$root/src/themes.js" "$2"; }
+run(){
+    runtime=$(mktemp -d "$d/runtime.XXXXXX"); chmod 700 "$runtime"
+    XDG_RUNTIME_DIR="$runtime" XDG_CONFIG_HOME="$1" xvfb-run -a dbus-run-session -- gjs-console -m "$here/probe.js" "$root/src/themes.js" "$2"
+}
 run "$d/fresh" fresh
 python3 - "$d/fresh/$app/themes/oled.json" <<'PY'
 import json,sys
