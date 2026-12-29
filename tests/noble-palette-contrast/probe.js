@@ -1,6 +1,6 @@
         await utils.wait(900)
         const manager=Adw.StyleManager.get_default()
-        const names=['default','gray','sepia','grass','cherry','sky','solarized','gruvbox','nord','rosepine','graphite']
+        const names=['default','gray','sepia','grass','cherry','sky','solarized','gruvbox','nord','rosepine','graphite','oled.json']
         let count=0
         for(const theme of names){
             this._view.viewSettings.theme=theme
@@ -49,5 +49,5 @@
         if(JSON.stringify(buttons.map(b=>b.action_target?.deep_unpack()))!==JSON.stringify(names))throw Error('Native selector palette list mismatch')
         console.log('NATIVE_PALETTE_SELECTOR '+buttons.length)
         prefs.close()
-        console.log('CONTRAST_COMPLETE '+count+'/33')
+        console.log('CONTRAST_COMPLETE '+count+'/36')
         Gio.Application.get_default().quit()

@@ -20,5 +20,5 @@ cat > "$d/bus.conf" <<EOF
 EOF
 export XDG_DATA_HOME="$d/data" XDG_CONFIG_HOME="$d/config" XDG_CACHE_HOME="$d/cache" XDG_RUNTIME_DIR="$d/runtime" GSETTINGS_SCHEMA_DIR="$d/root/usr/share/glib-2.0/schemas" GSETTINGS_BACKEND=keyfile GIO_USE_VFS=local GTK_USE_PORTAL=0 GTK_A11Y=none ADW_DISABLE_PORTAL=1 GDK_DEBUG=no-portals LANG=C.UTF-8 SPEECHD_ADDRESS="unix_socket:$d/no-speech.sock" SPEECHD_CMD=/bin/true
 xvfb-run -a dbus-run-session --config-file="$d/bus.conf" -- timeout 90s gjs-console -m "$d/launch.js" "$d/long.epub" > "$d/app.log" 2>&1 || { cat "$d/app.log"; exit 1; }
-cat "$d/app.log"; grep -q "CONTRAST_COMPLETE 33/33" "$d/app.log"; grep -q NATIVE_PALETTE_SELECTOR "$d/app.log"
+cat "$d/app.log"; grep -q "CONTRAST_COMPLETE 36/36" "$d/app.log"; grep -q NATIVE_PALETTE_SELECTOR "$d/app.log"
 true

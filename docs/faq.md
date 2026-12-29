@@ -50,7 +50,11 @@ Themes are defined as JSON files. Here is an example theme:
 }
 ```
 
-To install themes, you need to put them in `~/.config/com.github.johnfactotum.Foliate/themes/`.
+On first launch, Foliate creates `~/.config/com.github.johnfactotum.Foliate/themes/` and an editable `oled.json` starter theme. Both appearances use a pure black background. Edit its JSON, or copy it to a new `.json` file and change the `label` and six color values. The filename is the theme's persistent identity; keep it unchanged after selecting the theme. Foliate does not overwrite your edits or recreate a deliberately removed starter file.
+
+Restart Foliate after editing or adding a theme. Open a book, open reading preferences, and choose the theme in the color selector. Your selection is saved as the global reading theme, including custom themes, so it is used for subsequent books and launches. If the file is absent or invalid, Foliate displays the ordinary default palette; restoring the same filename restores the saved selection. Invalid files are skipped with a diagnostic in the terminal.
+
+You can also select the starter directly with `gsettings set com.github.johnfactotum.Foliate.viewer.view theme 'oled.json'` on a native package. Use the actual filename, including `.json`, not the display label.
 
 When using Flatpak, the files should be placed in `~/.var/app/com.github.johnfactotum.Foliate/config/com.github.johnfactotum.Foliate/themes/`.
 

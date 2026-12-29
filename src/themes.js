@@ -1,4 +1,6 @@
 import Gtk from 'gi://Gtk'
+import Gdk from 'gi://Gdk'
+import Gio from 'gi://Gio'
 import GLib from 'gi://GLib'
 import { gettext as _ } from 'gettext'
 import * as utils from './utils.js'
@@ -63,26 +65,64 @@ export const themes = [
     },
 ]
 
-for (const { file, name } of utils.listDir(pkg.configpath('themes'))) try {
-    if (!/\.json$/.test(name)) continue
-    const theme = utils.readJSONFile(file)
-    themes.push({
-        name,
-        label: theme.label ?? name.replace(/\.json$/, ''),
-        light: {
-            fg: theme.light.fg,
-            bg: theme.light.bg,
-            link: theme.light.link,
-        },
-        dark: {
-            fg: theme.dark.fg,
-            bg: theme.dark.bg,
-            link: theme.dark.link,
-        },
-    })
-} catch (e) {
-    console.error(e)
+// A package install has no safe way to modify every user's home directory.
+// Seed an editable example on the first launch in each XDG config profile.
+const starterTheme = {
+    label: 'OLED',
+    light: { fg: '#d4d4d4', bg: '#000000', link: '#80cfff' },
+    dark: { fg: '#d4d4d4', bg: '#000000', link: '#80cfff' },
 }
+const themeDir = pkg.configpath('themes')
+const writeNewFile = (file, contents) => {
+    let stream
+    try { stream = file.create(Gio.FileCreateFlags.PRIVATE, null) }
+    catch (e) {
+        if (e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.EXISTS)) return
+        throw e
+    }
+    try { stream.write_all(new TextEncoder().encode(contents), null) }
+    finally { stream.close(null) }
+}
+try {
+    if (GLib.mkdir_with_parents(themeDir, 0o700) !== 0)
+        throw Error('Cannot create custom themes directory')
+    const dir = Gio.File.new_for_path(themeDir)
+    const marker = dir.get_child('.starter-v1')
+    if (!marker.query_exists(null)) {
+        // Exclusive creation protects both an existing OLED file and a second
+        // simultaneous launch. The marker respects deliberate later deletion.
+        writeNewFile(dir.get_child('oled.json'), JSON.stringify(starterTheme, null, 4) + '\n')
+        writeNewFile(marker, '')
+    }
+} catch (e) { console.warn(`Custom themes: ${e.message}`) }
+
+const parsePalette = palette => Object.fromEntries(['fg', 'bg', 'link'].map(role => {
+    const value = palette?.[role]
+    const rgba = new Gdk.RGBA()
+    if (typeof value !== 'string' || !rgba.parse(value))
+        throw Error(`Invalid or missing ${role} color`)
+    // Canonical CSS output prevents malformed input contaminating the shared
+    // stylesheet and preserves valid color names and functional notation.
+    const hex = [rgba.red, rgba.green, rgba.blue].map(v =>
+        Math.round(v * 255).toString(16).padStart(2, '0')).join('')
+    return [role, rgba.alpha === 1 ? `#${hex}` : rgba.to_string()]
+}))
+try {
+    for (const { file, name } of utils.listDir(themeDir)) try {
+        if (!/\.json$/.test(name)) continue
+        const theme = utils.readJSONFile(file)
+        if (!theme || typeof theme !== 'object' || Array.isArray(theme))
+            throw Error('Expected a theme object')
+        if (theme.label != null && typeof theme.label !== 'string')
+            throw Error('Theme label must be a string')
+        themes.push({
+            name,
+            label: theme.label?.trim() || name.replace(/\.json$/, ''),
+            light: parsePalette(theme.light),
+            dark: parsePalette(theme.dark),
+        })
+    } catch (e) { console.warn(`Custom theme ${name}: ${e.message}`) }
+} catch (e) { console.warn(`Custom themes: ${e.message}`) }
 
 // Keep the familiar red reading marker distinct from each page surface.
 const relativeLuminance = rgb => {
