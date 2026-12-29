@@ -37,7 +37,7 @@ python3 - "$out" <<'PY'
 from pathlib import Path
 import re,sys
 out=Path(sys.argv[1])
-checks={'full': [('SRCSET_FULL_COMPLETE',300),('NAMESPACE_IMAGE_COMPLETE',8),('RESOURCE_URL_COMPLETE',13),('TYPO_SEARCH_COMPLETE',44),('BOOK_BOUNDARY_COMPLETE',5)],
+checks={'full': [('SRCSET_FULL_COMPLETE',300),('NAMESPACE_IMAGE_COMPLETE',8),('RESOURCE_URL_COMPLETE',13),('TYPO_SEARCH_COMPLETE',44),('BOOK_BOUNDARY_COMPLETE',5),('ADAPTIVE_COLUMN_COMPLETE',15)],
 'opds':[('OPDS_PUBLICATIONS_COMPLETE',14)],'series':[('SERIES_METADATA_COMPLETE',12)],'fitzoom':[('FIXED_FIT_ZOOM_COMPLETE',12)],'pdfcap':[('PINCH_COMPLETE',17)]}
 for label,markers in checks.items():
  s=(out/f'renderer-{label}.log').read_text()
@@ -87,6 +87,7 @@ bash tests/noble-palette-contrast/run.sh "$pkg" | tee "$out/palette-contrast.log
 python3 tests/noble-palette-contrast/verify-promotion.py "$pkg" "$out/palette-contrast.log" | tee "$out/palette-token-match.log"
 bash tests/noble-webkit-auditing/run.sh | tee "$out/webkit-auditing.log"
 bash tests/noble-system-appearance/run.sh "$pkg" | tee "$out/system-appearance.log"
+bash tests/noble-adaptive-columns/run.sh "$pkg" | tee "$out/adaptive-columns-native.log"
 bash tests/noble-sidebar-palette/run.sh "$pkg" | tee "$out/sidebar-palette.log"
 bash tests/noble-reader-wheel/run.sh "$pkg" | tee "$out/reader-wheel.log"
 bash tests/noble-opds-description/run.sh "$pkg" | tee "$out/opds-description.log"

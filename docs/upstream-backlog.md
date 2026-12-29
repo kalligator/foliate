@@ -672,3 +672,17 @@ The full native synthetic evidence suite passes: established 449 renderer assert
 ## Native maintenance evidence sweep (2026-12-29, kpm85)
 
 The new open upstream report [#1761](https://github.com/johnfactotum/foliate/issues/1761) concerns blank OPDS annotations specifically in Flatpak 3.3.0. Exact native Noble kpm85 synthetic local OPDS 1.2 HTML content, plain summary, and OPDS 2 JSON publication description all render visibly in the original sandboxed blob iframe (heights 113.16px, 18px and 47.31px); no attempted image request or script sentinel executes. Actual native screenshots and content checks pass. The original reporter's Flatpak/WebKit configuration is unverified; no speculative iframe/CSP relaxation or application code change. Added a public synthetic native regression to preserve the safe behavior. Current native discrete Ctrl+wheel suite also passes all nine checks; #1575 ledger now reflects that existing fix, and the OLED starter/voice picker entries reflect current shipped user-approved behavior. Other pending or partial reports require additional reporter fixtures, platform/runtime reproduction, or design decisions; this is not a claim that upstream issues are closed.
+
+### Adaptive maximum columns (kpm88)
+
+Owner reported that a maximum of 3 or 4 appeared fixed on a wide EliteMini
+reader. Native baseline at 2058.625px spread, 6% gaps, max inline 760px and
+maximum 3: 760–1000px inline retained 3 × 554px columns, despite two actual
+897px columns fitting at 900px. Original upstream counts unspaced spread
+before subtracting the gap. Choose the fewest columns whose actual text
+width satisfies the maximum, capped at the configured maximum; use
+`ceil(spread / (maxInlineSize + gap))`. The user setting remains a maximum.
+This preserves the existing pixel-width semantics: font-size alone is not a
+column constraint. Explicit one/two columns, portrait and scrolled remain
+unchanged. Real native preferences and renderer regression cover 4→3→2→1,
+width/gap/resize, reading start and existing clipping/zoom gates.

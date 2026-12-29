@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm88~ubuntu24.04) noble; urgency=medium
+
+  * Calculate automatic column count from actual text width after gaps, respecting the configured maximum.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Tue, 29 Dec 2026 18:54:41 +0200
+
 foliate (4.~really3.3.0-1+kpm87~ubuntu24.04) noble; urgency=medium
 
   * Promote the owner-reviewed Elyx palette values exactly, with a frozen authoring snapshot and native token parity gate.
