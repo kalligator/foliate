@@ -16,8 +16,14 @@
         </child>
         <child>
           <object class="GtkShortcutsShortcut">
-            <property name="accelerator">n Page_Down space</property>
+            <property name="accelerator">n Page_Down</property>
             <property name="title" translatable="yes">Next Page</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkShortcutsShortcut">
+            <property name="accelerator">space</property>
+            <property name="title" translatable="yes">Play/Pause Narration or Next Page</property>
           </object>
         </child>
         <child>

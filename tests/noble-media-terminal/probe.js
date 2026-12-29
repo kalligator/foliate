@@ -14,6 +14,21 @@
         await select('BRAVO');await utils.wait(650)
         let r=await snapshot('bravo')
         check(r.box==='playing'&&r.active.join()==='b'&&r.audio.length===1,'wrong start')
+        if(stage==='candidate'){
+            const root=this.root
+            this._flap.show_sidebar=true;await utils.wait(180)
+            this._library_button.grab_focus()
+            check(root.get_focus()===this._library_button,'recorded playback library button focus')
+            const space=async()=>{
+                const [ok,,,status]=GLib.spawn_sync(null,['xdotool','key','space'],null,GLib.SpawnFlags.SEARCH_PATH,null)
+                check(ok&&status===0,'real Space key failed');await utils.wait(350)
+            }
+            await space();r=await snapshot('space-pause')
+            check(this.get_root()===root&&r.box==='paused'&&r.audio[0].paused&&r.tts==='stopped','recorded Space did not pause in book')
+            await space();r=await snapshot('space-resume')
+            check(this.get_root()===root&&r.box==='playing'&&!r.audio[0].paused&&r.tts==='stopped','recorded Space did not resume')
+        }
+
         await fire(0,'ended');await utils.wait(500);r=await snapshot('ended')
         if(stage==='baseline'){
             check(r.box==='playing'&&r.audio[0].paused&&!r.active.length,'baseline natural end mismatch')

@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm90~ubuntu24.04) noble; urgency=medium
+
+  * Make Space pause/resume active narration before default focused-button actions, without interfering with text editing or stopped page navigation.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Tue, 29 Dec 2026 19:25:57 +0200
+
 foliate (4.~really3.3.0-1+kpm89~ubuntu24.04) noble; urgency=medium
 
   * Bring the reading marker a little closer to the text in paginated columns without changing theme or selection behavior.

@@ -75,6 +75,7 @@ bash tests/noble-media-selection/run.sh "$pkg" candidate | tee "$out/media-selec
 selection_dir=$(sed -n 's/^Evidence: //p' "$out/media-selection.log")
 cp "$selection_dir/selection.png" "$out/media-selection.png"
 bash tests/noble-tts/run.sh "$pkg" | tee "$out/ssip.log"
+bash tests/noble-narration-space/run.sh "$pkg" | tee "$out/narration-space.log"
 for mode in mixed basic-only saved-basic; do
   bash tests/noble-voice-picker/run.sh "$pkg" "$mode" | tee "$out/voice-picker-$mode.log"
 done

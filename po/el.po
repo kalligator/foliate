@@ -838,6 +838,10 @@ msgstr "Προηγούμενη σελίδα"
 msgid "Next Page"
 msgstr "Επόμενη σελίδα"
 
+#: src/ui/book-help-overlay.ui
+msgid "Play/Pause Narration or Next Page"
+msgstr "Αναπαραγωγή/παύση αφήγησης ή επόμενη σελίδα"
+
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
 msgstr "Μετάβαση αριστερά"

@@ -700,3 +700,19 @@ Owner explicitly rejected a highlighting rewrite; no theme, color,
 selection, or focus change. The 24 actual before/after selection screenshot
 crops are byte-identical in pixel values; contrast audit is advisory, not
 an assertion of accessibility. Existing theme token promotion remains exact.
+
+### Space during narration (kpm90)
+
+Native baseline reproduces owner's report: during silent SSIP narration,
+the focused Back to Library button handles plain Space, disposes the book
+viewer and stops narration. Capture plain Space in BookViewer before normal
+focused-button activation only while a narration/recorded-media session is
+playing or paused; delegate to existing play/pause, consume held repeat
+until release, preserve native editable and popover controls and modified
+keys. Stopped reading-surface Space retains next page, keyboard-activated
+library/button behavior outside narration unchanged. Native actual keys
+test focused library, pause/resume, search input, webview, held key and
+stopped next page. Recorded-media actual native mock tested pause/resume
+on same cue without hidden TTS. Updated shortcut help and Greek label.
+Existing speech, localization and palette parity pass. Library GTK theme
+remains independent of reading palettes by design.

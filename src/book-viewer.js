@@ -959,6 +959,32 @@ export const BookViewer = GObject.registerClass({
             '<ctrl>p': 'view.print',
             '<alt>Home': 'win.show-library',
         }
+        // Space on a focused GtkButton (e.g. Back to Library) normally
+        // activates it before reader navigation. Give an active narration
+        // session first refusal, but do not steal input from editing controls.
+        const playbackKeys = new Gtk.EventControllerKey({
+            propagation_phase: Gtk.PropagationPhase.CAPTURE,
+        })
+        let playbackSpaceHeld = false
+        playbackKeys.connect('key-pressed', (_, keyval, _keycode, modifiers) => {
+            if (keyval !== Gdk.KEY_space || modifiers & Gtk.accelerator_get_default_mod_mask())
+                return false
+            if (playbackSpaceHeld) return true
+            const focus = this.root?.get_focus()
+            if (focus instanceof Gtk.Editable || focus instanceof Gtk.TextView
+                || focus?.get_ancestor(Gtk.Popover.$gtype)) return false
+            const boxes = [this._navbar.tts_box, this._navbar.media_overlay_box]
+            const playback = boxes.find(box => box.state === 'playing')
+                ?? boxes.find(box => box.state === 'paused')
+            if (!playback) return false
+            playbackSpaceHeld = true
+            playback.play()
+            return true
+        })
+        playbackKeys.connect('key-released', (_, keyval) => {
+            if (keyval === Gdk.KEY_space) playbackSpaceHeld = false
+        })
+        this.add_controller(playbackKeys)
         this.add_controller(utils.addShortcuts(shortcuts))
         // TODO: disable these when pinch zoomed
         // Book endpoints belong to the reading surface. GTK search and note
