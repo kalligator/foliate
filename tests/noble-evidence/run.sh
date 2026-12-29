@@ -87,4 +87,8 @@ bash tests/noble-palette-contrast/run.sh "$pkg" | tee "$out/palette-contrast.log
 bash tests/noble-webkit-auditing/run.sh | tee "$out/webkit-auditing.log"
 bash tests/noble-system-appearance/run.sh "$pkg" | tee "$out/system-appearance.log"
 bash tests/noble-sidebar-palette/run.sh "$pkg" | tee "$out/sidebar-palette.log"
+bash tests/noble-reader-wheel/run.sh "$pkg" | tee "$out/reader-wheel.log"
+bash tests/noble-opds-description/run.sh "$pkg" | tee "$out/opds-description.log"
+description_dir=$(sed -n 's/^Evidence: //p' "$out/opds-description.log")
+for picture in atom atom-summary opds-json; do cp "$description_dir/$picture.png" "$out/opds-description-$picture.png"; done
 echo 'PASS: Noble public synthetic regression suite' | tee "$out/RESULT.txt"
