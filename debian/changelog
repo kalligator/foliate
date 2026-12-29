@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm86~ubuntu24.04) noble; urgency=medium
+
+  * Anchor the first narration voice search term to the language-leading name or code; match remaining terms anywhere.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Tue, 29 Dec 2026 15:06:53 +0200
+
 foliate (4.~really3.3.0-1+kpm85~ubuntu24.04) noble; urgency=medium
 
   * Match every term in voice search, using spaces and plus signs as conjunctions, with full result counts and wrapped choices.

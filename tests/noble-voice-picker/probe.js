@@ -26,7 +26,7 @@
         this._navbar._tts_popover.popup()
         await utils.wait(180)
         assert(filter.get_mapped(), 'native voice filter visible')
-        for (const [query, expected] of [['eng york', 1], ['eng+york', 1], ['york', 2], ['eng', 2], ['', 1000]]) {
+        for (const [query, expected] of [['eng', 2], ['eng york', 1], ['eng+york', 1], [' ENG + YORK ', 1], ['york', 0], ['en-us york', 1], ['chinese eng', 2], ['chinese york eng', 1], ['eng chinese', 0], ['franc montreal', 1], ['', 1000]]) {
             filter.text = query
             assert(await waitFor(() => voices.model.get_n_items() === expected && count.label.startsWith(expected + ' / ')), `search ${query || 'clear'} => ${expected}`)
         }

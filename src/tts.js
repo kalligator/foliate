@@ -10,9 +10,13 @@ import { SpeechClient } from './neural-speech.js'
 const searchable = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
 const voiceLabel = ({ name, lang }) => lang ? `${name} (${lang})` : name
 const voiceFilter = query => {
-    // Spaces and explicit '+' are conjunctions, not an exact phrase or OR.
-    const terms = searchable(query).split(/[\s+]+/).filter(Boolean)
-    return voice => terms.every(term => searchable(voiceLabel(voice)).includes(term))
+    // First term anchors to the language-leading voice name or language code.
+    // Remaining space/plus-separated terms match anywhere, as conjunctions.
+    const [prefix, ...terms] = searchable(query).split(/[\s+]+/).filter(Boolean)
+    if (!prefix) return () => true
+    return voice => (searchable(voice.name).startsWith(prefix)
+        || searchable(voice.lang ?? '').startsWith(prefix))
+        && terms.every(term => searchable(voiceLabel(voice)).includes(term))
 }
 const voiceFactory = wrap => {
     const factory = new Gtk.SignalListItemFactory()
