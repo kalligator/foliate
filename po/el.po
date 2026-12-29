@@ -1307,6 +1307,14 @@ msgstr "Φωνή"
 msgid "Show all speech engines"
 msgstr "Εμφάνιση όλων των μηχανών ομιλίας"
 
+#: src/ui/tts-box.ui
+msgid "Filter voices"
+msgstr "Φίλτρο φωνών"
+
+#: src/ui/tts-box.ui
+msgid "Match every word (space or +)"
+msgstr "Αντιστοίχιση κάθε λέξης (κενό ή +)"
+
 #: src/ui/tts-box.ui:53
 msgid "Speed"
 msgstr "Ταχύτητα"

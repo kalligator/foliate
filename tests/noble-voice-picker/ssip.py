@@ -22,7 +22,11 @@ with c, c.makefile('rb') as f:
             c.sendall(b'200 OK\r\n' if engine in modules else b'300 INVALID\r\n')
         elif line == 'LIST SYNTHESIS_VOICES':
             if engine == 'espeak-ng':
-                rows = [(f'Variant {i:03d}', 'en') if i != 987 else ('Greek Voice 987', 'el') for i in range(1000)]
+                rows = [(f'Variant {i:03d}', 'en') for i in range(1000)]
+                rows[10] = ('English London', 'en-GB')
+                rows[11] = ('York French', 'fr')
+                rows[12] = ('English New York City with an intentionally long descriptive voice variant', 'en-US-NYC')
+                rows[987] = ('Greek Voice 987', 'el')
             elif engine == 'espeak-ng-mbrola':
                 rows = [('US1', 'en-US'), ('GR2', 'el')]
             elif engine == 'openjtalk':

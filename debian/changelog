@@ -1,3 +1,10 @@
+foliate (4.~really3.3.0-1+kpm85~ubuntu24.04) noble; urgency=medium
+
+  * Match every term in voice search, using spaces and plus signs as conjunctions, with full result counts and wrapped choices.
+  * Preserve exact voice selection while filters change.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Tue, 29 Dec 2026 14:14:00 +0200
+
 foliate (4.~really3.3.0-1+kpm84~ubuntu24.04) noble; urgency=medium
 
   * Keep advanced system engines behind an optional reveal when preferred engines exist.

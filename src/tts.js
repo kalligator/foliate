@@ -1,10 +1,32 @@
 import Gtk from 'gi://Gtk'
 import GObject from 'gi://GObject'
 import GLib from 'gi://GLib'
+import Pango from 'gi://Pango'
 import { gettext as _ } from 'gettext'
 
 import * as utils from './utils.js'
 import { SpeechClient } from './neural-speech.js'
+
+const searchable = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+const voiceLabel = ({ name, lang }) => lang ? `${name} (${lang})` : name
+const voiceFilter = query => {
+    // Spaces and explicit '+' are conjunctions, not an exact phrase or OR.
+    const terms = searchable(query).split(/[\s+]+/).filter(Boolean)
+    return voice => terms.every(term => searchable(voiceLabel(voice)).includes(term))
+}
+const voiceFactory = wrap => {
+    const factory = new Gtk.SignalListItemFactory()
+    factory.connect('setup', (_, item) => {
+        item.child = new Gtk.Label({ xalign: 0, wrap, wrap_mode: Pango.WrapMode.WORD_CHAR,
+            max_width_chars: 44, ellipsize: wrap ? Pango.EllipsizeMode.NONE : Pango.EllipsizeMode.END })
+    })
+    factory.connect('bind', (_, item) => {
+        const label = item.item?.string ?? ''
+        item.child.label = label
+        item.child.tooltip_text = label
+    })
+    return factory
+}
 
 GObject.registerClass({
     GTypeName: 'FoliateTTSBox',
@@ -34,6 +56,7 @@ GObject.registerClass({
     InternalChildren: [
         'tts-rate-scale', 'tts-pitch-scale', 'tts-voice-dropdown', 'tts-module-dropdown',
         'media-buttons', 'play-button', 'stop-button', 'show-other-engines',
+        'tts-voice-filter-box', 'tts-voice-search', 'tts-voice-count',
     ],
 }, class extends Gtk.Box {
     #ssip = new SpeechClient()
@@ -41,6 +64,8 @@ GObject.registerClass({
     #closed = false
     #state = 'stopped'
     #voices = []
+    #visibleVoices = []
+    #selectedVoice = null
     #modules = []
     #allModules = []
     #suppressModuleNotify = false
@@ -62,25 +87,31 @@ GObject.registerClass({
         this.#connectScale(this._tts_rate_scale, 'rate', this.#ssip.setRate.bind(this.#ssip))
         this.#connectScale(this._tts_pitch_scale, 'pitch', this.#ssip.setPitch.bind(this.#ssip))
         this.state = 'stopped'
-        this._tts_voice_dropdown.expression = Gtk.PropertyExpression.new(Gtk.StringObject.$gtype, null, 'string')
+        this._tts_voice_dropdown.factory = voiceFactory(false)
+        this._tts_voice_dropdown.list_factory = voiceFactory(true)
+        this._tts_voice_search.connect('search-changed', () => {
+            if (!this.#suppressVoiceNotify) this.#updateVoiceChoices()
+        })
 
         // Voice selection: the dropdown is populated lazily via loadVoices()
         // when the Narration popover is first shown, so SSIP is not
         // initialized at application startup for users who never use TTS.
         this._tts_voice_dropdown.connect('notify::selected', dropdown => {
             if (this.#suppressVoiceNotify) return
-            const voice = this.#voices[dropdown.selected]
+            const voice = this.#visibleVoices[dropdown.selected]
             if (!voice) return
             dropdown.sensitive = false
+            this._tts_voice_search.sensitive = false
             this.#changeSetting(async () => {
                 await this.#selectVoice(voice)
+                this.#selectedVoice = voice
                 const currentModule = this.#modules[this._tts_module_dropdown.selected]
                 if (currentModule) this.#settings?.set_string('output-module', currentModule)
                 this.#settings?.set_string('voice-name', voice.name)
                 this.#settings?.set_string('voice-language', voice.lang ?? '')
             }, false)
                 .then(ok => { if (ok && !this.#closed) this.emit('voice-changed') })
-                .finally(() => dropdown.sensitive = true)
+                .finally(() => { dropdown.sensitive = true; this._tts_voice_search.sensitive = true })
         })
         this._tts_module_dropdown.connect('notify::selected', dropdown => {
             if (this.#suppressModuleNotify) return
@@ -121,7 +152,7 @@ GObject.registerClass({
         return next
     }
     #switchModule(module) {
-        const widgets = [this._tts_module_dropdown, this._tts_voice_dropdown, this._show_other_engines]
+        const widgets = [this._tts_module_dropdown, this._tts_voice_dropdown, this._show_other_engines, this._tts_voice_search]
         for (const widget of widgets) widget.sensitive = false
         this.#changeSetting(async () => {
             await this.#ssip.setOutputModule(module)
@@ -155,7 +186,7 @@ GObject.registerClass({
     }
     async #restoreSettings() {
         const widgets = [this._tts_module_dropdown, this._tts_voice_dropdown,
-            this._tts_rate_scale, this._tts_pitch_scale, this._show_other_engines]
+            this._tts_rate_scale, this._tts_pitch_scale, this._show_other_engines, this._tts_voice_search]
         for (const widget of widgets) widget.sensitive = false
         this.#suppressModuleNotify = true
         try {
@@ -202,27 +233,37 @@ GObject.registerClass({
         if (voice.lang) await this.#ssip.setLanguage(voice.lang)
         await this.#ssip.setVoice(voice.name)
     }
+    #updateVoiceChoices() {
+        // Filtering must not select or persist a different voice. Store the
+        // actual selection independently of the visible filtered indices.
+        this.#visibleVoices = this.#voices.filter(voiceFilter(this._tts_voice_search.text))
+        const old = this.#suppressVoiceNotify
+        this.#suppressVoiceNotify = true
+        try {
+            this._tts_voice_dropdown.model = Gtk.StringList.new(this.#visibleVoices.map(voiceLabel))
+            const index = this.#visibleVoices.indexOf(this.#selectedVoice)
+            this._tts_voice_dropdown.selected = index < 0 ? Gtk.INVALID_LIST_POSITION : index
+            this._tts_voice_count.label = `${this.#visibleVoices.length} / ${this.#voices.length}`
+        } finally { this.#suppressVoiceNotify = old }
+    }
     async #refreshVoices(restore = false) {
         const voices = await this.#ssip.listSynthesisVoices()
         this.#voices = voices
-        const list = new Gtk.StringList()
-        for (const { name, lang } of voices)
-            list.append(lang ? name + ' (' + lang + ')' : name)
+        this.#selectedVoice = null
         this.#suppressVoiceNotify = true
         try {
-            this._tts_voice_dropdown.model = list
-            this._tts_voice_dropdown.enable_search = voices.length > 8
-            let index = -1
+            this._tts_voice_search.text = ''
+            this._tts_voice_filter_box.visible = voices.length > 8
             if (restore) {
                 const name = this.#settings?.get_string('voice-name') ?? ''
                 const lang = this.#settings?.get_string('voice-language') ?? ''
-                index = voices.findIndex(v => v.name === name && (v.lang ?? '') === lang)
-                if (index >= 0) {
-                    try { await this.#selectVoice(voices[index]) }
-                    catch (e) { console.debug(e); index = -1 }
+                const voice = voices.find(v => v.name === name && (v.lang ?? '') === lang)
+                if (voice) {
+                    try { await this.#selectVoice(voice); this.#selectedVoice = voice }
+                    catch (e) { console.debug(e) }
                 }
             }
-            this._tts_voice_dropdown.selected = index < 0 ? Gtk.INVALID_LIST_POSITION : index
+            this.#updateVoiceChoices()
         } finally { this.#suppressVoiceNotify = false }
     }
     #changeSetting(change, autoResume = true) {

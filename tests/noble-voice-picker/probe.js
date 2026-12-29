@@ -20,31 +20,46 @@
         } else {
             assert(!basic.visible && names(modules).includes('espeak-ng') && voices.model.get_n_items() === 1000, 'basic-only system stays usable')
         }
-        assert(voices.enable_search && voices.model.get_n_items() === 1000, 'large list searchable')
-        // Open real narration and dropdown popovers, enter a unique term,
-        // then select the native filtered row (not an index into our fixture).
+        const filter = tts._tts_voice_search
+        const count = tts._tts_voice_count
+        assert(tts._tts_voice_filter_box.visible && voices.model.get_n_items() === 1000 && count.label === '1000 / 1000', 'all 1000 choices, filter available')
         this._navbar._tts_popover.popup()
-        await utils.wait(150)
+        await utils.wait(180)
+        assert(filter.get_mapped(), 'native voice filter visible')
+        for (const [query, expected] of [['eng york', 1], ['eng+york', 1], ['york', 2], ['eng', 2], ['', 1000]]) {
+            filter.text = query
+            assert(await waitFor(() => voices.model.get_n_items() === expected && count.label.startsWith(expected + ' / ')), `search ${query || 'clear'} => ${expected}`)
+        }
+        filter.text = 'eng+york'
+        assert(await waitFor(() => voices.model.get_n_items() === 1), 'conjunctive search selects only English New York')
         voices.activate()
         await utils.wait(250)
         const walk = function* (w) {
             yield w
             for(let child = w.get_first_child(); child; child = child.get_next_sibling()) yield* walk(child)
         }
-        const search = [...walk(voices)].find(w => w instanceof Gtk.SearchEntry && w.get_mapped())
-        assert(!!search, 'native dropdown search entry visible')
-        search.set_text('Greek Voice 987')
-        await utils.wait(350)
+        const longRow = [...walk(voices)].find(w => w instanceof Gtk.Label && w.get_mapped() && w.label?.includes('intentionally long'))
+        assert(!!longRow && longRow.wrap && !longRow.get_layout().is_ellipsized(), 'long popup choice wraps without ellipsis')
         const filtered = [...walk(voices)].find(w => w instanceof Gtk.ListView && w.get_mapped() && w.model?.get_n_items() === 1)
-        assert(!!filtered, 'search filters one thousand voices to one')
+        assert(!!filtered, 'native dropdown contains all matching results')
+        filtered.model.selected = 0
         filtered.emit('activate', 0)
-        assert(await waitFor(() => voices.selected === 987 && voices.sensitive), 'filtered selection maps original voice index')
+        assert(await waitFor(() => voices.selected === 0 && voices.sensitive), 'native filtered selection applied')
         const settings = utils.settings('narration')
-        assert(settings.get_string('voice-name') === 'Greek Voice 987' && settings.get_string('voice-language') === 'el', 'filtered voice and language saved')
+        assert(settings.get_string('voice-language') === 'en-US-NYC', 'filtered long voice saved with original language')
+        filter.text = ''
+        assert(await waitFor(() => voices.model.get_n_items() === 1000 && voices.selected === 12), 'clear restores same original selection')
+        filter.text = 'Greek Voice 987'
+        assert(await waitFor(() => voices.model.get_n_items() === 1 && voices.selected === Gtk.INVALID_LIST_POSITION), 'filter excluding selected voice does not change saved selection')
+        assert(settings.get_string('voice-language') === 'en-US-NYC', 'filter alone does not silently change preference')
+        voices.selected = 0
+        assert(await waitFor(() => voices.sensitive && settings.get_string('voice-language') === 'el'), 'filtered Greek voice and language saved')
+        filter.text = ''
+        assert(await waitFor(() => voices.model.get_n_items() === 1000 && voices.selected === 987), 'original Greek choice restored after clear')
         if (mode !== 'basic-only') {
             basic.active = false
             assert(await waitFor(() => !names(modules).includes('espeak-ng') && voices.model.get_n_items() === 2 && voices.sensitive), 'hide active basic engine returns to MBROLA')
-            assert(!voices.enable_search, 'compact MBROLA menu has no redundant search')
+            assert(!tts._tts_voice_filter_box.visible, 'compact MBROLA menu has no redundant search')
             assert(settings.get_string('output-module') === 'espeak-ng-mbrola', 'fallback persisted')
         }
         console.log('VOICE_PICKER_COMPLETE ' + mode)
