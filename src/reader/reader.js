@@ -862,9 +862,13 @@ class Reader {
     #placeMarker({ column, ratio }) {
         const columns = this.#columns
         if (!columns) return false
-        const { left, pitch, count } = columns
+        const { left, pitch, count, gap } = columns
         const index = Math.max(0, Math.min(count - 1, column))
-        const tip = left + index * pitch - markerSize.gap
+        // The text starts half a gap inside each paginated column. Move the
+        // pointer modestly into that empty space, never up against the text.
+        // Leave scrolled/vertical/fixed geometry (gap=0) unchanged.
+        const inset = Math.min(32, Math.max(0, gap / 4))
+        const tip = left + index * pitch + inset - markerSize.gap
         if (tip < 1) return false
         const start = Math.max(0, tip - markerSize.width)
         const top = Math.max(0, Math.min(innerHeight - markerSize.height,

@@ -686,3 +686,17 @@ This preserves the existing pixel-width semantics: font-size alone is not a
 column constraint. Explicit one/two columns, portrait and scrolled remain
 unchanged. Real native preferences and renderer regression cover 4→3→2→1,
 width/gap/resize, reading start and existing clipping/zoom gates.
+
+### Reading marker spacing and inactive selection audit (kpm89)
+
+Owner requested the red pointer a little closer to the text. In three columns
+at a 2058.625px spread and 6% gaps, the actual arrow-to-text distance was
+69.3px. Move it into one quarter of the column gap, at most 32px, leaving
+37.3px in this case. No change to marker size, color, position persistence,
+click behavior, or scrolled/vertical/fixed geometry. All 24 native theme
+appearances and existing marker lifecycle passed. Inactive native narration
+selection is dimmed by WebKit (12/24 measured below 4.5:1, all dark variants).
+Owner explicitly rejected a highlighting rewrite; no theme, color,
+selection, or focus change. The 24 actual before/after selection screenshot
+crops are byte-identical in pixel values; contrast audit is advisory, not
+an assertion of accessibility. Existing theme token promotion remains exact.
