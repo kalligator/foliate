@@ -1,3 +1,10 @@
+foliate (4.~really3.3.0-1+kpm83~ubuntu24.04) noble; urgency=medium
+
+  * Keep native reader navigation lists in the active book palette when a GTK theme paints an opaque list surface.
+  * Verify every retained palette and appearance with native screenshot pixels.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Tue, 29 Dec 2026 13:35:00 +0200
+
 foliate (4.~really3.3.0-1+kpm82~ubuntu24.04) noble; urgency=medium
 
   * Promote the cumulative Noble review chain with retained reading palettes, editable OLED, and the optional neural stream volume setting.

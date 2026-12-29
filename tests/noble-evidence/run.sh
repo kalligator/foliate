@@ -83,4 +83,5 @@ bash tests/noble-custom-themes/run-native.sh "$pkg" | tee "$out/custom-theme-nat
 bash tests/noble-palette-contrast/run.sh "$pkg" | tee "$out/palette-contrast.log"
 bash tests/noble-webkit-auditing/run.sh | tee "$out/webkit-auditing.log"
 bash tests/noble-system-appearance/run.sh "$pkg" | tee "$out/system-appearance.log"
+bash tests/noble-sidebar-palette/run.sh "$pkg" | tee "$out/sidebar-palette.log"
 echo 'PASS: Noble public synthetic regression suite' | tee "$out/RESULT.txt"

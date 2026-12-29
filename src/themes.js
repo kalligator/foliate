@@ -138,6 +138,35 @@ for (const theme of themes) for (const palette of [theme.light, theme.dark]) {
     palette.marker = reds.sort((a, b) => contrast(b, palette.bg) - contrast(a, palette.bg))[0]
 }
 
+// GTK themes may paint GtkListView's own opaque view background, even
+// when the enclosing toolbar already follows the book palette. Keep the
+// navigation lists transparent and their row states in the active palette.
+const sidebarListCss = (selector, { fg }) => `
+    ${selector} listview.navigation-sidebar,
+    ${selector} listview.card-sidebar {
+        color: ${fg};
+        background: transparent;
+    }
+    ${selector} listview.navigation-sidebar > row,
+    ${selector} listview.card-sidebar > row {
+        color: ${fg};
+        background: transparent;
+    }
+    ${selector} listview.navigation-sidebar > row:hover,
+    ${selector} listview.card-sidebar > row:hover {
+        background-color: alpha(${fg}, .06);
+    }
+    ${selector} listview.navigation-sidebar > row:selected,
+    ${selector} listview.card-sidebar > row:selected {
+        color: ${fg};
+        background-color: alpha(${fg}, .11);
+    }
+    ${selector} listview.card-sidebar .card {
+        color: ${fg};
+        background: alpha(${fg}, .08);
+    }
+`
+
 export const themeCssProvider = new Gtk.CssProvider()
 themeCssProvider.load_from_data(`
     .theme-container .card {
@@ -161,6 +190,8 @@ themeCssProvider.load_from_data(`
         .is-dark .sidebar-${id}:not(.background) toolbarview {
             background: rgba(255, 255, 255, .05);
         }
+        ${sidebarListCss(`.sidebar-${id}:not(.background)`, theme.light)}
+        ${sidebarListCss(`.is-dark .sidebar-${id}:not(.background)`, theme.dark)}
         .${id} highlight {
             background: ${theme.light.link};
         }
