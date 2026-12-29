@@ -7,7 +7,7 @@ import Gdk from 'gi://Gdk'
 import { gettext as _ } from 'gettext'
 
 import * as utils from './utils.js'
-import { WebView } from './webview.js'
+import { WebView, legacyHyperlinkAuditingSettings } from './webview.js'
 import { locales, matchLocales, vprintf } from './format.js'
 
 const getLanguage = lang => {
@@ -87,7 +87,7 @@ const SelectionToolPopover = GObject.registerClass({
         settings: new WebKit.Settings({
             enable_write_console_messages_to_stdout: true,
             enable_back_forward_navigation_gestures: false,
-            enable_hyperlink_auditing: false,
+            ...legacyHyperlinkAuditingSettings(),
             enable_html5_database: false,
             enable_html5_local_storage: false,
         }),

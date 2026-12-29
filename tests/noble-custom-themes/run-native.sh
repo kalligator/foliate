@@ -41,6 +41,7 @@ for mode in select reopen; do
    book="$d/first.epub"; [[ $mode == select ]] || book="$d/second.epub"
    FOLIATE_CUSTOM_THEME_TEST="$mode" xvfb-run -a dbus-run-session --config-file="$d/bus.conf" -- timeout 40s gjs-console -m "$d/launch.js" "$book" > "$d/$mode.log" 2>&1 || { cat "$d/$mode.log"; exit 1; }
    grep "OLED_NATIVE_PASS $mode" "$d/$mode.log"
+   if grep -F "webkit_settings_set_enable_hyperlink_auditing is deprecated" "$d/$mode.log"; then exit 1; fi
 done
 if [[ -n "$review" && -n ${FOLIATE_ELYX_TOKENS:-} ]]; then
     grep -q 'ELYX_PALETTE_REFRESH' "$d/select.log"

@@ -3,6 +3,12 @@ import GLib from 'gi://GLib'
 import Gio from 'gi://Gio'
 import WebKit from 'gi://WebKit'
 
+// The hyperlink auditing setter became a deprecated no-op in WebKitGTK 2.50.
+// Keep the opt-out where it still has an effect, and never invoke it on 2.50+.
+export const legacyHyperlinkAuditingSettings = (
+    major = WebKit.get_major_version(), minor = WebKit.get_minor_version()) =>
+    major === 2 && minor < 50 ? { enable_hyperlink_auditing: false } : {}
+
 const registerScheme = (name, callback) =>
     WebKit.WebContext.get_default().register_uri_scheme(name, req => {
         try {

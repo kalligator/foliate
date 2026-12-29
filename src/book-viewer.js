@@ -10,7 +10,7 @@ import { gettext as _ } from 'gettext'
 
 import * as utils from './utils.js'
 import * as format from './format.js'
-import { WebView } from './webview.js'
+import { WebView, legacyHyperlinkAuditingSettings } from './webview.js'
 
 import './toc.js'
 import './search.js'
@@ -228,7 +228,7 @@ GObject.registerClass({
             enable_write_console_messages_to_stdout: true,
             enable_developer_extras: true,
             enable_back_forward_navigation_gestures: false,
-            enable_hyperlink_auditing: false,
+            ...legacyHyperlinkAuditingSettings(),
             enable_html5_database: false,
             enable_html5_local_storage: false,
             enable_smooth_scrolling: false,
