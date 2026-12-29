@@ -36,4 +36,6 @@ if [[ "$SPACE_TEST_MODE" == baseline ]]; then
 else
     grep -q 'NARRATION_SPACE_COMPLETE' "$d/app.log"
     grep -q '^BEGIN 1' "$d/mock.log"
+    [[ $(gsettings get com.github.johnfactotum.Foliate.narration space-playback) == true ]]
+    echo 'NARRATION_SPACE_PASS persisted in separate process'
 fi

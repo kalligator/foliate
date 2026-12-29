@@ -1498,3 +1498,15 @@ msgstr ""
 #: src/ui/book-viewer.ui:287
 msgid "Search Options"
 msgstr ""
+
+#: src/ui/book-help-overlay.ui
+msgid "Next Page (or Play/Pause Narration if enabled)"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui
+msgid "Pause/Resume Narration with Space"
+msgstr ""
+
+#: src/ui/view-preferences-window.ui
+msgid "Use Space for active narration instead of turning pages"
+msgstr ""

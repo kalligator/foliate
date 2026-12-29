@@ -839,8 +839,8 @@ msgid "Next Page"
 msgstr "Επόμενη σελίδα"
 
 #: src/ui/book-help-overlay.ui
-msgid "Play/Pause Narration or Next Page"
-msgstr "Αναπαραγωγή/παύση αφήγησης ή επόμενη σελίδα"
+msgid "Next Page (or Play/Pause Narration if enabled)"
+msgstr "Επόμενη σελίδα (ή αναπαραγωγή/παύση αφήγησης αν έχει ενεργοποιηθεί)"
 
 #: src/ui/book-help-overlay.ui:26
 msgid "Go Left"
@@ -1584,3 +1584,11 @@ msgstr "Σειρά"
 #: src/ui/book-viewer.ui:287
 msgid "Search Options"
 msgstr "Επιλογές αναζήτησης"
+
+#: src/ui/view-preferences-window.ui
+msgid "Pause/Resume Narration with Space"
+msgstr "Παύση/συνέχιση αφήγησης με το πλήκτρο διαστήματος"
+
+#: src/ui/view-preferences-window.ui
+msgid "Use Space for active narration instead of turning pages"
+msgstr "Χρήση του πλήκτρου διαστήματος για την ενεργή αφήγηση αντί για αλλαγή σελίδας"

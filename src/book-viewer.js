@@ -92,7 +92,7 @@ const ViewPreferencesWindow = GObject.registerClass({
         'max-inline-size', 'max-block-size', 'max-column-count',
         'theme-flow-box',
         'reduce-animation',
-        'show-reading-marker', 'keep-awake-maximized',
+        'show-reading-marker', 'keep-awake-maximized', 'space-playback',
     ],
 }, class extends Adw.PreferencesDialog {
     constructor(params) {
@@ -165,6 +165,9 @@ const ViewPreferencesWindow = GObject.registerClass({
             'show-reading-marker': [this._show_reading_marker, 'active'],
             'keep-awake-maximized': [this._keep_awake_maximized, 'active'],
         })
+
+        utils.settings('narration')?.bind('space-playback', this._space_playback,
+            'active', Gio.SettingsBindFlags.DEFAULT)
 
         const actionGroup = utils.addPropertyActions(this.viewSettings, ['theme'])
         this.insert_action_group('view-settings', actionGroup)
@@ -965,10 +968,12 @@ export const BookViewer = GObject.registerClass({
         const playbackKeys = new Gtk.EventControllerKey({
             propagation_phase: Gtk.PropagationPhase.CAPTURE,
         })
+        const narrationSettings = utils.settings('narration')
         let playbackSpaceHeld = false
         playbackKeys.connect('key-pressed', (_, keyval, _keycode, modifiers) => {
             if (keyval !== Gdk.KEY_space || modifiers & Gtk.accelerator_get_default_mod_mask())
                 return false
+            if (!narrationSettings?.get_boolean('space-playback')) return false
             if (playbackSpaceHeld) return true
             const focus = this.root?.get_focus()
             if (focus instanceof Gtk.Editable || focus instanceof Gtk.TextView

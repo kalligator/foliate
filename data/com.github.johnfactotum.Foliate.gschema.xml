@@ -139,6 +139,7 @@
   </schema>
   <schema id="com.github.johnfactotum.Foliate.narration"
     path="/com/github/johnfactotum/Foliate/narration/">
+    <key name="space-playback" type="b"><default>false</default></key>
     <key name="output-module" type="s"><default>''</default></key>
     <key name="voice-name" type="s"><default>''</default></key>
     <key name="voice-language" type="s"><default>''</default></key>

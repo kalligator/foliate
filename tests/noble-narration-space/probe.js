@@ -9,6 +9,33 @@
             await utils.wait(350)
         }
         try {
+            if(GLib.getenv('SPACE_TEST_MODE')!=='baseline'){
+                const prefs = utils.settings('narration')
+                assert(!prefs.get_boolean('space-playback'), 'fresh profile defaults to page navigation')
+                this._view.webView.grab_focus()
+                tts.start()
+                await utils.wait(750)
+                assert(tts.state==='playing','default-mode narration playing')
+                const defaultBefore=await this._view.webView.eval('reader.view.lastLocation?.cfi')
+                await key()
+                const defaultAfter=await this._view.webView.eval('reader.view.lastLocation?.cfi')
+                assert(defaultBefore!==defaultAfter&&this.get_root()===root&&tts.state==='stopped','default Space turns page during narration')
+                const dialog=new ViewPreferencesWindow({view_settings:this._view.viewSettings,font_settings:this._view.fontSettings})
+                dialog.present(root)
+                await utils.wait(350)
+                assert(!dialog._space_playback.active,'preference switch defaults off')
+                dialog._space_playback.active=true
+                await utils.wait(150)
+                assert(prefs.get_boolean('space-playback'),'switch persists opt-in')
+                dialog.close()
+                await utils.wait(350)
+                const reopened=new ViewPreferencesWindow({view_settings:this._view.viewSettings,font_settings:this._view.fontSettings})
+                reopened.present(root)
+                await utils.wait(350)
+                assert(reopened._space_playback.active,'reopened preference reflects opt-in')
+                reopened.close()
+                await utils.wait(350)
+            }
             // The real toolbar can retain focus on Back to Library when the
             // reader starts narration; let GTK receive a physical Space.
             this._flap.show_sidebar=true
@@ -57,6 +84,7 @@
             await key()
             const after=await this._view.webView.eval('reader.view.lastLocation?.cfi')
             assert(before!==after&&this.get_root()===root&&tts.state==='stopped','stopped Space retains ordinary page turn')
+            Gio.Settings.sync()
             console.log('NARRATION_SPACE_COMPLETE')
         } catch(e) { console.error('NARRATION_SPACE_FAILED '+e.message+' '+String(e.stack??e)) }
         Gio.Application.get_default().quit()

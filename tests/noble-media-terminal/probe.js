@@ -15,6 +15,9 @@
         let r=await snapshot('bravo')
         check(r.box==='playing'&&r.active.join()==='b'&&r.audio.length===1,'wrong start')
         if(stage==='candidate'){
+            const narrationPrefs=utils.settings('narration')
+            check(!narrationPrefs.get_boolean('space-playback'),'recorded default is opt-out')
+            narrationPrefs.set_boolean('space-playback',true)
             const root=this.root
             this._flap.show_sidebar=true;await utils.wait(180)
             this._library_button.grab_focus()

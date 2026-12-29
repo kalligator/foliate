@@ -18,6 +18,8 @@ with tempfile.TemporaryDirectory() as d:
   stat=subprocess.run(['msgfmt','--statistics','-o','/dev/null',str(p)],check=True,capture_output=True,text=True,env={'LC_ALL':'C'})
   assert 'fuzzy' not in stat.stderr and 'untranslated' not in stat.stderr,(p.stem,stat.stderr)
   if p.stem=='el':
+   assert tr.gettext('Pause/Resume Narration with Space')=='Παύση/συνέχιση αφήγησης με το πλήκτρο διαστήματος'
+   assert tr.gettext('Use Space for active narration instead of turning pages')!='Use Space for active narration instead of turning pages'
    assert tr.gettext('Show Selection Popup')=='Εμφάνιση μενού επιλογής κειμένου'
    assert tr.ngettext('Imported %d book','Imported %d books',1)=='Εισήχθη %d βιβλίο'
    assert tr.ngettext('Imported %d book','Imported %d books',2)=='Εισήχθησαν %d βιβλία'

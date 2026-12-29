@@ -18,6 +18,8 @@ The kpm84 narration picker compacts the default engine list when a preferred eng
 
 The kpm85 voice filter matches every separate term anywhere in a voice label or language (for example `eng+york` or `eng york`), exposes the full filtered/total count, preserves the selected voice across filtering and clearing, and wraps long dropdown choices rather than truncating them. No catalogue cap is imposed.
 
+The reader’s Behavior preferences include “Pause/Resume Narration with Space”, off by default. When enabled, unmodified Space pauses or resumes active TTS or recorded narration while preserving text entry and stopped page navigation. When disabled, the original GTK and page shortcuts are unchanged.
+
 Optional offline narration supports local Heart/Eleni models, bounded four-thread Kokoro lookahead, truthful paragraph positions and an optional per-stream gain preference. The package now includes the provider source/examples at `/usr/share/doc/foliate/examples/local-neural/`. It does not install model weights, a Python environment, credentials, or enable audio without local opt-in. See the [provider setup](../contrib/local-neural/README.md).
 
 GitHub Actions runs the complete native synthetic evidence pipeline on the default branch and attaches the `.deb`, checksums and test logs to the commit-specific artifact. Download that artifact to an Ubuntu Noble/elementary OS 8 machine, check `sha256sum -c SHA256SUMS`, and simulate `apt-get -s --no-remove install ./foliate_*_all.deb` before installing only Foliate. The installed package can be used without access to the build checkout.

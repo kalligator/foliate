@@ -288,6 +288,18 @@
           </child>
           <child>
             <object class="AdwActionRow">
+              <property name="title" translatable="yes">Pause/Resume Narration with Space</property>
+              <property name="subtitle" translatable="yes">Use Space for active narration instead of turning pages</property>
+              <property name="activatable-widget">space-playback</property>
+              <child>
+                <object class="GtkSwitch" id="space-playback">
+                  <property name="valign">center</property>
+                </object>
+              </child>
+            </object>
+          </child>
+          <child>
+            <object class="AdwActionRow">
               <property name="title" translatable="yes">Show Reading Marker</property>
               <property name="subtitle" translatable="yes">Show the marker in the margin marking the column being read</property>
               <property name="activatable-widget">show-reading-marker</property>

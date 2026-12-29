@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm91~ubuntu24.04) noble; urgency=medium
+
+  * Make Space narration pause/resume configurable and off by default, preserving original shortcuts.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Tue, 29 Dec 2026 19:33:32 +0200
+
 foliate (4.~really3.3.0-1+kpm90~ubuntu24.04) noble; urgency=medium
 
   * Make Space pause/resume active narration before default focused-button actions, without interfering with text editing or stopped page navigation.
