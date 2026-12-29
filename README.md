@@ -11,6 +11,7 @@ Read books in style.
 > Original contributors retain authorship and credit under the existing GPL license.
 > See the [native build instructions](docs/noble-backport.md) and
 > [upstream PR / issue backlog](docs/upstream-backlog.md).
+> The [palette promotion workflow](docs/reading-palettes.md) keeps the released colors aligned with approved Elyx tokens.
 
 ![Screenshot](data/screenshots/screenshot.png)
 

@@ -1,0 +1,137 @@
+{
+  "hsl_sha256": "3762347e8ab53834308e726d57e4a13a0e4a8081b1f0e9af92862f08e634732a",
+  "palettes": {
+    "default": {
+      "light": {
+        "bg": "#f7f7f7",
+        "fg": "#0a0a0a",
+        "link": "#0066cc"
+      },
+      "dark": {
+        "bg": "#1f1f1f",
+        "fg": "#c9c9c9",
+        "link": "#5b9dcd"
+      }
+    },
+    "gray": {
+      "light": {
+        "bg": "#d6d6d6",
+        "fg": "#171717",
+        "link": "#2a547e"
+      },
+      "dark": {
+        "bg": "#383838",
+        "fg": "#d1d1d1",
+        "link": "#7ec0e0"
+      }
+    },
+    "sepia": {
+      "light": {
+        "bg": "#e9e3d2",
+        "fg": "#48392d",
+        "link": "#006a6a"
+      },
+      "dark": {
+        "bg": "#342e25",
+        "fg": "#d6b685",
+        "link": "#6bb8b5"
+      }
+    },
+    "grass": {
+      "light": {
+        "bg": "#d7dac3",
+        "fg": "#232c16",
+        "link": "#12613d"
+      },
+      "dark": {
+        "bg": "#2a2c20",
+        "fg": "#adb0a0",
+        "link": "#9cbb35"
+      }
+    },
+    "cherry": {
+      "light": {
+        "bg": "#ecd5d8",
+        "fg": "#4e1609",
+        "link": "#9e2828"
+      },
+      "dark": {
+        "bg": "#3d292c",
+        "fg": "#dabec1",
+        "link": "#e8969c"
+      }
+    },
+    "sky": {
+      "light": {
+        "bg": "#d0def1",
+        "fg": "#262d48",
+        "link": "#2849ca"
+      },
+      "dark": {
+        "bg": "#282d43",
+        "fg": "#b7bbd1",
+        "link": "#e68c91"
+      }
+    },
+    "solarized": {
+      "light": {
+        "bg": "#f4efdc",
+        "fg": "#3c4e53",
+        "link": "#1d6ba2"
+      },
+      "dark": {
+        "bg": "#002b36",
+        "fg": "#a0acac",
+        "link": "#57a3d6"
+      }
+    },
+    "gruvbox": {
+      "light": {
+        "bg": "#f3ecce",
+        "fg": "#403732",
+        "link": "#076678"
+      },
+      "dark": {
+        "bg": "#282828",
+        "fg": "#c3b692",
+        "link": "#82a497"
+      }
+    },
+    "nord": {
+      "light": {
+        "bg": "#ccd2db",
+        "fg": "#282e39",
+        "link": "#264973"
+      },
+      "dark": {
+        "bg": "#282e39",
+        "fg": "#b4bac5",
+        "link": "#65b2c8"
+      }
+    },
+    "rosepine": {
+      "light": {
+        "bg": "#f8f4ef",
+        "fg": "#433f5a",
+        "link": "#6e568a"
+      },
+      "dark": {
+        "bg": "#232136",
+        "fg": "#b6b5af",
+        "link": "#9b81bb"
+      }
+    },
+    "graphite": {
+      "light": {
+        "bg": "#c4c4c4",
+        "fg": "#111212",
+        "link": "#155b56"
+      },
+      "dark": {
+        "bg": "#2b2b2b",
+        "fg": "#b5b5b5",
+        "link": "#7ea5a1"
+      }
+    }
+  }
+}

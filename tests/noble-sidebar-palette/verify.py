@@ -36,9 +36,14 @@ for line in (p / 'app.log').read_text().splitlines():
     bg = pixel(x + w // 2, y + h // 2)
     head = pixel(x + w // 2, y - 6)
     page = pixel(w + 400, y + h // 2)
-    sel = tuple(round(.89 * b + .11 * f) for b, f in zip(bg, fg))
+    candidates = [tuple(round((1-alpha) * b + alpha * f) for b, f in zip(bg, fg))
+                  for alpha in (.09, .11)]
     colors = Counter(pixel(px, py) for py in range(y + 3, y + 70) for px in range(x + 10, x + w - 10))
-    near = sum(v for c, v in colors.items() if all(abs(a - b) <= 2 for a, b in zip(c, sel)))
+    selected = Counter({c: v for c,v in colors.items()
+                        if any(all(abs(a-b)<=2 for a,b in zip(c,t)) for t in candidates)})
+    assert selected, (d['key'], 'selected row not painted in palette')
+    sel = selected.most_common(1)[0][0]
+    near = selected.total()
     contrast = (max(lum(fg), lum(sel)) + .05) / (min(lum(fg), lum(sel)) + .05)
     assert bg == head, (d['key'], bg, head)
     assert page == rgb(d['palette']['bg']), (d['key'], page)

@@ -1,0 +1,99 @@
+// Editable candidate palette values; all three review screens reference these tokens.
+export theme-default = tokens {
+  light-bg: hsl(0deg, 0%, 97%),
+  light-fg: hsl(0deg, 0%, 4%),
+  light-link: hsl(210deg, 100%, 40%),
+  dark-bg: hsl(0deg, 0%, 12%),
+  dark-fg: hsl(0deg, 0%, 79%),
+  dark-link: hsl(205deg, 53%, 58%)
+}
+
+export theme-gray = tokens {
+  light-bg: hsl(0deg, 0%, 84%),
+  light-fg: hsl(0deg, 0%, 9%),
+  light-link: hsl(210.3226deg, 50.2703%, 33%),
+  dark-bg: hsl(0deg, 0%, 22%),
+  dark-fg: hsl(0deg, 0%, 82%),
+  dark-link: hsl(199.5918deg, 61.25%, 68.6275%)
+}
+
+export theme-sepia = tokens {
+  light-bg: hsl(44deg, 34.4262%, 87%),
+  light-fg: hsl(25.9459deg, 23%, 23%),
+  light-link: hsl(180deg, 100%, 20.7843%),
+  dark-bg: hsl(36deg, 16.8539%, 17.451%),
+  dark-fg: hsl(36.4557deg, 50%, 68%),
+  dark-link: hsl(177.6923deg, 35%, 57%)
+}
+
+export theme-grass = tokens {
+  light-bg: hsl(68deg, 24%, 81%),
+  light-fg: hsl(84.5455deg, 33.3333%, 12.9412%),
+  light-link: hsl(152.6582deg, 68.6957%, 22.549%),
+  dark-bg: hsl(72deg, 16%, 15%),
+  dark-fg: hsl(70.9999deg, 9%, 66%),
+  dark-link: hsl(73.7778deg, 56%, 47%)
+}
+
+export theme-cherry = tokens {
+  light-bg: hsl(351.4286deg, 37%, 88.0392%),
+  light-fg: hsl(11.3043deg, 79.3103%, 17.0588%),
+  light-link: hsl(360deg, 59.596%, 38.8235%),
+  dark-bg: hsl(352.1739deg, 19.6581%, 20%),
+  dark-fg: hsl(353.75deg, 28%, 80.06%),
+  dark-link: hsl(355.4348deg, 63.8889%, 74.76%)
+}
+
+export theme-sky = tokens {
+  light-bg: hsl(214deg, 55.0001%, 88%),
+  light-fg: hsl(227.6471deg, 30.9091%, 21.5686%),
+  light-link: hsl(227.7778deg, 66.9421%, 47.451%),
+  dark-bg: hsl(228deg, 26%, 21%),
+  dark-fg: hsl(232.8deg, 22%, 77%),
+  dark-link: hsl(356.4deg, 64.1026%, 72.4%)
+}
+
+export theme-solarized = tokens {
+  light-bg: hsl(46deg, 54%, 91%),
+  light-fg: hsl(193.6364deg, 16%, 28%),
+  light-link: hsl(204.812deg, 69.6335%, 37.451%),
+  dark-bg: hsl(192.2222deg, 100%, 10.5882%),
+  dark-fg: hsl(180deg, 7%, 65%),
+  dark-link: hsl(204.3478deg, 60.5263%, 59.06%)
+}
+
+export theme-gruvbox = tokens {
+  light-bg: hsl(49deg, 61%, 88%),
+  light-fg: hsl(20deg, 13%, 22.3529%),
+  light-link: hsl(189.5575deg, 88.9764%, 24.902%),
+  dark-bg: hsl(0deg, 0%, 15.6863%),
+  dark-fg: hsl(43.7037deg, 29%, 67%),
+  dark-link: hsl(156.3158deg, 16.1017%, 57.61%)
+}
+
+export theme-nord = tokens {
+  light-bg: hsl(218deg, 17%, 83%),
+  light-fg: hsl(220deg, 17%, 19%),
+  light-link: hsl(213deg, 50%, 30%),
+  dark-bg: hsl(220deg, 18%, 19%),
+  dark-fg: hsl(218deg, 13%, 74%),
+  dark-link: hsl(193.125deg, 47%, 59%)
+}
+
+export theme-rosepine = tokens {
+  light-bg: hsl(33.3333deg, 39.1303%, 95.4902%),
+  light-fg: hsl(248.1081deg, 17%, 30%),
+  light-link: hsl(268deg, 23%, 44%),
+  dark-bg: hsl(245.7143deg, 24.1379%, 17.0588%),
+  dark-fg: hsl(55.9999deg, 4%, 70%),
+  dark-link: hsl(267.1579deg, 30%, 62%)
+}
+
+export theme-graphite = tokens {
+  light-bg: hsl(0deg, 0%, 77%),
+  light-fg: hsl(180deg, 2.5%, 7%),
+  light-link: hsl(176deg, 62%, 22%),
+  dark-bg: hsl(0deg, 0%, 17%),
+  dark-fg: hsl(0deg, 0%, 71%),
+  dark-link: hsl(173.3333deg, 18%, 57%)
+}

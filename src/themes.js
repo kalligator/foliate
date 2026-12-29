@@ -8,48 +8,48 @@ import * as utils from './utils.js'
 export const themes = [
     {
         name: 'default', label: _('Default'),
-        light: { fg: '#000000', bg: '#ffffff', link: '#0066cc' },
-        dark: { fg: '#e0e0e0', bg: '#222222', link: '#77bbee' },
+        light: { fg: '#0a0a0a', bg: '#f7f7f7', link: '#0066cc' },
+        dark: { fg: '#c9c9c9', bg: '#1f1f1f', link: '#5b9dcd' },
     },
     {
         name: 'gray', label: _('Gray'),
-        light: { fg: '#222222', bg: '#e0e0e0', link: '#2e5c8b' },
-        dark: { fg: '#dbdbdb', bg: '#444444', link: '#88ccee' },
+        light: { fg: '#171717', bg: '#d6d6d6', link: '#2a547e' },
+        dark: { fg: '#d1d1d1', bg: '#383838', link: '#7ec0e0' },
     },
     {
         name: 'sepia', label: _('Sepia'),
-        light: { fg: '#5b4636', bg: '#f1e8d0', link: '#006a6a' },
-        dark: { fg: '#ffd595', bg: '#342e25', link: '#48d1cc' },
+        light: { fg: '#48392d', bg: '#e9e3d2', link: '#006a6a' },
+        dark: { fg: '#d6b685', bg: '#342e25', link: '#6bb8b5' },
     },
     {
         name: 'grass', label: _('Grass'),
-        light: { fg: '#232c16', bg: '#d7dbbd', link: '#12613d' },
-        dark: { fg: '#d8deba', bg: '#333627', link: '#a6d608' },
+        light: { fg: '#232c16', bg: '#d7dac3', link: '#12613d' },
+        dark: { fg: '#adb0a0', bg: '#2a2c20', link: '#9cbb35' },
     },
     {
         name: 'cherry', label: _('Cherry'),
-        light: { fg: '#4e1609', bg: '#f0d1d5', link: '#9e2828' },
-        dark: { fg: '#e5c4c8', bg: '#462f32', link: '#ff868e' },
+        light: { fg: '#4e1609', bg: '#ecd5d8', link: '#9e2828' },
+        dark: { fg: '#dabec1', bg: '#3d292c', link: '#e8969c' },
     },
     {
         name: 'sky', label: _('Sky'),
-        light: { fg: '#262d48', bg: '#cedef5', link: '#2849ca' },
-        dark: { fg: '#babee1', bg: '#282e47', link: '#ff7881' },
+        light: { fg: '#262d48', bg: '#d0def1', link: '#2849ca' },
+        dark: { fg: '#b7bbd1', bg: '#282d43', link: '#e68c91' },
     },
     {
         name: 'solarized', label: _('Solarized'),
-        light: { fg: '#46575c', bg: '#fdf6e3', link: '#1d6ba2' },
-        dark: { fg: '#a9b4b4', bg: '#002b36', link: '#4da0da' },
+        light: { fg: '#3c4e53', bg: '#f4efdc', link: '#1d6ba2' },
+        dark: { fg: '#a0acac', bg: '#002b36', link: '#57a3d6' },
     },
     {
         name: 'gruvbox', label: _('Gruvbox'),
-        light: { fg: '#3c3836', bg: '#fbf1c7', link: '#076678' },
-        dark: { fg: '#ebdbb2', bg: '#282828', link: '#83a598' },
+        light: { fg: '#403732', bg: '#f3ecce', link: '#076678' },
+        dark: { fg: '#c3b692', bg: '#282828', link: '#82a497' },
     },
     {
         name: 'nord', label: _('Nord'),
-        light: { fg: '#2e3440', bg: '#eceff4', link: '#486384' },
-        dark: { fg: '#d8dee9', bg: '#2e3440', link: '#88c0d0' },
+        light: { fg: '#282e39', bg: '#ccd2db', link: '#264973' },
+        dark: { fg: '#b4bac5', bg: '#282e39', link: '#65b2c8' },
     },
     {
         name: 'rosepine', label: _('Rosepine'),
@@ -141,7 +141,23 @@ for (const theme of themes) for (const palette of [theme.light, theme.dark]) {
 // GTK themes may paint GtkListView's own opaque view background, even
 // when the enclosing toolbar already follows the book palette. Keep the
 // navigation lists transparent and their row states in the active palette.
-const sidebarListCss = (selector, { fg }) => `
+// The sidebar surface is a 5% white tint in dark mode and an 8% black
+// tint in light mode. Reduce only the derived selection wash for lower
+// contrast palettes, not the owner's foreground or paper tokens.
+const sidebarSelectionAlpha = ({ bg, fg }, dark) => {
+    const ink = utils.RGBA(fg), paper = utils.RGBA(bg)
+    const tint = dark ? .05 : .08
+    const surface = Object.fromEntries(['red', 'green', 'blue'].map(k =>
+        [k, paper[k] * (1 - tint) + (dark ? tint : 0)]))
+    const selected = Object.fromEntries(['red', 'green', 'blue'].map(k =>
+        [k, surface[k] * .89 + ink[k] * .11]))
+    const a = relativeLuminance(ink), b = relativeLuminance(selected)
+    return (Math.max(a, b) + .05) / (Math.min(a, b) + .05) >= 4.6 ? .11 : .09
+}
+const sidebarListCss = (selector, palette, dark) => {
+    const { fg } = palette
+    const selectedAlpha = sidebarSelectionAlpha(palette, dark)
+    return `
     ${selector} listview.navigation-sidebar,
     ${selector} listview.card-sidebar {
         color: ${fg};
@@ -159,13 +175,14 @@ const sidebarListCss = (selector, { fg }) => `
     ${selector} listview.navigation-sidebar > row:selected,
     ${selector} listview.card-sidebar > row:selected {
         color: ${fg};
-        background-color: alpha(${fg}, .11);
+        background-color: alpha(${fg}, ${selectedAlpha});
     }
     ${selector} listview.card-sidebar .card {
         color: ${fg};
         background: alpha(${fg}, .08);
     }
 `
+}
 
 export const themeCssProvider = new Gtk.CssProvider()
 themeCssProvider.load_from_data(`
@@ -190,8 +207,8 @@ themeCssProvider.load_from_data(`
         .is-dark .sidebar-${id}:not(.background) toolbarview {
             background: rgba(255, 255, 255, .05);
         }
-        ${sidebarListCss(`.sidebar-${id}:not(.background)`, theme.light)}
-        ${sidebarListCss(`.is-dark .sidebar-${id}:not(.background)`, theme.dark)}
+        ${sidebarListCss(`.sidebar-${id}:not(.background)`, theme.light, false)}
+        ${sidebarListCss(`.is-dark .sidebar-${id}:not(.background)`, theme.dark, true)}
         .${id} highlight {
             background: ${theme.light.link};
         }

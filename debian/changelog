@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm87~ubuntu24.04) noble; urgency=medium
+
+  * Promote the owner-reviewed Elyx palette values exactly, with a frozen authoring snapshot and native token parity gate.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Tue, 29 Dec 2026 17:33:30 +0200
+
 foliate (4.~really3.3.0-1+kpm86~ubuntu24.04) noble; urgency=medium
 
   * Anchor the first narration voice search term to the language-leading name or code; match remaining terms anywhere.
