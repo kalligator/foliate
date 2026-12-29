@@ -21,8 +21,10 @@
         for(const dark of [false,true]){
             manager.color_scheme=dark?Adw.ColorScheme.FORCE_DARK:Adw.ColorScheme.FORCE_LIGHT
             await utils.wait(350)
-            const result=await this._view.webView.eval(`({dark:reader.style.dark,bg:getComputedStyle(document.body).backgroundColor})`)
+            const result=await this._view.webView.eval(`(()=>{const doc=reader.view.renderer.getContents()[0]?.doc;const link=doc.createElement('a');link.href='#fixture';link.textContent='fixture';doc.body.append(link);const r={dark:reader.style.dark,bg:getComputedStyle(document.body).backgroundColor,fg:doc.defaultView.getComputedStyle(doc.documentElement).color,link:doc.defaultView.getComputedStyle(link).color};link.remove();return r})()`)
             assert(result.dark===dark&&result.bg==='rgb(0, 0, 0)','OLED not pure black '+JSON.stringify(result))
+            assert(result.fg===(dark?'rgb(184, 184, 184)':'rgb(230, 230, 230)'),'OLED ink lightness mismatch '+JSON.stringify(result))
+            assert(result.link===(dark?'rgb(255, 179, 107)':'rgb(128, 207, 255)'),'OLED link hue mismatch '+JSON.stringify(result))
         }
         Gio.Settings.sync()
         console.log('OLED_NATIVE_PASS '+mode+' '+cards.length+' cards / both schemes black')

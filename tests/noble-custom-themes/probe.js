@@ -15,6 +15,8 @@ if (mode==='fresh') {
     const value=JSON.parse(new TextDecoder().decode(data))
     assert(value.label==='OLED','Starter has OLED label')
     assert(oled?.light.bg==='#000000'&&oled?.dark.bg==='#000000','OLED is pure black in both schemes')
+    assert(oled.light.fg==='#e6e6e6'&&oled.dark.fg==='#b8b8b8','Starter demonstrates distinct ink lightness')
+    assert(oled.light.link==='#80cfff'&&oled.dark.link==='#ffb36b','Starter demonstrates distinct link hues')
 } else if(mode==='edited') {
     assert(oled?.label==='My OLED'&&oled?.dark.fg==='#aabbcc','User edit survives restart')
 } else if(mode==='deleted') {

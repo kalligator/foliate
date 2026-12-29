@@ -69,8 +69,8 @@ export const themes = [
 // Seed an editable example on the first launch in each XDG config profile.
 const starterTheme = {
     label: 'OLED',
-    light: { fg: '#d4d4d4', bg: '#000000', link: '#80cfff' },
-    dark: { fg: '#d4d4d4', bg: '#000000', link: '#80cfff' },
+    light: { fg: '#e6e6e6', bg: '#000000', link: '#80cfff' },
+    dark: { fg: '#b8b8b8', bg: '#000000', link: '#ffb36b' },
 }
 const themeDir = pkg.configpath('themes')
 const writeNewFile = (file, contents) => {
