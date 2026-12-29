@@ -53,6 +53,17 @@
         </object>
       </child>
       <child>
+        <object class="GtkCheckButton" id="show-other-engines">
+          <property name="label" translatable="yes">Show all speech engines</property>
+          <property name="visible">False</property>
+          <style><class name="caption"/></style>
+          <layout>
+            <property name="row">4</property>
+            <property name="column">1</property>
+          </layout>
+        </object>
+      </child>
+      <child>
         <object class="GtkLabel">
           <property name="label" translatable="yes">Speed</property>
           <property name="xalign">0</property>

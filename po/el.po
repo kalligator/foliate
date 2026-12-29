@@ -1303,6 +1303,10 @@ msgstr "Μηχανή σύνθεσης ομιλίας"
 msgid "Voice"
 msgstr "Φωνή"
 
+#: src/ui/tts-box.ui
+msgid "Show all speech engines"
+msgstr "Εμφάνιση όλων των μηχανών ομιλίας"
+
 #: src/ui/tts-box.ui:53
 msgid "Speed"
 msgstr "Ταχύτητα"

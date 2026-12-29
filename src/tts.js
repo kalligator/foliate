@@ -33,7 +33,7 @@ GObject.registerClass({
     },
     InternalChildren: [
         'tts-rate-scale', 'tts-pitch-scale', 'tts-voice-dropdown', 'tts-module-dropdown',
-        'media-buttons', 'play-button', 'stop-button',
+        'media-buttons', 'play-button', 'stop-button', 'show-other-engines',
     ],
 }, class extends Gtk.Box {
     #ssip = new SpeechClient()
@@ -42,6 +42,7 @@ GObject.registerClass({
     #state = 'stopped'
     #voices = []
     #modules = []
+    #allModules = []
     #suppressModuleNotify = false
     #suppressVoiceNotify = false
     #loadingVoices = null
@@ -61,6 +62,7 @@ GObject.registerClass({
         this.#connectScale(this._tts_rate_scale, 'rate', this.#ssip.setRate.bind(this.#ssip))
         this.#connectScale(this._tts_pitch_scale, 'pitch', this.#ssip.setPitch.bind(this.#ssip))
         this.state = 'stopped'
+        this._tts_voice_dropdown.expression = Gtk.PropertyExpression.new(Gtk.StringObject.$gtype, null, 'string')
 
         // Voice selection: the dropdown is populated lazily via loadVoices()
         // when the Narration popover is first shown, so SSIP is not
@@ -83,20 +85,62 @@ GObject.registerClass({
         this._tts_module_dropdown.connect('notify::selected', dropdown => {
             if (this.#suppressModuleNotify) return
             const module = this.#modules[dropdown.selected]
-            if (!module) return
-            dropdown.sensitive = false
-            this._tts_voice_dropdown.sensitive = false
-            this.#changeSetting(async () => {
-                await this.#ssip.setOutputModule(module)
-                this.#settings?.set_string('output-module', module)
-                this.#settings?.set_string('voice-name', '')
-                this.#settings?.set_string('voice-language', '')
-                await this.#refreshVoices()
-                this.#applyCapabilities()
-            }, false).finally(() => {
-                dropdown.sensitive = true
-                this._tts_voice_dropdown.sensitive = true
-            })
+            if (module) this.#switchModule(module)
+        })
+        this._show_other_engines.connect('toggled', toggle => {
+            if (this.#suppressModuleNotify) return
+            const current = this.#modules[this._tts_module_dropdown.selected]
+            const next = this.#setModuleChoices(current, toggle.active)
+            if (next && next !== current) this.#switchModule(next)
+        })
+    }
+    #isExtraEngine(name) {
+        return ['espeak-ng', 'openjtalk', 'dummy'].includes(name)
+            || (this.#allModules.includes('espeak-ng-mbrola')
+                && ['espeak-ng-mbrola-generic', 'espeak-mbrola-generic'].includes(name))
+    }
+    #hasCompactAlternative() {
+        return this.#allModules.some(m => this.#isExtraEngine(m))
+            && this.#allModules.some(m => !this.#isExtraEngine(m))
+    }
+    #setModuleChoices(current, showAll) {
+        const hide = this.#hasCompactAlternative() && !showAll
+        this.#modules = this.#allModules.filter(m => !hide || !this.#isExtraEngine(m))
+        const next = this.#modules.includes(current) ? current
+            : this.#modules.includes('espeak-ng-mbrola') ? 'espeak-ng-mbrola'
+                : this.#modules.find(m => m !== 'dummy') ?? this.#modules[0]
+        const suppressed = this.#suppressModuleNotify
+        this.#suppressModuleNotify = true
+        try {
+            this._show_other_engines.visible = this.#hasCompactAlternative()
+            this._show_other_engines.active = showAll
+            this._tts_module_dropdown.model = Gtk.StringList.new(this.#modules.map(name => this.#ssip.moduleLabel(name)))
+            const index = this.#modules.indexOf(next)
+            this._tts_module_dropdown.selected = index < 0 ? Gtk.INVALID_LIST_POSITION : index
+        } finally { this.#suppressModuleNotify = suppressed }
+        return next
+    }
+    #switchModule(module) {
+        const widgets = [this._tts_module_dropdown, this._tts_voice_dropdown, this._show_other_engines]
+        for (const widget of widgets) widget.sensitive = false
+        this.#changeSetting(async () => {
+            await this.#ssip.setOutputModule(module)
+            this.#settings?.set_string('output-module', module)
+            this.#settings?.set_string('voice-name', '')
+            this.#settings?.set_string('voice-language', '')
+            await this.#refreshVoices()
+            this.#applyCapabilities()
+        }, false).then(async ok => {
+            if (!ok && !this.#closed) {
+                try {
+                    const current = await this.#ssip.getOutputModule()
+                    this.#setModuleChoices(current, this.#isExtraEngine(current) || this._show_other_engines.active)
+                    await this.#refreshVoices(true)
+                    this.#applyCapabilities()
+                } catch (e) { console.debug(e) }
+            }
+        }).finally(() => {
+            for (const widget of widgets) widget.sensitive = true
         })
     }
     // Populate the voice dropdown from the synthesis voices registered in
@@ -111,11 +155,11 @@ GObject.registerClass({
     }
     async #restoreSettings() {
         const widgets = [this._tts_module_dropdown, this._tts_voice_dropdown,
-            this._tts_rate_scale, this._tts_pitch_scale]
+            this._tts_rate_scale, this._tts_pitch_scale, this._show_other_engines]
         for (const widget of widgets) widget.sensitive = false
         this.#suppressModuleNotify = true
         try {
-            const modules = await this.#ssip.listOutputModules()
+            const modules = this.#allModules = await this.#ssip.listOutputModules()
             let current = await this.#ssip.getOutputModule()
             const savedModule = this.#settings?.get_string('output-module') ?? ''
             // Match installed modules, never force a module that disappeared.
@@ -125,10 +169,20 @@ GObject.registerClass({
                     current = savedModule
                 } catch (e) { console.debug(e) }
             }
-            this.#modules = modules
-            this._tts_module_dropdown.model = Gtk.StringList.new(modules.map(name => this.#ssip.moduleLabel(name)))
-            const index = modules.indexOf(current)
-            this._tts_module_dropdown.selected = index < 0 ? Gtk.INVALID_LIST_POSITION : index
+            // Keep the normal picker compact where a preferred engine exists.
+            // Preserve explicit advanced choices and all engines on systems
+            // without a preferred alternative. No speech packages are removed.
+            const showAll = savedModule !== '' && current === savedModule && this.#isExtraEngine(savedModule)
+            const next = this.#setModuleChoices(current, showAll)
+            if (next && next !== current) {
+                try {
+                    await this.#ssip.setOutputModule(next)
+                    current = next
+                } catch (e) {
+                    console.debug(e)
+                    this.#setModuleChoices(current, true)
+                }
+            }
             // A saved voice is meaningful only in its original engine.
             await this.#refreshVoices(savedModule !== '' && current === savedModule)
             await this.#ssip.setRate(Math.trunc(this._tts_rate_scale.get_value()))
@@ -157,6 +211,7 @@ GObject.registerClass({
         this.#suppressVoiceNotify = true
         try {
             this._tts_voice_dropdown.model = list
+            this._tts_voice_dropdown.enable_search = voices.length > 8
             let index = -1
             if (restore) {
                 const name = this.#settings?.get_string('voice-name') ?? ''
