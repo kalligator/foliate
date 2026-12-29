@@ -1,3 +1,10 @@
+foliate (4.~really3.3.0-1+kpm82~ubuntu24.04) noble; urgency=medium
+
+  * Promote the cumulative Noble review chain with retained reading palettes, editable OLED, and the optional neural stream volume setting.
+  * Ship the local neural provider examples and run the complete evidence suite on the default branch.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Tue, 29 Dec 2026 11:36:44 +0200
+
 foliate (4.~really3.3.0-1+kpm81~rc1~ubuntu24.04) noble; urgency=medium
 
   * Keep the first recorded cue playing or paused when Previous has no earlier cue.

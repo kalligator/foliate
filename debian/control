@@ -16,8 +16,8 @@ Build-Depends: debhelper-compat(=13),
 Standards-Version: 4.5.0
 Rules-Requires-Root: no
 Homepage: https://johnfactotum.github.io/foliate/
-Vcs-Browser: https://github.com/johnfactotum/foliate
-Vcs-Git: https://github.com/johnfactotum/foliate.git
+Vcs-Browser: https://github.com/kalligator/foliate/tree/noble-backport
+Vcs-Git: https://github.com/kalligator/foliate.git -b noble-backport
 
 Package: foliate
 Architecture: all

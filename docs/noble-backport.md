@@ -4,6 +4,18 @@ An unofficial GPL fork of [John Factotum's Foliate](https://github.com/johnfacto
 The original Git history, GPL license, app identity and contributor commits are preserved.
 The `gtk4` branch is the untouched upstream snapshot; `noble-backport` is based on upstream release tag 3.3.0, commit 6846cf6, and the pinned foliate-js submodule. The later upstream development branch requires GJS 1.82 and libadwaita 1.8; this backport deliberately does not upgrade the desktop's shared dependencies.
 
+## Cumulative default-branch release (kpm82)
+
+The `noble-backport` default branch carries the cumulative reviewed Noble fixes (through kpm81) rather than the earlier kpm1 baseline. The pinned renderer is `c46a0bc6eada2edfc8379331a43c7b5cf905115b` from the Foliate-JS compatibility fork. See the upstream backlog and individual issue/PR ledgers for exact test status; source-reviewed and platform-dependent cases are not all fixed.
+
+The normal package includes nine original theme names with their previously reviewed contrast refinements, the retained Rosepine and Graphite add-ons, and the editable OLED starter created on first launch. The other seven experimental add-ons were removed. Custom JSON files and selection remain user-owned; see [FAQ](faq.md#how-to-use-custom-themes). The [palette preview](reading-palettes.html) shows shipping colors, not the separate local live-design review.
+
+Appearance obeys Adwaita's policy: Light and Dark force their modes; Follow System observes the actual preference. The Noble native test `tests/noble-system-appearance/run.sh PACKAGE.deb` exercises the system GSettings fallback with `GTK_THEME` unset, without claiming physical Wayland/Gentoo platform coverage ([#1524](https://github.com/johnfactotum/foliate/issues/1524)).
+
+Optional offline narration supports local Heart/Eleni models, bounded four-thread Kokoro lookahead, truthful paragraph positions and an optional per-stream gain preference. The package now includes the provider source/examples at `/usr/share/doc/foliate/examples/local-neural/`. It does not install model weights, a Python environment, credentials, or enable audio without local opt-in. See the [provider setup](../contrib/local-neural/README.md).
+
+GitHub Actions runs the complete native synthetic evidence pipeline on the default branch and attaches the `.deb`, checksums and test logs to the commit-specific artifact. Download that artifact to an Ubuntu Noble/elementary OS 8 machine, check `sha256sum -c SHA256SUMS`, and simulate `apt-get -s --no-remove install ./foliate_*_all.deb` before installing only Foliate. The installed package can be used without access to the build checkout.
+
 ## Build from source on Ubuntu Noble
 
 Inspect the APT simulation before installing any build dependencies. It must not upgrade or remove runtime libraries.
@@ -19,8 +31,8 @@ sudo apt-get install --no-install-recommends --no-remove \
   libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev desktop-file-utils appstream
 dpkg-checkbuilddeps
 dpkg-buildpackage -us -uc -b
-dpkg-deb -f ../foliate_4.~really3.3.0-1+kpm1~ubuntu24.04_all.deb Version Depends
-apt-get -s --no-remove install ../foliate_4.~really3.3.0-1+kpm1~ubuntu24.04_all.deb
+dpkg-deb -f ../foliate_4.~really3.3.0-1+kpm82~ubuntu24.04_all.deb Version Depends
+apt-get -s --no-remove install ../foliate_4.~really3.3.0-1+kpm82~ubuntu24.04_all.deb
 ```
 
 Only install after a disposable profile test confirms reader rendering and the final APT simulation changes Foliate only. Back up the current version's package, native Foliate data/config and DConf namespace before updating; preserve Flatpak data separately. Backport package version uses Ubuntu's existing version convention so this app replaces the distribution package rather than introducing a duplicate launcher. If needed, use the saved distribution .deb with `apt install --allow-downgrades /path/to/old.deb`; do not automatically restore an older profile over newer reading data.

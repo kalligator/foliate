@@ -53,15 +53,15 @@ export const themes = [
     },
     {
         name: 'rosepine', label: _('Rosepine'),
-        light: { fg: '#534e73', bg: '#faf4ed', link: '#705f84' },
-        dark: { fg: '#e0def4', bg: '#232136', link: '#c4a7e7' },
+        light: { fg: '#433f5a', bg: '#f8f4ef', link: '#6e568a' },
+        dark: { fg: '#b6b5af', bg: '#232136', link: '#9b81bb' },
     },
     // Curated reading surfaces: a different material / lighting condition
     // for each pair, rather than a hue-rotation of the default palette.
     {
         name: 'graphite', label: _('Graphite'),
-        light: { fg: '#272929', bg: '#f0f0f0', link: '#17635e' },
-        dark: { fg: '#dedede', bg: '#333333', link: '#7acbc2' },
+        light: { fg: '#111212', bg: '#c4c4c4', link: '#155b56' },
+        dark: { fg: '#b5b5b5', bg: '#2b2b2b', link: '#7ea5a1' },
     },
 ]
 

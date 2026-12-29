@@ -4,6 +4,15 @@
             for (let i=0;i<ms/50;i++){if(await condition())return true;await utils.wait(50)}return false
         }
         const sinkActive=()=>{const p=Gio.Subprocess.new(['/usr/bin/pactl','list','short','sink-inputs'],Gio.SubprocessFlags.STDOUT_PIPE|Gio.SubprocessFlags.STDERR_SILENCE); const [,t]=p.communicate_utf8(null,null);return !!t.trim()}
+        const assertStreamGain = () => {
+            const requested = GLib.getenv('NEURAL_TEST_GAIN_PERCENT')
+            if (requested == null) return
+            const p=Gio.Subprocess.new(['/usr/bin/pactl','-f','json','list','sink-inputs'],Gio.SubprocessFlags.STDOUT_PIPE|Gio.SubprocessFlags.STDERR_SILENCE)
+            const [,text]=p.communicate_utf8(null,null), streams=JSON.parse(text)
+            const values=streams.flatMap(stream=>Object.values(stream.volume).map(channel=>channel.value))
+            if(streams.length!==1||!values.length||values.some(v=>v!==Math.round(65536*Number(requested)/100)))throw Error('Incorrect private stream gain '+JSON.stringify(values))
+            console.log('NEURAL_UI_GAIN_PASS '+requested+'% '+values.join(','))
+        }
         const current=()=>this.#data.narrationPosition
         await utils.wait(950); await tts.loadVoices()
         const model=tts._tts_module_dropdown.model
@@ -16,6 +25,7 @@
         const saved=current()
         tts.start()
         if(!await waitFor(()=>tts.state==='playing'&&sinkActive()&&current()))throw Error('first audio missing')
+        assertStreamGain()
         const first=current()
         if(stage==='reopen'&&saved?.cfi!==first.cfi)throw Error('resume changed CFI')
         if(stage==='initial') {

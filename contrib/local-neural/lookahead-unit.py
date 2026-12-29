@@ -5,8 +5,9 @@ from pathlib import Path
 import numpy as np
 p=Path(__file__).with_name('worker.py');spec=importlib.util.spec_from_file_location('worker',p);m=importlib.util.module_from_spec(spec);sys.modules['worker']=m;spec.loader.exec_module(m)
 events=[];m.emit=lambda event,**kwargs:events.append((event,kwargs.get('id')))
+commands=[]
 class Sink:
- def __init__(self,*args,**kwargs):self.stdin=self;self.exit=None
+ def __init__(self,*args,**kwargs):self.stdin=self;self.exit=None;commands.append(args[0])
  def write(self,data):return len(data)
  def close(self):pass
  def wait(self,timeout=None):self.exit=0;return 0
@@ -33,3 +34,8 @@ play('First.','Second.');c.stop();assert c.cache is None;play('Second.');assert 
 play('First.','FAIL next.');assert events[-1][0]=='END' and c.cache is None
 play('FAIL current.');assert events[-1][0]=='ERROR' and c.cache is None
 print('PASS: exact text/rate cache reuse, rate mismatch, stop invalidation, lookahead failure isolation, current error terminal')
+
+assert all(not any(x.startswith('--volume=') for x in command) for command in commands)
+c=m.Controller({'engine':'kokoro'},p,'private','test',4,125);c.np=np;c.sample_rate=24000;c.generate=generate
+play('Gain test.');assert '--volume=81920' in commands[-1] and c.threads==4
+print('PASS: default stream volume unchanged; opt-in 125% sets 81920 on pacat only; 4-thread option retained')

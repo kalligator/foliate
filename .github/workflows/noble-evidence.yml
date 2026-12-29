@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'review/**'
+      - 'noble-backport'
   workflow_dispatch:
 
 permissions:

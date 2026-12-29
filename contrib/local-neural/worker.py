@@ -74,8 +74,9 @@ class Job:
                 self.began=True;emit('BEGIN',id=self.id)
 
 class Controller:
-    def __init__(self, provider, registry, server, sink, threads):
+    def __init__(self, provider, registry, server, sink, threads, output_volume_percent=None):
         self.provider=provider;self.registry=registry;self.server=server;self.device=sink;self.threads=threads
+        self.output_volume = None if output_volume_percent is None else round(65536 * output_volume_percent / 100)
         self.cv=threading.Condition();self.pending=None;self.active=None;self.closed=False;self.cache=None
     def load(self):
         # Silence dependency warnings and all provider output. Never log spoken text.
@@ -184,7 +185,11 @@ class Controller:
         return consume(),producer
     def speak(self,job):
         if job.cancel.is_set():return
-        proc=subprocess.Popen(['/usr/bin/pacat','--raw','--playback',f'--server={self.server}',f'--device={self.device}',f'--rate={self.sample_rate}','--format=s16le','--channels=1','--latency-msec=40','--process-time-msec=10','--client-name=FoliateNeuralTrial'],stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,bufsize=0)
+        command=['/usr/bin/pacat','--raw','--playback',f'--server={self.server}',f'--device={self.device}',f'--rate={self.sample_rate}','--format=s16le','--channels=1','--latency-msec=40','--process-time-msec=10','--client-name=FoliateNeuralTrial']
+        # Explicit per-stream opt-in; never set the device/master volume.
+        if self.output_volume is not None:
+            command.append(f'--volume={self.output_volume}')
+        proc=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,bufsize=0)
         with job.lock:
             job.sink=proc
             if job.cancel.is_set():proc.kill()
@@ -236,7 +241,10 @@ def main():
     if not (private or user_audio):raise SystemExit('private monitor or explicit local user audio required')
     path=args.registry.resolve(); registry=json.loads(path.read_text()); providers=registry['providers'];p=next(x for x in providers if x['id']==args.provider)
     if registry.get('hfHome'):os.environ['HF_HOME']=str(Path(registry['hfHome']).expanduser().resolve())
-    controller=Controller(p,path,args.server,args.sink,args.threads)
+    output_volume_percent=registry.get('outputVolumePercent')
+    if output_volume_percent is not None and (type(output_volume_percent) is not int or not 0<=output_volume_percent<=150):
+        raise SystemExit('invalid outputVolumePercent (expected integer 0..150)')
+    controller=Controller(p,path,args.server,args.sink,args.threads,output_volume_percent)
     try:controller.load()
     except Exception:emit('LOAD_ERROR');return 2
     thread=threading.Thread(target=controller.loop,daemon=True);thread.start();emit('READY',provider=p['id'],rate=p['rate'],pitch=p['pitch'],sampleRate=controller.sample_rate)

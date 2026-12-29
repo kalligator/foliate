@@ -9,6 +9,15 @@
             const p=Gio.Subprocess.new(['/usr/bin/pactl','list','short','sink-inputs'],Gio.SubprocessFlags.STDOUT_PIPE|Gio.SubprocessFlags.STDERR_SILENCE)
             const [,text]=p.communicate_utf8(null,null);return text.trim().length>0
         }
+        const assertStreamGain = () => {
+            const requested = GLib.getenv('NEURAL_TEST_GAIN_PERCENT')
+            if (requested == null) return
+            const p=Gio.Subprocess.new(['/usr/bin/pactl','-f','json','list','sink-inputs'],Gio.SubprocessFlags.STDOUT_PIPE|Gio.SubprocessFlags.STDERR_SILENCE)
+            const [,text]=p.communicate_utf8(null,null), streams=JSON.parse(text)
+            const values=streams.flatMap(stream=>Object.values(stream.volume).map(channel=>channel.value))
+            if(streams.length!==1||!values.length||values.some(v=>v!==Math.round(65536*Number(requested)/100)))throw Error('Incorrect private stream gain '+JSON.stringify(values))
+            console.log('NEURAL_UI_GAIN_PASS '+requested+'% '+values.join(','))
+        }
         const current = () => this.#data.narrationPosition
         await utils.wait(950)
         await tts.loadVoices()
@@ -32,6 +41,7 @@
         }
         this._navbar._tts_quick_play.emit('clicked')
         if(!await waitFor(()=>tts.state==='playing'&&sinkActive()&&current()&&current().precision!=='mark',45000))throw Error('local native narration did not start or mark position')
+        assertStreamGain()
         const initial=current();console.log('NEURAL_UI_STARTED '+JSON.stringify({provider,stage,precision:initial.precision,cfi:initial.cfi,index:initial.index}))
         if(stage==='reopen'&&saved.cfi!==initial.cfi)throw Error('fallback restart did not resume same utterance')
         await utils.wait(700)
@@ -40,6 +50,7 @@
         console.log('NEURAL_UI_PAUSE_OK')
         this._navbar._tts_quick_play.emit('clicked')
         if(!await waitFor(()=>tts.state==='playing'&&sinkActive(),30000))throw Error('resume did not play')
+        assertStreamGain()
         await utils.wait(500)
         this._navbar._tts_quick_stop.emit('clicked')
         if(!await waitFor(()=>tts.state==='stopped'&&!sinkActive(),4000))throw Error('stop did not stop actual sink')
