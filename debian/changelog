@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm92~ubuntu24.04) noble; urgency=medium
+
+  * Retain and cork local neural PCM on pause; resume the same utterance and release on stop or close.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Tue, 29 Dec 2026 19:39:49 +0200
+
 foliate (4.~really3.3.0-1+kpm91~ubuntu24.04) noble; urgency=medium
 
   * Make Space narration pause/resume configurable and off by default, preserving original shortcuts.

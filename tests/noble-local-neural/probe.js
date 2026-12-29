@@ -9,6 +9,11 @@
             const p=Gio.Subprocess.new(['/usr/bin/pactl','list','short','sink-inputs'],Gio.SubprocessFlags.STDOUT_PIPE|Gio.SubprocessFlags.STDERR_SILENCE)
             const [,text]=p.communicate_utf8(null,null);return text.trim().length>0
         }
+        const streams = () => {
+            const p=Gio.Subprocess.new(['/usr/bin/pactl','-f','json','list','sink-inputs'],Gio.SubprocessFlags.STDOUT_PIPE|Gio.SubprocessFlags.STDERR_SILENCE)
+            const [,text]=p.communicate_utf8(null,null)
+            return JSON.parse(text)
+        }
         const assertStreamGain = () => {
             const requested = GLib.getenv('NEURAL_TEST_GAIN_PERCENT')
             if (requested == null) return
@@ -44,12 +49,25 @@
         assertStreamGain()
         const initial=current();console.log('NEURAL_UI_STARTED '+JSON.stringify({provider,stage,precision:initial.precision,cfi:initial.cfi,index:initial.index}))
         if(stage==='reopen'&&saved.cfi!==initial.cfi)throw Error('fallback restart did not resume same utterance')
+        const toggle = async () => {
+            if(stage==='initial'){
+                utils.settings('narration').set_boolean('space-playback',true)
+                this._view.webView.grab_focus()
+                const [ok,,,status]=GLib.spawn_sync(null,['xdotool','key','space'],null,GLib.SpawnFlags.SEARCH_PATH,null)
+                if(!ok||status!==0)throw Error('real Space key failed')
+            }else this._navbar._tts_quick_play.emit('clicked')
+        }
         await utils.wait(700)
-        this._navbar._tts_quick_play.emit('clicked')
-        if(!await waitFor(()=>tts.state==='paused'&&!sinkActive(),4000))throw Error('pause did not stop actual sink')
-        console.log('NEURAL_UI_PAUSE_OK')
-        this._navbar._tts_quick_play.emit('clicked')
-        if(!await waitFor(()=>tts.state==='playing'&&sinkActive(),30000))throw Error('resume did not play')
+        const streamId=streams()[0]?.index
+        if(streamId==null)throw Error('missing active stream')
+        await toggle()
+        if(!await waitFor(()=>tts.state==='paused'&&streams().some(s=>s.index===streamId&&s.corked),4000))throw Error('pause did not retain and cork actual sink')
+        await utils.wait(1600)
+        if(!streams().some(s=>s.index===streamId&&s.corked))throw Error('paused stream was discarded')
+        console.log('NEURAL_UI_PAUSE_OK retained stream '+streamId)
+        await toggle()
+        if(!await waitFor(()=>tts.state==='playing'&&streams().some(s=>s.index===streamId&&!s.corked),4000))throw Error('resume did not uncork same stream')
+        console.log('NEURAL_UI_RESUME_SAME_STREAM '+streamId)
         assertStreamGain()
         await utils.wait(500)
         this._navbar._tts_quick_stop.emit('clicked')
@@ -58,6 +76,9 @@
         if(stage==='initial'){
             this._navbar._tts_quick_play.emit('clicked')
             if(!await waitFor(()=>tts.state==='playing'&&sinkActive(),30000))throw Error('local provider start before switch failed')
+            await utils.wait(600)
+            this._navbar._tts_quick_play.emit('clicked')
+            if(!await waitFor(()=>tts.state==='paused'&&streams().some(s=>s.corked),4000))throw Error('pause before change failed')
             tts._tts_module_dropdown.selected=0
             if(!await waitFor(()=>tts.state==='paused'&&!sinkActive()&&tts._tts_pitch_scale.sensitive&&tts._tts_rate_scale.sensitive,5000))throw Error('system switch failed to pause and unload local')
             tts._tts_module_dropdown.selected=index
@@ -76,6 +97,15 @@
             this._navbar._tts_quick_play.emit('clicked')
             if(!await waitFor(()=>tts.state==='playing'&&sinkActive()&&current()&&current().precision!=='mark',30000))throw Error('post-navigation narration failed')
             await utils.wait(500)
+        }
+        if(stage==='reopen'){
+            // Start again and close while the real stream is corked.
+            this._navbar._tts_quick_play.emit('clicked')
+            if(!await waitFor(()=>tts.state==='playing'&&sinkActive(),30000))throw Error('close-while-paused start failed')
+            await utils.wait(500)
+            this._navbar._tts_quick_play.emit('clicked')
+            if(!await waitFor(()=>tts.state==='paused'&&streams().some(s=>s.corked),4000))throw Error('close-while-paused did not cork')
+            console.log('NEURAL_UI_CLOSE_WHILE_PAUSED')
         }
         const position=current();if(!position||position.precision==='mark')throw Error('fallback position did not persist')
         console.log('NEURAL_UI_COMPLETE '+JSON.stringify({provider,stage,precision:position.precision,cfi:position.cfi,index:position.index}))

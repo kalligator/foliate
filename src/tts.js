@@ -80,6 +80,7 @@ GObject.registerClass({
     #settingQueue = Promise.resolve()
     #seekQueue = Promise.resolve()
     #seekEpoch = 0
+    #retained = null
     defaultWidget = this._play_button
     constructor(params) {
         super(params)
@@ -270,11 +271,18 @@ GObject.registerClass({
             this.#updateVoiceChoices()
         } finally { this.#suppressVoiceNotify = false }
     }
+    #releaseRetained() {
+        const held = this.#retained
+        this.#retained = null
+        held?.release()
+        return !!held
+    }
     #changeSetting(change, autoResume = true) {
+        const retained = this.#releaseRetained()
         const generation = ++this.#generation
         const resume = this.state === 'playing'
         if (resume) this.state = 'paused'
-        const stopped = resume ? this.#ssip.stop() : Promise.resolve()
+        const stopped = resume || retained ? this.#ssip.stop() : Promise.resolve()
         const operation = this.#settingQueue.then(async () => {
             await stopped
             if (this.#closed) return false
@@ -358,6 +366,7 @@ GObject.registerClass({
         const iter = await this.#ssip.speak(ssml, lookahead)
         let state, beginAt = 0, marked = false
         for await (const { mark, code } of iter) {
+            if (this.#retained?.generation === generation) await this.#retained.gate
             if (!this.#current(generation) || this.state !== 'playing') break
             if (code === '701') {
                 beginAt = GLib.get_monotonic_time()
@@ -370,6 +379,7 @@ GObject.registerClass({
                 await this.emit('highlight', mark)
             } else state = code
         }
+        if (this.#retained?.generation === generation) await this.#retained.gate
         if (!this.#current(generation) || this.state !== 'playing') return
         if (state === '702') {
             // Some output engines acknowledge unsupported language or an
@@ -384,6 +394,7 @@ GObject.registerClass({
         } else this.stop()
     }
     #begin(source, allowSectionAdvance = false) {
+        this.#releaseRetained()
         const generation = ++this.#generation
         this.state = 'playing'
         this.#seekQueue.then(() => this.#init(generation, allowSectionAdvance)).then(ready => ready && this.#speak(source(), generation, allowSectionAdvance))
@@ -394,22 +405,73 @@ GObject.registerClass({
         if (this.state !== 'playing') this.start()
         else this.pause()
     }
-    start() {
+    async start() {
+        const held = this.#retained
+        if (held) {
+            if (held.resuming) return
+            held.resuming = true
+            const retained = await held.pause
+            if (this.#closed || this.state !== 'paused') return
+            if (this.#retained !== held
+                && (!held.fallback || this.#generation !== held.generation + 1)) return
+            if (this.#retained === held && retained) {
+                const resumed = await this.#ssip.resumeRetained()
+                if (this.#retained !== held || this.state !== 'paused') return
+                if (resumed) {
+                    this.state = 'playing'
+                    this.#releaseRetained()
+                    // Repaint the same truthful paragraph anchor; no new
+                    // synthesis, iterator navigation, or fake word position.
+                    this.emit('utterance-begin')?.catch(console.error)
+                    return
+                }
+                this.#releaseRetained()
+            }
+        }
         const resume = this.state === 'paused'
         this.#begin(() => this.emit(resume ? 'resume' : 'start'))
     }
     pause() {
-        const generation = ++this.#generation
+        if (this.state !== 'playing') return
+        if (!this.#ssip.isLocal) {
+            const generation = ++this.#generation
+            this.state = 'paused'
+            return this.#ssip.stop().catch(e => { if (this.#current(generation)) this.error(e) })
+        }
+        const generation = this.#generation
+        const held = { generation, resuming: false }
+        held.gate = new Promise(resolve => held.release = resolve)
+        this.#retained = held
         this.state = 'paused'
-        return this.#ssip.stop().catch(e => { if (this.#current(generation)) this.error(e) })
+        held.pause = this.#ssip.pauseRetained().then(async ok => {
+            if (this.#retained !== held) return false
+            if (ok) return true
+            // A legacy provider, cold start or completed utterance cannot
+            // retain its PCM. Preserve the established paragraph fallback.
+            ++this.#generation
+            held.fallback = true
+            this.#releaseRetained()
+            await this.#ssip.stop()
+            return false
+        }).catch(e => {
+            if (this.#retained === held) {
+                ++this.#generation
+                this.#releaseRetained()
+                this.error(e)
+            }
+            return false
+        })
+        return held.pause
     }
     stop() {
+        this.#releaseRetained()
         const generation = ++this.#generation
         ++this.#seekEpoch
         this.state = 'stopped'
         return this.#ssip.stop().catch(e => { if (this.#current(generation)) this.error(e) })
     }
     #seek(direction) {
+        this.#releaseRetained()
         const playing = this.state === 'playing'
         const fresh = this.state === 'stopped'
         const generation = ++this.#generation
@@ -439,6 +501,7 @@ GObject.registerClass({
     backward() { return this.#seek('backward') }
     forward() { return this.#seek('forward') }
     error(e) {
+        this.#releaseRetained()
         this.state = 'stopped'
         console.error(e)
         this.root.error(_('Text-to-Speech Error'), this.#ssip.isLocal
@@ -448,6 +511,7 @@ GObject.registerClass({
     kill() {
         if (this.#closed) return Promise.resolve()
         this.#closed = true
+        this.#releaseRetained()
         ++this.#seekEpoch
         ++this.#generation
         this.state = 'stopped'

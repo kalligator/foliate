@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Optional offline voice trial. JSON lines; no source text logging or disk audio.
 One bounded warm provider, explicit Pulse server/sink, cancelable playback.
-Not yet Foliate-integrated or enabled on the user's actual audio server.
+Opt-in local registration; private test sink or explicitly selected local audio.
 """
-import argparse, contextlib, json, os, queue, re, subprocess, sys, threading
+import argparse, contextlib, json, os, queue, re, socket, subprocess, sys, threading, time
 from pathlib import Path
 from dataclasses import dataclass, field
 
@@ -44,6 +44,51 @@ def plain_ssml(source, language):
         return ''.join(parts)
     return re.sub(r'\s+',' ',walk(root)).strip()
 
+class PausableSink:
+    """Retain the PCM pipe, parser and corked Pulse stream across pause."""
+    helper = Path(__file__).with_name('pulse-player.py')
+
+    @classmethod
+    def available(cls):
+        try:
+            return subprocess.run(['/usr/bin/python3', str(cls.helper), '--check'],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                  timeout=3).returncode == 0
+        except (OSError, subprocess.SubprocessError):
+            return False
+
+    def __init__(self, server, device, rate, volume):
+        self.control, child = socket.socketpair()
+        self.control.settimeout(2)
+        command=['/usr/bin/python3', str(self.helper), '--control-fd', str(child.fileno()),
+                 '--server', server, '--sink', device, '--rate', str(rate)]
+        if volume is not None:command += ['--volume', str(volume)]
+        try:
+            self.proc=subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+                                       stderr=subprocess.DEVNULL, bufsize=0, pass_fds=(child.fileno(),))
+        except BaseException:
+            self.control.close()
+            raise
+        finally:
+            child.close()
+        self.stdin=self.proc.stdin
+
+    def poll(self):return self.proc.poll()
+    def wait(self,timeout=None):return self.proc.wait(timeout=timeout)
+    def kill(self):
+        try:self.control.close()
+        finally:
+            if self.poll() is None:self.proc.kill()
+    def close(self):self.control.close()
+    def control_state(self,paused):
+        self.control.sendall(b'pause\n' if paused else b'resume\n')
+        message=b''
+        while not message.endswith(b'\n'):
+            chunk=self.control.recv(16)
+            if not chunk:raise RuntimeError('audio control disconnected')
+            message+=chunk
+        return message==b'OK\n'
+
 @dataclass
 class Job:
     id: str
@@ -57,6 +102,7 @@ class Job:
     sink: object=None
     terminal: bool=False
     began: bool=False
+    paused: bool=False
     def terminal_event(self,event):
         with self.lock:
             if self.terminal:return
@@ -68,6 +114,16 @@ class Job:
             if self.sink is not None and self.sink.poll() is None:
                 self.sink.kill()
         self.terminal_event('CANCEL')
+    def set_paused(self, paused):
+        with self.lock:
+            if self.terminal or self.cancel.is_set():return False
+            if self.sink is not None:
+                if not isinstance(self.sink,PausableSink) or self.sink.poll() is not None:return False
+                try:
+                    if not self.sink.control_state(paused):return False
+                except (OSError,RuntimeError):return False
+            self.paused=paused
+            return True
     def begin(self):
         with self.lock:
             if not self.terminal and not self.cancel.is_set() and not self.began:
@@ -77,7 +133,7 @@ class Controller:
     def __init__(self, provider, registry, server, sink, threads, output_volume_percent=None):
         self.provider=provider;self.registry=registry;self.server=server;self.device=sink;self.threads=threads
         self.output_volume = None if output_volume_percent is None else round(65536 * output_volume_percent / 100)
-        self.cv=threading.Condition();self.pending=None;self.active=None;self.closed=False;self.cache=None
+        self.cv=threading.Condition();self.pending=None;self.active=None;self.closed=False;self.cache=None;self.can_pause=False
     def load(self):
         # Silence dependency warnings and all provider output. Never log spoken text.
         with contextlib.redirect_stdout(null), contextlib.redirect_stderr(null):
@@ -120,6 +176,11 @@ class Controller:
             self.cache=None
             if self.pending:self.pending.stop();self.pending=None
             if self.active:self.active.stop()
+    def set_paused(self, id, paused):
+        if not self.can_pause:return False
+        with self.cv:
+            job=next((x for x in (self.pending,self.active) if x and x.id==id),None)
+            return job.set_paused(paused) if job else False
     def shutdown(self):
         self.stop()
         with self.cv:self.closed=True;self.cv.notify_all()
@@ -189,10 +250,12 @@ class Controller:
         # Explicit per-stream opt-in; never set the device/master volume.
         if self.output_volume is not None:
             command.append(f'--volume={self.output_volume}')
-        proc=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,bufsize=0)
+        proc=PausableSink(self.server,self.device,self.sample_rate,self.output_volume) if self.can_pause else subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,bufsize=0)
         with job.lock:
             job.sink=proc
             if job.cancel.is_set():proc.kill()
+            elif job.paused and isinstance(proc,PausableSink):
+                if not proc.control_state(True):job.cancel.set();proc.kill()
         producer=None;completed=False
         try:
             count=0
@@ -210,7 +273,16 @@ class Controller:
                             if not n:raise RuntimeError('audio write failed')
                             count+=n;remaining=remaining[n:];job.begin()
                 if job.cancel.is_set():return
-                proc.stdin.close();r=proc.wait(timeout=max(5,len(job.text)/2))
+                proc.stdin.close()
+                # A paused stream may legitimately stay open for hours.
+                # Count only ordinary drain time toward the existing bound.
+                budget=max(5,len(job.text)/2)
+                while True:
+                    try:r=proc.wait(timeout=.25);break
+                    except subprocess.TimeoutExpired:
+                        if job.cancel.is_set():return
+                        if not job.paused:budget-=.25
+                        if budget<=0:raise RuntimeError('audio drain timed out')
                 if producer:producer.join()
             if job.cancel.is_set():return
             if r==0 and count>=self.sample_rate//10 and job.began:
@@ -227,6 +299,7 @@ class Controller:
                 with self.cv:self.cache=None
             if proc.poll() is None:proc.kill()
             proc.wait(timeout=2)
+            if isinstance(proc,PausableSink):proc.close()
             if producer:producer.join()
             with job.lock:job.sink=None
 
@@ -247,12 +320,16 @@ def main():
     controller=Controller(p,path,args.server,args.sink,args.threads,output_volume_percent)
     try:controller.load()
     except Exception:emit('LOAD_ERROR');return 2
-    thread=threading.Thread(target=controller.loop,daemon=True);thread.start();emit('READY',provider=p['id'],rate=p['rate'],pitch=p['pitch'],sampleRate=controller.sample_rate)
+    controller.can_pause=PausableSink.available()
+    thread=threading.Thread(target=controller.loop,daemon=True);thread.start();emit('READY',provider=p['id'],rate=p['rate'],pitch=p['pitch'],sampleRate=controller.sample_rate,pause=controller.can_pause)
     try:
         for line in sys.stdin:
             try:
                 request=json.loads(line);op=request['op']
                 if op=='stop':controller.stop();emit('STOPPED');continue
+                if op in ('pause','resume'):
+                    id=request.get('id');ok=controller.set_paused(id,op=='pause')
+                    emit('PAUSED' if op=='pause' else 'RESUMED',id=id,ok=ok);continue
                 if op=='shutdown':break
                 if op!='speak':raise ValueError()
                 id=request['id'];text=plain_ssml(request['ssml'],p['language']) if 'ssml' in request else request['text'];rate=request.get('rate',0);pitch=request.get('pitch',0)

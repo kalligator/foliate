@@ -12,5 +12,6 @@ pactl info | grep -E '^Server String:|^Server Name:'; pactl load-module module-n
 case "${FOLIATE_NEURAL_AUDIO_TEST:-controls}" in
  controls) /usr/bin/python3 "$here/audio-test.py";;
  lookahead) /usr/bin/python3 "$here/lookahead-test.py";;
+ pause) /usr/bin/python3 "$here/pause-stream-test.py";;
  *) echo 'Unknown private audio test' >&2; exit 2;;
 esac

@@ -21,9 +21,9 @@ p=Path(sys.argv[1]);s=p.read_text();n='        else await this._view.next()\n   
 PY
 glib-compile-resources --sourcedir="$d/src" --target="$d/root/usr/share/$id/$id.gresource" "$d/src/gresource.xml"; mkdir -p "$d"/{data,config,cache,runtime}; chmod 700 "$d/runtime"; mkdir -p "$d/config/$id"
 /usr/bin/python3 - "$d/config/$id/neural-voices.json" "$trial" "$PULSE_SERVER" <<'PY'
-import sys,json
+import sys,json,os
 from pathlib import Path
-p,t,s=Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3]; p.write_text(json.dumps({'enabled':True,'python':str(t/'.venv/bin/python'),'worker':str(t/'provider-prototype/worker.py'),'registry':str(t/'provider-prototype/voices.json'),'server':s,'sink':'foliate_test'}))
+p,t,s=Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3]; p.write_text(json.dumps({'enabled':True,'python':str(t/'.venv/bin/python'),'worker':os.environ.get('NEURAL_TEST_WORKER',str(t/'provider-prototype/worker.py')),'registry':str(t/'provider-prototype/voices.json'),'server':s,'sink':'foliate_test'}))
 PY
 cat > "$d/bus.conf" <<EOF
 <!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">

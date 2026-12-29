@@ -98,6 +98,8 @@ class LocalVoice {
     #writes = Promise.resolve()
     #alive = false
     #rate = 0
+    #pauseSupported = false
+    #controlAck = null
     constructor(provider) { this.provider = provider }
     setRate(value) { this.#rate = this.provider.rate ? value : 0 }
     #clearIdle() { if (this.#idle) { GLib.Source.remove(this.#idle); this.#idle = 0 } }
@@ -113,6 +115,7 @@ class LocalVoice {
         this.#clearIdle(); this.#alive = false; this.#proc = null; this.#ready = null
         this.#readyReject?.(Error('Local neural voice unavailable')); this.#readyResolve = this.#readyReject = null
         this.#stopResolve?.(); this.#stopResolve = null
+        this.#controlAck?.resolve(false); this.#controlAck = null; this.#pauseSupported = false
         for (const iter of this.#events.values()) iter.push('703', true)
         this.#events.clear()
     }
@@ -126,10 +129,14 @@ class LocalVoice {
                 const e = JSON.parse(line)
                 const iter = this.#events.get(e.id)
                 if (e.event === 'READY') {
+                    this.#pauseSupported = e.pause === true
                     this.#readyResolve?.(); this.#readyResolve = this.#readyReject = null
                 } else if (e.event === 'BEGIN') iter?.push('701')
                 else if (['END', 'CANCEL', 'ERROR'].includes(e.event) && iter) {
                     iter.push(e.event === 'END' ? '702' : '703', true); this.#events.delete(e.id); this.#idleEviction()
+                } else if (this.#controlAck && e.event === this.#controlAck.event
+                    && e.id === this.#controlAck.id) {
+                    this.#controlAck.resolve(e.ok === true); this.#controlAck = null
                 } else if (e.event === 'STOPPED') { this.#stopResolve?.(); this.#stopResolve = null }
                 else if (e.event === 'LOAD_ERROR' || e.event === 'INVALID_REQUEST') {
                     // Fail closed rather than leaving any utterance waiting indefinitely.
@@ -187,8 +194,24 @@ class LocalVoice {
         catch (e) { this.#events.delete(id); iter.push('703', true); throw e }
         return iter
     }
+    async controlPlayback(paused) {
+        const id = this.#events.keys().next().value
+        if (!this.#pauseSupported || !id || this.#stopping || this.#controlAck) return false
+        const event = paused ? 'PAUSED' : 'RESUMED'
+        let pending
+        const ack = new Promise(resolve => {
+            pending = { id, event, resolve }
+            this.#controlAck = pending
+        })
+        try {
+            await this.#send({ op: paused ? 'pause' : 'resume', id })
+            return await timeout(ack, 3000, 'Local neural voice pause control timed out')
+        } catch { return false }
+        finally { if (this.#controlAck === pending) this.#controlAck = null }
+    }
     stop(preserveLookahead = false) {
         ++this.#epoch; this.#clearIdle()
+        this.#controlAck?.resolve(false); this.#controlAck = null
         // A completed automatic boundary retains exactly the prepared next
         // sentence. Do not coalesce it with a concurrent explicit Stop.
         if (preserveLookahead && !this.#events.size && !this.#readyResolve && !this.#stopping) {
@@ -280,6 +303,8 @@ export class SpeechClient {
         return name === this.#local.provider.label ? Promise.resolve() : Promise.reject(Error('Unknown local voice'))
     }
     speak(ssml, lookahead) { return this.#local ? this.#local.speak(ssml, lookahead) : this.#system.speak(ssml) }
+    pauseRetained() { return this.#local?.controlPlayback(true) ?? Promise.resolve(false) }
+    resumeRetained() { return this.#local?.controlPlayback(false) ?? Promise.resolve(false) }
     stop(preserveLookahead = false) { return this.#local ? this.#local.stop(preserveLookahead) : this.#system.stop() }
     close() { return this.#local ? this.#local.close() : this.#system.stop() }
 }
