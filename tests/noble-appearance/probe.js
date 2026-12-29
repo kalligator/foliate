@@ -1,7 +1,7 @@
         await utils.wait(900)
         const manager = Adw.StyleManager.get_default()
         let count = 0
-        for (const theme of ['default','solarized','perfect-black']) {
+        for (const theme of ['default','solarized','rosepine']) {
             this._view.viewSettings.theme = theme
             for (const dark of [false,true]) for (const invert of [false,true]) {
                 manager.color_scheme = dark ? Adw.ColorScheme.FORCE_DARK : Adw.ColorScheme.FORCE_LIGHT

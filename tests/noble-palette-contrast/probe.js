@@ -1,6 +1,6 @@
         await utils.wait(900)
         const manager=Adw.StyleManager.get_default()
-        const names=['default','gray','sepia','grass','cherry','sky','solarized','gruvbox','nord','perfect-black','rosepine','linen','copperplate','jade','blue-hour','amethyst','amber','graphite']
+        const names=['default','gray','sepia','grass','cherry','sky','solarized','gruvbox','nord','rosepine','graphite']
         let count=0
         for(const theme of names){
             this._view.viewSettings.theme=theme
@@ -46,8 +46,8 @@
         graphite.activate()
         await utils.wait(300)
         if(this._view.viewSettings.theme!=='graphite')throw Error('Native selection action failed')
-        if(buttons.length<18)throw Error('Missing palette cards')
+        if(JSON.stringify(buttons.map(b=>b.action_target?.deep_unpack()))!==JSON.stringify(names))throw Error('Native selector palette list mismatch')
         console.log('NATIVE_PALETTE_SELECTOR '+buttons.length)
         prefs.close()
-        console.log('CONTRAST_COMPLETE '+count+'/54')
+        console.log('CONTRAST_COMPLETE '+count+'/33')
         Gio.Application.get_default().quit()

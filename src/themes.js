@@ -50,47 +50,12 @@ export const themes = [
         dark: { fg: '#d8dee9', bg: '#2e3440', link: '#88c0d0' },
     },
     {
-        name: 'perfect-black', label: _('Perfect Black'),
-        light: { fg: '#cccccc', bg: '#000000', link: '#77bbee' },
-        dark: { fg: '#cccccc', bg: '#000000', link: '#77bbee' },
-    },
-    {
         name: 'rosepine', label: _('Rosepine'),
         light: { fg: '#534e73', bg: '#faf4ed', link: '#705f84' },
         dark: { fg: '#e0def4', bg: '#232136', link: '#c4a7e7' },
     },
     // Curated reading surfaces: a different material / lighting condition
     // for each pair, rather than a hue-rotation of the default palette.
-    {
-        name: 'linen', label: _('Linen'),
-        light: { fg: '#292721', bg: '#f3efe3', link: '#635332' },
-        dark: { fg: '#d7d2c4', bg: '#20211e', link: '#c6b387' },
-    },
-    {
-        name: 'copperplate', label: _('Copperplate'),
-        light: { fg: '#432b28', bg: '#f3e0d1', link: '#8b432e' },
-        dark: { fg: '#efd4bd', bg: '#30211e', link: '#f2a879' },
-    },
-    {
-        name: 'jade', label: _('Jade'),
-        light: { fg: '#203b31', bg: '#e5f0e9', link: '#29614f' },
-        dark: { fg: '#d3e6dc', bg: '#172e28', link: '#8ad3b7' },
-    },
-    {
-        name: 'blue-hour', label: _('Blue Hour'),
-        light: { fg: '#22364b', bg: '#e6edf2', link: '#355f8a' },
-        dark: { fg: '#cbd8ef', bg: '#16233a', link: '#94b9ed' },
-    },
-    {
-        name: 'amethyst', label: _('Amethyst'),
-        light: { fg: '#392c4c', bg: '#eee8f5', link: '#704286' },
-        dark: { fg: '#e4d4ed', bg: '#24172f', link: '#c6a2e6' },
-    },
-    {
-        name: 'amber', label: _('Amber'),
-        light: { fg: '#362a13', bg: '#f6e8be', link: '#76502a' },
-        dark: { fg: '#edc47a', bg: '#18140e', link: '#ffc266' },
-    },
     {
         name: 'graphite', label: _('Graphite'),
         light: { fg: '#272929', bg: '#f0f0f0', link: '#17635e' },
