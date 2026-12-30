@@ -1,5 +1,5 @@
 {
-  "hsl_sha256": "3762347e8ab53834308e726d57e4a13a0e4a8081b1f0e9af92862f08e634732a",
+  "hsl_sha256": "25c0f7f4c5e56e5ac61be599dc538dbb5ae0a4bb0bcb76a51c9d9089cd4a9404",
   "palettes": {
     "default": {
       "light": {
@@ -51,13 +51,13 @@
     },
     "cherry": {
       "light": {
-        "bg": "#ecd5d8",
-        "fg": "#4e1609",
-        "link": "#9e2828"
+        "bg": "#c7a9ad",
+        "fg": "#240f10",
+        "link": "#7b1f1f"
       },
       "dark": {
-        "bg": "#3d292c",
-        "fg": "#dabec1",
+        "bg": "#372527",
+        "fg": "#d2c1c3",
         "link": "#e8969c"
       }
     },
@@ -87,13 +87,13 @@
     },
     "gruvbox": {
       "light": {
-        "bg": "#f3ecce",
-        "fg": "#403732",
-        "link": "#076678"
+        "bg": "#cac8bf",
+        "fg": "#302a27",
+        "link": "#065969"
       },
       "dark": {
-        "bg": "#282828",
-        "fg": "#c3b692",
+        "bg": "#23201f",
+        "fg": "#b0a996",
         "link": "#82a497"
       }
     },

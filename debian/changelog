@@ -1,3 +1,9 @@
+foliate (4.~really3.3.0-1+kpm93~ubuntu24.04) noble; urgency=medium
+
+  * Promote revised Cherry and Gruvbox reading colors, with approved light link contrast adjustments.
+
+ -- Foliate Noble backport <kalligator@users.noreply.github.com>  Wed, 30 Dec 2026 07:50:14 +0200
+
 foliate (4.~really3.3.0-1+kpm92~ubuntu24.04) noble; urgency=medium
 
   * Retain and cork local neural PCM on pause; resume the same utterance and release on stop or close.

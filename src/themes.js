@@ -28,8 +28,8 @@ export const themes = [
     },
     {
         name: 'cherry', label: _('Cherry'),
-        light: { fg: '#4e1609', bg: '#ecd5d8', link: '#9e2828' },
-        dark: { fg: '#dabec1', bg: '#3d292c', link: '#e8969c' },
+        light: { fg: '#240f10', bg: '#c7a9ad', link: '#7b1f1f' },
+        dark: { fg: '#d2c1c3', bg: '#372527', link: '#e8969c' },
     },
     {
         name: 'sky', label: _('Sky'),
@@ -43,8 +43,8 @@ export const themes = [
     },
     {
         name: 'gruvbox', label: _('Gruvbox'),
-        light: { fg: '#403732', bg: '#f3ecce', link: '#076678' },
-        dark: { fg: '#c3b692', bg: '#282828', link: '#82a497' },
+        light: { fg: '#302a27', bg: '#cac8bf', link: '#065969' },
+        dark: { fg: '#b0a996', bg: '#23201f', link: '#82a497' },
     },
     {
         name: 'nord', label: _('Nord'),
@@ -135,7 +135,13 @@ const contrast = (a, b) => {
 }
 for (const theme of themes) for (const palette of [theme.light, theme.dark]) {
     const reds = ['#c62828', '#ff6b6b']
-    palette.marker = reds.sort((a, b) => contrast(b, palette.bg) - contrast(a, palette.bg))[0]
+    const preferred = reds.sort((a, b) => contrast(b, palette.bg) - contrast(a, palette.bg))[0]
+    // Preserve the usual marker wherever it remains visible. Mid-tone
+    // custom papers may need a darker or lighter red without changing the
+    // owner's paper, ink or link tokens.
+    palette.marker = contrast(preferred, palette.bg) >= 3 ? preferred
+        : ['#ad2626', '#ffb3b3', '#5c0000', '#ffe9e9']
+            .find(red => contrast(red, palette.bg) >= 3) ?? preferred
 }
 
 // GTK themes may paint GtkListView's own opaque view background, even

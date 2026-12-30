@@ -36,11 +36,11 @@ export theme-grass = tokens {
 }
 
 export theme-cherry = tokens {
-  light-bg: hsl(351.4286deg, 37%, 88.0392%),
-  light-fg: hsl(11.3043deg, 79.3103%, 17.0588%),
-  light-link: hsl(360deg, 59.596%, 38.8235%),
-  dark-bg: hsl(352.1739deg, 19.6581%, 20%),
-  dark-fg: hsl(353.75deg, 28%, 80.06%),
+  light-bg: hsl(351deg, 21%, 72%),
+  light-fg: hsl(358deg, 42%, 10%),
+  light-link: hsl(360deg, 59.596%, 30.3%),
+  dark-bg: hsl(352deg, 20%, 18%),
+  dark-fg: hsl(354deg, 16%, 79%),
   dark-link: hsl(355.4348deg, 63.8889%, 74.76%)
 }
 
@@ -63,11 +63,11 @@ export theme-solarized = tokens {
 }
 
 export theme-gruvbox = tokens {
-  light-bg: hsl(49deg, 61%, 88%),
-  light-fg: hsl(20deg, 13%, 22.3529%),
-  light-link: hsl(189.5575deg, 88.9764%, 24.902%),
-  dark-bg: hsl(0deg, 0%, 15.6863%),
-  dark-fg: hsl(43.7037deg, 29%, 67%),
+  light-bg: hsl(49deg, 9%, 77%),
+  light-fg: hsl(20deg, 10%, 17%),
+  light-link: hsl(189.5575deg, 88.9764%, 21.8%),
+  dark-bg: hsl(15deg, 5.5556%, 13%),
+  dark-fg: hsl(43deg, 14%, 64%),
   dark-link: hsl(156.3158deg, 16.1017%, 57.61%)
 }
 
